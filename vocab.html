@@ -1641,8 +1641,8 @@
             $('topic-crumb-md').className = $('topic-crumb').className.replace('md:hidden ', '') + ' hidden md:inline'; $('topic-crumb-md').textContent = $('topic-crumb').textContent;
             $('deck-title').textContent = tp.lesson && !tp.n ? `${tp.emoji || ''} ${tp.title}`.trim() : tp.title;
             document.title = `${tp.title} - Vocabulary`;
-            // The hands-on lesson, if this topic has one
-            const l = tp.lesson;
+            // The hands-on lesson, if this topic has one (a lesson with page1 is the topic's first tab instead)
+            const l = tp.lesson && !tp.lesson.page1 ? tp.lesson : null;
             $('learn-lesson').classList.toggle('hidden', !l);
             if (l) {
                 $('learn-lesson-title').textContent = `${l.emoji || '▶️'} Hands-on lesson: ${l.title}`;
