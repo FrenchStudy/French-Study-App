@@ -126,16 +126,15 @@
 
                 <nav id="step-tabs" class="flex gap-0.5 sm:gap-6 text-sm font-semibold overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0_#e2e8f0]" role="tablist" aria-label="Steps">
                     <button data-step="palace" role="tab" class="step-tab shrink-0 min-h-[44px] px-1.5 sm:px-0 border-b-2 hidden"><span class="step-num">2</span> <span class="step-name">Memory palace</span></button>
-                    <button data-step="learn" role="tab" class="step-tab shrink-0 min-h-[44px] px-1.5 sm:px-0 border-b-2"><span class="step-num">2</span> <span class="lbl-long">All the words</span><span class="lbl-short">Words</span></button>
+                    <button data-step="learn" role="tab" class="step-tab shrink-0 min-h-[44px] px-1.5 sm:px-0 border-b-2"><span class="step-num">2</span> Words</button>
                     <button data-step="practise" role="tab" class="step-tab shrink-0 min-h-[44px] px-1.5 sm:px-0 border-b-2"><span class="step-num">2</span> <span class="lbl-long">Flashcards</span><span class="lbl-short">Cards</span></button>
                     <button data-step="test" role="tab" class="step-tab shrink-0 min-h-[44px] px-1.5 sm:px-0 border-b-2"><span class="step-num">3</span> Games</button>
-                    <button data-step="list" role="tab" class="step-tab shrink-0 min-h-[44px] px-1.5 sm:px-0 border-b-2"><span class="step-num">4</span> List</button>
                 </nav>
 
                 <div id="loading" class="hidden text-sm text-indigo-600 animate-pulse">Loading words…</div>
                 <div id="load-error" class="hidden text-sm text-rose-700 bg-rose-50 rounded-xl p-3"></div>
 
-                <!-- STEP 1: LEARN -->
+                <!-- STEP: WORDS (hands-on lesson, then the words as Cards or as a List; search, filter, copy, download) -->
                 <section id="step-learn" class="space-y-4">
                     <div id="learn-lesson" class="hidden bg-white border border-emerald-200 rounded-2xl p-4 space-y-3">
                         <div class="flex items-center justify-between gap-2">
@@ -147,28 +146,15 @@
                     <div id="learn-words" class="space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h2 id="learn-words-title" class="text-sm font-bold uppercase tracking-wide text-slate-500">Words</h2>
+                            <div class="flex items-center gap-2">
+                            <div id="words-view" role="group" aria-label="Show the words as" class="shrink-0 inline-flex bg-white border border-slate-200 rounded-xl p-1">
+                            <button type="button" data-view="cards" aria-pressed="true" class="min-h-[40px] px-2.5 rounded-lg text-sm font-bold">Cards</button>
+                            <button type="button" data-view="list" aria-pressed="false" class="min-h-[40px] px-2.5 rounded-lg text-sm font-bold">List</button>
+                            </div>
                             <button id="btn-watch" type="button" class="min-h-[44px] px-4 bg-slate-900 hover:bg-slate-700 text-white font-bold rounded-xl text-sm">▶ Watch hands-free</button>
+                            </div>
                         </div>
-                        <p id="learn-hint" class="text-sm text-slate-500">Tap a word to hear it and see an example sentence. Tick “Know” for the words you already know: they skip the flashcards.</p>
-                        <!-- Contents: jump to a chapter -->
-                        <nav id="chapter-nav" class="hidden flex flex-wrap gap-2 pb-1" aria-label="Chapters"></nav>
-                        <div id="learn-body" class="space-y-8"></div>
-                    </div>
-                    <details id="learn-easy" class="hidden group bg-white border border-slate-200 rounded-2xl">
-                        <summary class="min-h-[52px] px-4 py-3 flex items-center gap-3 cursor-pointer list-none">
-                            <span class="text-xl" aria-hidden="true">✅</span>
-                            <span class="flex-1 min-w-0"><span id="easy-title" class="block font-bold text-slate-900"></span>
-                            <span class="block text-sm text-slate-500">Same as in English, so they stay out of the flashcards and the games. Mind the gender.</span></span>
-                            <span class="text-slate-400 group-open:rotate-180 transition" aria-hidden="true">▾</span>
-                        </summary>
-                        <div id="easy-list" class="flex flex-wrap gap-2 px-4 pb-4"></div>
-                    </details>
-                </section>
-
-                <!-- STEP 5: WORD LIST (every word of the topic, to search, copy or download) -->
-                <section id="step-list" class="hidden space-y-3">
-                    <h2 id="list-title" class="text-sm font-bold uppercase tracking-wide text-slate-500">Word list</h2>
-                    <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                    <div id="words-tools" class="flex flex-wrap sm:flex-nowrap gap-2">
                         <input id="list-search" type="search" placeholder="Search these words (French or English)" class="w-full sm:w-auto sm:flex-1 min-w-0 text-base px-3 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         <select id="list-filter" class="flex-1 sm:flex-none min-w-0 text-base px-3 py-3 bg-white border border-slate-200 rounded-xl">
                             <option value="all">All words</option>
@@ -182,8 +168,23 @@
                         <button id="btn-download-list" type="button" title="Download for Excel (.csv)" aria-label="Download for Excel (.csv)" class="shrink-0 w-[50px] min-h-[50px] text-xl bg-white border border-slate-200 hover:border-indigo-400 rounded-xl">⬇️</button>
                     </div>
                     <p id="copy-status" class="text-sm text-emerald-700 empty:hidden" role="status" aria-live="polite"></p>
-                    <div id="word-list" class="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100"></div>
+                        <p id="learn-hint" class="text-sm text-slate-500">Tap a word to hear it and see an example sentence. Tick “Know” for the words you already know: they skip the flashcards.</p>
+                        <!-- Contents: jump to a chapter -->
+                        <nav id="chapter-nav" class="hidden flex flex-wrap gap-2 pb-1" aria-label="Chapters"></nav>
+                        <div id="learn-body" class="space-y-8"></div>
+                        <div id="word-list" class="hidden bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100"></div>
+                    </div>
+                    <details id="learn-easy" class="hidden group bg-white border border-slate-200 rounded-2xl">
+                        <summary class="min-h-[52px] px-4 py-3 flex items-center gap-3 cursor-pointer list-none">
+                            <span class="text-xl" aria-hidden="true">✅</span>
+                            <span class="flex-1 min-w-0"><span id="easy-title" class="block font-bold text-slate-900"></span>
+                            <span class="block text-sm text-slate-500">Same as in English, so they stay out of the flashcards and the games. Mind the gender.</span></span>
+                            <span class="text-slate-400 group-open:rotate-180 transition" aria-hidden="true">▾</span>
+                        </summary>
+                        <div id="easy-list" class="flex flex-wrap gap-2 px-4 pb-4"></div>
+                    </details>
                 </section>
+
 
                 <!-- STEP 2: PRACTISE -->
             <!-- (flashcards) -->
@@ -856,18 +857,45 @@
             });
         }
 
+        // ---------- The Words step: Cards or List ----------
+        let wordsView = store.get('vocab_words_view', 'cards') === 'list' ? 'list' : 'cards';
+        // Search and filter apply to both views; null when nothing is filtered
+        const filtering = () => !wordsIn(topic) && ($('list-search').value.trim() !== '' || $('list-filter').value !== 'all');
+        function renderWords() {
+            // Topics whose tool shows the words (Numbers, Calendar) keep the tiles: their tool parts live among them
+            const inside = wordsIn(topic), view = inside ? 'cards' : wordsView;
+            $('words-view').classList.toggle('hidden', inside);
+            $('list-search').classList.toggle('hidden', inside); $('list-filter').classList.toggle('hidden', inside);
+            if (inside) { $('list-search').value = ''; $('list-filter').value = 'all'; }
+            $('words-view').querySelectorAll('[data-view]').forEach(b => {
+                const on = b.dataset.view === view;
+                b.setAttribute('aria-pressed', String(on));
+                b.classList.toggle('bg-indigo-600', on); b.classList.toggle('text-white', on); b.classList.toggle('text-slate-600', !on);
+            });
+            const list = view === 'list';
+            $('word-list').classList.toggle('hidden', !list);
+            ['learn-body', 'chapter-nav', 'learn-hint'].forEach(id => $(id).classList.toggle('hidden', list));
+            if (list) {
+                $('learn-words').classList.toggle('hidden', !listBase().length);
+                $('learn-words-title').textContent = `${listBase().length} words`;
+                $('learn-easy').classList.add('hidden');
+                renderList();
+            } else renderLearn();
+        }
+
         function renderLearn() {
             rescueToolParts();
             const onCard = wordsIn(topic) ? toolWords() : new Set();
             // A tool with a data-tiles box (Calendar) takes the other words there; the chapters below keep only their story and count
             const slot = wordsIn(topic) ? document.querySelector('#step-palace [data-tiles]') : null;
-            const asTile = (ws) => slot ? [] : ws.filter(w => !onCard.has(w));
+            const vis = filtering() ? new Set(shownWords()) : null;
+            const asTile = (ws) => slot ? [] : ws.filter(w => !onCard.has(w) && (!vis || vis.has(w)));
             const chapters = deck.chapters;
             $('learn-words').classList.toggle('hidden', !deck.words.length);
             $('chapter-nav').classList.toggle('hidden', !chapters);
             if (!chapters) {
                 $('learn-words-title').textContent = `Words in this ${topic && topic.freq ? 'set' : 'topic'} (${deck.words.length})`;
-                const groups = topic && TILE_GROUPS[topic.n] && groupTiles(deck.words, TILE_GROUPS[topic.n]);
+                const groups = !vis && topic && TILE_GROUPS[topic.n] && groupTiles(deck.words, TILE_GROUPS[topic.n]);
                 $('learn-body').innerHTML = groups || `<div class="${TILE_GRID}">${asTile(deck.words).map(w => tileHtml(w, false)).join('')}</div>`;
                 renderEasy();
                 placeToolParts();
@@ -883,7 +911,7 @@
                     <span class="block text-sm font-semibold whitespace-nowrap">${escapeHtml(c.title)}</span></a>`;
             }).join('');
             const byKey = Object.fromEntries(deck.words.map(w => [w.key, w]));
-            $('learn-body').innerHTML = chapters.map((c, i) => `
+            $('learn-body').innerHTML = chapters.map((c, i) => vis && !asTile(c.words).length ? '' : `
                 <section id="chapter-${i + 1}" class="space-y-3 scroll-mt-4" aria-labelledby="chapter-title-${i + 1}">
                     <div class="flex flex-wrap items-end justify-between gap-2">
                         <div class="min-w-0">
@@ -894,6 +922,7 @@
                     </div>
                     ${asTile(c.words).length ? `<div class="${TILE_GRID}">${asTile(c.words).map(w => tileHtml(w, false)).join('')}</div>` : ''}
                 </section>`).join('');
+            if (vis && !$('learn-body').children.length) $('learn-body').innerHTML = '<p class="text-sm text-slate-500">No words match. Try another search or filter.</p>';
             renderEasy();
             if (slot) {
                 const rest = deck.words.filter(w => !onCard.has(w));
@@ -1295,7 +1324,6 @@
 
         function renderList() {
             const rows = shownWords();
-            $('list-title').textContent = `Word list (${listBase().length})`;
             if (!rows.length) {
                 $('word-list').innerHTML = '<p class="p-4 text-sm text-slate-500">No words match.</p>';
                 return;
@@ -1477,9 +1505,9 @@
 
         // ---------- Steps: Learn, Practise, Test ----------
         // The picture, palace, video or chart comes first (it teaches the words in a scene); « All the words » then lists them all
-        const STEPS = ['palace', 'learn', 'practise', 'test', 'list'];
-        const STEP_BOX = { learn: 'step-learn', palace: 'step-palace', practise: 'mode-cards', test: 'mode-quiz', list: 'step-list' };
-        const STEP_LABEL = { learn: 'See all the words', palace: 'Walk the memory palace', practise: 'Practise with flashcards', test: 'Play the games', list: 'See the word list' };
+        const STEPS = ['palace', 'learn', 'practise', 'test'];
+        const STEP_BOX = { learn: 'step-learn', palace: 'step-palace', practise: 'mode-cards', test: 'mode-quiz' };
+        const STEP_LABEL = { learn: 'See the words', palace: 'Walk the memory palace', practise: 'Practise with flashcards', test: 'Play the games', list: 'See the word list' };
         // Topics about rules rather than things (numbers, calendar, telling time, colours) get a
         // hands-on tool (js/vocab-tools.js, js/clock.js, js/nationalites.js) in the place where others have a memory palace
         const toolFor = (tp) => (tp && tp.n && window.VocabTools && VocabTools[tp.n] && VocabTools[tp.n].mount) ? VocabTools[tp.n] : null;
@@ -1520,6 +1548,7 @@
         }
         const palaceWords = () => deck.words;
         function setStep(s, push) {
+            if (s === 'list') { wordsView = 'list'; s = 'learn'; }   // the old List step (links, bookmarks) is the Words step's List view
             if (s !== 'learn' && Story.active()) Story.stop();
             const allowed = stepsFor(topic);
             if (!allowed.includes(s)) s = allowed[0];
@@ -1554,13 +1583,12 @@
                 if (!window.MemoryPalace) box.innerHTML = '<p class="text-sm text-slate-400 animate-pulse p-4">Loading…</p>';
                 loadPalaces().then(() => {
                     if (topic !== tp || step !== 'palace') return;   // moved on while loading
-                    if (toolFor(tp)) { rescueToolParts(); $('learn-body').querySelectorAll('[data-place]').forEach(el => el.remove()); toolFor(tp).mount(box, { say: (t) => speakFrench(t, 0.9), grade: palaceGrade, words: palaceWords() }); if (wordsIn(tp)) renderLearn(); }
+                    if (toolFor(tp)) { rescueToolParts(); $('learn-body').querySelectorAll('[data-place]').forEach(el => el.remove()); toolFor(tp).mount(box, { say: (t) => speakFrench(t, 0.9), grade: palaceGrade, words: palaceWords() }); if (wordsIn(tp)) renderWords(); }
                     else MemoryPalace.mount(box, tp.n, palaceWords(), { say: (t) => speakFrench(t, 0.9), grade: palaceGrade });
                 }).catch(e => { box.innerHTML = `<p class="text-sm text-rose-700 p-4">${escapeHtml(e.message)}. Check your connection and try again.</p>`; });
             }
             if (s === 'practise') startCards();
-            if (s === 'learn') renderLearn();
-            if (s === 'list') renderList();
+            if (s === 'learn') renderWords();
             $('scroller').scrollTop = 0;
         }
         function renderAll() {
@@ -1856,13 +1884,17 @@
         $('btn-hook-ai').addEventListener('click', aiHook);
         $('btn-hook-own').addEventListener('click', editHook);
         $('btn-hook-save').addEventListener('click', saveOwnHook);
-        $('list-search').addEventListener('input', renderList);
-        $('list-filter').addEventListener('change', renderList);
+        $('list-search').addEventListener('input', renderWords);
+        $('list-filter').addEventListener('change', renderWords);
+        $('words-view').addEventListener('click', (e) => {
+            const b = e.target.closest('[data-view]'); if (!b) return;
+            wordsView = b.dataset.view; store.set('vocab_words_view', wordsView); renderWords();
+        });
         $('btn-copy-list').addEventListener('click', copyList);
         $('deck-counts').addEventListener('click', (e) => {
             const b = e.target.closest('[data-count-filter]'); if (!b || !topic) return;
             $('list-filter').value = b.dataset.countFilter; $('list-search').value = '';
-            setStep('list', true);
+            setStep('learn', true);
         });
         // Watch: a hands-free slideshow of the topic's words (or one chapter's)
         $('btn-watch').addEventListener('click', () => WatchMode.open(deck.words, { title: topic ? topic.title : 'Words' }));
@@ -1903,7 +1935,7 @@
             const w = deck.words.find(x => x.key === c.dataset.known); if (!w) return;
             setKnown(w, c.checked);
             renderProgress();
-            if ($('list-filter').value !== 'all') renderList();
+            if ($('list-filter').value !== 'all') renderWords();
         });
         $('easy-list').addEventListener('click', (e) => {
             const b = e.target.closest('[data-easy]'); if (!b) return;
