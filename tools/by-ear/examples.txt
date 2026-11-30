@@ -1,0 +1,744 @@
+# Example sentences for words that had none: word ⟶ French ⟶ English (applied by tools/by-ear/build.py)
+# 1 Greetings
+au revoir ⟶ Au revoir, madame, et merci ! ⟶ Goodbye, madam, and thank you!
+à bientôt ⟶ C'était super, à bientôt ! ⟶ That was great, see you soon!
+à demain ⟶ Bonne soirée, à demain au bureau. ⟶ Have a good evening, see you tomorrow at the office.
+bonne journée ⟶ Merci, bonne journée à vous aussi. ⟶ Thanks, have a good day too.
+bonne soirée ⟶ Bonne soirée et bon film ! ⟶ Have a good evening and enjoy the film!
+bonne nuit ⟶ Bonne nuit, dors bien. ⟶ Good night, sleep well.
+s'il vous plaît ⟶ Un café, s'il vous plaît. ⟶ A coffee, please.
+s'il te plaît ⟶ Passe-moi le sel, s'il te plaît. ⟶ Pass me the salt, please.
+merci beaucoup ⟶ Merci beaucoup pour le cadeau ! ⟶ Thank you very much for the present!
+de rien ⟶ « Merci ! » « De rien, c'est normal. » ⟶ "Thanks!" "You're welcome, it's nothing."
+je vous en prie ⟶ « Merci, monsieur. » « Je vous en prie. » ⟶ "Thank you, sir." "You're welcome."
+excusez-moi ⟶ Excusez-moi, où est la gare ? ⟶ Excuse me, where is the station?
+excuse-moi ⟶ Excuse-moi, je suis en retard. ⟶ Sorry, I'm late.
+désolé / désolée ⟶ Désolée, je ne peux pas venir ce soir. ⟶ Sorry, I can't come tonight.
+Comment allez-vous ? ⟶ Bonjour, madame Martin, comment allez-vous ? ⟶ Hello, Mrs Martin, how are you?
+Ça va bien, merci. ⟶ « Ça va ? » « Ça va bien, merci. Et toi ? » ⟶ "How's it going?" "I'm fine, thanks. And you?"
+Comment vous appelez-vous ? ⟶ Bonjour, comment vous appelez-vous ? ⟶ Hello, what's your name?
+Je m'appelle… ⟶ Bonjour, je m'appelle Hugo. ⟶ Hello, my name is Hugo.
+Ça va ? ⟶ Salut Léa, ça va ? ⟶ Hi Léa, how's it going?
+comme ci, comme ça ⟶ « Ça va, le travail ? » « Comme ci, comme ça. » ⟶ "How's work?" "So-so."
+Comment tu t'appelles ? ⟶ Salut, comment tu t'appelles ? ⟶ Hi, what's your name?
+Je ne comprends pas. ⟶ Pardon, je ne comprends pas. Vous pouvez répéter ? ⟶ Sorry, I don't understand. Can you repeat?
+oui / non ⟶ « Tu as faim ? » « Oui, un peu. » ⟶ "Are you hungry?" "Yes, a bit."
+enchanté / enchantée ⟶ « Je te présente Paul. » « Enchantée ! » ⟶ "This is Paul." "Pleased to meet you!"
+Parlez plus lentement. ⟶ Parlez plus lentement, s'il vous plaît, je suis débutant. ⟶ Please speak more slowly, I'm a beginner.
+# 2 Question words
+que / qu' ⟶ Que veux-tu manger ce soir ? ⟶ What do you want to eat tonight?
+quel / quelle ⟶ Quelle est ta couleur préférée ? ⟶ What's your favourite colour?
+quels / quelles ⟶ Quels livres est-ce que tu aimes ? ⟶ Which books do you like?
+Qu'est-ce que c'est ? ⟶ Qu'est-ce que c'est, ce bruit ? ⟶ What's that noise?
+Combien ça coûte ? ⟶ Il est joli, ce sac. Combien ça coûte ? ⟶ This bag is nice. How much does it cost?
+Où est… ? ⟶ Excusez-moi, où est la poste ? ⟶ Excuse me, where is the post office?
+Quand est-ce que… ? ⟶ Quand est-ce que le magasin ouvre ? ⟶ When does the shop open?
+À quelle heure… ? ⟶ À quelle heure commence le film ? ⟶ What time does the film start?
+C'est quoi ? ⟶ C'est quoi, ce truc ? ⟶ What's this thing?
+Qu'est-ce que vous faites ? ⟶ Qu'est-ce que vous faites ce week-end ? ⟶ What are you doing this weekend?
+Quel âge avez-vous ? ⟶ Excusez-moi, quel âge avez-vous ? ⟶ Excuse me, how old are you?
+Quelle heure est-il ? ⟶ Pardon, quelle heure est-il ? ⟶ Excuse me, what time is it?
+# 4 Numbers
+0 · zéro ⟶ Il fait zéro degré ce matin. ⟶ It's zero degrees this morning.
+1 · un / une ⟶ J'ai un frère et une sœur. ⟶ I have one brother and one sister.
+2 · deux ⟶ Deux cafés, s'il vous plaît. ⟶ Two coffees, please.
+3 · trois ⟶ Nous avons trois enfants. ⟶ We have three children.
+4 · quatre ⟶ Il y a quatre saisons. ⟶ There are four seasons.
+5 · cinq ⟶ J'arrive dans cinq minutes. ⟶ I'll be there in five minutes.
+6 · six ⟶ Le magasin ferme à six heures. ⟶ The shop closes at six.
+7 · sept ⟶ Il y a sept jours dans une semaine. ⟶ There are seven days in a week.
+8 · huit ⟶ Je commence à huit heures. ⟶ I start at eight.
+9 · neuf ⟶ Ma fille a neuf ans. ⟶ My daughter is nine.
+10 · dix ⟶ Ça fait dix euros. ⟶ That's ten euros.
+11 · onze ⟶ Une équipe de foot a onze joueurs. ⟶ A football team has eleven players.
+12 · douze ⟶ Il y a douze mois dans l'année. ⟶ There are twelve months in the year.
+13 · treize ⟶ Mon fils a treize ans. ⟶ My son is thirteen.
+14 · quatorze ⟶ Le 14 juillet, c'est la fête nationale. ⟶ The fourteenth of July is the national holiday.
+15 · quinze ⟶ Le bus passe toutes les quinze minutes. ⟶ The bus comes every fifteen minutes.
+16 · seize ⟶ J'habite au numéro seize. ⟶ I live at number sixteen.
+17 · dix-sept ⟶ Elle a dix-sept ans. ⟶ She is seventeen.
+18 · dix-huit ⟶ Le train part à dix-huit heures. ⟶ The train leaves at six p.m.
+19 · dix-neuf ⟶ Il fait dix-neuf degrés. ⟶ It's nineteen degrees.
+20 · vingt ⟶ Le livre coûte vingt euros. ⟶ The book costs twenty euros.
+21 · vingt et un ⟶ Il a vingt et un ans. ⟶ He is twenty-one.
+22 · vingt-deux ⟶ Nous sommes vingt-deux dans la classe. ⟶ There are twenty-two of us in the class.
+30 · trente ⟶ Le cours dure trente minutes. ⟶ The lesson lasts thirty minutes.
+40 · quarante ⟶ Mon père a quarante ans. ⟶ My father is forty.
+50 · cinquante ⟶ J'ai un billet de cinquante euros. ⟶ I have a fifty-euro note.
+60 · soixante ⟶ Une heure, c'est soixante minutes. ⟶ An hour is sixty minutes.
+70 · soixante-dix ⟶ Ma grand-mère a soixante-dix ans. ⟶ My grandmother is seventy.
+71 · soixante et onze ⟶ La page soixante et onze, s'il vous plaît. ⟶ Page seventy-one, please.
+72 · soixante-douze ⟶ Il y a soixante-douze places dans la salle. ⟶ There are seventy-two seats in the room.
+79 · soixante-dix-neuf ⟶ Ça fait soixante-dix-neuf euros. ⟶ That's seventy-nine euros.
+80 · quatre-vingts ⟶ Mon grand-père a quatre-vingts ans. ⟶ My grandfather is eighty.
+81 · quatre-vingt-un ⟶ J'habite au quatre-vingt-un, rue Victor-Hugo. ⟶ I live at 81 Victor-Hugo Street.
+90 · quatre-vingt-dix ⟶ Le film dure quatre-vingt-dix minutes. ⟶ The film lasts ninety minutes.
+91 · quatre-vingt-onze ⟶ Elle a quatre-vingt-onze ans. ⟶ She is ninety-one.
+99 · quatre-vingt-dix-neuf ⟶ C'est en solde à quatre-vingt-dix-neuf euros. ⟶ It's on sale for ninety-nine euros.
+100 · cent ⟶ J'ai cent photos de mes vacances. ⟶ I have a hundred photos from my holiday.
+200 · deux cents ⟶ Le loyer a augmenté de deux cents euros. ⟶ The rent went up by two hundred euros.
+201 · deux cent un ⟶ Ma chambre, c'est la deux cent un. ⟶ My room is number 201.
+1 000 · mille ⟶ La ville a mille habitants. ⟶ The town has a thousand inhabitants.
+2 000 · deux mille ⟶ Elle gagne deux mille euros par mois. ⟶ She earns two thousand euros a month.
+1 000 000 · un million ⟶ Paris a plus de deux millions d'habitants. ⟶ Paris has over two million inhabitants.
+1 000 000 000 · un milliard ⟶ Le projet coûte un milliard d'euros. ⟶ The project costs a billion euros.
+# 5 Calendar
+chaque jour / tous les jours ⟶ Je marche trente minutes tous les jours. ⟶ I walk for thirty minutes every day.
+en janvier / au mois de janvier ⟶ Il neige souvent en janvier. ⟶ It often snows in January.
+le premier mai ⟶ Le premier mai, on offre du muguet. ⟶ On the first of May, people give lily of the valley.
+Quelle est la date ? ⟶ Quelle est la date aujourd'hui ? ⟶ What's the date today?
+On est le douze octobre. ⟶ « On est quel jour ? » « On est le douze octobre. » ⟶ "What day is it?" "It's the twelfth of October."
+aujourd'hui ⟶ Aujourd'hui, je travaille à la maison. ⟶ Today I'm working from home.
+avant-hier ⟶ Je l'ai vu avant-hier au marché. ⟶ I saw him the day before yesterday at the market.
+ce matin ⟶ Ce matin, j'ai pris le bus. ⟶ This morning I took the bus.
+ce soir ⟶ On mange chez moi ce soir ? ⟶ Shall we eat at my place tonight?
+après-demain ⟶ Je pars en vacances après-demain. ⟶ I'm going on holiday the day after tomorrow.
+cette semaine ⟶ Je suis très occupé cette semaine. ⟶ I'm very busy this week.
+l'année dernière ⟶ L'année dernière, nous sommes allés en Italie. ⟶ Last year we went to Italy.
+la semaine dernière ⟶ J'ai vu ce film la semaine dernière. ⟶ I saw that film last week.
+la semaine prochaine ⟶ On se voit la semaine prochaine ? ⟶ Shall we meet next week?
+le mois prochain ⟶ Je déménage le mois prochain. ⟶ I'm moving next month.
+en deux mille vingt-six ⟶ Je suis arrivé au Canada en deux mille vingt-six. ⟶ I arrived in Canada in 2026.
+# 6 Telling time
+Il est une heure. ⟶ Il est une heure, on va déjeuner ? ⟶ It's one o'clock, shall we go for lunch?
+Il est deux heures. ⟶ Déjà ? Il est deux heures ! ⟶ Already? It's two o'clock!
+à huit heures ⟶ Le cours commence à huit heures. ⟶ The class starts at eight.
+vers midi ⟶ J'arrive vers midi. ⟶ I'll arrive around noon.
+Il est huit heures dix. ⟶ Vite, il est huit heures dix ! ⟶ Quick, it's ten past eight!
+un quart d'heure ⟶ Le bus arrive dans un quart d'heure. ⟶ The bus comes in a quarter of an hour.
+Il est neuf heures moins vingt. ⟶ Il est neuf heures moins vingt, le film commence bientôt. ⟶ It's twenty to nine, the film starts soon.
+Il est midi et demi. ⟶ Il est midi et demi, j'ai faim ! ⟶ It's half past twelve, I'm hungry!
+Il est trois heures et quart. ⟶ Il est trois heures et quart, la réunion a commencé. ⟶ It's quarter past three, the meeting has started.
+Il est trois heures et demie. ⟶ Il est trois heures et demie, c'est l'heure du goûter. ⟶ It's half past three, time for a snack.
+Il est quatre heures moins le quart. ⟶ Il est quatre heures moins le quart, on part dans dix minutes. ⟶ It's quarter to four, we leave in ten minutes.
+Il est minuit moins cinq. ⟶ Il est minuit moins cinq, bonne année dans cinq minutes ! ⟶ It's five to midnight, happy new year in five minutes!
+du matin ⟶ Je me lève à six heures du matin. ⟶ I get up at six in the morning.
+en avance ⟶ Je suis arrivé en avance au rendez-vous. ⟶ I arrived early for the appointment.
+en retard ⟶ Désolé, je suis en retard. ⟶ Sorry, I'm late.
+huit heures pile ⟶ Le train part à huit heures pile. ⟶ The train leaves at eight o'clock sharp.
+à l'heure ⟶ Le train est arrivé à l'heure. ⟶ The train arrived on time.
+de l'après-midi ⟶ Le rendez-vous est à trois heures de l'après-midi. ⟶ The appointment is at three in the afternoon.
+du soir ⟶ Le magasin ferme à neuf heures du soir. ⟶ The shop closes at nine in the evening.
+# 7 Frequency and time
+tout le temps ⟶ Mon chien dort tout le temps. ⟶ My dog sleeps all the time.
+d'habitude ⟶ D'habitude, je prends le métro. ⟶ Usually I take the metro.
+de temps en temps ⟶ Je vais au cinéma de temps en temps. ⟶ I go to the cinema from time to time.
+tôt / tard ⟶ Je me couche tôt et je me lève tard le dimanche. ⟶ On Sundays I go to bed early and get up late.
+en ce moment ⟶ En ce moment, je lis un roman policier. ⟶ At the moment I'm reading a crime novel.
+tout de suite ⟶ J'arrive tout de suite ! ⟶ I'll be right there!
+tout à l'heure ⟶ Je t'appelle tout à l'heure. ⟶ I'll call you in a little while.
+pas encore ⟶ Je n'ai pas encore mangé. ⟶ I haven't eaten yet.
+# 8 Weather
+Quel temps fait-il ? ⟶ Quel temps fait-il à Montréal aujourd'hui ? ⟶ What's the weather like in Montreal today?
+Il fait quel temps ? ⟶ Il fait quel temps chez toi ? ⟶ What's the weather like where you are?
+Quelle est la température ? ⟶ Quelle est la température ce matin ? ⟶ What's the temperature this morning?
+Il fait beau. ⟶ Il fait beau, on va au parc ? ⟶ It's nice out, shall we go to the park?
+Il fait mauvais. ⟶ Il fait mauvais, restons à la maison. ⟶ The weather is bad, let's stay home.
+Il fait chaud. ⟶ Il fait chaud, ouvre la fenêtre. ⟶ It's hot, open the window.
+Il fait froid. ⟶ Il fait froid, mets ton manteau. ⟶ It's cold, put your coat on.
+Il fait vingt degrés. ⟶ Aujourd'hui, il fait vingt degrés. ⟶ Today it's twenty degrees.
+Il fait frais. ⟶ Il fait frais ce soir, prends un pull. ⟶ It's cool this evening, take a sweater.
+Il fait doux. ⟶ Pour un mois de mars, il fait doux. ⟶ For March, it's mild.
+Il fait lourd. ⟶ Il fait lourd, il va y avoir un orage. ⟶ It's muggy, there's going to be a storm.
+Il fait gris. ⟶ Il fait gris depuis trois jours. ⟶ It's been grey for three days.
+Il y a du soleil. ⟶ Il y a du soleil, prends tes lunettes. ⟶ It's sunny, take your sunglasses.
+Il y a du vent. ⟶ Il y a du vent, attention à ton chapeau. ⟶ It's windy, watch your hat.
+Il y a des nuages. ⟶ Il y a des nuages, mais il ne pleut pas. ⟶ It's cloudy, but it isn't raining.
+Il y a du brouillard. ⟶ Il y a du brouillard, roule doucement. ⟶ It's foggy, drive slowly.
+Il pleut. ⟶ Il pleut, prends ton parapluie. ⟶ It's raining, take your umbrella.
+le parapluie ⟶ J'ai oublié mon parapluie dans le bus. ⟶ I left my umbrella on the bus.
+Il neige. ⟶ Il neige, les enfants sont contents. ⟶ It's snowing, the children are happy.
+Il gèle. ⟶ Il gèle cette nuit, les routes sont glissantes. ⟶ It's freezing tonight, the roads are slippery.
+Il y a un orage. ⟶ Il y a un orage, débranche l'ordinateur. ⟶ There's a storm, unplug the computer.
+# 9 Family
+le petit-fils ⟶ Son petit-fils vient la voir le dimanche. ⟶ Her grandson visits her on Sundays.
+la petite-fille ⟶ Ma petite-fille a cinq ans. ⟶ My granddaughter is five.
+le cousin / la cousine ⟶ Ma cousine habite à Lyon. ⟶ My cousin lives in Lyon.
+le neveu ⟶ J'offre un vélo à mon neveu. ⟶ I'm giving my nephew a bike.
+le beau-père ⟶ Mon beau-père est très gentil avec moi. ⟶ My father-in-law is very kind to me.
+la belle-mère ⟶ Ma belle-mère fait une excellente tarte. ⟶ My mother-in-law makes an excellent tart.
+le beau-frère ⟶ Mon beau-frère m'aide à déménager. ⟶ My brother-in-law is helping me move.
+la belle-sœur ⟶ Ma belle-sœur est médecin. ⟶ My sister-in-law is a doctor.
+le gendre ⟶ Leur gendre vient du Portugal. ⟶ Their son-in-law is from Portugal.
+la belle-fille ⟶ Sa belle-fille attend un bébé. ⟶ His daughter-in-law is expecting a baby.
+le demi-frère ⟶ J'ai un demi-frère plus jeune que moi. ⟶ I have a younger half-brother.
+la demi-sœur ⟶ Ma demi-sœur vit avec son père. ⟶ My half-sister lives with her father.
+Tu as des frères et sœurs ? ⟶ Tu as des frères et sœurs, ou tu es fils unique ? ⟶ Do you have brothers and sisters, or are you an only child?
+Je suis fils unique / fille unique. ⟶ Non, je suis fille unique. ⟶ No, I'm an only child.
+la jumelle ⟶ Léa et sa jumelle se ressemblent beaucoup. ⟶ Léa and her twin sister look very alike.
+les jumeaux ⟶ Les jumeaux ont le même anniversaire, bien sûr ! ⟶ The twins have the same birthday, of course!
+vrais / faux jumeaux ⟶ Ce sont de faux jumeaux : un garçon et une fille. ⟶ They're fraternal twins: a boy and a girl.
+marié / mariée ⟶ Ma sœur est mariée depuis dix ans. ⟶ My sister has been married for ten years.
+divorcé / divorcée ⟶ Mes parents sont divorcés. ⟶ My parents are divorced.
+les parents ⟶ Mes parents habitent à la campagne. ⟶ My parents live in the countryside.
+les grands-parents ⟶ On passe Noël chez mes grands-parents. ⟶ We spend Christmas at my grandparents'.
+la nièce ⟶ Ma nièce commence l'école en septembre. ⟶ My niece starts school in September.
+# 10 Countries and nationalities
+l'Angleterre ⟶ Mon frère travaille en Angleterre. ⟶ My brother works in England.
+le Royaume-Uni ⟶ Elle fait ses études au Royaume-Uni. ⟶ She's studying in the United Kingdom.
+l'Irlande ⟶ Nous allons en Irlande cet été. ⟶ We're going to Ireland this summer.
+l'Espagne ⟶ L'Espagne est un pays très ensoleillé. ⟶ Spain is a very sunny country.
+l'Allemagne ⟶ Il habite en Allemagne depuis deux ans. ⟶ He has lived in Germany for two years.
+la Belgique ⟶ On parle français en Belgique. ⟶ French is spoken in Belgium.
+la Suisse ⟶ Genève est en Suisse. ⟶ Geneva is in Switzerland.
+les Pays-Bas ⟶ Il y a beaucoup de vélos aux Pays-Bas. ⟶ There are lots of bikes in the Netherlands.
+la Pologne ⟶ Ma collègue vient de Pologne. ⟶ My colleague comes from Poland.
+la Turquie ⟶ Ils passent leurs vacances en Turquie. ⟶ They're spending their holiday in Turkey.
+les États-Unis ⟶ Je vais aux États-Unis pour le travail. ⟶ I'm going to the United States for work.
+le Mexique ⟶ Il fait chaud au Mexique. ⟶ It's hot in Mexico.
+le Brésil ⟶ Elle est née au Brésil. ⟶ She was born in Brazil.
+la Chine ⟶ La Chine est un très grand pays. ⟶ China is a very big country.
+le Japon ⟶ Je rêve d'aller au Japon. ⟶ I dream of going to Japan.
+l'Inde ⟶ Mes grands-parents vivent en Inde. ⟶ My grandparents live in India.
+le Maroc ⟶ On a mangé un excellent couscous au Maroc. ⟶ We ate an excellent couscous in Morocco.
+français / française ⟶ Ma voisine est française. ⟶ My neighbour is French.
+anglais / anglaise ⟶ Il parle anglais et français. ⟶ He speaks English and French.
+irlandais / irlandaise ⟶ Mon professeur est irlandais. ⟶ My teacher is Irish.
+espagnol / espagnole ⟶ J'adore la cuisine espagnole. ⟶ I love Spanish food.
+portugais / portugaise ⟶ Sa mère est portugaise. ⟶ Her mother is Portuguese.
+italien / italienne ⟶ On va dans un restaurant italien ? ⟶ Shall we go to an Italian restaurant?
+allemand / allemande ⟶ Elle a une voiture allemande. ⟶ She has a German car.
+néerlandais / néerlandaise ⟶ Mon colocataire est néerlandais. ⟶ My flatmate is Dutch.
+polonais / polonaise ⟶ Il apprend le polonais avec sa femme. ⟶ He's learning Polish with his wife.
+grec / grecque ⟶ J'aime la salade grecque. ⟶ I like Greek salad.
+turc / turque ⟶ Il y a un café turc dans ma rue. ⟶ There's a Turkish café in my street.
+canadien / canadienne ⟶ Elle est canadienne, de Toronto. ⟶ She's Canadian, from Toronto.
+québécois / québécoise ⟶ L'accent québécois est très joli. ⟶ The Quebec accent is very nice.
+américain / américaine ⟶ Il regarde beaucoup de films américains. ⟶ He watches lots of American films.
+mexicain / mexicaine ⟶ On mange mexicain ce soir ? ⟶ Shall we eat Mexican tonight?
+brésilien / brésilienne ⟶ Mon ami brésilien danse très bien. ⟶ My Brazilian friend dances very well.
+argentin / argentine ⟶ Le tango est argentin. ⟶ The tango is Argentinian.
+chinois / chinoise ⟶ Elle apprend le chinois depuis un an. ⟶ She has been learning Chinese for a year.
+japonais / japonaise ⟶ J'adore les mangas japonais. ⟶ I love Japanese manga.
+indien / indienne ⟶ Il y a un bon restaurant indien près d'ici. ⟶ There's a good Indian restaurant near here.
+marocain / marocaine ⟶ Mon voisin est marocain. ⟶ My neighbour is Moroccan.
+algérien / algérienne ⟶ Sa famille est algérienne. ⟶ His family is Algerian.
+tunisien / tunisienne ⟶ Elle prépare un plat tunisien. ⟶ She's making a Tunisian dish.
+sénégalais / sénégalaise ⟶ Mon collègue sénégalais parle quatre langues. ⟶ My Senegalese colleague speaks four languages.
+australien / australienne ⟶ Il est australien, de Sydney. ⟶ He's Australian, from Sydney.
+la France ⟶ Paris est la capitale de la France. ⟶ Paris is the capital of France.
+le Portugal ⟶ Nous partons au Portugal en juin. ⟶ We're going to Portugal in June.
+l'Italie ⟶ Elle a fait un voyage en Italie. ⟶ She went on a trip to Italy.
+la Grèce ⟶ Les îles de Grèce sont magnifiques. ⟶ The Greek islands are magnificent.
+la Russie ⟶ La Russie est le plus grand pays du monde. ⟶ Russia is the biggest country in the world.
+le Canada ⟶ Je vis au Canada depuis cinq ans. ⟶ I have lived in Canada for five years.
+l'Argentine ⟶ Il est parti en Argentine. ⟶ He has gone to Argentina.
+l'Algérie ⟶ Alger est la capitale de l'Algérie. ⟶ Algiers is the capital of Algeria.
+la Tunisie ⟶ On a passé une semaine en Tunisie. ⟶ We spent a week in Tunisia.
+le Sénégal ⟶ Au Sénégal, on parle français et wolof. ⟶ In Senegal, people speak French and Wolof.
+l'Australie ⟶ Il fait chaud en Australie en décembre. ⟶ It's hot in Australia in December.
+# 11 Professions
+acteur / actrice ⟶ Elle est actrice au théâtre. ⟶ She's a stage actress.
+chanteur / chanteuse ⟶ C'est mon chanteur préféré. ⟶ He's my favourite singer.
+danseur / danseuse ⟶ Ma fille veut être danseuse. ⟶ My daughter wants to be a dancer.
+directeur / directrice ⟶ La directrice de l'école est très gentille. ⟶ The head teacher is very kind.
+traducteur / traductrice ⟶ Il travaille comme traducteur. ⟶ He works as a translator.
+vendeur / vendeuse ⟶ La vendeuse m'a aidé à choisir. ⟶ The sales assistant helped me choose.
+serveur / serveuse ⟶ Le serveur apporte les cafés. ⟶ The waiter brings the coffees.
+coiffeur / coiffeuse ⟶ J'ai rendez-vous chez le coiffeur samedi. ⟶ I have an appointment at the hairdresser's on Saturday.
+agriculteur / agricultrice ⟶ Mon oncle est agriculteur en Bretagne. ⟶ My uncle is a farmer in Brittany.
+facteur / factrice ⟶ La factrice passe à dix heures. ⟶ The mail carrier comes at ten.
+boulanger / boulangère ⟶ Le boulanger se lève à quatre heures. ⟶ The baker gets up at four.
+boucher / bouchère ⟶ Le boucher coupe la viande. ⟶ The butcher cuts the meat.
+cuisinier / cuisinière ⟶ Mon père est un bon cuisinier. ⟶ My father is a good cook.
+infirmier / infirmière ⟶ L'infirmière prend ma tension. ⟶ The nurse takes my blood pressure.
+policier / policière ⟶ Le policier m'a indiqué le chemin. ⟶ The police officer showed me the way.
+pharmacien / pharmacienne ⟶ Demande au pharmacien, il va te conseiller. ⟶ Ask the pharmacist, he'll advise you.
+musicien / musicienne ⟶ Les musiciens jouent dans la rue. ⟶ The musicians are playing in the street.
+mécanicien / mécanicienne ⟶ Le mécanicien répare ma voiture. ⟶ The mechanic is fixing my car.
+Qu'est-ce que vous faites dans la vie ? ⟶ Et vous, qu'est-ce que vous faites dans la vie ? ⟶ And you, what do you do for a living?
+Je suis professeur. ⟶ Je suis professeur de maths dans un lycée. ⟶ I'm a maths teacher at a high school.
+Je travaille comme… ⟶ Je travaille comme serveur le week-end. ⟶ I work as a waiter at weekends.
+étudiant / étudiante ⟶ Je suis étudiante en droit. ⟶ I'm a law student.
+avocat / avocate ⟶ Elle est avocate dans un grand cabinet. ⟶ She's a lawyer at a big firm.
+employé / employée ⟶ L'entreprise a cent employés. ⟶ The company has a hundred employees.
+dentiste ⟶ J'ai rendez-vous chez le dentiste demain. ⟶ I have a dentist's appointment tomorrow.
+# 12 Description and personality
+grand / grande ⟶ Mon frère est très grand. ⟶ My brother is very tall.
+petit / petite ⟶ Ma grand-mère est petite et mince. ⟶ My grandmother is short and slim.
+gros / grosse ⟶ C'est un gros chien, mais il est gentil. ⟶ It's a big dog, but it's gentle.
+âgé / âgée ⟶ Il aide une dame âgée à traverser. ⟶ He helps an elderly lady across the road.
+vieux / vieille ⟶ J'habite dans une vieille maison. ⟶ I live in an old house.
+beau / belle ⟶ Quelle belle journée ! ⟶ What a beautiful day!
+joli / jolie ⟶ Elle a une jolie robe. ⟶ She has a pretty dress.
+laid / laide ⟶ Ce bâtiment est vraiment laid. ⟶ This building is really ugly.
+Il est comment ? ⟶ Ton nouveau prof, il est comment ? ⟶ What's your new teacher like?
+Elle a les cheveux longs. ⟶ Ma sœur a les cheveux longs et bruns. ⟶ My sister has long brown hair.
+les cheveux ⟶ Je me lave les cheveux le matin. ⟶ I wash my hair in the morning.
+blond / blonde ⟶ Son fils est blond aux yeux bleus. ⟶ Her son is blond with blue eyes.
+brun / brune ⟶ C'est la fille brune, là-bas. ⟶ It's the dark-haired girl over there.
+roux / rousse ⟶ Il a les cheveux roux. ⟶ He has red hair.
+châtain ⟶ Elle a les cheveux châtains. ⟶ She has light brown hair.
+chauve ⟶ Mon grand-père est chauve. ⟶ My grandfather is bald.
+Il a les yeux bleus. ⟶ Le bébé a les yeux bleus comme sa mère. ⟶ The baby has blue eyes like his mother.
+les yeux ⟶ Ferme les yeux, c'est une surprise ! ⟶ Close your eyes, it's a surprise!
+la barbe ⟶ Il porte une barbe depuis l'hiver. ⟶ He has had a beard since the winter.
+les lunettes ⟶ Je ne vois rien sans mes lunettes. ⟶ I can't see anything without my glasses.
+sympa ⟶ Tes amis sont très sympas. ⟶ Your friends are really nice.
+gentil / gentille ⟶ C'est gentil de m'aider. ⟶ It's kind of you to help me.
+sérieux / sérieuse ⟶ C'est une élève très sérieuse. ⟶ She's a very conscientious pupil.
+paresseux / paresseuse ⟶ Le dimanche, je suis un peu paresseux. ⟶ On Sundays I'm a bit lazy.
+travailleur / travailleuse ⟶ Elle est très travailleuse. ⟶ She's very hard-working.
+intelligent / intelligente ⟶ C'est un enfant très intelligent. ⟶ He's a very clever child.
+sportif / sportive ⟶ Ma mère est très sportive : elle court tous les jours. ⟶ My mother is very sporty: she runs every day.
+généreux / généreuse ⟶ Mon oncle est très généreux avec nous. ⟶ My uncle is very generous to us.
+bavard / bavarde ⟶ Mon perroquet est très bavard ! ⟶ My parrot is very talkative!
+courageux / courageuse ⟶ Les pompiers sont courageux. ⟶ Firefighters are brave.
+# 13 Emotions
+content / contente ⟶ Je suis content de te voir. ⟶ I'm happy to see you.
+heureux / heureuse ⟶ Ils sont très heureux ensemble. ⟶ They are very happy together.
+fâché / fâchée ⟶ Elle est fâchée contre moi. ⟶ She's cross with me.
+en colère ⟶ Mon père est en colère parce que je suis rentré tard. ⟶ My father is angry because I came home late.
+fatigué / fatiguée ⟶ Je suis fatigué après le travail. ⟶ I'm tired after work.
+stressé / stressée ⟶ Il est stressé avant l'examen. ⟶ He's stressed before the exam.
+inquiet / inquiète ⟶ Ma mère est inquiète quand je rentre tard. ⟶ My mother worries when I come home late.
+surpris / surprise ⟶ J'ai été surpris par la nouvelle. ⟶ I was surprised by the news.
+déçu / déçue ⟶ Elle est déçue de son résultat. ⟶ She's disappointed with her result.
+énervé / énervée ⟶ Il est énervé à cause des bouchons. ⟶ He's irritated because of the traffic jams.
+fier / fière ⟶ Je suis fière de toi ! ⟶ I'm proud of you!
+seul / seule ⟶ Il habite seul depuis un an. ⟶ He has lived alone for a year.
+amoureux / amoureuse ⟶ Il est amoureux de sa voisine. ⟶ He's in love with his neighbour.
+J'ai faim. ⟶ J'ai faim, on mange quand ? ⟶ I'm hungry, when do we eat?
+J'ai soif. ⟶ J'ai soif, tu as de l'eau ? ⟶ I'm thirsty, do you have any water?
+J'ai chaud. ⟶ J'ai chaud, j'enlève ma veste. ⟶ I'm hot, I'm taking my jacket off.
+J'ai froid. ⟶ J'ai froid, tu peux fermer la fenêtre ? ⟶ I'm cold, can you close the window?
+J'ai sommeil. ⟶ J'ai sommeil, je vais me coucher. ⟶ I'm sleepy, I'm going to bed.
+J'ai peur. ⟶ J'ai peur des araignées. ⟶ I'm afraid of spiders.
+J'ai honte. ⟶ J'ai honte, j'ai oublié son anniversaire. ⟶ I'm ashamed, I forgot her birthday.
+J'ai de la chance. ⟶ J'ai de la chance, j'ai trouvé une place tout de suite. ⟶ I'm lucky, I found a seat straight away.
+J'ai raison. / J'ai tort. ⟶ Tu vois, j'avais raison ! ⟶ You see, I was right!
+J'ai besoin de… ⟶ J'ai besoin d'un stylo. ⟶ I need a pen.
+J'ai envie de… ⟶ J'ai envie d'une glace. ⟶ I feel like an ice cream.
+Je me sens bien / mal. ⟶ Je me sens mal, je rentre à la maison. ⟶ I feel unwell, I'm going home.
+de bonne / mauvaise humeur ⟶ Le patron est de mauvaise humeur aujourd'hui. ⟶ The boss is in a bad mood today.
+J'ai le cafard. ⟶ Quand il pleut, j'ai le cafard. ⟶ When it rains, I feel down.
+# 14 Colours
+bleu / bleue ⟶ Elle a une voiture bleue. ⟶ She has a blue car.
+vert / verte ⟶ J'aime les pommes vertes. ⟶ I like green apples.
+violet / violette ⟶ Il porte une cravate violette. ⟶ He's wearing a purple tie.
+blanc / blanche ⟶ Je voudrais une chemise blanche. ⟶ I'd like a white shirt.
+noir / noire ⟶ Le chat noir dort sur le lit. ⟶ The black cat is sleeping on the bed.
+gris / grise ⟶ Le ciel est gris ce matin. ⟶ The sky is grey this morning.
+marron ⟶ Il a les yeux marron. ⟶ He has brown eyes.
+foncé ⟶ Je préfère le bleu foncé. ⟶ I prefer dark blue.
+bleu marine ⟶ Il porte un costume bleu marine. ⟶ He's wearing a navy blue suit.
+bordeaux ⟶ Elle a acheté des chaussures bordeaux. ⟶ She bought burgundy shoes.
+kaki ⟶ Il porte un pantalon kaki. ⟶ He's wearing khaki trousers.
+doré / dorée ⟶ Le cadre du miroir est doré. ⟶ The mirror frame is golden.
+argenté / argentée ⟶ Elle a une montre argentée. ⟶ She has a silver watch.
+De quelle couleur est… ? ⟶ De quelle couleur est ta nouvelle voiture ? ⟶ What colour is your new car?
+J'aime le bleu. ⟶ J'aime le bleu, c'est ma couleur préférée. ⟶ I like blue, it's my favourite colour.
+Elle porte une robe rouge. ⟶ Ce soir, elle porte une robe rouge. ⟶ Tonight she's wearing a red dress.
+beige ⟶ Le canapé est beige. ⟶ The sofa is beige.
+turquoise ⟶ La mer est turquoise ici. ⟶ The sea is turquoise here.
+multicolore ⟶ Les enfants ont un ballon multicolore. ⟶ The children have a multicoloured ball.
+# 15 House
+le rez-de-chaussée ⟶ La cuisine est au rez-de-chaussée. ⟶ The kitchen is on the ground floor.
+le premier étage ⟶ Les chambres sont au premier étage. ⟶ The bedrooms are on the first floor.
+l'ascenseur ⟶ L'ascenseur est en panne, prends l'escalier. ⟶ The lift is out of order, take the stairs.
+la salle à manger ⟶ On mange dans la salle à manger le dimanche. ⟶ We eat in the dining room on Sundays.
+la salle de bains ⟶ La salle de bains est à côté de la chambre. ⟶ The bathroom is next to the bedroom.
+les toilettes ⟶ Où sont les toilettes, s'il vous plaît ? ⟶ Where is the toilet, please?
+le grenier ⟶ Les vieux jouets sont au grenier. ⟶ The old toys are in the attic.
+la terrasse ⟶ On prend le café sur la terrasse. ⟶ We have coffee on the terrace.
+la piscine ⟶ L'hôtel a une piscine chauffée. ⟶ The hotel has a heated pool.
+l'armoire ⟶ Mes vêtements sont dans l'armoire. ⟶ My clothes are in the wardrobe.
+le placard ⟶ Les verres sont dans le placard. ⟶ The glasses are in the cupboard.
+le canapé ⟶ Le chat dort sur le canapé. ⟶ The cat is sleeping on the sofa.
+la douche ⟶ Je prends une douche le matin. ⟶ I take a shower in the morning.
+la baignoire ⟶ Il n'y a pas de baignoire, seulement une douche. ⟶ There's no bathtub, only a shower.
+le frigo ⟶ Mets le lait dans le frigo. ⟶ Put the milk in the fridge.
+le balcon ⟶ On a des fleurs sur le balcon. ⟶ We have flowers on the balcony.
+# 16 Opposites
+grand / petit ⟶ La maison est grande, mais le jardin est petit. ⟶ The house is big, but the garden is small.
+long / court ⟶ Le film est long, le documentaire est court. ⟶ The film is long, the documentary is short.
+large / étroit ⟶ La rue est étroite, mais l'avenue est large. ⟶ The street is narrow, but the avenue is wide.
+haut / bas ⟶ Le mur est haut d'un côté et bas de l'autre. ⟶ The wall is high on one side and low on the other.
+lourd / léger ⟶ Ma valise est lourde, mon sac est léger. ⟶ My suitcase is heavy, my bag is light.
+plein / vide ⟶ Le verre est plein, la bouteille est vide. ⟶ The glass is full, the bottle is empty.
+chaud / froid ⟶ Le café est chaud, mais l'eau est froide. ⟶ The coffee is hot, but the water is cold.
+chaud / frais ⟶ La journée est chaude, mais le soir est frais. ⟶ The day is warm, but the evening is cool.
+bon / mauvais ⟶ Le gâteau est bon, mais le café est mauvais. ⟶ The cake is good, but the coffee is bad.
+meilleur / pire ⟶ Ce restaurant est meilleur que l'autre. ⟶ This restaurant is better than the other one.
+beau / laid ⟶ Le quartier est beau, mais la gare est laide. ⟶ The neighbourhood is beautiful, but the station is ugly.
+cher / bon marché ⟶ Le taxi est cher, le bus est bon marché. ⟶ The taxi is expensive, the bus is cheap.
+vrai / faux ⟶ C'est vrai ou c'est faux ? ⟶ Is it true or false?
+intéressant / ennuyeux ⟶ Le livre est intéressant, mais le film est ennuyeux. ⟶ The book is interesting, but the film is boring.
+propre / sale ⟶ Mes mains sont sales, je vais les laver. ⟶ My hands are dirty, I'm going to wash them.
+ouvert / fermé ⟶ La boulangerie est ouverte le dimanche matin. ⟶ The bakery is open on Sunday mornings.
+facile / difficile ⟶ L'exercice est facile, mais l'examen est difficile. ⟶ The exercise is easy, but the exam is hard.
+possible / impossible ⟶ C'est possible demain, mais impossible aujourd'hui. ⟶ It's possible tomorrow, but impossible today.
+libre / occupé ⟶ Cette place est libre ? ⟶ Is this seat free?
+riche / pauvre ⟶ C'est un pays riche avec des régions pauvres. ⟶ It's a rich country with poor regions.
+rapide / lent ⟶ Le train est rapide, mais le bus est lent. ⟶ The train is fast, but the bus is slow.
+fort / faible ⟶ Il est fort en maths, mais faible en anglais. ⟶ He's good at maths, but weak in English.
+calme / bruyant ⟶ La rue est calme le jour et bruyante la nuit. ⟶ The street is quiet by day and noisy at night.
+jeune / vieux ⟶ Le chien est jeune, le chat est vieux. ⟶ The dog is young, the cat is old.
+neuf / vieux ⟶ J'ai un vélo neuf, mon vieux vélo est cassé. ⟶ I have a brand-new bike, my old bike is broken.
+nouveau / ancien ⟶ Mon nouveau bureau est plus grand que l'ancien. ⟶ My new office is bigger than the old one.
+proche / loin ⟶ La gare est proche, l'aéroport est loin. ⟶ The station is close, the airport is far.
+ici / là-bas ⟶ Pose ton sac ici, pas là-bas. ⟶ Put your bag here, not over there.
+devant / derrière ⟶ Il y a un arbre devant la maison et un jardin derrière. ⟶ There's a tree in front of the house and a garden behind.
+premier / dernier ⟶ Le premier bus part à six heures, le dernier à minuit. ⟶ The first bus leaves at six, the last at midnight.
+beaucoup / peu ⟶ Il travaille beaucoup et dort peu. ⟶ He works a lot and sleeps little.
+# 17 Survival nouns
+la carte d'identité ⟶ Montrez votre carte d'identité, s'il vous plaît. ⟶ Show your ID card, please.
+le permis de conduire ⟶ J'ai mon permis de conduire depuis dix ans. ⟶ I've had my driving licence for ten years.
+la carte bancaire ⟶ J'ai perdu ma carte bancaire. ⟶ I've lost my bank card.
+le formulaire ⟶ Remplissez ce formulaire, s'il vous plaît. ⟶ Please fill in this form.
+le numéro de téléphone ⟶ Tu peux me donner ton numéro de téléphone ? ⟶ Can you give me your phone number?
+le mot de passe ⟶ J'ai oublié mon mot de passe. ⟶ I've forgotten my password.
+la réservation ⟶ J'ai une réservation au nom de Martin. ⟶ I have a reservation in the name of Martin.
+le sac à dos ⟶ Mets la bouteille dans ton sac à dos. ⟶ Put the bottle in your backpack.
+le porte-monnaie ⟶ Mon porte-monnaie est plein de pièces. ⟶ My coin purse is full of coins.
+la fourchette ⟶ Il manque une fourchette sur la table. ⟶ There's a fork missing on the table.
+la cuillère ⟶ Je mange la soupe avec une cuillère. ⟶ I eat soup with a spoon.
+la tasse ⟶ Tu veux une tasse de thé ? ⟶ Would you like a cup of tea?
+la poubelle ⟶ Jette ça à la poubelle. ⟶ Throw that in the bin.
+le savon ⟶ Lave-toi les mains avec du savon. ⟶ Wash your hands with soap.
+la brosse à dents ⟶ J'ai oublié ma brosse à dents à l'hôtel. ⟶ I left my toothbrush at the hotel.
+la serviette ⟶ Il y a des serviettes propres dans la salle de bains. ⟶ There are clean towels in the bathroom.
+les espèces ⟶ Vous payez en espèces ou par carte ? ⟶ Are you paying in cash or by card?
+le ticket ⟶ J'achète un ticket de métro. ⟶ I'm buying a metro ticket.
+la carte de transport ⟶ Ma carte de transport marche pour le bus et le métro. ⟶ My transit pass works for the bus and the metro.
+le chargeur ⟶ Tu as un chargeur pour mon téléphone ? ⟶ Do you have a charger for my phone?
+# 18 Café and food
+Une table pour deux, s'il vous plaît. ⟶ Bonsoir ! Une table pour deux, s'il vous plaît. ⟶ Good evening! A table for two, please.
+La carte, s'il vous plaît. ⟶ Excusez-moi, la carte, s'il vous plaît. ⟶ Excuse me, the menu, please.
+Qu'est-ce que vous me conseillez ? ⟶ Tout a l'air bon. Qu'est-ce que vous me conseillez ? ⟶ Everything looks good. What do you recommend?
+Je vais prendre… ⟶ Je vais prendre le poulet avec des frites. ⟶ I'll have the chicken with chips.
+Je voudrais… ⟶ Je voudrais un croissant, s'il vous plaît. ⟶ I'd like a croissant, please.
+Vous avez… ? ⟶ Vous avez du lait d'avoine ? ⟶ Do you have oat milk?
+Je suis végétarien / végétarienne. ⟶ Je suis végétarienne : il y a un plat sans viande ? ⟶ I'm vegetarian: is there a dish without meat?
+sans… ⟶ Un café sans sucre, s'il vous plaît. ⟶ A coffee without sugar, please.
+le plat principal ⟶ Comme plat principal, je prends le poisson. ⟶ For the main course, I'll have the fish.
+sur place / à emporter ⟶ C'est pour manger sur place ou à emporter ? ⟶ Is it to eat in or to take away?
+C'était délicieux. ⟶ Merci, c'était délicieux ! ⟶ Thank you, it was delicious!
+L'addition, s'il vous plaît. ⟶ On a fini. L'addition, s'il vous plaît. ⟶ We've finished. The bill, please.
+le petit-déjeuner ⟶ Le petit-déjeuner est servi à huit heures. ⟶ Breakfast is served at eight.
+un café crème ⟶ Un café crème et un croissant, s'il vous plaît. ⟶ A coffee with milk and a croissant, please.
+un chocolat chaud ⟶ Les enfants prennent un chocolat chaud. ⟶ The children are having a hot chocolate.
+un jus d'orange ⟶ Je voudrais un jus d'orange pressé. ⟶ I'd like a freshly squeezed orange juice.
+de l'eau plate / gazeuse ⟶ Vous voulez de l'eau plate ou gazeuse ? ⟶ Would you like still or sparkling water?
+un verre de vin rouge / blanc ⟶ Un verre de vin rouge, s'il vous plaît. ⟶ A glass of red wine, please.
+la confiture ⟶ Je mets de la confiture sur mon pain. ⟶ I put jam on my bread.
+les œufs ⟶ Je mange des œufs au petit-déjeuner. ⟶ I eat eggs for breakfast.
+le jambon ⟶ Un sandwich jambon-beurre, s'il vous plaît. ⟶ A ham and butter sandwich, please.
+le sel / le poivre ⟶ Tu peux me passer le sel et le poivre ? ⟶ Can you pass me the salt and pepper?
+les pâtes ⟶ Ce soir, on mange des pâtes. ⟶ Tonight we're having pasta.
+le riz ⟶ Le poulet est servi avec du riz. ⟶ The chicken is served with rice.
+les frites ⟶ Les enfants adorent les frites. ⟶ Children love chips.
+la pomme de terre ⟶ Il faut éplucher les pommes de terre. ⟶ The potatoes need peeling.
+la carotte ⟶ Le lapin mange une carotte. ⟶ The rabbit is eating a carrot.
+l'oignon ⟶ Coupe l'oignon en petits morceaux. ⟶ Cut the onion into small pieces.
+les haricots verts ⟶ Je prends le steak avec des haricots verts. ⟶ I'll have the steak with green beans.
+la fraise ⟶ En juin, les fraises sont délicieuses. ⟶ In June, strawberries are delicious.
+la tarte ⟶ Ma grand-mère fait une tarte aux pommes. ⟶ My grandmother makes an apple tart.
+un kilo de ⟶ Un kilo de tomates, s'il vous plaît. ⟶ A kilo of tomatoes, please.
+cent grammes de ⟶ Je voudrais cent grammes de jambon. ⟶ I'd like a hundred grams of ham.
+un litre de ⟶ Achète un litre de lait, s'il te plaît. ⟶ Buy a litre of milk, please.
+une bouteille de ⟶ On prend une bouteille de vin pour le dîner. ⟶ We're taking a bottle of wine for dinner.
+une douzaine d'œufs ⟶ Il faut une douzaine d'œufs pour ce gâteau. ⟶ You need a dozen eggs for this cake.
+un verre / une tasse de ⟶ Tu veux un verre d'eau ou une tasse de thé ? ⟶ Would you like a glass of water or a cup of tea?
+une tranche de ⟶ Je voudrais une tranche de gâteau. ⟶ I'd like a slice of cake.
+un morceau de ⟶ Tu veux un morceau de fromage ? ⟶ Would you like a piece of cheese?
+un peu de ⟶ Je mets un peu de lait dans mon café. ⟶ I put a little milk in my coffee.
+beaucoup de ⟶ Il y a beaucoup de monde au marché. ⟶ There are a lot of people at the market.
+assez de ⟶ On a assez de pain pour ce soir ? ⟶ Do we have enough bread for tonight?
+trop de ⟶ Il y a trop de sel dans la soupe. ⟶ There's too much salt in the soup.
+le supermarché ⟶ Je fais les courses au supermarché le samedi. ⟶ I do the shopping at the supermarket on Saturdays.
+la boulangerie ⟶ Je vais à la boulangerie acheter du pain. ⟶ I'm going to the bakery to buy bread.
+la pâtisserie ⟶ On achète les gâteaux à la pâtisserie. ⟶ We buy the cakes at the pastry shop.
+la boucherie ⟶ La boucherie est fermée le lundi. ⟶ The butcher's is closed on Mondays.
+l'épicerie ⟶ L'épicerie du coin est ouverte tard. ⟶ The corner shop is open late.
+le dessert ⟶ Qu'est-ce que vous avez comme dessert ? ⟶ What do you have for dessert?
+la baguette ⟶ Une baguette bien cuite, s'il vous plaît. ⟶ A well-baked baguette, please.
+la salade ⟶ Je prends une salade et un verre d'eau. ⟶ I'll have a salad and a glass of water.
+la banane ⟶ Je mange une banane après le sport. ⟶ I eat a banana after sport.
+la tomate ⟶ Les tomates du marché sont très bonnes. ⟶ The tomatoes from the market are very good.
+# 19 Clothing and shopping
+les vêtements ⟶ Je range mes vêtements dans l'armoire. ⟶ I put my clothes away in the wardrobe.
+le pull ⟶ Mets un pull, il fait froid. ⟶ Put a sweater on, it's cold.
+le jean ⟶ Je porte un jean et un t-shirt. ⟶ I'm wearing jeans and a T-shirt.
+la jupe ⟶ Elle porte une jupe noire. ⟶ She's wearing a black skirt.
+la veste ⟶ Prends ta veste, il va pleuvoir. ⟶ Take your jacket, it's going to rain.
+les chaussures ⟶ Enlève tes chaussures, s'il te plaît. ⟶ Take your shoes off, please.
+les baskets ⟶ Je mets mes baskets pour courir. ⟶ I put my trainers on to run.
+les bottes ⟶ En hiver, je porte des bottes. ⟶ In winter I wear boots.
+les chaussettes ⟶ J'ai des chaussettes de toutes les couleurs. ⟶ I have socks in every colour.
+l'écharpe ⟶ N'oublie pas ton écharpe, il fait froid. ⟶ Don't forget your scarf, it's cold.
+les gants ⟶ J'ai perdu un de mes gants. ⟶ I've lost one of my gloves.
+les lunettes de soleil ⟶ Prends tes lunettes de soleil, il fait beau. ⟶ Take your sunglasses, it's sunny.
+Quelle taille faites-vous ? ⟶ Quelle taille faites-vous, madame ? ⟶ What size are you, madam?
+Je fais du 38. ⟶ Je fais du 38 en pantalon. ⟶ I'm a size 38 in trousers.
+la pointure ⟶ Quelle est votre pointure ? ⟶ What's your shoe size?
+petit / moyen / grand ⟶ Ce t-shirt existe en petit, moyen et grand. ⟶ This T-shirt comes in small, medium and large.
+trop grand / trop petit ⟶ Ce pantalon est trop grand pour moi. ⟶ These trousers are too big for me.
+la cabine d'essayage ⟶ Vous pouvez l'essayer dans la cabine d'essayage. ⟶ You can try it on in the fitting room.
+Où sont les cabines d'essayage ? ⟶ Pardon, où sont les cabines d'essayage ? ⟶ Excuse me, where are the fitting rooms?
+Ça me va bien. ⟶ J'aime cette veste, ça me va bien. ⟶ I like this jacket, it fits me well.
+porter / mettre ⟶ Je mets mon manteau et je porte un chapeau. ⟶ I put on my coat and I'm wearing a hat.
+le centre commercial ⟶ On va au centre commercial samedi ? ⟶ Shall we go to the shopping centre on Saturday?
+Je cherche… ⟶ Bonjour, je cherche un pull pour mon fils. ⟶ Hello, I'm looking for a sweater for my son.
+Je regarde seulement, merci. ⟶ « Je peux vous aider ? » « Je regarde seulement, merci. » ⟶ "Can I help you?" "I'm just looking, thanks."
+Vous avez ça en bleu ? ⟶ J'aime cette robe. Vous avez ça en bleu ? ⟶ I like this dress. Do you have it in blue?
+les soldes ⟶ Les soldes commencent en janvier. ⟶ The sales start in January.
+en solde ⟶ Ces chaussures sont en solde à moitié prix. ⟶ These shoes are on sale at half price.
+C'est combien ? ⟶ C'est combien, ce sac ? ⟶ How much is this bag?
+C'est trop cher. ⟶ C'est joli, mais c'est trop cher. ⟶ It's nice, but it's too expensive.
+Je le prends. / Je la prends. ⟶ La veste me va bien, je la prends. ⟶ The jacket fits me well, I'll take it.
+Je peux payer par carte ? ⟶ Je n'ai pas d'espèces. Je peux payer par carte ? ⟶ I don't have cash. Can I pay by card?
+payer par carte / en espèces ⟶ Ici, on peut payer par carte ou en espèces. ⟶ Here you can pay by card or in cash.
+rendre / échanger ⟶ Je voudrais échanger ce pull contre une autre taille. ⟶ I'd like to exchange this sweater for another size.
+le t-shirt ⟶ Il fait chaud, je mets un t-shirt. ⟶ It's hot, I'm putting on a T-shirt.
+le pyjama ⟶ Les enfants, mettez vos pyjamas ! ⟶ Children, put your pyjamas on!
+# 20 Body and health
+l'œil / les yeux ⟶ J'ai quelque chose dans l'œil. ⟶ I have something in my eye.
+les dents ⟶ Je me brosse les dents deux fois par jour. ⟶ I brush my teeth twice a day.
+Où est-ce que vous avez mal ? ⟶ Alors, où est-ce que vous avez mal ? ⟶ So, where does it hurt?
+J'ai mal à la tête. ⟶ J'ai mal à la tête, je prends un comprimé. ⟶ I have a headache, I'm taking a tablet.
+J'ai mal au dos. ⟶ J'ai mal au dos après le déménagement. ⟶ My back hurts after the move.
+J'ai mal aux dents. ⟶ J'ai mal aux dents, j'appelle le dentiste. ⟶ I have toothache, I'm calling the dentist.
+J'ai mal à l'oreille. ⟶ Mon fils a mal à l'oreille depuis hier. ⟶ My son has had earache since yesterday.
+Ça fait mal. ⟶ Aïe ! Ça fait mal ! ⟶ Ouch! That hurts!
+la blessure / blessé ⟶ Le joueur est blessé au genou. ⟶ The player has a knee injury.
+Je ne me sens pas bien. ⟶ Je ne me sens pas bien, je reste au lit. ⟶ I don't feel well, I'm staying in bed.
+le rhume / enrhumé ⟶ Je suis enrhumé, j'ai le nez qui coule. ⟶ I have a cold, my nose is running.
+la grippe ⟶ Il a la grippe et il ne va pas au travail. ⟶ He has flu and isn't going to work.
+J'ai de la fièvre. ⟶ J'ai de la fièvre et mal à la gorge. ⟶ I have a fever and a sore throat.
+la toux ⟶ Ce sirop est bon pour la toux. ⟶ This syrup is good for a cough.
+allergique à ⟶ Je suis allergique aux chats. ⟶ I'm allergic to cats.
+en forme ⟶ Je fais du sport pour rester en forme. ⟶ I do sport to stay fit.
+J'ai besoin d'un médecin. ⟶ Aidez-moi, j'ai besoin d'un médecin ! ⟶ Help me, I need a doctor!
+les urgences ⟶ Elle est allée aux urgences cette nuit. ⟶ She went to the emergency room last night.
+le comprimé ⟶ Prenez un comprimé matin et soir. ⟶ Take one tablet morning and evening.
+la nausée ⟶ En bateau, j'ai la nausée. ⟶ On boats I feel sick.
+la pharmacie ⟶ La pharmacie est en face de la boulangerie. ⟶ The pharmacy is opposite the bakery.
+# 21 Directions
+à gauche ⟶ La pharmacie est à gauche, après la banque. ⟶ The pharmacy is on the left, after the bank.
+à droite ⟶ Les toilettes sont au fond, à droite. ⟶ The toilets are at the back, on the right.
+tout droit ⟶ Continuez tout droit jusqu'au pont. ⟶ Carry straight on to the bridge.
+à côté de ⟶ La boulangerie est à côté de la poste. ⟶ The bakery is next to the post office.
+en face de ⟶ L'arrêt de bus est en face de l'école. ⟶ The bus stop is opposite the school.
+près de / loin de ⟶ J'habite près de la gare, mais loin du centre. ⟶ I live near the station, but far from the centre.
+au coin de ⟶ Il y a un café au coin de la rue. ⟶ There's a café at the corner of the street.
+au bout de ⟶ La plage est au bout de cette rue. ⟶ The beach is at the end of this street.
+après / avant ⟶ Tournez à droite après le pont, avant la mairie. ⟶ Turn right after the bridge, before the town hall.
+Allez tout droit. ⟶ Allez tout droit, c'est à deux cents mètres. ⟶ Go straight ahead, it's two hundred metres away.
+Continuez. ⟶ Continuez jusqu'au feu rouge. ⟶ Keep going to the traffic lights.
+Tournez à gauche. ⟶ Au carrefour, tournez à gauche. ⟶ At the crossroads, turn left.
+Traversez la rue. ⟶ Traversez la rue au passage piéton. ⟶ Cross the street at the pedestrian crossing.
+Prenez la première rue à droite. ⟶ Prenez la première rue à droite, puis continuez tout droit. ⟶ Take the first street on the right, then carry straight on.
+Suivez la rue. ⟶ Suivez la rue jusqu'à la place. ⟶ Follow the street to the square.
+Descendez la rue. ⟶ Descendez la rue, le musée est en bas. ⟶ Go down the street, the museum is at the bottom.
+le carrefour ⟶ Il y a beaucoup de circulation au carrefour. ⟶ There's a lot of traffic at the crossroads.
+le feu rouge ⟶ Arrêtez-vous au feu rouge. ⟶ Stop at the red light.
+le passage piéton ⟶ Les enfants traversent au passage piéton. ⟶ The children cross at the pedestrian crossing.
+le centre-ville ⟶ Le centre-ville est piéton le dimanche. ⟶ The town centre is pedestrian-only on Sundays.
+Je suis perdu / perdue. ⟶ Excusez-moi, je suis perdue. Où est la gare ? ⟶ Excuse me, I'm lost. Where is the station?
+Pour aller à… ? ⟶ Pardon, pour aller au musée, s'il vous plaît ? ⟶ Excuse me, how do I get to the museum, please?
+Il y a… près d'ici ? ⟶ Il y a une banque près d'ici ? ⟶ Is there a bank near here?
+C'est loin ? ⟶ La plage, c'est loin d'ici ? ⟶ Is the beach far from here?
+C'est à cinq minutes à pied. ⟶ Ne prenez pas le bus, c'est à cinq minutes à pied. ⟶ Don't take the bus, it's a five-minute walk.
+Pouvez-vous me montrer sur la carte ? ⟶ Je ne trouve pas l'hôtel. Pouvez-vous me montrer sur la carte ? ⟶ I can't find the hotel. Can you show me on the map?
+# 22 Transport
+la moto ⟶ Il va au travail à moto. ⟶ He goes to work by motorbike.
+en train / en avion / en voiture ⟶ On va à Paris en train ou en voiture ? ⟶ Are we going to Paris by train or by car?
+à pied / à vélo ⟶ Je vais à l'école à pied ou à vélo. ⟶ I go to school on foot or by bike.
+Un billet pour Lyon, s'il vous plaît. ⟶ Bonjour, un billet pour Lyon, s'il vous plaît. ⟶ Hello, a ticket to Lyon, please.
+un aller simple ⟶ Un aller simple pour Marseille, s'il vous plaît. ⟶ A one-way ticket to Marseille, please.
+un aller-retour ⟶ Un aller-retour coûte moins cher. ⟶ A return ticket is cheaper.
+la première / seconde classe ⟶ Je voyage en seconde classe. ⟶ I travel second class.
+À quelle heure part le prochain train ? ⟶ À quelle heure part le prochain train pour Nice ? ⟶ What time does the next train to Nice leave?
+De quelle voie part le train ? ⟶ Excusez-moi, de quelle voie part le train de 10 h ? ⟶ Excuse me, which platform does the 10 o'clock train leave from?
+Le train a du retard. ⟶ Le train a du retard à cause de la neige. ⟶ The train is delayed because of the snow.
+Il faut changer ? ⟶ C'est direct, ou il faut changer ? ⟶ Is it direct, or do I have to change?
+le terminus ⟶ Descendez au terminus. ⟶ Get off at the end of the line.
+composter ⟶ N'oubliez pas de composter votre billet. ⟶ Don't forget to validate your ticket.
+Le vol est annulé. ⟶ Le vol est annulé à cause de la tempête. ⟶ The flight is cancelled because of the storm.
+la porte d'embarquement ⟶ Rendez-vous à la porte d'embarquement 12. ⟶ Go to boarding gate 12.
+la station-service ⟶ On s'arrête à la station-service pour faire le plein. ⟶ We're stopping at the petrol station to fill up.
+le parking ⟶ Le parking de la gare est complet. ⟶ The station car park is full.
+la location de voiture ⟶ La location de voiture est à l'aéroport. ⟶ The car rental is at the airport.
+le tram ⟶ Je prends le tram pour aller au centre. ⟶ I take the tram to go into the centre.
+# 23 Hotel
+l'auberge de jeunesse ⟶ On dort dans une auberge de jeunesse, c'est moins cher. ⟶ We're sleeping in a youth hostel, it's cheaper.
+la chambre d'hôte ⟶ Nous avons trouvé une jolie chambre d'hôte à la campagne. ⟶ We found a lovely B&B in the countryside.
+Vous avez une chambre libre ? ⟶ Bonsoir, vous avez une chambre libre pour ce soir ? ⟶ Good evening, do you have a free room for tonight?
+Je voudrais une chambre pour deux nuits. ⟶ Bonjour, je voudrais une chambre pour deux nuits. ⟶ Hello, I'd like a room for two nights.
+la chambre simple / double ⟶ Une chambre double, s'il vous plaît. ⟶ A double room, please.
+lits jumeaux ⟶ Je voudrais une chambre avec lits jumeaux. ⟶ I'd like a room with twin beds.
+une chambre avec vue sur la mer ⟶ Nous avons réservé une chambre avec vue sur la mer. ⟶ We booked a room with a sea view.
+le prix par nuit ⟶ Quel est le prix par nuit ? ⟶ What's the price per night?
+J'ai réservé une chambre au nom de… ⟶ Bonjour, j'ai réservé une chambre au nom de Dupont. ⟶ Hello, I booked a room under the name Dupont.
+l'arrivée / le départ ⟶ L'arrivée est à partir de 15 h et le départ avant 11 h. ⟶ Check-in is from 3 p.m. and check-out before 11 a.m.
+le petit-déjeuner compris ⟶ La chambre est à 90 euros, petit-déjeuner compris. ⟶ The room is 90 euros, breakfast included.
+la demi-pension ⟶ Nous prenons la demi-pension : petit-déjeuner et dîner. ⟶ We're taking half board: breakfast and dinner.
+À quelle heure est le petit-déjeuner ? ⟶ À quelle heure est le petit-déjeuner, demain ? ⟶ What time is breakfast tomorrow?
+la climatisation ⟶ Il fait chaud, la climatisation ne marche pas. ⟶ It's hot, the air conditioning isn't working.
+le chauffage ⟶ Vous pouvez allumer le chauffage ? ⟶ Can you turn on the heating?
+le sèche-cheveux ⟶ Il y a un sèche-cheveux dans la salle de bains. ⟶ There's a hairdryer in the bathroom.
+les draps ⟶ On change les draps tous les trois jours. ⟶ The sheets are changed every three days.
+l'oreiller ⟶ Je voudrais un autre oreiller, s'il vous plaît. ⟶ I'd like another pillow, please.
+une serviette en plus ⟶ Je peux avoir une serviette en plus ? ⟶ Can I have an extra towel?
+La clé ne marche pas. ⟶ Excusez-moi, la clé ne marche pas. ⟶ Excuse me, the key doesn't work.
+Il n'y a pas d'eau chaude. ⟶ Il n'y a pas d'eau chaude dans la chambre 12. ⟶ There's no hot water in room 12.
+Je voudrais prolonger d'une nuit. ⟶ Tout va bien, je voudrais prolonger d'une nuit. ⟶ Everything's fine, I'd like to stay one more night.
+Pouvez-vous m'appeler un taxi ? ⟶ Pouvez-vous m'appeler un taxi pour l'aéroport ? ⟶ Can you call me a taxi to the airport?
+Je pars demain matin. ⟶ Je pars demain matin, je peux payer ce soir ? ⟶ I'm leaving tomorrow morning, can I pay tonight?
+le wifi ⟶ Le wifi est gratuit dans tout l'hôtel. ⟶ The wifi is free throughout the hotel.
+# 24 Money
+le centime ⟶ Ça fait neuf euros et cinquante centimes. ⟶ That's nine euros fifty.
+la TVA ⟶ Le prix comprend la TVA. ⟶ The price includes VAT.
+le pourboire ⟶ On laisse un pourboire au serveur. ⟶ We leave a tip for the waiter.
+Le service est compris ? ⟶ Excusez-moi, le service est compris ? ⟶ Excuse me, is service included?
+Gardez la monnaie. ⟶ Voilà vingt euros, gardez la monnaie. ⟶ Here's twenty euros, keep the change.
+le virement ⟶ Je vous fais un virement demain. ⟶ I'll make you a bank transfer tomorrow.
+le bureau de change ⟶ Il y a un bureau de change à l'aéroport. ⟶ There's a currency exchange at the airport.
+changer de l'argent ⟶ Je dois changer de l'argent avant le voyage. ⟶ I need to change some money before the trip.
+le taux de change ⟶ Le taux de change est meilleur à la banque. ⟶ The exchange rate is better at the bank.
+Quel est le taux de change ? ⟶ Quel est le taux de change entre l'euro et le dollar ? ⟶ What's the exchange rate between the euro and the dollar?
+Où est le distributeur ? ⟶ Pardon, où est le distributeur le plus proche ? ⟶ Excuse me, where's the nearest cash machine?
+Je voudrais retirer de l'argent. ⟶ Je voudrais retirer de l'argent au guichet. ⟶ I'd like to withdraw some money at the counter.
+le sans contact ⟶ Vous pouvez payer en sans contact. ⟶ You can pay contactless.
+Vous acceptez les cartes ? ⟶ Bonjour, vous acceptez les cartes ? ⟶ Hello, do you accept cards?
+Ma carte ne marche pas. ⟶ Désolé, ma carte ne marche pas. Je peux payer en espèces ? ⟶ Sorry, my card isn't working. Can I pay in cash?
+# 25 Emergencies
+Au secours ! ⟶ Au secours ! Je suis tombé ! ⟶ Help! I've fallen!
+À l'aide ! ⟶ À l'aide ! Quelqu'un est tombé dans l'eau ! ⟶ Help! Someone has fallen into the water!
+Au feu ! ⟶ Au feu ! Sortez tous ! ⟶ Fire! Everyone get out!
+Au voleur ! ⟶ Au voleur ! Il a pris mon téléphone ! ⟶ Stop, thief! He took my phone!
+Attention ! ⟶ Attention ! Une voiture arrive ! ⟶ Watch out! A car's coming!
+Arrêtez ! ⟶ Arrêtez ! Vous me faites mal ! ⟶ Stop! You're hurting me!
+Pouvez-vous m'aider ? ⟶ Excusez-moi, pouvez-vous m'aider ? Ma voiture est en panne. ⟶ Excuse me, can you help me? My car has broken down.
+Appelez la police ! ⟶ On a volé mon sac ! Appelez la police ! ⟶ My bag's been stolen! Call the police!
+Appelez une ambulance ! ⟶ Il ne respire pas ! Appelez une ambulance ! ⟶ He isn't breathing! Call an ambulance!
+Appelez les pompiers ! ⟶ Il y a de la fumée ! Appelez les pompiers ! ⟶ There's smoke! Call the fire brigade!
+le 112 ⟶ En Europe, on appelle le 112 en cas d'urgence. ⟶ In Europe you call 112 in an emergency.
+le 15 / le 17 / le 18 ⟶ En France, le 15, c'est le SAMU. ⟶ In France, 15 is the ambulance service.
+Il y a eu un accident. ⟶ Il y a eu un accident sur l'autoroute. ⟶ There's been an accident on the motorway.
+Il y a un incendie. ⟶ Il y a un incendie au troisième étage ! ⟶ There's a fire on the third floor!
+Quelqu'un est inconscient. ⟶ Venez vite, quelqu'un est inconscient ! ⟶ Come quickly, someone is unconscious!
+On m'a volé mon sac. ⟶ On m'a volé mon sac dans le métro. ⟶ My bag was stolen on the metro.
+J'ai perdu mon passeport. ⟶ J'ai perdu mon passeport, qu'est-ce que je dois faire ? ⟶ I've lost my passport, what should I do?
+Je suis blessé / blessée. ⟶ Je suis blessée à la jambe. ⟶ I've hurt my leg.
+Je ne peux pas respirer. ⟶ Aidez-moi, je ne peux pas respirer. ⟶ Help me, I can't breathe.
+Mon enfant est perdu. ⟶ Mon enfant est perdu, il a cinq ans ! ⟶ My child is lost, he's five!
+l'hôpital le plus proche ⟶ Où est l'hôpital le plus proche ? ⟶ Where's the nearest hospital?
+la pharmacie de garde ⟶ Le dimanche, il faut aller à la pharmacie de garde. ⟶ On Sundays you have to go to the on-duty pharmacy.
+l'ambassade / le consulat ⟶ Contactez le consulat de votre pays. ⟶ Contact your country's consulate.
+la sortie de secours ⟶ La sortie de secours est au fond du couloir. ⟶ The emergency exit is at the end of the corridor.
+Parlez-vous anglais ? ⟶ Excusez-moi, parlez-vous anglais ? ⟶ Excuse me, do you speak English?
+Je ne parle pas bien français. ⟶ Pardon, je ne parle pas bien français. ⟶ Sorry, I don't speak French well.
+Parlez plus lentement, s'il vous plaît. ⟶ Je ne comprends pas. Parlez plus lentement, s'il vous plaît. ⟶ I don't understand. Please speak more slowly.
+Mon adresse est… ⟶ Mon adresse est 12, rue de la Paix. ⟶ My address is 12 rue de la Paix.
+Mon numéro de téléphone est… ⟶ Mon numéro de téléphone est le 06 12 34 56 78. ⟶ My phone number is 06 12 34 56 78.
+# 26 Hobbies
+les loisirs ⟶ Quels sont tes loisirs préférés ? ⟶ What are your favourite hobbies?
+le jeu / les jeux vidéo ⟶ Mon fils joue trop aux jeux vidéo. ⟶ My son plays video games too much.
+faire du sport ⟶ Je fais du sport trois fois par semaine. ⟶ I do sport three times a week.
+le football (le foot) ⟶ Le foot est le sport le plus populaire en France. ⟶ Football is the most popular sport in France.
+jouer au foot / au tennis ⟶ Le samedi, je joue au tennis avec mon père. ⟶ On Saturdays I play tennis with my father.
+le basket ⟶ Il joue au basket dans l'équipe du lycée. ⟶ He plays basketball on the school team.
+la natation ⟶ La natation est bonne pour le dos. ⟶ Swimming is good for your back.
+nager ⟶ Les enfants apprennent à nager. ⟶ The children are learning to swim.
+faire de la natation ⟶ Je fais de la natation le mercredi. ⟶ I go swimming on Wednesdays.
+la course à pied ⟶ La course à pied, c'est mon sport préféré. ⟶ Running is my favourite sport.
+la gym ⟶ Je vais à la gym après le travail. ⟶ I go to the gym after work.
+se promener ⟶ On se promène au bord du lac. ⟶ We go for a walk by the lake.
+faire une promenade ⟶ Après le déjeuner, on fait une promenade. ⟶ After lunch we go for a walk.
+la randonnée ⟶ La randonnée dure trois heures. ⟶ The hike takes three hours.
+faire de la randonnée ⟶ L'été, on fait de la randonnée en montagne. ⟶ In summer we go hiking in the mountains.
+faire du vélo ⟶ Le dimanche, je fais du vélo avec mes enfants. ⟶ On Sundays I go cycling with my children.
+le jardinage ⟶ Mon père adore le jardinage. ⟶ My father loves gardening.
+cuisiner ⟶ J'aime cuisiner pour mes amis. ⟶ I like cooking for my friends.
+faire la cuisine ⟶ Ce soir, c'est moi qui fais la cuisine. ⟶ Tonight I'm the one cooking.
+se reposer ⟶ Le dimanche, je me repose. ⟶ On Sundays I rest.
+jouer du piano / de la guitare ⟶ Ma sœur joue du piano depuis dix ans. ⟶ My sister has played the piano for ten years.
+Qu'est-ce que tu fais pendant ton temps libre ? ⟶ Qu'est-ce que tu fais pendant ton temps libre ? Moi, je lis. ⟶ What do you do in your free time? I read.
+Ça te dit d'aller au cinéma ? ⟶ Ça te dit d'aller au cinéma samedi soir ? ⟶ Do you fancy going to the cinema on Saturday night?
+On y va ? ⟶ Tout le monde est prêt ? On y va ? ⟶ Is everyone ready? Shall we go?
+Avec plaisir ! ⟶ « Tu viens dîner ? » « Avec plaisir ! » ⟶ "Are you coming to dinner?" "With pleasure!"
+Pourquoi pas ? ⟶ « On va à la plage ? » « Pourquoi pas ? » ⟶ "Shall we go to the beach?" "Why not?"
+Je suis occupé / occupée ce soir. ⟶ Désolée, je suis occupée ce soir. Demain ? ⟶ Sorry, I'm busy tonight. Tomorrow?
+Désolé, je ne peux pas. ⟶ Désolé, je ne peux pas, je travaille samedi. ⟶ Sorry, I can't, I'm working on Saturday.
+le rugby ⟶ Le rugby est très populaire dans le sud de la France. ⟶ Rugby is very popular in the south of France.
+le yoga ⟶ Je fais du yoga le matin. ⟶ I do yoga in the morning.
+# 27 Work and school
+le prof ⟶ Notre prof de français est super. ⟶ Our French teacher is great.
+le stylo ⟶ Tu peux me prêter un stylo ? ⟶ Can you lend me a pen?
+la cantine ⟶ Les élèves mangent à la cantine à midi. ⟶ The pupils eat in the canteen at lunchtime.
+l'étudiant / l'étudiante ⟶ Les étudiants révisent à la bibliothèque. ⟶ The students revise in the library.
+Je suis étudiant en… ⟶ Je suis étudiant en informatique. ⟶ I'm a computer science student.
+les devoirs ⟶ Tu as fini tes devoirs ? ⟶ Have you finished your homework?
+passer un examen ⟶ Je passe un examen de français vendredi. ⟶ I'm sitting a French exam on Friday.
+chercher un emploi ⟶ Après ses études, elle cherche un emploi. ⟶ After her studies, she's looking for a job.
+le CV ⟶ J'envoie mon CV à plusieurs entreprises. ⟶ I'm sending my CV to several companies.
+J'ai un entretien demain. ⟶ J'ai un entretien demain, je suis stressé. ⟶ I have an interview tomorrow, I'm stressed.
+Je travaille dans… / chez… ⟶ Je travaille chez Renault, dans le marketing. ⟶ I work at Renault, in marketing.
+à plein temps / à temps partiel ⟶ Elle travaille à temps partiel pour s'occuper des enfants. ⟶ She works part time to look after the children.
+le collègue / la collègue ⟶ Je déjeune avec mes collègues. ⟶ I have lunch with my colleagues.
+le patron / la patronne ⟶ Ma patronne est très exigeante. ⟶ My boss is very demanding.
+les vacances ⟶ Où est-ce que tu pars en vacances ? ⟶ Where are you going on holiday?
+les maths ⟶ Je suis nul en maths ! ⟶ I'm hopeless at maths!
+la géographie ⟶ En géographie, on étudie les fleuves de France. ⟶ In geography we're studying the rivers of France.
+les sciences ⟶ Elle adore les sciences, surtout la biologie. ⟶ She loves science, especially biology.
+# 28 Technology
+l'ordinateur portable ⟶ Je travaille sur mon ordinateur portable dans le train. ⟶ I work on my laptop on the train.
+le téléphone portable ⟶ Éteignez vos téléphones portables, s'il vous plaît. ⟶ Please switch off your mobile phones.
+le clavier ⟶ Le clavier français n'est pas comme le clavier anglais. ⟶ The French keyboard isn't like the English one.
+les écouteurs ⟶ J'écoute de la musique avec mes écouteurs. ⟶ I listen to music with my earphones.
+l'appareil photo ⟶ J'ai oublié mon appareil photo à l'hôtel. ⟶ I left my camera at the hotel.
+l'imprimante ⟶ L'imprimante n'a plus d'encre. ⟶ The printer is out of ink.
+L'écran est cassé. ⟶ Mon téléphone est tombé, l'écran est cassé. ⟶ My phone fell, the screen is broken.
+le site web ⟶ Les horaires sont sur le site web. ⟶ The opening times are on the website.
+l'application (l'appli) ⟶ J'achète mes billets avec l'appli. ⟶ I buy my tickets with the app.
+Il n'y a pas de réseau. ⟶ Je ne peux pas t'appeler, il n'y a pas de réseau. ⟶ I can't call you, there's no signal.
+le réseau social ⟶ Elle publie des photos sur les réseaux sociaux. ⟶ She posts photos on social media.
+se connecter ⟶ Je n'arrive pas à me connecter au wifi. ⟶ I can't connect to the wifi.
+télécharger ⟶ Tu peux télécharger le document ici. ⟶ You can download the document here.
+Quel est le mot de passe du wifi ? ⟶ Excusez-moi, quel est le mot de passe du wifi ? ⟶ Excuse me, what's the wifi password?
+le mail / l'e-mail ⟶ Je t'envoie un mail ce soir. ⟶ I'll send you an email tonight.
+la pièce jointe ⟶ Vous trouverez le document en pièce jointe. ⟶ You'll find the document attached.
+le SMS ⟶ Envoie-moi un SMS quand tu arrives. ⟶ Send me a text when you arrive.
+cliquer ⟶ Cliquez sur le lien pour vous inscrire. ⟶ Click on the link to sign up.
+sauvegarder ⟶ N'oublie pas de sauvegarder ton travail. ⟶ Don't forget to save your work.
+allumer / éteindre ⟶ Éteins la télé et allume la lumière. ⟶ Turn off the TV and turn on the light.
+l'appel vidéo ⟶ On fait un appel vidéo avec mamie ce soir. ⟶ We're doing a video call with Grandma tonight.
+Je n'ai plus de batterie. ⟶ Je n'ai plus de batterie, je te rappelle. ⟶ My battery's dead, I'll call you back.
+Je t'appelle plus tard. ⟶ Je suis en réunion, je t'appelle plus tard. ⟶ I'm in a meeting, I'll call you later.
+Rappelle-moi, s'il te plaît. ⟶ C'est important, rappelle-moi, s'il te plaît. ⟶ It's important, call me back, please.
+Peux-tu m'envoyer un message ? ⟶ Peux-tu m'envoyer un message avec l'adresse ? ⟶ Can you send me a message with the address?
+@ ⟶ Mon adresse, c'est léa arobase gmail point com. ⟶ My address is lea at gmail dot com.
+. ⟶ Le site, c'est www point meteo point fr. ⟶ The website is www dot meteo dot fr.
+- ⟶ Jean-Paul s'écrit avec un tiret. ⟶ Jean-Paul is written with a hyphen.
+_ ⟶ Mon identifiant, c'est léa tiret bas martin. ⟶ My username is lea underscore martin.
+jean point martin arobase gmail point com ⟶ Mon e-mail ? Jean point martin arobase gmail point com. ⟶ My email? jean.martin@gmail.com.
+la tablette ⟶ Les enfants regardent un dessin animé sur la tablette. ⟶ The children are watching a cartoon on the tablet.
+Internet ⟶ Je cherche la recette sur Internet. ⟶ I'm looking up the recipe on the internet.
+# 29 Animals and nature
+un animal de compagnie ⟶ Tu as un animal de compagnie ? ⟶ Do you have a pet?
+le lapin ⟶ Les enfants ont un lapin blanc. ⟶ The children have a white rabbit.
+le renard ⟶ Un renard traverse le champ. ⟶ A fox is crossing the field.
+le cerf ⟶ On a vu un cerf dans la forêt. ⟶ We saw a deer in the forest.
+le serpent ⟶ Attention, il y a un serpent dans l'herbe ! ⟶ Careful, there's a snake in the grass!
+la grenouille ⟶ La grenouille saute dans l'eau. ⟶ The frog jumps into the water.
+la baleine ⟶ On peut voir des baleines au Québec en été. ⟶ You can see whales in Quebec in summer.
+le dauphin ⟶ Les dauphins suivent le bateau. ⟶ The dolphins follow the boat.
+le requin ⟶ Il y a des requins dans cette mer ? ⟶ Are there sharks in this sea?
+l'abeille ⟶ Les abeilles font du miel. ⟶ Bees make honey.
+le papillon ⟶ Un papillon s'est posé sur la fleur. ⟶ A butterfly landed on the flower.
+l'araignée ⟶ Il y a une araignée dans la baignoire ! ⟶ There's a spider in the bath!
+la mouche ⟶ Une mouche est entrée dans la cuisine. ⟶ A fly got into the kitchen.
+le recyclage ⟶ Le recyclage du verre est obligatoire ici. ⟶ Recycling glass is compulsory here.
+le lion ⟶ Le lion dort à l'ombre. ⟶ The lion is sleeping in the shade.
+l'éléphant ⟶ L'éléphant a une très bonne mémoire. ⟶ The elephant has a very good memory.
+# 30 False friends
+la fabrique ⟶ Cette fabrique produit des chaussures. ⟶ This factory makes shoes.
+le crayon ⟶ Dessine avec un crayon, pas avec un stylo. ⟶ Draw with a pencil, not with a pen.
+l'injure ⟶ Il a quitté la salle après une injure. ⟶ He left the room after an insult.
+déçu ⟶ Je suis déçu, le film n'était pas bon. ⟶ I'm disappointed, the film wasn't good.
+énervé ⟶ Il est énervé parce qu'il attend depuis une heure. ⟶ He's annoyed because he's been waiting for an hour.
+sympathique / sympa ⟶ Ton frère est très sympathique. ⟶ Your brother is very nice.
+assister à ⟶ J'ai assisté à la réunion ce matin. ⟶ I attended the meeting this morning.
+le préservatif ⟶ Le préservatif protège contre les infections. ⟶ Condoms protect against infections.

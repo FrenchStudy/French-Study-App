@@ -228,7 +228,7 @@
     ],
     [
      "f",
-     "Le poste est intéressant et mes collègues sont sympas. Le seul problème, c'est le trajet : je mets plus d'une heure en autobus le matin. Je pense acheter une voiture, mais avec le prix de l'essence et du stationnement, je ne suis pas sûre que ce soit une bonne idée."
+     "Le poste est intéressant et mes collègues sont sympas. Le seul problème, c'est le trajet : je mets plus d'une heure en bus le matin. Je pense acheter une voiture, mais avec le prix de l'essence et du parking, je ne suis pas sûre que ce soit une bonne idée."
     ]
    ],
    "q": "Qu'est-ce qui pose problème à la femme dans son nouvel emploi ?",
@@ -238,7 +238,7 @@
     "Son salaire, plus bas qu'avant",
     "Ses tâches, qu'elle trouve ennuyeuses"
    ],
-   "why": "« Le seul problème, c'est le trajet : je mets plus d'une heure en autobus »."
+   "why": "« Le seul problème, c'est le trajet : je mets plus d'une heure en bus »."
   },
   {
    "kind": "Nouvelles locales",
@@ -296,7 +296,7 @@
    "why": "« Il manque une preuve de revenu dans votre dossier »."
   },
   {
-   "kind": "Entrevue",
+   "kind": "Interview",
    "lines": [
     [
      "f",
@@ -346,7 +346,7 @@
     ],
     [
      "m",
-     "Tu n'as pas besoin d'aller au gym. Moi, je descends de l'autobus deux arrêts plus tôt et je marche vingt minutes. Et au bureau, je prends toujours l'escalier."
+     "Tu n'as pas besoin d'aller à la salle de sport. Moi, je descends du bus deux arrêts plus tôt et je marche vingt minutes. Et au bureau, je prends toujours l'escalier."
     ]
    ],
    "q": "Que suggère l'homme ?",
@@ -397,7 +397,7 @@
    "why": "She already spoke to the neighbours; next: « Je vais écrire au propriétaire »."
   },
   {
-   "kind": "Entrevue à la radio",
+   "kind": "Interview à la radio",
    "lines": [
     [
      "f",
@@ -477,7 +477,7 @@
    "why": "« une synthèse de deux pages… et mets le reste en annexe ». The content is good (« bon sur le fond »)."
   },
   {
-   "kind": "Entrevue",
+   "kind": "Interview",
    "lines": [
     [
      "m",
@@ -519,7 +519,7 @@
    "why": "« il y a eu une erreur dans votre adresse »."
   },
   {
-   "kind": "Balado",
+   "kind": "Podcast",
    "lines": [
     [
      "f",
@@ -646,7 +646,7 @@
    "why": "« la mention est exacte, mais elle n'informe pas vraiment sur la teneur en sucre »."
   },
   {
-   "kind": "Entrevue",
+   "kind": "Interview",
    "lines": [
     [
      "m",
@@ -718,7 +718,7 @@
    "why": "« Dès lors que l'authenticité devient une norme… elle cesse précisément d'être authentique. On finit par jouer le naturel »."
   },
   {
-   "kind": "Entrevue",
+   "kind": "Interview",
    "lines": [
     [
      "f",

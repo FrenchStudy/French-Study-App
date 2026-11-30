@@ -1,0 +1,89 @@
+# Per-word CEFR levels for content/by-ear/words.json, applied by tools/by-ear/build.py.
+# Each topic keeps its level as the default; every line below moves words to another level.
+# Format:  LEVEL: word | word | …   (the word exactly as in the list)
+
+# 1 Greetings
+A2: je vous en prie | comme ci, comme ça | le nom de famille
+# 2 Question words
+A2: quels / quelles | Quand est-ce que… ?
+# 4 Numbers
+A2: 1 000 000 · un million | 1 000 000 000 · un milliard | le code postal
+# 5 Calendar
+A2: avant-hier | après-demain | l'an | l'année dernière | en deux mille vingt-six
+# 6 Telling time
+A2: en avance | un quart d'heure | la demi-heure | Il est quatre heures moins le quart. | Il est neuf heures moins vingt. | Il est minuit moins cinq. | à l'heure | vers midi
+B1: huit heures pile
+# 8 Weather
+A2: Il fait doux. | Il fait frais. | Il y a du brouillard. | Il y a un orage. | l'orage | Il fait gris. | Quelle est la température ? | la météo
+B1: Il fait lourd. | Il gèle.
+# 9 Family
+A2: le petit-fils | la petite-fille | le neveu | la nièce | le jumeau | la jumelle | les jumeaux | Je suis fils unique / fille unique. | célibataire | divorcé / divorcée
+B1: le beau-père | la belle-mère | le beau-frère | la belle-sœur | la belle-fille | le demi-frère | la demi-sœur | vrais / faux jumeaux
+B2: le gendre
+# 10 Nationalities
+A2: les Pays-Bas | la Pologne | la Turquie | néerlandais / néerlandaise | polonais / polonaise | grec / grecque | turc / turque | sénégalais / sénégalaise | tunisien / tunisienne | algérien / algérienne | argentin / argentine | l'Argentine | l'Algérie | la Tunisie | le Sénégal | britannique | le Royaume-Uni | québécois / québécoise | l'Irlande | irlandais / irlandaise | le Maroc | marocain / marocaine | la Grèce
+# 11 Professions
+A2: agriculteur / agricultrice | facteur / factrice | traducteur / traductrice | mécanicien / mécanicienne | pharmacien / pharmacienne | le/la comptable | l'écrivain | l'architecte | l'ingénieur | avocat / avocate | employé / employée | directeur / directrice
+# 12 Personality and description
+A2: âgé / âgée | laid / laide | châtain | roux / rousse | la barbe | paresseux / paresseuse | travailleur / travailleuse | généreux / généreuse | bavard / bavarde | courageux / courageuse | honnête | sérieux / sérieuse | timide
+B1: chauve
+# 13 Emotions
+A2: fâché / fâchée | en colère | stressé / stressée | inquiet / inquiète | surpris / surprise | fier / fière | amoureux / amoureuse | J'ai de la chance. | J'ai raison. / J'ai tort. | J'ai besoin de… | J'ai envie de… | Je me sens bien / mal. | J'ai sommeil.
+B1: déçu / déçue | énervé / énervée | J'ai honte. | de bonne / mauvaise humeur
+B2: J'ai le cafard.
+# 14 Colours
+A2: clair | foncé | bleu marine | bordeaux | kaki | doré / dorée | argenté / argentée | turquoise | multicolore | beige
+# 15 House
+A2: le rez-de-chaussée | le sous-sol | la cave | le grenier | l'immeuble | l'étage | le premier étage | l'ascenseur | l'escalier | le couloir | le placard | l'armoire | le fauteuil | la baignoire | le toit | le mur | la terrasse | le balcon | le studio | la pièce
+# 16 Opposites
+A2: large / étroit | lourd / léger | plein / vide | cher / bon marché | propre / sale | libre / occupé | fort / faible | calme / bruyant | neuf / vieux | nouveau / ancien | proche / loin | rapide / lent | riche / pauvre | haut / bas | intéressant / ennuyeux | chaud / frais
+B1: meilleur / pire
+# 17 Survival nouns
+A2: le permis de conduire | le formulaire | le mot de passe | la réservation | le portefeuille | le porte-monnaie | la poubelle | le savon | la brosse à dents | les espèces | la monnaie | la caisse | le reçu | la facture | le distributeur | le quai | la carte de transport | le chargeur | l'arrêt | la carte d'identité | la carte bancaire | le code
+# 18 Café and food
+A2: Qu'est-ce que vous me conseillez ? | la formule | le plat principal | sur place / à emporter | C'était délicieux. | le goûter | un café crème | de l'eau plate / gazeuse | demi | le porc | le bœuf | les haricots verts | l'oignon | une douzaine d'œufs | une tranche de | un morceau de | cent grammes de | un litre de | un kilo de | assez de | trop de | la pâtisserie | la boucherie | l'épicerie | Je suis végétarien / végétarienne.
+# 19 Clothing and shopping
+A2: la pointure | la cabine d'essayage | Où sont les cabines d'essayage ? | Ça me va bien. | le rayon | Je regarde seulement, merci. | les soldes | en solde | la réduction | payer par carte / en espèces | rendre / échanger | le costume | la ceinture | l'écharpe | les gants | essayer | le centre commercial | Quelle taille faites-vous ? | Je fais du 38. | la taille
+B1: le remboursement
+# 20 Body and health
+A2: la poitrine | le ventre | le cou | la peau | la gorge | l'épaule | le genou | la douleur | le rhume / enrhumé | la grippe | la toux | allergique à | en forme | les urgences | le médicament | Ça fait mal. | Je ne me sens pas bien. | le rendez-vous | Où est-ce que vous avez mal ? | J'ai de la fièvre. | la fièvre
+B1: la blessure / blessé | l'ordonnance | le comprimé | la nausée
+# 22 Transport (default A2)
+A1: la voiture | le vélo | la moto | l'avion | le bateau | en train / en avion / en voiture | à pied / à vélo | Un billet pour Lyon, s'il vous plaît. | le taxi
+B1: l'annulation | la correspondance | le terminus | le contrôleur | composter | l'enregistrement | la porte d'embarquement | la douane | la location de voiture
+# 25 Emergency (default A2)
+A1: Au secours ! | Attention ! | Appelez la police ! | Parlez-vous anglais ? | Je ne parle pas bien français. | Parlez plus lentement, s'il vous plaît. | Mon adresse est… | Mon numéro de téléphone est…
+B1: Quelqu'un est inconscient. | la pharmacie de garde | l'ambassade / le consulat | la sortie de secours | le commissariat | Il y a un incendie.
+# 26 Hobbies (default A2)
+A1: lire | le livre | écrire | regarder | la télé | écouter | chanter | danser | jouer | faire du sport | le football (le foot) | le sport | le tennis | la musique | le cinéma | le film | nager | la plage | voyager | la fête | Pourquoi pas ? | la photo | le concert
+B1: le jardinage | Ça te dit d'aller au cinéma ?
+# 28 Technology (default A2)
+A1: l'ordinateur | le téléphone portable | appeler | le message | Internet | le SMS | envoyer
+B1: la pièce jointe | le logiciel | le fichier | sauvegarder | supprimer
+# 46 Mind and behaviour (default C1)
+B1: le comportement | la motivation | la timidité
+B2: la jalousie | l'angoisse | se décourager | l'empathie | l'estime de soi | le burn-out | surmonter | se confier | le remords | bienveillant | inconscient | susceptible | avoir le moral à zéro
+# 53 Idioms (default C2)
+B1: faire la grasse matinée | avoir le coup de foudre
+B2: avoir le cafard | en avoir ras le bol | poser un lapin | avoir la tête dans les nuages | coûter les yeux de la tête | tomber dans les pommes | casser les pieds | ne pas être dans son assiette | faire d'une pierre deux coups | c'est la goutte d'eau qui fait déborder le vase
+C1: appeler un chat un chat | tourner autour du pot | raconter des salades | être au bout du rouleau | avoir un poil dans la main | mettre son grain de sel | prendre le taureau par les cornes | mettre la puce à l'oreille | se mettre le doigt dans l'œil | avoir d'autres chats à fouetter
+# 54 Formal French (default C2)
+B2: suite à | ci-joint | le justificatif | le délai | la démarche | la réclamation | dans l'attente de | veuillez agréer
+C1: préalable | solliciter | la requête | faire part de | l'échéance | à compter de | procéder à | accuser réception | conformément à | sous réserve de | le cas échéant | il convient de
+# 55 Precise verbs (default C2)
+B2: envisager | aggraver
+C1: redouter | susciter | atténuer | appréhender | s'avérer | déplorer | déceler | étayer | pallier | préconiser | entraver | éclipser
+# 56 Slang (default C2)
+A2: le truc
+B1: le pote | le mec | le boulot | crevé | bosser | laisse tomber
+B2: le fric | la bagnole | les fringues | bouffer | galérer | se planter | avoir la flemme | kiffer | grave | carrément | la nana | se casser | flipper | ça me saoule
+C1: ouf | chelou | relou | le boulet
+# Debate connectors also in topic 3
+B1: d'ailleurs
+B2: à première vue | en somme
+# 3 Connectors (default A1)
+A2: donc | car | seulement | par exemple | comme | sauf | à part | à cause de | pendant que | depuis | tout d'abord | finalement | par | en fait | probablement | premièrement / deuxièmement
+B1: lorsque | au lieu de | c'est pourquoi | sans doute | apparemment | grâce à | dès que | pour que | même si | alors que | puisque | cependant | pourtant | en effet | c'est-à-dire | d'un autre côté | de plus | au contraire | malgré | bien que | ainsi | en conclusion | pour conclure | en résumé | au cas où | avant que | depuis que | au moment où | en même temps que | l'un ou l'autre | d'un côté… de l'autre | en réalité | effectivement | en particulier | entre autres | c'est pour cette raison que | de la même façon
+B2: à condition que | afin que | après que | tandis que | toutefois | néanmoins | en revanche | par conséquent | en outre | par ailleurs | quant à | non seulement… mais aussi | soit… soit | autrement dit | en d'autres termes | notamment | c'est le cas de | c'est ainsi que | certes | à l'inverse | contrairement à | mis à part | en dehors de | étant donné que | vu que | en raison de | en conséquence | de ce fait | d'où | en un mot | dans le cas où | à moins que | en supposant que | en vue de | aussitôt que | en premier lieu / en second lieu | en dernier lieu | d'une part… d'autre part | excepté
+C1: quoique | en dépit de | or | hormis | à défaut de | du fait que | dans la mesure où | sous prétexte que | sous la pression de | conséquemment | si bien que | en définitive | dans l'hypothèse où | en admettant que | à supposer que | de peur que | de crainte que | dès lors que
+C2: attendu que | par suite de

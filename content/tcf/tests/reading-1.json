@@ -54,7 +54,7 @@
    "why": "« omelette à la place du poulet » = an omelette instead of the chicken."
   },
   {
-   "kind": "Courriel",
+   "kind": "E-mail",
    "doc": "Bonjour à tous,\nLa réunion de vendredi est déplacée à lundi 10 h, salle 204, parce que la directrice est en déplacement à Toronto. Apportez vos rapports mensuels.\nMerci,\nSophie",
    "q": "Pourquoi la réunion change-t-elle de jour ?",
    "o": [
@@ -318,7 +318,7 @@
    "why": "The number stays high (« reste élevé »), but people now help « ponctuellement » (now and then) rather than every week."
   },
   {
-   "kind": "Courriel officiel",
+   "kind": "E-mail officiel",
    "doc": "Votre déclaration de revenus a été traitée. Selon nos calculs, vous avez droit à un remboursement de 412,50 $. Ce montant sera déposé dans votre compte bancaire d'ici dix jours ouvrables. Si les coordonnées bancaires enregistrées dans votre dossier ne sont plus valides, le montant vous sera envoyé par chèque, ce qui peut prendre jusqu'à six semaines. Si vous n'êtes pas d'accord avec ce calcul, vous disposez de 90 jours pour le contester.",
    "q": "Que se passe-t-il si le compte bancaire enregistré n'est plus valide ?",
    "o": [
@@ -330,7 +330,7 @@
    "why": "« le montant vous sera envoyé par chèque, ce qui peut prendre jusqu'à six semaines »."
   },
   {
-   "kind": "Entrevue",
+   "kind": "Interview",
    "doc": "— Vous avez quitté un poste d'ingénieure pour devenir ébéniste. Pourquoi ?\n— Je passais mes journées devant des tableaux de chiffres, sans jamais voir le résultat concret de mon travail. Le bois, c'est l'inverse : à la fin de la journée, la table est là. Je ne vais pas mentir : je gagne deux fois moins qu'avant, et les premières années ont été difficiles. Mais je ne regrette rien.\n— Conseilleriez-vous ce changement ?\n— Seulement à ceux qui ont mis de l'argent de côté. La passion ne paie pas le loyer.",
    "q": "Quel conseil donne-t-elle à ceux qui veulent changer de métier ?",
    "o": [
@@ -403,7 +403,7 @@
   },
   {
    "kind": "Chronique",
-   "doc": "Il fut un temps où l'on s'excusait d'appeler après 21 heures. Aujourd'hui, on reçoit à minuit un courriel de son supérieur, assorti de la mention « pas urgent, à traiter quand tu peux ». Formule délicieuse : elle dit l'inverse de ce qu'elle prétend. Car qui oserait vraiment attendre le lendemain ? La France a beau avoir instauré un « droit à la déconnexion », la loi peine à changer des habitudes que chacun, au fond, entretient : celui qui envoie le message comme celui qui y répond aussitôt.",
+   "doc": "Il fut un temps où l'on s'excusait d'appeler après 21 heures. Aujourd'hui, on reçoit à minuit un e-mail de son supérieur, assorti de la mention « pas urgent, à traiter quand tu peux ». Formule délicieuse : elle dit l'inverse de ce qu'elle prétend. Car qui oserait vraiment attendre le lendemain ? La France a beau avoir instauré un « droit à la déconnexion », la loi peine à changer des habitudes que chacun, au fond, entretient : celui qui envoie le message comme celui qui y répond aussitôt.",
    "q": "Quel est le ton de l'auteur à propos de la mention « pas urgent » ?",
    "o": [
     "Ironique : selon lui, elle crée en réalité une pression.",
@@ -415,12 +415,12 @@
   },
   {
    "kind": "Tribune",
-   "doc": "Les outils de traduction automatique ont fait des progrès spectaculaires, au point que certains annoncent la disparition prochaine du métier de traducteur. C'est confondre deux activités. Pour un mode d'emploi ou un courriel de routine, la machine suffit souvent, et elle est imbattable en rapidité. Mais dès qu'un texte engage une responsabilité – un contrat, une notice médicale – ou qu'il joue sur les sous-entendus, comme la publicité ou la littérature, quelqu'un doit répondre de chaque mot. Le traducteur de demain sera moins celui qui produit le premier jet que celui qui vérifie, adapte et assume.",
+   "doc": "Les outils de traduction automatique ont fait des progrès spectaculaires, au point que certains annoncent la disparition prochaine du métier de traducteur. C'est confondre deux activités. Pour un mode d'emploi ou un e-mail de routine, la machine suffit souvent, et elle est imbattable en rapidité. Mais dès qu'un texte engage une responsabilité – un contrat, une notice médicale – ou qu'il joue sur les sous-entendus, comme la publicité ou la littérature, quelqu'un doit répondre de chaque mot. Le traducteur de demain sera moins celui qui produit le premier jet que celui qui vérifie, adapte et assume.",
    "q": "Selon l'auteur, comment le rôle du traducteur va-t-il évoluer ?",
    "o": [
     "Il vérifiera et assumera les textes plutôt que d'écrire le premier jet.",
     "Il va disparaître, car la machine traduit mieux et plus vite que lui.",
-    "Il ne traduira plus que des modes d'emploi et des courriels de routine.",
+    "Il ne traduira plus que des modes d'emploi et des e-mails de routine.",
     "Il devra apprendre à travailler plus vite que les outils automatiques."
    ],
    "why": "« moins celui qui produit le premier jet que celui qui vérifie, adapte et assume »."

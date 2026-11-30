@@ -222,7 +222,7 @@
 
         // ---------- The verbs (content/by-ear/verbs.json, made by tools/by-ear/build.py) ----------
         let DATA = [];
-        const LEVELS = [['essential', 'Essential'], ['common', 'Common'], ['inter', 'Intermediate'], ['advanced', 'Advanced'], ['unrated', 'Unrated']];
+        const LEVELS = [['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['B2', 'B2'], ['C1', 'C1'], ['C2', 'C2']];
         const TYPES = [['er', 'Regular -er'], ['ir', 'Regular -ir (finir)'], ['re', 'Regular -re (vendre)'], ['irr', 'Irregular']];
         const GROUPS = [
             { key: 'l', label: 'Level', items: LEVELS },
@@ -234,6 +234,7 @@
         const LIKE_TAG = { yes: ['yes', 'like English'], close: ['close', 'close to English'], 'false friend': ['ff', 'false friend'], no: ['', 'not like English'] };
         const keyOf = (d, g) => g === 'rf' ? (d.rf ? 'yes' : 'no') : d[g];
         const F = Object.assign({ l: [], en: [], rf: [], t: [] }, LocalStore.get('conj_filters', {}));
+        F.l = (Array.isArray(F.l) ? F.l : []).filter(k => LEVELS.some(x => x[0] === k));   // levels saved before verbs moved to A1–C2 are dropped
         const opts = Object.assign({ mean: true, hook: true, hideLearned: false }, LocalStore.get('conj_play', {}));
         const learned = new Set(LocalStore.get('conj_learned', []));
         let query = '', shownN = 60, list = [], openO = null;
