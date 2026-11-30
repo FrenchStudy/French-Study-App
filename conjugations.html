@@ -18,6 +18,7 @@
     <script src="js/ai.js"></script>
     <script src="js/conjugate.js"></script>
     <script src="js/tense-table.js"></script>
+    <script src="js/word-bank.js"></script>
     <script src="js/by-ear-kit.js"></script>
 </head>
 <body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
@@ -25,6 +26,11 @@
     <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0 h-14"></header>
 
     <style>
+        .cj-acts { display: inline-flex; gap: 6px; align-items: center; }
+        .cj-rev { min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #475569; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .cj-rev:hover { border-color: #6366f1; color: #4338ca; } .cj-rev:disabled { cursor: default; color: #059669; border-color: #a7f3d0; }
+        .cj-list .be-top { grid-template-columns: 28px 40px minmax(140px,200px) 140px minmax(0,1fr) auto; }
+        @media (max-width: 767px) { .cj-list .be-top { grid-template-columns: 28px minmax(0,1fr) auto; } .cj-list .be-top > .cj-acts { grid-column: 3; grid-row: 1; } }
         /* Verbs bar, filters and the notes (own styles: no Tailwind build needed) */
         .cj-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
         .cj-search{flex:1 1 260px;min-width:0;min-height:44px;font-size:16px;padding:0 14px;background:#fff;border:1px solid #cbd5e1;border-radius:12px}
@@ -94,7 +100,7 @@
                     </div>
                 </div>
                 <p id="verb-count" class="cj-count">Loading the verbs…</p>
-                <div id="verb-list" class="be-list" role="list"></div>
+                <div id="verb-list" class="be-list cj-list" role="list"></div>
                 <div id="tt-home" hidden><div id="tense-grid"></div></div>
             </section>
 
@@ -222,7 +228,7 @@
 
         // ---------- The verbs (content/by-ear/verbs.json, made by tools/by-ear/build.py) ----------
         let DATA = [];
-        const LEVELS = [['essential', 'Essential'], ['common', 'Common'], ['inter', 'Intermediate'], ['advanced', 'Advanced'], ['unrated', 'Unrated']];
+        const LEVELS = [['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['B2', 'B2'], ['C1', 'C1'], ['C2', 'C2']];
         const TYPES = [['er', 'Regular -er'], ['ir', 'Regular -ir (finir)'], ['re', 'Regular -re (vendre)'], ['irr', 'Irregular']];
         const GROUPS = [
             { key: 'l', label: 'Level', items: LEVELS },
@@ -234,8 +240,14 @@
         const LIKE_TAG = { yes: ['yes', 'like English'], close: ['close', 'close to English'], 'false friend': ['ff', 'false friend'], no: ['', 'not like English'] };
         const keyOf = (d, g) => g === 'rf' ? (d.rf ? 'yes' : 'no') : d[g];
         const F = Object.assign({ l: [], en: [], rf: [], t: [] }, LocalStore.get('conj_filters', {}));
+        F.l = (Array.isArray(F.l) ? F.l : []).filter(k => LEVELS.some(x => x[0] === k));   // levels saved before verbs moved to A1–C2 are dropped
         const opts = Object.assign({ mean: true, hook: true, hideLearned: false }, LocalStore.get('conj_play', {}));
-        const learned = new Set(LocalStore.get('conj_learned', []));
+        // Learned ticks live in the shared word bank (js/word-bank.js): one tick for Vocab, Review and every list, saved to the account
+        const vword = (d) => ({ fr: d.v, en: d.e, pos: 'v' });
+        let known = () => false, inReview = () => false;
+        const refreshKnown = () => { const r = WordBank.reader(); known = (d) => r(d.v) === 'known'; inReview = (d) => r(d.v) === 'learning'; };
+        refreshKnown();
+        window.addEventListener('wordbank', () => { refreshKnown(); if (DATA.length) draw(); });
         let query = '', shownN = 60, list = [], openO = null, fromO = null;
 
         // Search by any form: « mangeons », « irons », « pris » find their verb
@@ -250,7 +262,7 @@
         }
         const PRONOUN = /^(je |j'|tu |il |elle |on |nous |vous |ils |elles |que |qu'|me |m'|te |t'|se |s'|ne |n')/;
         function passes(d, skip) {
-            if (opts.hideLearned && learned.has(d.o)) return false;
+            if (opts.hideLearned && known(d)) return false;
             return GROUPS.every(g => g.key === skip || !F[g.key].length || F[g.key].includes(keyOf(d, g.key)));
         }
         function computeList() {
@@ -268,19 +280,20 @@
         const LVL = Object.fromEntries(LEVELS);
         function rowHtml(d) {
             const like = LIKE_TAG[d.t] || ['', d.t];
-            return `<div class="be-item${d.o === openO ? ' be-open' : ''}${learned.has(d.o) ? ' be-done' : ''}" data-o="${d.o}" role="listitem">
+            return `<div class="be-item${d.o === openO ? ' be-open' : ''}${known(d) ? ' be-done' : ''}" data-o="${d.o}" role="listitem">
                 <div class="be-top">
                     <button type="button" class="be-chev" data-act="open" aria-expanded="${d.o === openO}" aria-label="All the tenses of ${esc(d.v)}">${ByEar.icons.CHEV}</button>
                     <span class="be-num">${d.o}</span>
                     <div class="be-w"><div class="be-word"><button type="button" class="be-spk main" data-act="say" aria-label="Hear ${esc(d.v)}">${ByEar.icons.SPK}</button><span lang="fr">${esc(d.v)}</span></div><span class="be-mean">${esc(d.e)}</span></div>
                     <div class="be-tags"><span class="be-tag ${d.en}">${TYPE_TAG[d.en] || ''}</span>${d.rf ? '<span class="be-tag rf">reflexive</span>' : ''}<span class="be-tag ${like[0]}">${esc(like[1])}</span><span class="be-lvl">${esc(LVL[d.l] || '')}</span></div>
                     <div class="be-hook">${d.pic ? `<span class="be-pic" role="img" aria-label="Picture for ${esc(d.v)}">${d.pic}</span>` : ''}${d.m ? `<button type="button" class="be-spk" data-act="hook" aria-label="Hear the memory hook">${ByEar.icons.SPK}</button><span>${esc(d.m)}</span>` : '<span class="be-empty">Same as the English word</span>'}</div>
-                    <button type="button" class="be-learn" data-act="learn" aria-pressed="${learned.has(d.o)}" aria-label="Learned">${ByEar.icons.TICK}</button>
+                    <span class="cj-acts"><button type="button" class="cj-rev" data-act="review" aria-label="Add ${esc(d.v)} to Review" title="Add to Review"${inReview(d) ? ' disabled' : ''}>${inReview(d) ? 'In Review' : 'Review'}</button><button type="button" class="be-learn" data-act="learn" aria-pressed="${known(d)}" aria-label="I know ${esc(d.v)}" title="I know it">${ByEar.icons.TICK}</button></span>
                 </div>
                 <div class="be-detail"${d.o === openO ? '' : ' hidden'}></div>
             </div>`;
         }
         function draw() {
+            refreshKnown();   // ticks may have changed in Vocab or another list
             list = computeList();
             const box = $('verb-list');
             parkTable();
@@ -351,10 +364,15 @@
             else if (a.dataset.act === 'hook') ByEar.say(d.m, 'en');
             else if (a.dataset.act === 'practise') { practiseOn = a.checked; TenseTable.setPractise(practiseOn); }
             else if (a.dataset.act === 'learn') {
-                learned.has(d.o) ? learned.delete(d.o) : learned.add(d.o);
-                LocalStore.set('conj_learned', [...learned]);
-                a.setAttribute('aria-pressed', learned.has(d.o)); row.classList.toggle('be-done', learned.has(d.o));
-                if (learned.has(d.o) && typeof Activity !== 'undefined') Activity.record();
+                const on = !known(d);
+                WordBank.setKnown(vword(d), on);
+                a.setAttribute('aria-pressed', String(on)); row.classList.toggle('be-done', on);
+                if (on && typeof Activity !== 'undefined') Activity.record();
+            }
+            else if (a.dataset.act === 'review') {
+                WordBank.review(vword(d));
+                a.textContent = 'In Review'; a.disabled = true;
+                toast(`${d.v} is in Review: Vocab → Review`);
             }
         });
         // tap the word itself to open it too
@@ -568,6 +586,10 @@
         route();
         ByEar.load('content/by-ear/verbs.json').then(data => {
             DATA = data;
+            // ticks made before the shared word bank (this device only) move into it once
+            const old = new Set(LocalStore.get('conj_learned', []));
+            WordBank.migrate('conj_learned_moved', DATA.filter(d => old.has(d.o)).map(vword));
+            refreshKnown();
             chipsUi = ByEar.chips($('filter-chips'), GROUPS, F, (g, v) => DATA.filter(d => passes(d, g) && keyOf(d, g) === v).length, () => { saveF(); shownN = 60; draw(); });
             const p = new URLSearchParams(location.search);
             if (p.get('verb') && openVerbByName(p.get('verb'))) return;

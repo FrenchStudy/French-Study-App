@@ -3,6 +3,8 @@
 # so the hooks that lean on Hindi or Marathi sound-alikes are replaced by the English ones below.
 #   python3 tools/by-ear/build.py VERBS.json WORDS.json LEXIQUE.json
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fixes   # per-word levels, example sentences, verb levels (levels.txt, examples.txt, verb_levels.txt)
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(R, 'content', 'by-ear')
 
@@ -83,7 +85,10 @@ def main(vp, wp, lp):
     for d in V:
         if base(d['v']) in VERB_HOOKS and d.get('m'): d['m'] = VERB_HOOKS[base(d['v'])]
         out.append({k: d[k] for k in keep if k in d and d[k] not in ('', None)})
+    missing = fixes.apply_verbs(out)
+    if missing: sys.exit('verb_levels.txt names verbs that are not in the list: ' + ', '.join(missing))
     W = json.load(open(wp, encoding='utf-8'))
+    fixes.apply(W)
     for d in W['words']:
         if d['v'] in WORD_HOOKS: d['m'] = WORD_HOOKS[d['v']]
     X = json.load(open(lp, encoding='utf-8'))

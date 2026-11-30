@@ -33,6 +33,11 @@ const WL_CSS = `
 .wl-detail{font-size:14px;color:#334155;line-height:1.6;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px}
 .wl-detail b{color:#0f172a}
 .wl-detail .m{color:#64748b}
+.wl-acts{display:inline-flex;gap:6px;align-items:center;flex:none}
+.wl-list .be-top{grid-template-columns:28px 40px minmax(140px,200px) 140px minmax(0,1fr) auto}
+@media (max-width: 767px){.wl-list .be-top{grid-template-columns:28px minmax(0,1fr) auto}.wl-list .be-top > .wl-acts{grid-column:3;grid-row:1}}
+.wl-rev{min-height:36px;padding:0 10px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#475569;font-size:12px;font-weight:700;cursor:pointer}
+.wl-rev:hover{border-color:#6366f1;color:#4338ca}.wl-rev:disabled{cursor:default;color:#059669;border-color:#a7f3d0}
 .wl-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0f172a;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:12px;z-index:70}
 `;
 function addCss() { if (document.getElementById('wl-css')) return; const s = document.createElement('style'); s.id = 'wl-css'; s.textContent = WL_CSS; document.head.appendChild(s); }
@@ -42,7 +47,12 @@ function mount(el, cfg) {
     const K = cfg.key, noun = cfg.noun || 'words';
     const F = Object.assign(Object.fromEntries(cfg.groups.map(g => [g.key, []])), LocalStore.get(K + '_filters', {}));
     const opts = Object.assign({ mean: true, hook: true, ex: false, hideLearned: false, topic: '' }, LocalStore.get(K + '_play', {}));
-    const learned = new Set(LocalStore.get(K + '_learned', []));
+    // Learned ticks live in the shared word bank (js/word-bank.js): the same tick as in Vocab topics, Review and the
+    // other lists, saved to the account. word(it) is what the bank stores for a row.
+    const word = (it) => ({ fr: String(it.fr).replace(/\s*\([^)]*\)/g, '').trim(), en: it.en, ex: it.ex || '', exe: it.exe || '' });
+    let known = () => false, inReview = () => false;
+    const refreshKnown = () => { const r = WordBank.reader(); known = (it) => r(word(it).fr) === 'known'; inReview = (it) => r(word(it).fr) === 'learning'; };
+    refreshKnown();
     let ITEMS = [], TOPICS = [], query = '', shownN = 60, list = [], openId = null, chipsUi = null;
     el.innerHTML = `<div class="space-y-3">
         <div class="wl-bar">
@@ -64,12 +74,12 @@ function mount(el, cfg) {
             </div>
         </div>
         <p class="wl-count" data-r="count">Loading the ${esc(noun)}…</p>
-        <div class="be-list" data-r="list" role="list"></div>
+        <div class="be-list wl-list" data-r="list" role="list"></div>
     </div>`;
     const R = (k) => el.querySelector(`[data-r="${k}"]`);
 
     const passes = (it, skip) => {
-        if (opts.hideLearned && learned.has(it.id)) return false;
+        if (opts.hideLearned && known(it)) return false;
         if (opts.topic && !it.topics.includes(opts.topic)) return false;
         return cfg.groups.every(g => g.key === skip || !F[g.key].length || F[g.key].includes(it.g[g.key]));
     };
@@ -84,19 +94,21 @@ function mount(el, cfg) {
     }
     function row(it) {
         const open = it.id === openId;
-        return `<div class="be-item${open ? ' be-open' : ''}${learned.has(it.id) ? ' be-done' : ''}" data-id="${esc(it.id)}" role="listitem">
+        return `<div class="be-item${open ? ' be-open' : ''}${known(it) ? ' be-done' : ''}" data-id="${esc(it.id)}" role="listitem">
             <div class="be-top">
                 <button type="button" class="be-chev" data-act="open" aria-expanded="${open}" aria-label="More about ${esc(it.fr)}">${ByEar.icons.CHEV}</button>
                 <span class="be-num">${it.n}</span>
                 <div class="be-w"><div class="be-word"><button type="button" class="be-spk main" data-act="say" aria-label="Hear ${esc(it.fr)}">${ByEar.icons.SPK}</button><span lang="fr">${esc(it.fr)}</span></div><span class="be-mean">${esc(it.en)}</span></div>
                 <div class="be-tags">${it.tags.map(([c, t]) => c === 'lvl' ? `<span class="be-lvl">${esc(t)}</span>` : `<span class="be-tag ${c}">${esc(t)}</span>`).join('')}</div>
                 <div class="be-hook">${it.pic ? `<span class="be-pic" role="img" aria-label="Picture for ${esc(it.fr)}">${it.pic}</span>` : ''}${it.hooks.length ? `<button type="button" class="be-spk" data-act="hook" aria-label="Hear the memory hook">${ByEar.icons.SPK}</button><span class="wl-hooks">${it.hooks.map(h => `<span>${esc(h)}</span>`).join('')}</span>` : '<span class="be-empty">No hook needed</span>'}</div>
-                <button type="button" class="be-learn" data-act="learn" aria-pressed="${learned.has(it.id)}" aria-label="Learned">${ByEar.icons.TICK}</button>
+                <span class="wl-acts"><button type="button" class="wl-rev" data-act="review" aria-label="Add ${esc(it.fr)} to Review" title="Add to Review"${inReview(it) ? ' disabled' : ''}>${inReview(it) ? 'In Review' : 'Review'}</button>
+                <button type="button" class="be-learn" data-act="learn" aria-pressed="${known(it)}" aria-label="I know ${esc(it.fr)}" title="I know it">${ByEar.icons.TICK}</button></span>
             </div>
             <div class="be-detail"${open ? '' : ' hidden'}>${open ? `<div class="wl-detail">${it.detail}</div>` : ''}</div>
         </div>`;
     }
     function draw() {
+        refreshKnown();   // ticks may have changed in Vocab or another list
         list = compute();
         R('list').innerHTML = list.length ? list.slice(0, shownN).map(row).join('') +
             (list.length > shownN ? `<button type="button" class="be-more" data-act="more">Show ${Math.min(60, list.length - shownN)} more of ${list.length.toLocaleString()} ${esc(noun)}</button>` : '')
@@ -118,12 +130,18 @@ function mount(el, cfg) {
         else if (a.dataset.act === 'hook') ByEar.say(it.hooks.join(' '), 'en');
         else if (a.dataset.act === 'ex') ByEar.say(it.ex, 'fr');
         else if (a.dataset.act === 'learn') {
-            learned.has(it.id) ? learned.delete(it.id) : learned.add(it.id);
-            LocalStore.set(K + '_learned', [...learned]);
-            a.setAttribute('aria-pressed', learned.has(it.id)); r.classList.toggle('be-done', learned.has(it.id));
-            if (learned.has(it.id) && typeof Activity !== 'undefined') Activity.record();
+            const on = !known(it);
+            WordBank.setKnown(word(it), on);
+            a.setAttribute('aria-pressed', String(on)); r.classList.toggle('be-done', on);
+            if (on && typeof Activity !== 'undefined') Activity.record();
+        }
+        else if (a.dataset.act === 'review') {
+            WordBank.review(word(it));
+            a.textContent = 'In Review'; a.disabled = true;
+            toast(`${it.fr} is in Review: Vocab → Review`);
         }
     });
+    function toast(t) { const tt = document.createElement('div'); tt.className = 'wl-toast'; tt.textContent = t; document.body.appendChild(tt); setTimeout(() => tt.remove(), 2200); }
     // Tapping a word picks where the Play list starts; while it plays, it jumps there.
     let fromId = null;
     const playLabel = () => { const k = fromId == null ? -1 : list.findIndex(x => x.id === fromId); return k > 0 ? `${MEDIA_ICON.play(16)} Play from ${k + 1}` : `${MEDIA_ICON.play(16)} Play list`; };
@@ -167,8 +185,13 @@ function mount(el, cfg) {
         const tt = document.createElement('div'); tt.className = 'wl-toast'; tt.textContent = `Copied ${list.length.toLocaleString()} ${noun}: paste into Excel or Sheets`; document.body.appendChild(tt); setTimeout(() => tt.remove(), 2200);
     });
 
+    window.addEventListener('wordbank', () => { refreshKnown(); if (ITEMS.length) draw(); });
     ByEar.load(cfg.url).then(json => {
         const p = cfg.prep(json); ITEMS = p.items; TOPICS = p.topics || [];
+        // ticks made before the shared word bank (this device only) move into it once
+        const old = new Set(LocalStore.get(K + '_learned', []));
+        WordBank.migrate(K + '_learned_moved', ITEMS.filter(it => old.has(it.id)).map(word));
+        refreshKnown();
         R('topic').innerHTML = `<option value="">All topics (${TOPICS.length})</option>` + TOPICS.map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
         if (!TOPICS.some(t => t.id === opts.topic)) opts.topic = '';
         R('topic').value = opts.topic;

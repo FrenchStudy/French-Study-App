@@ -51,6 +51,7 @@
     <script src="js/scale-tool.js"></script>
     <script src="js/nationalites.js"></script>
     <script src="js/lesson-kit.js"></script>
+    <script src="js/word-bank.js"></script>
     <script src="js/by-ear-kit.js"></script>
     <script src="js/word-list.js"></script>
 </head>
@@ -324,6 +325,8 @@
         let wordCache = store.get('vocab_words', {});     // key -> word, for words you have studied (used by Review)
         let topicStats = store.get('vocab_topic_stats', {}); // topic id -> { known, total }
         const saveProgress = () => store.set('vocab_progress', progress);
+        // Words by ear and the other lists write the same store (js/word-bank.js): reload it so this page never saves an old copy over them
+        window.addEventListener('wordbank', () => { progress = store.get('vocab_progress', {}); wordCache = store.get('vocab_words', {}); });
 
         // ---------- Word helpers ----------
         const ARTICLE = /^(le |la |les |l['’]|un |une )/i;
