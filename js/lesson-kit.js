@@ -29,6 +29,7 @@ const LessonKit = (function () {
         { id: 'lheure-prix', emoji: '⏰', title: "L'heure et les prix", blurb: 'Telling the time and prices, with a practice clock.', level: 'A1', path: 'content/vocab/lheure-prix.html', theme: 6, widget: 'clock' },
         { id: 'meteo-date-jours', emoji: '⛅', title: 'Météo, date et jours', blurb: 'Dates, weather, temperature and seasons, with a forecast builder and a quiz.', level: 'A1', path: 'content/vocab/meteo-date-jours.html', theme: 8, widget: 'meteo' },
         { id: 'loisirs-hobbies', emoji: '⚽', title: 'Les loisirs', blurb: 'Hobbies and free time.', level: 'A1', path: 'content/vocab/loisirs-hobbies.html', theme: 26 },
+        { id: 'contraires', emoji: '↔️', title: 'Les contraires', blurb: '31 everyday opposites with pictures, feminine forms and BAGS.', level: 'A1', path: 'content/vocab/contraires.html', theme: 16 },
         // Grammar practice pages, shown inside their grammar topics
         { id: 'articles-definis-indefinis-partitifs', emoji: '📰', title: 'Les articles', blurb: 'le, un, du: definite, indefinite and partitive.', level: 'A1', path: 'content/grammar/articles-definis-indefinis-partitifs.html', embedIn: [2] },
         { id: 'prepositions-temps-lieu', emoji: '📍', title: 'Prépositions de temps et de lieu', blurb: 'à, en, dans, depuis, pendant...', level: 'A2', path: 'content/grammar/prepositions-temps-lieu.html', embedIn: [10, 28] }
