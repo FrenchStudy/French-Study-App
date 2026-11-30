@@ -1,4 +1,4 @@
-// scale-data.js - the words for the slider tools in scale-tool.js (step 2 of Vocab topics 12, 13, 16, 44, 54, 55, 56).
+// scale-data.js - the words for the slider tools in scale-tool.js (step 2 of Vocab topics 12, 13, 44, 54, 55, 56).
 // Four kinds of tab:
 //   scale    words placed on one line from left to right (how sure, how strong): stops [{ p (0-100), key, fr, en, ex: [fr, en], note }]
 //   pairs    opposites: a slider between two words; the middle is « ni … ni … » unless mid: false
@@ -10,46 +10,8 @@
 // key = the word as it is in the topic list (so answers count in reviews); a word without key is extra help.
 window.SCALE_DATA = {
 
-// ---------------- 16 High-Frequency Opposites ----------------
-16: { name: 'Opposites', next: 'Slide between opposites', tabs: [
-  { type: 'pairs', title: 'Taille et poids', hint: 'Pick a pair, then slide from one word to the other.', pairs: [
-    { key: 'grand / petit', a: ['grand', 'big, tall', 'Paris est une grande ville.', 'Paris is a big city.'], b: ['petit', 'small, short', 'Mon village est petit.', 'My village is small.'] },
-    { key: 'long / court', a: ['long', 'long', 'Le film est très long.', 'The film is very long.'], b: ['court', 'short', 'Elle a les cheveux courts.', 'She has short hair.'] },
-    { key: 'large / étroit', a: ['large', 'wide', 'La rue est large.', 'The street is wide.'], b: ['étroit', 'narrow', 'Le couloir est étroit.', 'The corridor is narrow.'], note: 'Large means wide, not large: « grand » is large.' },
-    { key: 'haut / bas', a: ['haut', 'high', 'Le mur est haut.', 'The wall is high.'], b: ['bas', 'low', 'La table est basse.', 'The table is low.'] },
-    { key: 'lourd / léger', a: ['lourd', 'heavy', 'Ma valise est lourde.', 'My suitcase is heavy.'], b: ['léger', 'light', 'Ce sac est léger.', 'This bag is light.'] },
-    { key: 'plein / vide', a: ['plein', 'full', 'Le verre est plein.', 'The glass is full.'], b: ['vide', 'empty', 'La bouteille est vide.', 'The bottle is empty.'] },
-    { key: 'beaucoup / peu', a: ['beaucoup', 'a lot', "J'ai beaucoup de travail.", 'I have a lot of work.'], b: ['peu', 'little, not much', "J'ai peu de temps.", 'I have little time.'] },
-  ] },
-  { type: 'pairs', title: 'Comment c\'est ?', hint: 'Pick a pair, then slide.', pairs: [
-    { key: 'chaud / froid', a: ['chaud', 'hot', 'Le café est chaud.', 'The coffee is hot.'], b: ['froid', 'cold', "L'eau est froide.", 'The water is cold.'] },
-    { key: 'chaud / frais', a: ['chaud', 'warm', 'Il fait chaud aujourd\'hui.', 'It is warm today.'], b: ['frais', 'cool, fresh', 'Le soir, il fait frais.', 'In the evening it is cool.'], note: 'Frais is cool, between chaud and froid. Also fresh: du pain frais.' },
-    { key: 'bon / mauvais', a: ['bon', 'good', 'Ce gâteau est bon.', 'This cake is good.'], b: ['mauvais', 'bad', 'Le temps est mauvais.', 'The weather is bad.'] },
-    { key: 'meilleur / pire', a: ['meilleur', 'better, best', 'C\'est le meilleur restaurant du quartier.', 'It is the best restaurant in the area.'], b: ['pire', 'worse, worst', 'C\'est la pire journée de la semaine.', 'It is the worst day of the week.'], note: 'Bon → meilleur (never « plus bon »). Mauvais → pire (or plus mauvais).' },
-    { key: 'beau / laid', a: ['beau', 'beautiful', 'Quelle belle maison !', 'What a beautiful house!'], b: ['laid', 'ugly', 'Ce bâtiment est laid.', 'This building is ugly.'] },
-    { key: 'cher / bon marché', a: ['cher', 'expensive', 'Cet hôtel est cher.', 'This hotel is expensive.'], b: ['bon marché', 'cheap', 'Ces chaussures sont bon marché.', 'These shoes are cheap.'], note: 'Bon marché never changes: une robe bon marché.' },
-    { key: 'vrai / faux', mid: false, a: ['vrai', 'true', 'C\'est vrai !', 'It is true!'], b: ['faux', 'false, wrong', 'Cette réponse est fausse.', 'This answer is wrong.'] },
-    { key: 'intéressant / ennuyeux', a: ['intéressant', 'interesting', 'Ce livre est intéressant.', 'This book is interesting.'], b: ['ennuyeux', 'boring', 'Le cours est ennuyeux.', 'The class is boring.'] },
-    { key: 'propre / sale', a: ['propre', 'clean', 'La cuisine est propre.', 'The kitchen is clean.'], b: ['sale', 'dirty', 'Mes chaussures sont sales.', 'My shoes are dirty.'] },
-    { key: 'ouvert / fermé', mid: false, a: ['ouvert', 'open', 'Le magasin est ouvert le dimanche.', 'The shop is open on Sundays.'], b: ['fermé', 'closed', 'La banque est fermée.', 'The bank is closed.'] },
-    { key: 'facile / difficile', a: ['facile', 'easy', 'Cet exercice est facile.', 'This exercise is easy.'], b: ['difficile', 'difficult', 'Le français est difficile ?', 'Is French difficult?'] },
-    { key: 'possible / impossible', mid: false, a: ['possible', 'possible', 'C\'est possible demain.', 'It is possible tomorrow.'], b: ['impossible', 'impossible', 'C\'est impossible !', 'It is impossible!'] },
-    { key: 'libre / occupé', mid: false, a: ['libre', 'free (not busy)', 'Tu es libre ce soir ?', 'Are you free tonight?'], b: ['occupé', 'busy, taken', 'Désolé, je suis occupé.', 'Sorry, I am busy.'], note: 'Libre is free as in not busy. Free of charge is gratuit.' },
-    { key: 'riche / pauvre', a: ['riche', 'rich', 'Il est très riche.', 'He is very rich.'], b: ['pauvre', 'poor', 'C\'est un pays pauvre.', 'It is a poor country.'] },
-    { key: 'rapide / lent', a: ['rapide', 'fast', 'Le TGV est rapide.', 'The TGV is fast.'], b: ['lent', 'slow', 'Internet est lent ici.', 'The internet is slow here.'] },
-    { key: 'fort / faible', a: ['fort', 'strong', 'Il est fort en maths.', 'He is good at maths.'], b: ['faible', 'weak', 'Le signal est faible.', 'The signal is weak.'] },
-    { key: 'calme / bruyant', a: ['calme', 'quiet, calm', 'La rue est calme.', 'The street is quiet.'], b: ['bruyant', 'noisy', 'Ce café est bruyant.', 'This café is noisy.'] },
-  ] },
-  { type: 'pairs', title: 'Âge, ordre, lieu', hint: 'Pick a pair, then slide.', pairs: [
-    { key: 'jeune / vieux', a: ['jeune', 'young', 'Il est jeune.', 'He is young.'], b: ['vieux', 'old', 'Mon grand-père est vieux.', 'My grandfather is old.'] },
-    { key: 'neuf / vieux', a: ['neuf', 'brand new', 'Ma voiture est neuve.', 'My car is brand new.'], b: ['vieux', 'old', 'Ce vélo est vieux.', 'This bike is old.'], note: 'Neuf: just made, never used. Nouveau: new to me (it can be second-hand).' },
-    { key: 'nouveau / ancien', a: ['nouveau', 'new', 'J\'ai un nouveau travail.', 'I have a new job.'], b: ['ancien', 'former; old', 'C\'est mon ancien bureau.', 'It is my old (former) office.'], note: 'Before the noun, ancien means former: mon ancien patron.' },
-    { key: 'proche / loin', a: ['proche', 'near, close', 'La gare est proche.', 'The station is close.'], b: ['loin', 'far', 'L\'aéroport est loin.', 'The airport is far.'], note: 'Près de / loin de + place: près de la gare.' },
-    { key: 'ici / là-bas', mid: false, a: ['ici', 'here', 'Viens ici !', 'Come here!'], b: ['là-bas', 'over there', 'Le bus est là-bas.', 'The bus is over there.'] },
-    { key: 'devant / derrière', mid: false, a: ['devant', 'in front (of)', 'Je t\'attends devant le cinéma.', 'I will wait for you in front of the cinema.'], b: ['derrière', 'behind', 'Le jardin est derrière la maison.', 'The garden is behind the house.'] },
-    { key: 'premier / dernier', mid: false, a: ['premier', 'first', 'C\'est mon premier jour.', 'It is my first day.'], b: ['dernier', 'last', 'C\'est le dernier train.', 'It is the last train.'] },
-  ] },
-] },
+// 16 High-Frequency Opposites: no slider any more (30 Nov 2026). The topic opens on Words, with the picture pairs
+// of content/vocab/contraires.html at the top.
 
 // ---------------- 44 Ideas & Opinions ----------------
 44: { name: 'Sure or not?', next: 'Slide from doubt to certainty', tabs: [
