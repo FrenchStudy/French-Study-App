@@ -64,8 +64,9 @@ secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY` into `config.js`. Settings → Pa
 | `watch.js` | Watch mode in Vocab → Learn: a hands-free slideshow (picture, French spoken twice, English spoken, example spoken), with pause, next/previous, slow, English voice and examples on/off. `WatchMode.open(words, { title })` |
 | `conjugate.js` | Rule-based conjugation engine (296 built-in verbs, 12 tenses); `Conjugator.fromRow()` turns any of the 2,062 verbs of `content/by-ear/verbs.json` into an engine verb for the tables and Practice |
 | `by-ear-kit.js` | Shared by the three « by ear » lists: filter chips with counts, the Play list (French and English voices, pause / stop / previous / next on a bar at the bottom) and their styles |
+| `word-bank.js` | One « do I know this word? » for the whole app: Vocab topics, Review, Reading's add-to-review, Words by ear, Mon lexique TCF and the Verbs list all tick and review words in the same store (`vocab_progress` / `vocab_words`, synced to the account). `WordBank.setKnown()`, `WordBank.review()`, `WordBank.reader()`; old per-list ticks move in once |
 | `word-list.js` | The word list used by Vocab → Words by ear and Exam → Mon lexique TCF: search, topic menu, filters, rows with hooks, Learned ticks, Play list and Copy |
-| `content/by-ear/` | `verbs.json`, `words.json`, `lexique.json`: made by `tools/by-ear/build.py` from the three « by ear » study pages; the hooks that used Hindi or Marathi sound-alikes are replaced by English ones |
+| `content/by-ear/` | `verbs.json`, `words.json`, `lexique.json`: made by `tools/by-ear/build.py` from the three « by ear » study pages; corrections kept on top in `tools/by-ear/`: `levels.txt` (each word's A1–C2 level), `examples.txt` (example sentences), `verb_levels.txt` (verbs on A1–C2, by frequency with everyday verbs moved down); the hooks that used Hindi or Marathi sound-alikes are replaced by English ones |
 | `cheatsheet-data.js` | Cheat sheet vocab themes (fallback for Vocab) |
 | `writing-tasks.js` | The built-in writing tasks |
 | `scenes.js` | The 17 conversation scenes (A1–C2) and their phrases |
