@@ -149,7 +149,7 @@
                             <h2 id="learn-words-title" class="text-sm font-bold uppercase tracking-wide text-slate-500">Words</h2>
                             <button id="btn-watch" type="button" class="min-h-[44px] px-4 bg-slate-900 hover:bg-slate-700 text-white font-bold rounded-xl text-sm">▶ Watch hands-free</button>
                         </div>
-                        <p id="learn-hint" class="text-sm text-slate-500">Tap a picture to hear the word. Tick “Know” for the words you already know: they skip the flashcards.</p>
+                        <p id="learn-hint" class="text-sm text-slate-500">Tap a word to hear it and see an example sentence. Tick “Know” for the words you already know: they skip the flashcards.</p>
                         <!-- Contents: jump to a chapter -->
                         <nav id="chapter-nav" class="hidden flex flex-wrap gap-2 pb-1" aria-label="Chapters"></nav>
                         <div id="learn-body" class="space-y-8"></div>
@@ -694,6 +694,7 @@
                     <span class="${pic ? 'text-4xl' : 'text-2xl opacity-60'} leading-tight" aria-hidden="true">${pic || '🔊'}</span>
                     <span class="text-base font-bold leading-snug break-words ${genderClass(w)}">${escapeHtml(w.fr)}</span>
                     <span class="text-xs text-slate-500 break-words">${escapeHtml(w.en)}</span>
+                    ${w.exFr ? `<span data-tile-ex class="hidden mt-1 text-sm text-slate-700 break-words"><span lang="fr">${escapeHtml(w.exFr)}</span>${w.exEn ? `<span class="block text-xs text-slate-500">${escapeHtml(w.exEn)}</span>` : ''}</span>` : ''}
                 </button>
                 <div class="flex items-center justify-between gap-1 px-2 pb-2">
                     <span class="text-xs font-bold px-1.5 py-0.5 rounded-full ${cls}" title="${escapeHtml(whenDue(w))}">${label}</span>
@@ -889,19 +890,8 @@
                             <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Chapter ${i + 1}${c.en ? ` · ${escapeHtml(c.en)}` : ''}</div>
                             <h3 id="chapter-title-${i + 1}" class="text-xl font-black text-slate-900">${escapeHtml(c.title)}</h3>
                         </div>
-                        <span class="text-sm text-slate-500">${c.story && wordsIn(topic) ? `<button type="button" data-story-open="${i}" aria-expanded="false" class="mr-2 min-h-[40px] px-3 bg-white border border-emerald-300 text-emerald-800 font-bold rounded-xl text-sm">📖 Story</button>` : ''}${knownIn(c.words)} of ${c.words.length} known${chapterDone(c) ? ' ✓' : ''}</span>
+                        <span class="flex items-center gap-3 text-sm text-slate-500">${knownIn(c.words)} of ${c.words.length} known${chapterDone(c) ? ' ✓' : ''}${c.words.length ? `<button type="button" data-chapter-watch="${i}" class="min-h-[40px] px-3 bg-slate-900 hover:bg-slate-700 text-white font-bold rounded-xl text-sm">🎬 Watch</button>` : ''}</span>
                     </div>
-                    ${c.story ? `<div data-story-box="${i}" class="${wordsIn(topic) ? 'hidden ' : ''}vc-stage border border-emerald-100 rounded-2xl p-4 sm:p-5 space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <p class="text-sm text-slate-600">📖 Story · tap a coloured word to hear it, or the ▸ beside a sentence to listen from there (it becomes a pause button while that sentence is read).</p>
-                            <div class="flex flex-wrap gap-2">
-                                <button type="button" data-story-play="${i}" class="min-h-[40px] min-w-[44px] px-3 inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl" aria-label="Play the story" title="Play">${ICON.play}</button>
-                                <button type="button" data-story-en="${i}" aria-pressed="false" class="min-h-[40px] px-3 bg-white border border-slate-200 hover:border-emerald-400 font-semibold rounded-xl text-sm">Show English</button>
-                                <button type="button" data-chapter-watch="${i}" class="min-h-[40px] px-3 bg-slate-900 hover:bg-slate-700 text-white font-bold rounded-xl text-sm">🎬 Watch</button>
-                            </div>
-                        </div>
-                        <div data-story="${i}" class="space-y-3 text-lg leading-relaxed text-slate-800">${storyHtml(c.story, i, byKey)}</div>
-                    </div>` : ''}
                     ${asTile(c.words).length ? `<div class="${TILE_GRID}">${asTile(c.words).map(w => tileHtml(w, false)).join('')}</div>` : ''}
                 </section>`).join('');
             renderEasy();
@@ -1874,48 +1864,21 @@
             $('list-filter').value = b.dataset.countFilter; $('list-search').value = '';
             setStep('list', true);
         });
-        // Watch: a hands-free slideshow of the topic's words; a chapter's Watch adds its story at the end
+        // Watch: a hands-free slideshow of the topic's words (or one chapter's)
         $('btn-watch').addEventListener('click', () => WatchMode.open(deck.words, { title: topic ? topic.title : 'Words' }));
-        // Learn page: tiles, "Know" ticks, chapter contents, stories
+        // Learn page: the hands-on lesson, tiles (tap: hear the word and see its example), "Know" ticks, chapters
         $('learn-body').addEventListener('click', (e) => {
             const byKey = (k) => deck.words.find(x => x.key === k);
             const say = e.target.closest('[data-say]');
-            if (say) { const w = byKey(say.dataset.say); if (w) speakFrench(w.fr); return; }
-            const sw = e.target.closest('[data-story-word]');
-            if (sw) {
-                const w = byKey(sw.dataset.storyWord); if (!w) return;
-                Story.pause();
-                speakFrench(w.fr, 0.9);
-                const g = $('learn-body').querySelector(`[data-gloss="${sw.dataset.line}"]`);
-                g.innerHTML = `${WordMemory.picture(w) ? WordMemory.picture(w) + ' ' : ''}${escapeHtml(w.fr)} = ${escapeHtml(w.en)}`;
-                g.classList.remove('hidden');
-                return;
-            }
-            const so = e.target.closest('[data-story-open]');
-            if (so) {
-                const box = $('learn-body').querySelector(`[data-story-box="${so.dataset.storyOpen}"]`), open = box.classList.toggle('hidden') === false;
-                so.setAttribute('aria-expanded', open); so.textContent = open ? '📖 Hide the story' : '📖 Story';
-                if (!open && Story.active()) Story.stop();
-                return;
-            }
-            const pl = e.target.closest('[data-story-play]');
-            if (pl) { Story.toggle(Number(pl.dataset.storyPlay)); return; }
-            const sp = e.target.closest('[data-story-stop]');
-            if (sp) { Story.stop(); return; }
-            const fr = e.target.closest('[data-story-from]');
-            if (fr) { const [ci, n] = fr.dataset.storyFrom.split('-').map(Number); if (Story.isPlaying(ci, n)) Story.pause(); else Story.play(ci, n); return; }
-            const en = e.target.closest('[data-story-en]');
-            if (en) {
-                const on = en.getAttribute('aria-pressed') !== 'true';
-                en.setAttribute('aria-pressed', on);
-                en.textContent = on ? 'Hide English' : 'Show English';
-                $('learn-body').querySelectorAll(`[data-story="${en.dataset.storyEn}"] .story-en`).forEach(el => el.classList.toggle('hidden', !on));
+            if (say) {   // a tile: say the word and show (or hide) its example sentence
+                const w = byKey(say.dataset.say); if (w) speakFrench(w.fr);
+                const ex = say.querySelector('[data-tile-ex]'); if (ex) ex.classList.toggle('hidden');
                 return;
             }
             const wa = e.target.closest('[data-chapter-watch]');
             if (wa) {
                 const i = Number(wa.dataset.chapterWatch), c = deck.chapters[i];
-                WatchMode.open(c.words, { title: `${topic.title} · Chapter ${i + 1}`, story: c.story ? c.story.map(([fr, en]) => [storyPlain(fr), en]) : null });
+                WatchMode.open(c.words, { title: `${topic.title} · Chapter ${i + 1}` });
             }
         });
         $('learn-body').addEventListener('change', (e) => {
