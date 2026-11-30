@@ -29,12 +29,18 @@ const LessonKit = (function () {
         { id: 'lheure-prix', emoji: '⏰', title: "L'heure et les prix", blurb: 'Telling the time and prices, with a practice clock.', level: 'A1', path: 'content/vocab/lheure-prix.html', theme: 6, widget: 'clock' },
         { id: 'meteo-date-jours', emoji: '⛅', title: 'Météo, date et jours', blurb: 'Dates, weather, temperature and seasons, with a forecast builder and a quiz.', level: 'A1', path: 'content/vocab/meteo-date-jours.html', theme: 8, widget: 'meteo' },
         { id: 'loisirs-hobbies', emoji: '⚽', title: 'Les loisirs', blurb: 'Hobbies and free time.', level: 'A1', path: 'content/vocab/loisirs-hobbies.html', theme: 26 },
-        { id: 'contraires', emoji: '↔️', title: 'Les contraires', blurb: '31 everyday opposites with pictures, feminine forms and BAGS.', level: 'A1', path: 'content/vocab/contraires.html', theme: 16 },
+        { id: 'contraires', emoji: '↔️', title: 'Les contraires', blurb: '31 everyday opposites with pictures, feminine forms and BAGS.', level: 'A1', path: 'content/vocab/contraires.html', theme: 16, page1: 'Opposites' },
         // Grammar practice pages, shown inside their grammar topics
         { id: 'articles-definis-indefinis-partitifs', emoji: '📰', title: 'Les articles', blurb: 'le, un, du: definite, indefinite and partitive.', level: 'A1', path: 'content/grammar/articles-definis-indefinis-partitifs.html', embedIn: [2] },
         { id: 'prepositions-temps-lieu', emoji: '📍', title: 'Prépositions de temps et de lieu', blurb: 'à, en, dans, depuis, pendant...', level: 'A2', path: 'content/grammar/prepositions-temps-lieu.html', embedIn: [10, 28] }
     ];
     const VOCAB_LESSONS = INTERACTIVE.filter(x => !x.embedIn);
+    // A lesson with page1 is its Vocab topic's first tab (named page1), in place of a palace or tool; the Words tab then shows the words only
+    window.VocabTools = window.VocabTools || {};
+    INTERACTIVE.filter(x => x.page1 && x.theme).forEach(x => {
+        window.VocabTools[x.theme] = { name: x.page1, next: `See the ${x.page1.toLowerCase()}`,
+            mount: (el) => { el.innerHTML = `<div class="lk-root text-base" data-interactive="${x.id}"><p class="text-sm text-indigo-600 animate-pulse">Loading…</p></div>`; loadInteractive(el); } };
+    });
 
     // ---------- The Grammar course ----------
     // Verb lessons merged into the grammar lesson that teaches the same thing
