@@ -124,7 +124,14 @@ function mount(el, cfg) {
             if (learned.has(it.id) && typeof Activity !== 'undefined') Activity.record();
         }
     });
-    function toggle(id) { openId = openId === id ? null : id; draw(); }
+    // Tapping a word picks where the Play list starts; while it plays, it jumps there.
+    let fromId = null;
+    const playLabel = () => { const k = fromId == null ? -1 : list.findIndex(x => x.id === fromId); return k > 0 ? `${MEDIA_ICON.play(16)} Play from ${k + 1}` : `${MEDIA_ICON.play(16)} Play list`; };
+    function toggle(id) {
+        openId = openId === id ? null : id; fromId = id; draw();
+        if (ByEar.Player.current === player) { const k = player.items.findIndex(x => x.id === id); if (k >= 0) player.skip(k - player.i); }
+        else R('play').innerHTML = playLabel();
+    }
     let t = null;
     R('q').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { query = e.target.value; shownN = 60; openId = null; draw(); }, 150); });
     R('topic').addEventListener('change', (e) => { opts.topic = e.target.value; save(); shownN = 60; draw(); if (chipsUi) chipsUi.redraw(); });
@@ -142,12 +149,12 @@ function mount(el, cfg) {
             const r = el.querySelector(`.be-item[data-id="${CSS.escape(it.id)}"]`);
             if (r) { r.classList.add('be-now'); r.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
         },
-        onDone: () => { el.querySelectorAll('.be-item.be-now').forEach(r => r.classList.remove('be-now')); R('play').innerHTML = `${MEDIA_ICON.play(16)} Play list`; }
+        onDone: () => { el.querySelectorAll('.be-item.be-now').forEach(r => r.classList.remove('be-now')); fromId = player.items[player.i] ? player.items[player.i].id : fromId; R('play').innerHTML = playLabel(); }
     });
     R('play').addEventListener('click', () => {
         if (ByEar.Player.current === player) { player.stop(); return; }
         if (!list.length) return;
-        const at = openId != null ? Math.max(0, list.findIndex(x => x.id === openId)) : 0;
+        const at = fromId != null ? Math.max(0, list.findIndex(x => x.id === fromId)) : 0;
         player.start(list, at); R('play').innerHTML = `${MEDIA_ICON.stop(16)} Stop`;
     });
     R('copy').addEventListener('click', async () => {

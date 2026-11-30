@@ -236,7 +236,7 @@
         const F = Object.assign({ l: [], en: [], rf: [], t: [] }, LocalStore.get('conj_filters', {}));
         const opts = Object.assign({ mean: true, hook: true, hideLearned: false }, LocalStore.get('conj_play', {}));
         const learned = new Set(LocalStore.get('conj_learned', []));
-        let query = '', shownN = 60, list = [], openO = null;
+        let query = '', shownN = 60, list = [], openO = null, fromO = null;
 
         // Search by any form: « mangeons », « irons », « pris » find their verb
         let FORMS = null;
@@ -329,7 +329,11 @@
         function toggleOpen(d) {
             const was = openO;
             if (was != null) { const r = document.querySelector(`.be-item[data-o="${was}"]`); if (r) { parkTable(); r.classList.remove('be-open'); r.querySelector('.be-detail').hidden = true; r.querySelector('.be-detail').innerHTML = ''; r.querySelector('[data-act="open"]').setAttribute('aria-expanded', 'false'); } }
-            openO = was === d.o ? null : d.o;
+            openO = was === d.o ? null : d.o; fromO = d.o;
+            try {   // tapping a verb picks where the Play list starts; while it plays, it jumps there
+                if (ByEar.Player.current === player) { const k = player.items.findIndex(x => x.o === d.o); if (k >= 0) player.skip(k - player.i); }
+                else $('play-btn').innerHTML = playLabel();
+            } catch (e) { /* the player isn't set up yet (page still loading) */ }
             if (openO != null) {
                 const r = document.querySelector(`.be-item[data-o="${d.o}"]`);
                 r.classList.add('be-open'); r.querySelector('[data-act="open"]').setAttribute('aria-expanded', 'true');
@@ -366,6 +370,7 @@
         $('filter-btn').addEventListener('click', () => { const p = $('filter-panel'); p.hidden = !p.hidden; $('filter-btn').setAttribute('aria-expanded', String(!p.hidden)); });
 
         // ---------- Play list: the verbs shown, one after another ----------
+        const playLabel = () => { const k = fromO == null ? -1 : list.findIndex(x => x.o === fromO); return k > 0 ? `${MEDIA_ICON.play(16)} Play from ${k + 1}` : `${MEDIA_ICON.play(16)} Play list`; };
         const player = new ByEar.Player({
             steps: (d) => [[d.v, 'fr']].concat(opts.mean ? [[d.e, 'en']] : [], opts.hook && d.m ? [[d.m, 'en']] : []),
             label: (d) => d.v,
@@ -375,13 +380,13 @@
                 const r = document.querySelector(`.be-item[data-o="${d.o}"]`);
                 if (r) { r.classList.add('be-now'); r.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
             },
-            onDone: () => { document.querySelectorAll('.be-item.be-now').forEach(r => r.classList.remove('be-now')); $('play-btn').innerHTML = `${MEDIA_ICON.play(16)} Play list`; }
+            onDone: () => { document.querySelectorAll('.be-item.be-now').forEach(r => r.classList.remove('be-now')); fromO = player.items[player.i] ? player.items[player.i].o : fromO; $('play-btn').innerHTML = playLabel(); }
         });
         $('play-btn').innerHTML = `${MEDIA_ICON.play(16)} Play list`;
         $('play-btn').addEventListener('click', () => {
             if (ByEar.Player.current === player) { player.stop(); return; }
             if (!list.length) return;
-            const at = openO != null ? Math.max(0, list.findIndex(d => d.o === openO)) : 0;
+            const at = fromO != null ? Math.max(0, list.findIndex(d => d.o === fromO)) : 0;
             player.start(list, at);
             $('play-btn').innerHTML = `${MEDIA_ICON.stop(16)} Stop`;
         });
