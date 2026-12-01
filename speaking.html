@@ -791,9 +791,9 @@ Reply with JSON only:
             if (push) history.pushState({}, '', `speaking.html?task=${encodeURIComponent(t.id)}`);
             showView('exam-view');
             document.title = `${t.title} - Speaking`;
-            $('exam-crumb').textContent = t.tcf ? `Exam-style question · ${t.kindLabel} · ${t.subject}` : `Speaking task · ${t.level} · ${t.source === 'posted' ? 'Your question' : t.kindLabel}${t.subject ? ' · ' + t.subject : ''}`;
+            $('exam-crumb').textContent = t.tcf ? `${t.examNo ? `📋 Past exam #${t.examNo}` : 'Exam-style question'} · ${t.kindLabel} · ${t.subject}` : `Speaking task · ${t.level} · ${t.source === 'posted' ? 'Your question' : t.kindLabel}${t.subject ? ' · ' + t.subject : ''}`;
             $('exam-back').textContent = '← All questions';
-            $('exam-sample').textContent = t.tcf ? '📖 Sample answer' : '✨ Sample answer';
+            $('exam-sample').textContent = t.tcf && !t.examNo ? '📖 Sample answer' : '✨ Sample answer';
             $('exam-title').textContent = t.title;
             $('exam-fr').textContent = t.fr;
             $('exam-en').textContent = t.en;
@@ -957,9 +957,10 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
             const box = $('exam-sample-box');
             if (!fresh && !box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
             box.classList.remove('hidden');
-            if (exam.tcf) {
-                const th = await TCF.theme(exam.tcf.theme), p = th.prompts.find(x => x.id === exam.tcf.prompt);
-                bankTheme = th;
+            if (exam.tcf) bankTheme = await TCF.theme(exam.tcf.theme);
+            const stored = exam.tcf && bankTheme && bankTheme.prompts.find(x => x.id === exam.tcf.prompt);
+            if (stored && stored.answer.length) {
+                const th = bankTheme, p = stored;
                 let lines = '', inList = false;
                 p.answer.forEach(x => {
                     const li = x.startsWith('- ');
@@ -993,8 +994,14 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
                 $('exam-sample').disabled = true;
                 try {
                     const [min, max] = timeFor(exam);
+                    // Past exam questions (tools/exam-bank) have no stored answer: ask for one in the TCF shape of the task
+                    const tcfShape = !exam.tcf ? '' : {
+                        S1: 'This is TCF Canada speaking task 1 (interview). Answer in the first person as a plausible adult newcomer living in Canada (invent simple, believable details), with reasons and examples.',
+                        S2: 'This is TCF Canada speaking task 2 (role-play): the examiner plays the other person and the candidate asks the questions. Write only the candidate\'s side: a greeting and one sentence of context, then 8 to 10 varied questions on one line each starting with "- " (est-ce que, inversion, question words; cover every point in brackets), and a polite closing line.',
+                        S3: 'This is TCF Canada speaking task 3 (opinion). State a clear position, give two developed arguments with concrete examples, concede one point, then conclude. Use linking words.'
+                    }[exam.tcf.prompt.slice(0, 2)] || '';
                     const r = await askAI([
-                        { role: 'system', content: `${window.FRANCE_FR || ''} You write model spoken answers to French speaking tasks for CEFR level ${exam.level} learners. Write what a strong ${exam.level} student could say in about ${fmtTime(min)}–${fmtTime(max)} (natural spoken French, level-appropriate structures, covering every point). Reply with JSON only: {"fr": "the answer in French", "en": "an English translation"}` },
+                        { role: 'system', content: `${window.FRANCE_FR || ''} You write model spoken answers to French speaking tasks for CEFR level ${exam.tcf ? 'B2–C1' : exam.level} learners. ${tcfShape} Write what a strong ${exam.tcf ? 'B2–C1' : exam.level} candidate could say in about ${fmtTime(min)}–${fmtTime(max)} (natural spoken French, level-appropriate structures, covering every point). Reply with JSON only: {"fr": "the answer in French", "en": "an English translation"}` },
                         { role: 'user', content: `Task: ${exam.fr}${exam.include.length ? '\nPoints: ' + exam.include.join('; ') : ''}` }
                     ], { json: true, temperature: 0.7, feature: 'speaking-sample' });
                     if (!r.fr) throw new Error('The AI reply could not be read. Please try again.');
@@ -1005,7 +1012,7 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
             }
             box.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">✨ Sample answer</h2>
+                    <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">✨ Sample answer${exam.tcf ? ' (AI, B2–C1)' : ''}</h2>
                     <div class="flex gap-1.5">
                         <button type="button" id="sample-say" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">🔊 Listen</button>
                         ${s.en ? '<button type="button" id="sample-en" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">English</button>' : ''}

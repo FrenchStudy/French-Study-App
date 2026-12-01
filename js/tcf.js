@@ -108,6 +108,8 @@ function answerWordsHtml(t, p, tone = 'amber') {
     return `<div class="border-t border-${tone}-200 pt-3 space-y-1.5"><h3 class="text-xs font-bold uppercase tracking-wide text-${tone}-900">${used ? 'Theme words in this answer' : 'Theme words you could use'}</h3>
         <div class="grid sm:grid-cols-2 gap-1.5">${glossHtml(list)}</div></div>`;
 }
+// The small label on a question card: "S2.3", or "Past exam #12" for the questions from past exams (tools/exam-bank)
+const badge = (p) => p.src === 'exam' ? `📋 Past exam #${p.exam}` : p.id;
 const answerText = (p) => p.answer.map(x => x.replace(/^- /, '• ')).join('\n');
 const answerTextEn = (p) => (p.answer_en || []).map(x => x.replace(/^- /, '• ')).join('\n');
 // The English of a sample answer, hidden until "English" is tapped (empty when there is none)
@@ -129,7 +131,7 @@ function answerEnHtml(p, tone = 'amber') {
 function taskBase(t, p) {
     const T = TASKS[p.task];
     return { id: `tcf-${t.slug}-${p.id}`, tcf: { theme: t.slug, prompt: p.id }, level: 'B2', type: T.label, kindLabel: T.label,
-        subject: t.en, title: p.title, include: T.include.slice(), bank: wordsFor(t, p, 12).map(w => [w.fr, w.en]) };
+        subject: t.en, title: p.title, include: T.include.slice(), bank: wordsFor(t, p, 12).map(w => [w.fr, w.en]), examNo: p.exam || 0 };
 }
 function writingTask(t, p) {
     const T = TASKS[p.task];
@@ -244,7 +246,7 @@ async function browser(root, opts) {
             const fr = p.task === 'S3' ? '' : p.prompt.join(' ');
             const en = p.task === 'S3' ? '' : (p.prompt_en || []).join(' ');
             return `<a href="${esc(opts.href(id))}" class="group flex flex-col gap-1 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                <span class="flex items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wide text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${esc(TASKS[task].short)} · ${i + 1}</span>
+                <span class="flex items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wide ${p.src === 'exam' ? 'text-amber-800 bg-amber-50' : 'text-indigo-700 bg-indigo-50'} px-2 py-0.5 rounded-full">${p.src === 'exam' ? esc(badge(p)) : `${esc(TASKS[task].short)} · ${i + 1}`}</span>
                 ${done.has(id) ? '<span class="shrink-0 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Practised</span>' : ''}</span>
                 <span lang="fr" class="font-bold text-slate-900 leading-snug group-hover:text-indigo-700">${esc(p.title)}</span>
                 ${showEn && p.title_en ? `<span class="text-sm text-slate-500 leading-snug">${esc(p.title_en)}</span>` : ''}
@@ -288,7 +290,8 @@ async function picker(root, opts) {
     let type = types.includes(saved.type) ? saved.type : kinds.includes((old[opts.kind] || {}).task) ? old[opts.kind].task : kinds[0];
     let slug = saved.slug || old.theme || 'all';
     let showEn = saved.en !== undefined ? !!saved.en : !!old.en;
-    const save = () => { try { const a = JSON.parse(localStorage.getItem(PK_KEY)) || {}; a[opts.kind] = { type, slug, en: showEn }; localStorage.setItem(PK_KEY, JSON.stringify(a)); } catch (e) {} };
+    let examOnly = !!saved.examOnly;   // only the questions from past exams
+    const save = () => { try { const a = JSON.parse(localStorage.getItem(PK_KEY)) || {}; a[opts.kind] = { type, slug, en: showEn, examOnly }; localStorage.setItem(PK_KEY, JSON.stringify(a)); } catch (e) {} };
     let ix;
     try { ix = await index(); } catch (e) { root.innerHTML = `<p class="text-sm text-rose-700">${esc(e.message)}</p>`; return null; }
     if (slug !== 'all' && !ix.themes.some(t => t.slug === slug)) slug = 'all';
@@ -332,14 +335,16 @@ async function picker(root, opts) {
         }
         const T = TASKS[type], done = practised();
         if (slug === 'all') {
-            note.innerHTML = `${esc(T.label)} · ${esc(lengthOf(T))}. ${esc(T.what)} Pick a topic.`;
+            const past = ix.themes.reduce((a, t) => a + ((t.exam || {})[type] || 0), 0);
+            note.innerHTML = `${esc(T.label)} · ${esc(lengthOf(T))}. ${esc(T.what)} Pick a topic.${past || examOnly ? ` ${examToggle(past)}` : ''}`;
             list.innerHTML = ix.themes.map(t => {
-                const total = (t.tasks || {})[type] || 0;
-                const n = [...done].filter(id => id.startsWith(`tcf-${t.slug}-${type}.`)).length;
+                const past = (t.exam || {})[type] || 0;
+                const total = examOnly ? past : (t.tasks || {})[type] || 0;
+                const n = [...done].filter(id => id.startsWith(`tcf-${t.slug}-${type}.`) && (!examOnly || Number(id.split('.').pop()) > 100)).length;
                 return `<button type="button" data-pk-slug="${esc(t.slug)}" class="group text-left flex items-center gap-3 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
                     <span class="text-3xl leading-none" aria-hidden="true">${t.emoji}</span>
                     <span class="min-w-0 flex-1"><span class="block font-bold text-slate-900 group-hover:text-indigo-700 leading-snug">${esc(t.en)}</span>
-                    <span lang="fr" class="block text-sm text-slate-500 leading-snug">${esc(t.fr)}</span></span>
+                    <span lang="fr" class="block text-sm text-slate-500 leading-snug">${esc(t.fr)}</span>${!examOnly && past ? `<span class="block text-xs font-semibold text-amber-800 pt-0.5">📋 ${past} from past exams</span>` : ''}</span>
                     <span class="shrink-0 text-xs font-bold ${n ? 'text-emerald-700 bg-emerald-50' : 'text-slate-400 bg-slate-50'} px-2 py-0.5 rounded-full">${n}/${total}</span></button>`;
             }).join('');
             return;
@@ -349,8 +354,12 @@ async function picker(root, opts) {
         let th;
         try { th = await theme(slug); } catch (e) { list.innerHTML = `<p class="text-sm text-rose-700">${esc(e.message)}</p>`; return; }
         if (th.slug !== slug || !isBank()) return;   // the choice changed while loading
-        const items = th.prompts.filter(p => p.task === type);
-        note.innerHTML = `${esc(T.short)} · ${meta.emoji} ${esc(meta.en)} · ${items.length} questions, ${esc(lengthOf(T))}, each with a model answer.
+        const ofType = th.prompts.filter(p => p.task === type);
+        const pastN = ofType.filter(p => p.src === 'exam').length;
+        const items = examOnly ? ofType.filter(p => p.src === 'exam') : ofType;
+        const modelNote = !pastN ? 'each with a model answer' : examOnly ? 'the AI writes a model answer for each' : `${ofType.length - pastN} with a model answer, ${pastN} from past exams (the AI writes their model answer)`;
+        note.innerHTML = `${esc(T.short)} · ${meta.emoji} ${esc(meta.en)} · ${items.length} questions, ${esc(lengthOf(T))}, ${modelNote}.
+            ${pastN || examOnly ? examToggle(pastN) + ' <span class="text-slate-400">·</span>' : ''}
             <button type="button" data-pk-en aria-pressed="${showEn}" class="font-semibold text-indigo-700 hover:underline">${showEn ? 'Hide English' : 'Show English'}</button>
             ${opts.askAI ? `<span class="text-slate-400">·</span> <button type="button" data-pk-ai class="font-semibold text-indigo-700 hover:underline">✨ Ask the AI for another ${esc(shortTheme(meta).toLowerCase())} question</button>` : ''}`;
         list.innerHTML = items.map(p => {
@@ -358,13 +367,13 @@ async function picker(root, opts) {
             const fr = p.task === 'S3' ? '' : p.prompt.join(' ');
             const en = p.task === 'S3' ? '' : (p.prompt_en || []).join(' ');
             return `<a href="${esc(opts.href(id))}" data-pk-open="${esc(id)}" class="group flex flex-col gap-1 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                <span class="flex items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wide text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${esc(p.id)}</span>${status(id, done)}</span>
+                <span class="flex items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wide ${p.src === 'exam' ? 'text-amber-800 bg-amber-50' : 'text-indigo-700 bg-indigo-50'} px-2 py-0.5 rounded-full">${esc(badge(p))}</span>${status(id, done)}</span>
                 <span lang="fr" class="font-bold text-slate-900 leading-snug group-hover:text-indigo-700">${esc(p.title)}</span>
                 ${p.title_en ? `<span class="text-sm text-slate-500 leading-snug">${esc(p.title_en)}</span>` : ''}
                 ${fr ? `<span lang="fr" class="text-sm text-slate-600 leading-snug line-clamp-2">${esc(fr)}</span>` : ''}
                 ${showEn && en ? `<span class="text-sm text-slate-500 italic leading-snug line-clamp-3">${esc(en)}</span>` : ''}
             </a>`;
-        }).join('') || '<p class="text-sm text-slate-500">No questions of this type for this topic yet.</p>';
+        }).join('') || `<p class="text-sm text-slate-500">${examOnly ? 'No past exam questions of this type for this topic.' : 'No questions of this type for this topic yet.'}</p>`;
         words.classList.remove('hidden');
         words.innerHTML = `
             <summary class="list-none cursor-pointer flex items-center justify-between gap-2 p-4 [&::-webkit-details-marker]:hidden">
@@ -375,6 +384,7 @@ async function picker(root, opts) {
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-1.5">${glossHtml(th.words)}</div>
             </div>`;
     }
+    const examToggle = (n) => `<button type="button" data-pk-exam aria-pressed="${examOnly}" class="font-semibold ${examOnly ? 'text-amber-800' : 'text-indigo-700'} hover:underline">${examOnly ? '✓ Past exam questions only · show all' : `📋 Past exam questions only (${n})`}</button>`;
     function draw() { save(); drawTypes(); drawTopics(); return drawList(); }
     root.addEventListener('click', (e) => {
         const t = e.target.closest('[data-pk-type]');
@@ -382,6 +392,7 @@ async function picker(root, opts) {
         const s = e.target.closest('[data-pk-slug]');
         if (s) { slug = s.dataset.pkSlug; draw(); if (!s.closest('[data-pk-topics]')) q('[data-pk-topics]').scrollIntoView({ block: 'nearest' }); return; }
         if (e.target.closest('[data-pk-en]')) { showEn = !showEn; save(); drawList(); return; }
+        if (e.target.closest('[data-pk-exam]')) { examOnly = !examOnly; save(); drawList(); return; }
         if (e.target.closest('[data-pk-ai]') && opts.askAI) { const m = ix.themes.find(x => x.slug === slug); opts.askAI(m); return; }
         const g = e.target.closest('[data-tcf-say]');
         if (g && opts.say) opts.say(g.dataset.tcfSay);
