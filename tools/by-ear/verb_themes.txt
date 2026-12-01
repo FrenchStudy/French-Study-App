@@ -1,0 +1,2038 @@
+# Verb themes, applied by tools/by-ear/build.py (up to two per verb; 30 Nov 2026).
+# Themes 1–56 are the Vocab topics (same numbers); 57–65 are everyday themes the topics do not cover:
+#   57 Core verbs · 58 Daily routine · 59 Moving & position · 60 Speaking & communicating · 61 The senses · 62 Giving & taking · 63 Change & states · 64 Handling things · 65 Conflict & fighting
+# A reflexive verb (se lever) takes its base verb's themes unless it has its own line.
+# Format:  verb: theme, theme
+abaisser: 64
+abandonner: 63
+abattre: 65
+abolir: 41
+aborder: 50
+aboutir: 55
+abriter: 37
+absorber: 42
+abuser: 43
+accentuer: 60
+accepter: 44, 50
+accompagner: 35, 22
+accomplir: 55
+accorder: 41
+accrocher: 64
+accroître: 63
+accueillir: 1, 23
+accumuler: 62
+accuser: 43
+accéder: 48
+accélérer: 22
+acharner: 46
+acheminer: 22
+acheter: 19, 24
+achever: 63
+acquitter: 43
+acquérir: 62
+activer: 48
+adapter: 63
+s'adapter: 63
+adhérer: 41
+admettre: 50
+administrer: 41
+admirer: 13
+adopter: 9, 41
+adorer: 13
+adresser: 60, 54
+affaiblir: 63
+affecter: 46
+afficher: 48
+affirmer: 50
+affronter: 65
+aggraver: 55
+agir: 46
+agiter: 64
+agrandir: 63
+s'agrandir: 63
+agréer: 54
+aider: 35, 25
+aimer: 13, 35
+ajourner: 54
+ajouter: 32
+ajuster: 64
+alerter: 25
+aligner: 64
+alimenter: 18
+aller: 57, 59
+allier: 41
+allonger: 59
+allouer: 24
+allumer: 15, 28
+alléger: 55
+alourdir: 63
+amener: 62, 59
+amorcer: 63
+amplifier: 63
+amuser: 26
+s'amuser: 26
+améliorer: 63
+aménager: 37
+analyser: 42
+ancrer: 22
+animer: 39
+annoncer: 38, 60
+annuler: 22
+anticiper: 44
+anéantir: 65
+apaiser: 13
+apercevoir: 61
+apparaître: 63
+appartenir: 62
+appeler: 60, 28
+s'appeler: 1
+applaudir: 39
+appliquer: 42
+apporter: 62
+apprendre: 34
+approcher: 59
+s'approcher: 59
+approfondir: 34
+approprier: 62
+approuver: 50
+apprécier: 13
+appréhender: 55
+apprêter: 58
+appuyer: 64
+armer: 65
+arracher: 64
+arranger: 64
+arriver: 59, 22
+arrêter: 43, 59
+s'arrêter: 59
+articuler: 60
+aspirer: 20
+assassiner: 65
+asseoir: 59
+s'asseoir: 58, 59
+assigner: 54
+assimiler: 34
+assister: 26, 27
+associer: 44
+assortir: 19
+assumer: 46
+assurer: 24, 54
+attacher: 64
+attaquer: 65
+attarder: 5
+atteindre: 59
+attendre: 22, 5
+s'attendre: 44
+attester: 43
+attirer: 46
+attraper: 64
+attribuer: 62
+atténuer: 55
+augmenter: 40
+autoriser: 43, 54
+avaler: 18
+avancer: 59
+avertir: 25
+aviser: 54
+avoir: 57, 62
+avouer: 43
+avérer: 55
+axer: 55
+baigner: 58, 26
+se baigner: 26
+baiser: 56
+baisser: 64
+balancer: 64
+balayer: 15
+bannir: 41
+baptiser: 36
+barrer: 21
+basculer: 59
+baser: 44
+se baser: 44
+battre: 65, 31
+se battre: 65
+blesser: 20
+se blesser: 20
+bloquer: 48
+blâmer: 50
+boire: 18
+bombarder: 65
+borner: 55
+bosser: 56, 27
+boucher: 15
+boucler: 64
+bouger: 59
+bouillir: 32
+bouleverser: 13
+bousculer: 59
+boutonner: 19
+brancher: 28
+brandir: 64
+briller: 8
+briser: 64
+brouiller: 44
+broyer: 32
+brûler: 32
+buter: 59
+bâtir: 37
+bénéficier: 40
+cacher: 64
+calculer: 4, 42
+calmer: 13
+camoufler: 64
+capter: 28
+capturer: 65
+caractériser: 12
+caresser: 29
+casser: 64
+causer: 42
+centrer: 64
+cerner: 55
+cesser: 63
+changer: 63
+chanter: 26, 39
+charger: 64, 48
+chasser: 29
+chercher: 62
+chier: 56
+chiffrer: 4
+choisir: 44, 19
+choquer: 13
+chuter: 59
+cibler: 40
+circonscrire: 55
+circuler: 22, 47
+citer: 51
+civiliser: 49
+claquer: 64
+clarifier: 55
+classer: 27
+cliver: 42
+cloner: 42
+clôturer: 15
+coder: 48
+codifier: 43
+coexister: 35
+cohabiter: 37
+coiffer: 58, 19
+se coiffer: 58
+coincer: 64
+collaborer: 27
+collecter: 62
+collectionner: 26
+coller: 64
+coloniser: 49
+colorer: 39
+colorier: 39
+combattre: 65
+combiner: 64
+combler: 55
+commander: 18, 19
+commencer: 63, 5
+commenter: 38
+commercialiser: 40
+commettre: 43
+commissionner: 40
+communier: 36
+communiquer: 60, 28
+commuter: 22
+comparaître: 43
+comparer: 44
+compartimenter: 55
+compenser: 24
+compiler: 48
+complaire: 35
+complimenter: 35
+compliquer: 55
+comploter: 41
+compléter: 54
+comporter: 46
+composer: 39, 28
+composter: 22
+comprendre: 44, 34
+compresser: 48
+comprimer: 64
+compromettre: 55
+compter: 4, 24
+compulser: 51
+concasser: 32
+concentrer: 34, 46
+se concentrer: 34
+concerner: 54
+concerter: 41
+concevoir: 42
+concilier: 35
+conclure: 50
+concorder: 55
+concourir: 31
+concrétiser: 55
+concéder: 50
+condamner: 43
+condenser: 42
+condescendre: 46
+conditionner: 40
+conduire: 22
+confectionner: 39
+confesser: 36
+confier: 35
+configurer: 48
+confiler: 64
+confiner: 45
+confirmer: 54
+confisquer: 43
+confondre: 44
+conformer: 54
+conforter: 13
+confronter: 50
+confédérer: 41
+conférer: 54
+congeler: 32
+congestionner: 47
+congratuler: 1
+conjuguer: 34
+conjurer: 60
+connaître: 44, 35
+connecter: 48
+connoter: 51
+conquérir: 49
+consacrer: 55
+conseiller: 60
+consentir: 43
+conserver: 33
+considérer: 44, 55
+consigner: 54
+consister: 52
+consoler: 13
+consolider: 55
+consommer: 33, 18
+conspirer: 41
+constater: 54
+consterner: 13
+constituer: 54
+construire: 37, 64
+consulter: 45
+consumer: 65
+contacter: 28
+contaminer: 45
+contempler: 61
+contenir: 64
+contenter: 13
+conter: 51
+contester: 50
+contexter: 51
+continuer: 63
+contonder: 45
+contourner: 21
+contracter: 40
+contraindre: 41
+contrarier: 13
+contraster: 39
+contre-attaquer: 65
+contre-indiquer: 45
+contrebalancer: 55
+contrecarrer: 55
+contredire: 50
+contrefaire: 43
+contrer: 50
+contresigner: 54
+contrevenir: 43
+contribuer: 40
+controuver: 51
+controverser: 50
+contrôler: 43, 27
+convaincre: 50
+convenir: 55
+converger: 55
+converser: 60
+convertir: 63
+convoiter: 46
+convoquer: 54
+convoyer: 22
+coopérer: 27
+coordonner: 27
+copier: 48
+corner: 22
+correspondre: 28
+corriger: 34
+corroborer: 55
+corroder: 42
+corrompre: 43
+corréler: 42
+corser: 32
+costumer: 36
+coter: 40
+cotiser: 24
+coucher: 58
+se coucher: 58
+couder: 64
+coudoyer: 35
+coudre: 19
+couler: 29
+coulisser: 64
+couper: 32, 64
+coupler: 64
+courir: 31, 59
+couronner: 49
+couvrir: 64
+coïncider: 5
+coûter: 24, 19
+craindre: 13
+craquer: 64
+crayonner: 39
+creuser: 29
+crevasser: 29
+crever: 56
+cribler: 65
+crier: 60, 13
+crisper: 20
+cristalliser: 42
+critiquer: 50
+croasser: 29
+croire: 44
+croiser: 21
+croquer: 18
+crotter: 29
+crouler: 63
+croupir: 63
+croustiller: 18
+croître: 63
+crucifier: 49
+créditer: 24
+créer: 39, 42
+crépir: 37
+crépiter: 61
+cueillir: 29
+cuire: 32
+cultiver: 29
+céder: 62
+célébrer: 36
+côtoyer: 35
+damer: 64
+damner: 52
+danser: 26, 39
+darder: 64
+dater: 49
+defigurer: 20
+demander: 60
+se demander: 44
+demeurer: 37, 54
+descendre: 59, 22
+dessaler: 32
+dessangler: 29
+desseller: 29
+desserrer: 64
+desservir: 22
+dessiller: 61
+dessiner: 39
+dessoucher: 29
+dessouder: 64
+dessouler: 20
+dessuinter: 39
+dessécher: 33
+destiner: 55
+destituer: 41
+devancer: 31
+devenir: 63
+deviner: 44
+deviser: 60
+devoir: 57, 24
+diagnostiquer: 45
+dialoguer: 60
+dialyser: 45
+diaprer: 39
+dicter: 34
+diffamer: 43
+diffracter: 42
+diffuser: 38
+différencier: 44
+différer: 44
+digitaliser: 48
+diguer: 33
+dilacérer: 20
+dilapider: 24
+dilater: 45
+diluer: 32
+dimensionner: 4
+diminuer: 63
+diplômer: 34
+dire: 60
+se dire: 44
+diriger: 27, 40
+discerner: 61
+discipliner: 34
+discontinuer: 63
+disconvenir: 50
+discorder: 50
+discourir: 60
+discriminer: 41
+discréditer: 50
+disculper: 43
+discuter: 50, 60
+disgracier: 41
+disjoindre: 64
+disloquer: 20
+disparaître: 63
+dispenser: 54
+disperser: 64
+disposer: 64
+disputer: 35
+se disputer: 35
+disqualifier: 31
+disserter: 34
+dissimuler: 64
+dissiper: 8
+dissocier: 44
+dissonner: 39
+dissoudre: 41
+dissuader: 50
+disséminer: 64
+disséquer: 42
+distancer: 31
+distancier: 59
+distendre: 64
+distiller: 32
+distinguer: 44
+distraire: 26
+distribuer: 62
+divaguer: 60
+diverger: 50
+diversifier: 40
+divertir: 26
+diviser: 4
+divorcer: 9
+divulguer: 38
+diéser: 39
+documenter: 34
+domestiquer: 29
+domicilier: 37
+dominer: 41
+dompter: 29
+donner: 62
+doper: 31
+dorer: 32
+dorloter: 9
+dormir: 58
+doser: 45
+doter: 62
+doubler: 22
+doucher: 58
+se doucher: 58
+douer: 12
+douter: 44
+drageonner: 29
+draguer: 35
+drainer: 29
+dramatiser: 39
+draper: 19
+drayer: 29
+dresser: 64
+dribbler: 31
+droguer: 45
+duper: 43
+dupliquer: 48
+durcir: 63
+durer: 5
+dynamiser: 63
+dynamiter: 65
+déballer: 22
+débarbouiller: 58
+débarquer: 22
+débarrasser: 15
+se débarrasser: 15
+débattre: 50
+débaucher: 27
+débiter: 32
+débloquer: 64
+déborder: 29
+déboucher: 15
+déboucler: 64
+débourser: 24
+déboîter: 20
+débrayer: 22
+débrouiller: 56
+se débrouiller: 56
+débusquer: 29
+débuter: 63
+décacheter: 28
+décaisser: 24
+décaler: 5
+décaper: 15
+déceler: 55
+décentraliser: 41
+décerner: 54
+décevoir: 13
+décharger: 64
+déchaîner: 65
+déchiffrer: 34
+déchiqueter: 64
+déchirer: 64
+décider: 44
+se décider: 44
+déclamer: 51
+déclarer: 41, 54
+déclencher: 65
+décliner: 54
+décocher: 65
+décoiffer: 58
+décoller: 22, 64
+décolorer: 39
+décombrer: 37
+décommander: 18
+décomposer: 42
+décompter: 4
+déconcerter: 13
+déconnecter: 48
+déconner: 56
+déconsidérer: 50
+déconstruire: 52
+décorer: 36, 15
+décortiquer: 32
+découler: 42
+découper: 32
+décourager: 46
+découvrir: 42
+décrasser: 15
+décrier: 50
+décrire: 12, 51
+décrocher: 28
+décrotter: 15
+décroître: 63
+décrypter: 48
+décrédibiliser: 50
+décréter: 41
+décupler: 4
+décéder: 9
+dédaigner: 46
+dédicacer: 51
+dédier: 51
+dédire: 50
+dédommager: 24
+dédouaner: 22
+dédoubler: 63
+déduire: 44
+défaire: 64
+défalquer: 24
+défavoriser: 41
+défendre: 43, 65
+déferler: 29
+défier: 65
+défigurer: 20
+défiler: 36
+définir: 52
+défleurir: 29
+déflorer: 56
+défléchir: 42
+défolier: 33
+défoncer: 64
+déformer: 63
+défouler: 46
+défourner: 32
+défrayer: 24
+défricher: 29
+défriser: 58
+défroncer: 12
+défroquer: 36
+déférer: 43
+dégager: 64
+dégainer: 65
+déganter: 19
+dégarnir: 64
+dégauchir: 64
+dégazer: 42
+dégeler: 8
+dégorger: 32
+dégouliner: 32
+dégourdir: 20
+dégoutter: 8
+dégoûter: 13
+dégrader: 33
+dégraisser: 32
+dégravoyer: 37
+dégrever: 24
+dégringoler: 59
+dégriser: 20
+dégrossir: 34
+déguiser: 36
+déguster: 18, 61
+dégénérer: 63
+déhaler: 22
+déhancher: 26
+déheurer: 5
+déifier: 36
+déjeter: 64
+déjeuner: 18
+déjoindre: 64
+déjouer: 55
+déjucher: 29
+délabrer: 37
+délacer: 19
+délaisser: 35
+délaver: 19
+délecter: 13
+délester: 64
+délibérer: 43
+délimiter: 21
+délirer: 45
+délisser: 39
+délivrer: 43
+déloger: 37
+délustrer: 64
+déléguer: 27
+démagnétiser: 42
+démanger: 20
+démanteler: 65
+démarrer: 22
+démasquer: 43
+démentir: 50
+démerder: 56
+démettre: 27, 20
+démissionner: 27
+démobiliser: 49
+démocratiser: 41
+démolir: 37
+démonter: 64
+démontrer: 42, 50
+démoraliser: 46
+démordre: 46
+démunir: 24
+démurer: 37
+démâter: 22
+déménager: 37
+démêler: 58
+dénationaliser: 40
+dénatter: 58
+dénaturaliser: 41
+dénaturer: 63
+déniaiser: 34
+dénicher: 62
+dénigrer: 50
+dénombrer: 4
+dénommer: 60
+dénoncer: 43
+dénoter: 51
+dénouer: 64
+dénoyauter: 32
+dénuder: 64
+dépanner: 22
+dépaqueter: 22
+départager: 31
+dépasser: 22
+dépaver: 47
+dépayser: 22
+dépecer: 32
+dépeigner: 58
+dépeindre: 51
+dépendre: 46
+dépenser: 24
+dépersonnaliser: 46
+dépeupler: 47
+déphaser: 42
+dépister: 45
+dépiter: 13
+déplacer: 59
+déplaire: 13
+déplanter: 29
+déplier: 64
+déplisser: 19
+déplorer: 55
+déployer: 64
+déplumer: 29
+déplâtrer: 37
+dépolluer: 33
+déposer: 24, 64
+dépouiller: 43
+dépraver: 46
+dépressuriser: 42
+dépriser: 50
+déprécier: 24
+dépuceler: 56
+dépérir: 63
+dépêcher: 58
+se dépêcher: 58
+dépêtrer: 64
+déraciner: 29
+dérader: 22
+déraisonner: 60
+déranger: 13
+déraper: 22
+dérater: 45
+dératiser: 15
+dérayer: 64
+dérider: 13
+dériver: 63
+dérober: 43
+déroger: 54
+dérouler: 5
+se dérouler: 5
+dérouter: 22
+déréglementer: 40
+dérégler: 63
+déréguler: 40
+désabuser: 46
+désaccorder: 39
+désaccoupler: 64
+désaccoutumer: 63
+désachalander: 40
+désaffecter: 54
+désaffectionner: 13
+désaffilier: 41
+désaffleurer: 64
+désagencer: 64
+désagréer: 13
+désagréger: 42
+désaimanter: 42
+désajuster: 64
+désaligner: 64
+désallier: 41
+désaltérer: 18
+désamarrer: 22
+désambiguïser: 60
+désamorcer: 65
+désaméricaniser: 41
+désanimer: 63
+désannexer: 49
+désannoncer: 38
+désappointer: 13
+désapprendre: 34
+désapprouver: 50
+désapprovisionner: 40
+désargenter: 24
+désarmer: 65
+désarrimer: 22
+désarticuler: 20
+désassembler: 64
+désassocier: 44
+désassortir: 19
+désavantager: 41
+désavouer: 50
+désaérer: 42
+désemballer: 22
+désembarquer: 22
+désembourber: 22
+désembouteiller: 47
+désembrayer: 22
+désemparer: 13
+désemplir: 64
+désemprisonner: 43
+désenchanter: 13
+désenchaîner: 64
+désenclaver: 47
+désencombrer: 15
+désencrasser: 15
+désenfiler: 19
+désenflammer: 45
+désenfler: 45
+désenfourner: 32
+désengager: 41
+désengorger: 47
+désengourdir: 20
+désenivrer: 20
+désenliser: 22
+désennuyer: 26
+désenrayer: 64
+désenrhumer: 45
+désenrouler: 64
+désensabler: 22
+désensanglanter: 15
+désenseigner: 34
+désensibiliser: 45
+désentasser: 64
+désenterrer: 49
+désentortiller: 64
+désentraver: 64
+désentêter: 50
+désenvelopper: 64
+désenvenimer: 45
+désenverguer: 22
+désenvisager: 44
+déserter: 65
+désertifier: 33
+désespérer: 13
+déshabiller: 58, 19
+se déshabiller: 58
+déshabituer: 63
+déshonorer: 46
+déshuiler: 32
+déshumaniser: 46
+déshumidifier: 15
+déshydrater: 45
+déshydrogéner: 42
+déshériter: 9
+désigner: 41
+désillusionner: 13
+désincorporer: 40
+désincruster: 15
+désinculper: 43
+désindexer: 24
+désindustrialiser: 40
+désinfatuer: 46
+désinfecter: 45
+désinformatiser: 48
+désinformer: 38
+désinféoder: 49
+désingurgiter: 18
+désinhiber: 46
+désinitialiser: 48
+désinscrire: 48
+désinsectiser: 15
+désinsérer: 64
+désintégrer: 42
+désintéresser: 13
+désinvestir: 24
+désinviter: 35
+désirer: 13
+désister: 43
+désobliger: 35
+désobstruer: 15
+désobéir: 43
+désoler: 13
+désolidariser: 41
+désordonner: 15
+désorganiser: 27
+désorienter: 21
+désosser: 32
+désulfurer: 42
+désunir: 35
+désâmer: 52
+détacher: 64
+détailler: 60
+détaler: 59
+détaxer: 24
+détecter: 42
+déteindre: 19
+dételer: 29
+détendre: 58
+se détendre: 58, 26
+détenir: 43
+déterger: 45
+déterminer: 55
+déterrer: 49
+détester: 13
+détirer: 64
+détoner: 65
+détonner: 39
+détordre: 64
+détorquer: 50
+détourner: 59
+détraquer: 64
+détremper: 32
+détresser: 58
+détrousser: 43
+détruire: 65, 49
+détrôner: 49
+détériorer: 63
+dévaler: 59
+dévaliser: 43
+dévaloriser: 24
+dévaluer: 24
+dévaster: 65
+développer: 42, 40
+déventer: 22
+dévergonder: 46
+déverrouiller: 15
+déverser: 33
+dévider: 64
+dévier: 21
+dévisager: 61
+dévisser: 64
+dévoiler: 38
+dévorer: 18
+dévouer: 46
+dévêtir: 19
+dîner: 18
+effacer: 48
+effaner: 29
+effarer: 13
+effaroucher: 29
+effectuer: 54
+effeuiller: 29
+effilocher: 19
+effiloquer: 19
+effleurer: 61
+effondrer: 63
+efforcer: 46
+effrayer: 13
+effriter: 63
+emballer: 22, 13
+embarder: 22
+embariller: 64
+embarquer: 22
+embarrasser: 13
+embaucher: 27
+embaumer: 61
+embellir: 63
+emblaver: 29
+embobiner: 56
+emboliser: 45
+embosser: 39
+embouteiller: 47
+emboutir: 64
+emboîter: 64
+embrancher: 64
+embraser: 65
+embrasser: 35
+embrayer: 22
+embrigader: 41
+embringuer: 56
+embrocher: 32
+embrouiller: 44
+embroussailler: 29
+embrunir: 63
+embuer: 8
+embusquer: 65
+embêter: 56
+emmagasiner: 62
+emmailloter: 9
+emmancher: 64
+emmener: 59
+emmerder: 56
+emmitoufler: 19
+emmurer: 37
+emménager: 37
+empailler: 29
+empaler: 65
+empaqueter: 64
+emparer: 62
+empasteler: 39
+empatter: 37
+empaumer: 64
+empenner: 64
+empeser: 19
+empester: 61
+empiffrer: 56
+empiler: 64
+empiécer: 19
+empiéter: 55
+emplafonner: 56
+emplir: 64
+employer: 27
+emplumer: 29
+empoisonner: 65
+empoisser: 64
+empoissonner: 29
+emporter: 62, 18
+empoter: 29
+empourprer: 39
+empreindre: 64
+empresser: 46
+emprisonner: 43
+emprunter: 24
+empuantir: 61
+empâter: 32
+empêcher: 55
+empêtrer: 64
+encadrer: 27
+encaisser: 24
+encanailler: 35
+encapuchonner: 19
+encaquer: 32
+encarter: 38
+encastrer: 64
+encaustiquer: 15
+encaver: 32
+encenser: 50
+enchanter: 13
+enchaîner: 64
+enchevêtrer: 64
+enchâsser: 64
+enchérir: 24
+encirer: 15
+enclaver: 21
+encocher: 64
+encoder: 48
+encoffrer: 62
+encoller: 64
+encombrer: 15
+encorder: 64
+encourager: 35, 31
+encourir: 55
+encrasser: 15
+encrer: 51
+encroûter: 63
+encrypter: 48
+encuver: 32
+endauber: 32
+endetter: 24
+endiguer: 33
+endimancher: 19
+endoctriner: 41
+endolorir: 20
+endormir: 58
+s'endormir: 58
+endosser: 19
+enduire: 64
+endurcir: 63
+endurer: 46
+endêver: 13
+enfermer: 43
+enfoncer: 64
+enfreindre: 43
+engager: 27, 40
+engendrer: 42
+englober: 55
+enlever: 64, 19
+ennuyer: 13
+s'ennuyer: 13
+enorgueillir: 13
+enquiquiner: 56
+enquérir: 60
+enquêter: 43
+enraciner: 29
+enrager: 13
+enrayer: 55
+enregistrer: 22, 28
+enrichir: 24
+enrouer: 20
+enrouler: 64
+enrôler: 41
+ensabler: 29
+ensacher: 64
+ensanglanter: 65
+enseigner: 34
+ensemencer: 29
+enserrer: 64
+ensevelir: 36
+ensiler: 29
+ensorceler: 46
+entamer: 63
+entartrer: 15
+entasser: 64
+entendre: 61
+enterrer: 36
+enthousiasmer: 13
+entoiler: 19
+entonner: 39
+entortiller: 64
+entourer: 64
+entraver: 55
+entraîner: 31
+s'entraîner: 31
+entre-tuer: 65
+entrechoquer: 64
+entrecouper: 60
+entrecroiser: 64
+entrelacer: 64
+entremêler: 64
+entreposer: 62
+entreprendre: 40
+entrer: 59
+entretenir: 15
+entrevoir: 61
+entrouvrir: 64
+entuber: 56
+envahir: 65
+envelopper: 64
+envenimer: 35
+envier: 13
+environner: 21
+envisager: 55, 44
+envoler: 22, 29
+envoyer: 28, 62
+envoûter: 46
+errer: 59
+escalader: 31
+escamoter: 43
+escompter: 40
+escorter: 59
+escroquer: 43
+espacer: 64
+espionner: 43
+espérer: 13
+esquisser: 39
+esquiver: 31
+essaimer: 29
+essanger: 15
+essarter: 29
+essayer: 19, 63
+essorer: 15
+essouffler: 20
+essuyer: 15
+estampiller: 54
+estimer: 44
+estiver: 22
+estomper: 39
+estropier: 20
+exagérer: 50
+examiner: 45, 34
+exciter: 13
+exclure: 41
+excuser: 1
+s'excuser: 1
+excéder: 55
+exercer: 31, 27
+exhorter: 50
+exiger: 54
+exiler: 49
+exister: 52
+expliquer: 60, 34
+exploiter: 40
+explorer: 42
+exploser: 65
+exporter: 40
+exposer: 39
+exprimer: 60, 44
+expulser: 41
+expédier: 28
+expérimenter: 42
+extraire: 42
+exécuter: 43
+fabriquer: 40, 64
+faciliter: 55
+faire: 57, 64
+falloir: 57
+fasciner: 13
+fatiguer: 20
+se fatiguer: 20
+favoriser: 55
+fermer: 64, 15
+ficher: 56
+fier: 35, 13
+se fier: 35
+figer: 63
+figurer: 39
+filer: 56
+filmer: 38
+financer: 24, 40
+finir: 63
+fixer: 64
+flotter: 29
+fonctionner: 42, 48
+fonder: 49, 40
+fondre: 8, 32
+forcer: 65
+forger: 64
+former: 27, 34
+formuler: 60
+fouiller: 43
+fournir: 40
+franchir: 59
+frapper: 65
+freiner: 22
+frustrer: 13
+fréquenter: 35
+fuir: 25
+fumer: 20
+fâcher: 13
+se fâcher: 13
+féliciter: 1, 36
+fêter: 36
+gagner: 31, 24
+garantir: 40
+garder: 62
+geler: 8
+glisser: 59
+gonfler: 64
+gouverner: 41
+goûter: 18, 61
+grandir: 63, 9
+grimper: 31
+grossir: 20
+guetter: 61
+guider: 21
+guérir: 45
+gâcher: 33
+généraliser: 44
+générer: 42
+gérer: 40, 27
+gêner: 13
+habiller: 19, 58
+s'habiller: 58, 19
+habiter: 15, 37
+habituer: 63
+s'habituer: 63
+handicaper: 45
+hanter: 46
+harceler: 43
+harmoniser: 39
+hausser: 64
+haïr: 13
+heurter: 22
+hisser: 64
+honorer: 36
+hurler: 60, 13
+hâter: 58
+hériter: 9
+hésiter: 46
+identifier: 42
+ignorer: 46
+illustrer: 39
+imaginer: 39, 44
+imiter: 39
+immigrer: 41
+implanter: 40
+impliquer: 55
+importer: 40
+imposer: 41
+impressionner: 13
+imprimer: 48
+improviser: 39
+imputer: 55
+inaugurer: 41
+incarner: 39
+inciter: 46
+incliner: 59
+inclure: 55
+incomber: 54
+incorporer: 32
+inculper: 43
+indiquer: 21, 60
+induire: 42
+industrialiser: 40
+infliger: 65
+influencer: 46
+influer: 46
+informer: 38, 60
+initier: 34
+injecter: 45
+inonder: 33
+inquiéter: 13
+s'inquiéter: 13
+inscrire: 34, 54
+s'inscrire: 34
+insister: 50
+inspirer: 39
+installer: 37, 48
+s'installer: 37
+instaurer: 41
+instituer: 41
+instruire: 34
+insulter: 35
+insérer: 48
+interdire: 43
+interpeller: 43
+interpréter: 39
+interroger: 43, 60
+interrompre: 60
+intervenir: 41
+intimider: 65
+intituler: 51
+introduire: 60
+intégrer: 41
+intéresser: 13
+s'intéresser: 13, 26
+inventer: 42
+inverser: 63
+investir: 24, 40
+inviter: 35, 36
+invoquer: 52
+isoler: 15
+jeter: 33, 64
+joindre: 28, 64
+jouer: 26, 31
+jouir: 13
+juger: 43
+jurer: 43
+justifier: 50
+laisser: 62
+lancer: 31, 64
+lasser: 13
+laver: 15, 58
+se laver: 58
+lever: 64, 59
+se lever: 58
+libérer: 43, 49
+lier: 64
+limiter: 55
+liquider: 40
+lire: 26, 51
+livrer: 19, 40
+loger: 23, 37
+louer: 37, 23
+lutter: 65, 41
+lâcher: 64
+léguer: 9
+maintenir: 55
+maltraiter: 43
+manger: 18, 58
+manifester: 41
+manipuler: 46
+manquer: 13
+marcher: 59, 31
+marier: 9, 35
+se marier: 9, 35
+marquer: 31, 64
+masquer: 64
+massacrer: 65
+maîtriser: 34
+menacer: 65
+mener: 59, 40
+mentionner: 60
+mentir: 35
+mesurer: 42, 4
+mettre: 64, 19
+se mettre: 63
+militer: 41
+miner: 42
+minimiser: 55
+miser: 24
+mobiliser: 41
+moderniser: 42
+modifier: 63
+modérer: 55
+monter: 59, 22
+montrer: 60, 64
+moquer: 35
+se moquer: 35
+mordre: 29
+motiver: 46
+mourir: 20, 9
+multiplier: 4
+murmurer: 60
+médire: 50
+méfier: 46
+se méfier: 46
+mélanger: 32
+ménager: 15
+mépriser: 35
+mériter: 46
+mêler: 32
+naviguer: 22, 48
+naître: 9
+nettoyer: 15
+nier: 50
+nommer: 41
+noter: 34
+nouer: 64
+nourrir: 29, 18
+noyer: 25
+nuire: 46
+nécessiter: 55
+négliger: 46
+négocier: 40
+obliger: 41
+observer: 61, 42
+obséder: 46
+obtenir: 62, 34
+obéir: 43
+occasionner: 42
+occuper: 15, 27
+s'occuper: 9, 27
+octroyer: 54
+officier: 54
+offrir: 62, 36
+omettre: 55
+opposer: 50
+opter: 44
+opérer: 45
+ordonner: 41
+organiser: 27, 36
+orienter: 21
+oser: 46
+oublier: 46
+ouvrir: 64, 15
+paralyser: 45
+paraître: 44
+parcourir: 22
+pardonner: 35
+parer: 64
+parier: 26
+parler: 60
+partager: 35, 48
+participer: 31, 35
+partir: 59, 22
+parvenir: 55
+passer: 59, 5
+se passer: 63
+passionner: 13
+payer: 24, 19
+peindre: 39
+peiner: 46
+pencher: 59
+pendre: 64
+penser: 44
+percer: 64
+percevoir: 61
+perdre: 62, 31
+permettre: 41, 54
+perpétuer: 49
+persister: 46
+persuader: 50
+perturber: 13
+peser: 4, 20
+peupler: 47
+photographier: 26
+piloter: 22
+piquer: 29
+piéger: 65
+placer: 64
+plaider: 43
+plaindre: 13, 60
+se plaindre: 13
+plaire: 13
+plaisanter: 35
+plancher: 56
+planer: 22
+planifier: 27
+planter: 29
+pleurer: 13
+pleuvoir: 8
+plier: 19, 64
+plonger: 31
+se plonger: 46
+pointer: 27
+porter: 19, 64
+poser: 64, 60
+posséder: 62
+poster: 28
+poursuivre: 43
+pourvoir: 54
+pousser: 64, 29
+pouvoir: 57
+pratiquer: 31, 26
+prendre: 62, 57
+prescrire: 45
+pressentir: 46
+presser: 32, 64
+prier: 36
+priver: 41
+privilégier: 55
+proclamer: 41
+procurer: 62
+procéder: 54
+produire: 40, 42
+profiter: 26
+programmer: 48
+progresser: 34
+projeter: 44
+prolonger: 5
+promener: 26
+se promener: 26
+promettre: 35
+promouvoir: 40
+prononcer: 60
+propager: 45
+proposer: 50, 60
+protester: 41
+protéger: 33, 43
+prouver: 43, 42
+provenir: 59
+provoquer: 46, 65
+précipiter: 59
+préciser: 55
+préconiser: 55
+précéder: 5
+prédire: 44
+préférer: 13
+prélever: 24
+préoccuper: 13
+se préoccuper: 13
+préparer: 32, 58
+se préparer: 58
+présenter: 60, 1
+préserver: 33
+présider: 41
+présumer: 44
+prétendre: 30, 44
+prévaloir: 54
+prévenir: 25, 60
+prévoir: 44
+prêter: 24, 62
+prôner: 50
+publier: 38, 51
+puiser: 64
+punir: 43
+purger: 43
+pénaliser: 43
+pénétrer: 59
+périr: 49
+pétrir: 32
+pêcher: 26, 29
+qualifier: 31
+questionner: 60
+quitter: 59, 35
+raccrocher: 28
+racheter: 40
+raconter: 51, 60
+ralentir: 22
+rallier: 41
+ramasser: 64
+ramener: 62, 59
+ranger: 15
+rappeler: 28, 60
+rapporter: 38
+rapprocher: 59, 35
+se rapprocher: 35
+raser: 58
+se raser: 58
+rassembler: 35
+rassurer: 13
+rater: 22
+ratifier: 41
+rattacher: 64
+rattraper: 59
+ravager: 65
+ravir: 13
+rayer: 64
+recevoir: 62, 1
+rechercher: 42
+recommander: 60
+recommencer: 63
+reconduire: 22
+reconnaître: 61, 44
+reconstituer: 49
+reconstruire: 37
+recourir: 55
+recouvrir: 64
+recruter: 27
+rectifier: 34
+recueillir: 62
+reculer: 59
+redevenir: 63
+redire: 60
+redonner: 62
+redouter: 13
+redresser: 64
+refaire: 63
+refermer: 64
+refléter: 44
+refuser: 50
+regagner: 59
+regarder: 61, 26
+regretter: 13
+regrouper: 35
+rejeter: 50
+rejoindre: 59
+relancer: 63
+relater: 51
+relever: 64
+relier: 64
+relire: 51
+relâcher: 64
+reléguer: 31
+remarquer: 61
+rembourser: 24
+remercier: 1
+remettre: 64, 62
+remonter: 59
+remplacer: 63
+remplir: 64, 54
+remporter: 31
+remédier: 55
+rencontrer: 35
+rendre: 62
+se rendre: 59
+renfermer: 64
+renforcer: 55
+renier: 35
+renoncer: 46
+renouveler: 54
+renseigner: 60
+rentrer: 59
+renverser: 64
+renvoyer: 27, 28
+repartir: 59
+repasser: 15
+repenser: 44
+replacer: 64
+replier: 64
+reporter: 5
+reposer: 58, 20
+se reposer: 58, 20
+repousser: 64
+reprendre: 63
+reprocher: 35
+reproduire: 42
+représenter: 41, 39
+repérer: 61
+requérir: 54
+respecter: 35, 41
+respirer: 20
+ressembler: 12, 9
+ressentir: 13
+resserrer: 64
+ressortir: 59
+restaurer: 49
+rester: 63, 59
+restituer: 62
+restreindre: 55
+retarder: 22
+retenir: 46
+retirer: 24
+retomber: 59
+retourner: 59
+retrancher: 4
+retrouver: 62, 35
+se retrouver: 35
+revendiquer: 41
+revenir: 59
+revivre: 63
+revoir: 34
+revêtir: 19
+rigoler: 56, 13
+rire: 13
+risquer: 46
+rivaliser: 31
+rompre: 35
+rouler: 22
+rouvrir: 64
+ruiner: 24
+réaffirmer: 50
+réagir: 46
+réaliser: 42, 27
+réclamer: 54
+récolter: 29
+récompenser: 46
+réconcilier: 35
+récupérer: 62
+rédiger: 51
+réduire: 33, 40
+réfléchir: 44
+réformer: 41
+réfugier: 41, 25
+référer: 54
+régir: 54
+réglementer: 41
+régler: 24
+régner: 49
+réitérer: 60
+réjouir: 13
+se réjouir: 13
+rémunérer: 24
+répandre: 64
+réparer: 15, 64
+répartir: 62
+répliquer: 60
+répondre: 60
+réprimer: 41
+répéter: 60, 34
+réserver: 23, 22
+résider: 37
+résister: 65
+résoudre: 42
+résulter: 42
+résumer: 34
+rétablir: 45
+réunir: 35, 36
+réussir: 34, 27
+réveiller: 58
+se réveiller: 58
+réviser: 34
+révolter: 41
+révéler: 38
+rêver: 58, 13
+sacrifier: 46
+saisir: 64
+saluer: 1
+sanctionner: 43
+satisfaire: 46
+sauter: 31
+sauver: 25
+savoir: 57, 44
+scandaliser: 13
+secouer: 64
+secourir: 25
+sembler: 44
+semer: 29
+sentir: 61, 20
+se sentir: 13, 20
+serrer: 64
+servir: 18, 62
+signaler: 25, 60
+signer: 54, 40
+signifier: 60
+simplifier: 55
+situer: 21
+siéger: 41
+soigner: 45
+solliciter: 54
+sombrer: 46
+sonder: 38
+songer: 44
+sonner: 28
+sortir: 59, 26
+soucier: 13
+souffler: 8
+souffrir: 20, 45
+souhaiter: 13, 36
+soulager: 45
+soulever: 64
+souligner: 44
+soumettre: 54
+souper: 18
+soupçonner: 43
+sourire: 13
+sous-estimer: 44
+souscrire: 24
+soustraire: 4
+soutenir: 50, 35
+se souvenir: 46
+spécialiser: 34
+se spécialiser: 34
+spécifier: 55
+stabiliser: 42
+stimuler: 46
+stipuler: 54
+stopper: 59
+subir: 55
+subsister: 63
+substituer: 63
+subvenir: 24
+succéder: 49
+suffire: 55
+suggérer: 60, 50
+suicider: 46
+suivre: 59, 34
+supplier: 60
+supporter: 30, 13
+supposer: 44
+supprimer: 48
+surgir: 63
+surmonter: 46
+surprendre: 13
+surveiller: 43, 9
+survenir: 63
+survivre: 25
+susciter: 55
+suspendre: 54
+symboliser: 39
+séduire: 35
+sélectionner: 48
+séparer: 35
+sévir: 55
+tailler: 64
+taire: 60
+taper: 48
+tarder: 5
+taxer: 24
+tendre: 64
+tenir: 64
+tenter: 46
+terminer: 63
+tester: 42
+tirer: 64, 65
+tisser: 39
+tolérer: 46
+tomber: 59, 20
+torturer: 65
+toucher: 61, 64
+tourner: 21, 59
+se tourner: 59
+tracer: 39
+traduire: 34, 60
+trahir: 35
+traire: 29
+traiter: 45, 55
+trancher: 55
+transformer: 63
+transférer: 24
+transmettre: 28, 62
+transporter: 22
+travailler: 27
+traverser: 21
+traîner: 64
+trembler: 20
+triompher: 31
+tromper: 35, 46
+se tromper: 46
+troubler: 13
+trouver: 62, 44
+se trouver: 21
+tuer: 65
+tâcher: 55
+téléphoner: 28
+se téléphoner: 28
+téléviser: 38
+témoigner: 43
+unir: 35, 41
+user: 63
+utiliser: 48, 64
+vaincre: 65
+valoir: 24
+vanter: 50
+varier: 63
+veiller: 9, 58
+vendre: 19, 40
+venger: 65
+venir: 57, 59
+verser: 24, 32
+vider: 64
+vieillir: 63, 9
+violer: 43
+virer: 24, 27
+viser: 55
+visiter: 22, 26
+vivre: 63, 37
+voiler: 64
+voir: 61
+se voir: 35
+voler: 43, 22
+voter: 41
+vouer: 55
+vouloir: 57, 13
+voyager: 22
+véhiculer: 22
+vérifier: 27
+vêtir: 19
+ébahir: 13
+ébarber: 64
+ébaucher: 39
+éblouir: 61
+éborgner: 20
+ébouillanter: 32
+ébouler: 29
+ébourgeonner: 29
+ébouriffer: 58
+ébrancher: 29
+ébranler: 64
+ébraser: 37
+ébrouer: 29
+ébruiter: 38
+ébrécher: 64
+écailler: 32
+écaler: 32
+écarquiller: 61
+écarteler: 65
+écarter: 59
+échafauder: 37
+échancrer: 19
+échanger: 19, 62
+échantillonner: 42
+échapper: 25
+écharper: 65
+échauder: 32
+échauffer: 31
+échelonner: 5
+échiner: 27
+échopper: 39
+échouer: 34
+éclabousser: 64
+éclaircir: 8
+éclairer: 15
+éclater: 65
+éclipser: 55
+éclisser: 45
+écoeurer: 13
+économiser: 24
+écorcer: 29
+écorcher: 20
+écorner: 64
+écornifler: 56
+écosser: 32
+écouler: 40
+écourter: 5
+écouter: 61, 26
+écouvillonner: 45
+écrabouiller: 56
+écraser: 64
+écrier: 60
+écrire: 51, 34
+écrouler: 63
+écroûter: 32
+écrémer: 32
+éculer: 19
+écumer: 32
+écurer: 15
+édicter: 43
+édifier: 37
+éditer: 51
+éduquer: 34
+égaler: 4
+égaliser: 31
+égayer: 13
+égosiller: 60
+égoutter: 32
+égrainer: 32
+égratigner: 20
+égrener: 32
+égriser: 64
+égruger: 32
+égueuler: 64
+éjaculer: 20
+éjecter: 64
+élaborer: 42
+élaguer: 29
+élancer: 59
+élargir: 63
+électrifier: 42
+électrocuter: 25
+élever: 9, 29
+éliminer: 31
+élire: 41
+éloigner: 59
+s'éloigner: 59
+élucider: 55
+éluder: 55
+émailler: 39
+émanciper: 41
+émaner: 55
+émarger: 54
+émasculer: 20
+émender: 51
+émerger: 63
+émerillonner: 64
+émerveiller: 13
+émettre: 33
+émier: 32
+émietter: 32
+émigrer: 41
+émincer: 32
+émonder: 29
+émoucher: 29
+émousser: 64
+émoustiller: 13
+émouvoir: 13
+émulsifier: 32
+émulsionner: 32
+énerver: 13
+énoncer: 60
+énucléer: 45
+énumérer: 60
+épaissir: 32
+épancher: 13
+épanouir: 46
+épargner: 24
+éparpiller: 64
+épater: 56
+épauler: 35
+épeler: 34, 60
+éperonner: 29
+épicer: 32
+épier: 61
+épiler: 58
+épiloguer: 60
+épingler: 64
+éplucher: 32
+éponger: 15
+épouiller: 58
+épouser: 9
+épousseter: 15
+épouvanter: 13
+éprouver: 13
+épuiser: 20
+épurer: 33
+équarrir: 64
+équerrer: 64
+équilibrer: 42
+équiper: 64
+équivaloir: 55
+éradiquer: 45
+érafler: 20
+éreinter: 20
+ériger: 49
+éroder: 33
+éructer: 20
+établir: 54
+étager: 64
+étaler: 32
+étalonner: 42
+étamer: 64
+étancher: 18
+étançonner: 37
+étatiser: 40
+éteindre: 15, 28
+étendre: 64
+étirer: 31
+étonner: 13
+étouffer: 20
+étreindre: 35
+étudier: 34
+évacuer: 25
+évaluer: 34
+éveiller: 46
+éviter: 55
+évoluer: 63
+évoquer: 51
+être: 57
+ôter: 19, 64
+œuvrer: 27

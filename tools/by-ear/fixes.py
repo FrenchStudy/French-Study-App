@@ -68,3 +68,18 @@ def apply_verbs(V):
         d['l'] = L.get(d['v']) or verb_level(d.get('r'))
     names = {d['v'] for d in V}
     return sorted(set(L) - names)
+
+def verb_themes():
+    out = {}
+    for l in _lines('verb_themes.txt'):
+        v, codes = l.rsplit(':', 1)
+        out[v.strip()] = [int(c) for c in codes.split(',')]
+    return out
+
+def apply_verb_themes(V):
+    """Gives every verb its themes (th: up to two numbers); a reflexive verb without its own line takes its base verb's."""
+    T = verb_themes()
+    base = lambda v: re.sub(r"^(se |s')", '', v)
+    for d in V:
+        d['th'] = T.get(d['v']) or T.get(base(d['v'])) or []
+    return sorted(d['v'] for d in V if not d['th'])
