@@ -102,6 +102,38 @@ def main():
     for n, slug, en in rows:
         add(slug, 'S3', n, {'title': clean(s3[n]), 'title_en': en, 'prompt': [], 'prompt_en': []})
 
+    # Writing (writing/): the subjects as exported, ranked by how often they were seen
+    sys.path.insert(0, str(HERE / 'writing'))
+    from parse import parse
+    MONTHS = {'janvier': 1, 'fevrier': 2, 'février': 2, 'mars': 3, 'avril': 4, 'mai': 5, 'juin': 6, 'juillet': 7,
+              'aout': 8, 'août': 8, 'septembre': 9, 'octobre': 10, 'novembre': 11, 'decembre': 12, 'décembre': 12}
+    NAMES = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+
+    def last_seen(months):
+        seen = []
+        for m in months:
+            parts = m.split()
+            if len(parts) == 2 and parts[0].lower() in MONTHS and parts[1].isdigit() and int(parts[1]) >= 2020:
+                seen.append((int(parts[1]), MONTHS[parts[0].lower()]))
+        return f'{NAMES[max(seen)[1]]} {max(seen)[0]}' if seen else ''
+
+    def no_counts(text):   # "(120 mots minimum / 150 mots maximum)": the page shows the limits itself
+        return re.sub(r'\s*\(?\s*\d+\s*mots\s*minimum\s*/\s*\d+\s*mots\s*maximum\s*\)?\.?', '', text).strip()
+
+    for task in ('W1', 'W2', 'W3'):
+        src = {x['n']: x for x in parse(str(HERE / 'writing' / f'source-{task.lower()}.txt'))}
+        rows = tsv(f'writing/{task.lower()}.tsv', 4)
+        if sorted(r[0] for r in rows) != sorted(src):
+            sys.exit(f'writing/{task.lower()}.tsv and its source do not have the same numbers')
+        for n, slug, fr, en in rows:
+            x = src[n]
+            if task == 'W3':
+                docs = [re.sub(r'^(Document|Opinion|Avis)\s*\d\s*:\s*', '', x.get(k, '')).strip() for k in ('Document 1', 'Document 2')]
+                prompt = [f'Document {i + 1}. {clean(d)}' for i, d in enumerate(docs) if d]
+            else:
+                prompt = [clean(no_counts(x['Sujet']))]
+            add(slug, task, n, {'title': fr, 'title_en': en, 'prompt': prompt, 'prompt_en': [], 'freq': x['freq'], 'last': last_seen(x['months'])})
+
     order = {'W1': 0, 'W2': 1, 'W3': 2, 'S1': 3, 'S2': 4, 'S3': 5}
     for s, t in themes.items():
         own = t['prompts']
@@ -122,7 +154,7 @@ def main():
         meta['exam'] = {k: exam[k] for k in sorted(exam, key=order.get)}
     ix_path.write_text(json.dumps(ix, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
-    tot = {k: sum(1 for s in slugs for p in added[s] if p['task'] == k) for k in ('S1', 'S2', 'S3')}
+    tot = {k: sum(1 for s in slugs for p in added[s] if p['task'] == k) for k in ('W1', 'W2', 'W3', 'S1', 'S2', 'S3')}
     print('Added past-exam questions:', tot)
     for s in slugs:
         c = {k: sum(1 for p in added[s] if p['task'] == k) for k in ('S1', 'S2', 'S3')}
