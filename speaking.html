@@ -782,10 +782,10 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
                 </div>
                 <p class="text-sm text-slate-600">${escapeHtml(TASKS[SQ.task].about)}</p>
                 <div class="sq-row">
-                    <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2"><span class="text-xs font-bold uppercase tracking-wide text-slate-500">Topic</span>
-                        <select data-sq-topic class="min-h-[44px] w-full sm:w-auto px-3 text-base bg-white border border-slate-200 rounded-xl">
-                            <option value="all">All topics (${task.length})</option>
-                            ${themes.map(id => { const th = themeOf(id); return th ? `<option value="${id}" ${String(id) === String(SQ.theme) ? 'selected' : ''}>${th.e} ${id}. ${escapeHtml(th.name)} (${byTheme[id] || 0})</option>` : ''; }).join('')}
+                    <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2"><span class="text-xs font-bold uppercase tracking-wide text-slate-500">Theme</span>
+                        <select data-sq-topic aria-label="Theme" class="min-h-[44px] w-full sm:w-auto px-3 text-base bg-white border border-slate-200 rounded-xl">
+                            <option value="all">All themes</option>
+                            ${themes.map(id => { const th = themeOf(id); return th ? `<option value="${id}" ${String(id) === String(SQ.theme) ? 'selected' : ''}>${id}. ${th.e} ${escapeHtml(th.name)} (${byTheme[id] || 0})</option>` : ''; }).join('')}
                         </select></label>
                     <div class="sq-chips" role="group" aria-label="Show">${[['all', 'All'], ['exam', '📋 Past exam'], ['pack', '📖 Practice'], ['mine', '✨ Mine']].map(([k, label]) =>
                         `<button type="button" class="sq-chip" data-sq-src="${k}" aria-pressed="${k === SQ.src}">${label} <span>${n(k)}</span></button>`).join('')}</div>
@@ -806,7 +806,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
         }
         function listHtml(currentId) {
             const list = filtered();
-            if (!list.length) return `<p class="text-sm text-slate-500 bg-white border border-slate-200 rounded-2xl p-4">${SQ.src === 'mine' ? 'Questions you make with ✨ New or 📝 Paste appear here.' : 'No questions here yet. Try another topic, or ✨ New.'}</p>`;
+            if (!list.length) return `<p class="text-sm text-slate-500 bg-white border border-slate-200 rounded-2xl p-4">${SQ.src === 'mine' ? 'Questions you make with ✨ New or 📝 Paste appear here.' : 'No questions here yet. Try another theme, or ✨ New.'}</p>`;
             return list.slice(0, listShown).map(q => cardHtml(q, q.id === currentId)).join('')
                 + (list.length > listShown ? `<button type="button" data-sq-more class="w-full min-h-[48px] bg-white border border-slate-200 hover:border-indigo-300 rounded-xl font-semibold">Show more (${list.length - listShown} left)</button>` : '');
         }
@@ -850,11 +850,11 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             const chip = (k, label, on) => `<button type="button" class="sq-chip" data-new-about="${k}" aria-pressed="${on}">${label}</button>`;
             const own = $('new-own').value.trim();
             $('new-about').innerHTML = (th ? chip('topic', `${th.e} ${escapeHtml(th.name)}`, !own && newSt.about === 'topic') : '')
-                + chip('any', '🎲 Any topic', !own && newSt.about === 'any')
+                + chip('any', '🎲 Any theme', !own && newSt.about === 'any')
                 + ((L.vocab || L.grammar) ? chip('lessons', '📚 My lessons', !own && newSt.about === 'lessons') : '');
             $('new-about-note').textContent = own ? 'Your own subject.' : newSt.about === 'lessons'
                 ? `Uses words from ${[L.vocab && L.vocab.title, L.grammar && L.grammar.title].filter(Boolean).join(' and ')}.`
-                : newSt.about === 'topic' ? 'The topic chosen in the list. The AI picks a precise situation inside it.' : 'A topic picked at random; the AI picks a precise situation inside it.';
+                : newSt.about === 'topic' ? 'The theme chosen in the list. The AI picks a precise situation inside it.' : 'A theme picked at random; the AI picks a precise situation inside it.';
             $('new-level').innerHTML = NEW_LEVELS.map(l => `<button type="button" class="sq-level" data-new-level="${l}" aria-pressed="${l === newSt.level}">${l}</button>`).join('');
         }
         function openNewSheet() { $('new-error').classList.add('hidden'); $('new-own').value = ''; drawNewSheet(); $('new-sheet').classList.remove('hidden'); }
