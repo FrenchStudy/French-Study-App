@@ -391,7 +391,7 @@ const ProgressSync = (function () {
         writing_results: latest,
         writing_drafts: perKey((x) => x),
         writing_samples: perKey((x) => x),
-        writing_own: byId(40),
+        writing_own: byId(500),
         speak_results: latest,
         speak_samples: perKey((x) => x),
         speak_scenes: perKey((x, y) => String(x) >= String(y) ? x : y),

@@ -39,7 +39,7 @@ def main():
     # example sentences from the theme packs (content/tcf/<topic>.json), by key
     ex = {}
     for p in (ROOT / 'content/tcf').glob('*.json'):
-        if p.name in ('index.json', 'speaking-list.json'):
+        if p.name in ('index.json', 'speaking-list.json', 'writing-list.json'):
             continue
         for w in json.loads(p.read_text(encoding='utf-8')).get('words', []):
             if w.get('ex'):
