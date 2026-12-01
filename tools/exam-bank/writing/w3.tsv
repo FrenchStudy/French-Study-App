@@ -1,0 +1,98 @@
+# Writing 3 (Tâche 3) from past exams: number | TCF topic | short French title (the question) | English
+# The number is the subject's rank in source-w3.txt (most frequent first). Topic "-" = left out.
+1	logement	La colocation : avantages et inconvénients	Flatsharing: pros and cons
+2	technologie	Les jeux vidéo et les enfants	Video games and children
+3	agriculture	La restauration rapide	Fast food
+4	voyages	Les compagnies aériennes à bas prix	Low-cost airlines
+5	agriculture	Cuisiniers amateurs ou professionnels ?	Amateur or professional cooks?
+6	societe	Un animal de compagnie pour un enfant ?	A pet for a child?
+7	travail	Le travail est-il au centre de la vie ?	Is work at the centre of life?
+8	consommation	Les vêtements de marque pour les enfants	Brand-name clothes for children
+9	environnement	Interdire les voitures en ville ?	Ban cars from cities?
+10	justice	Des caméras de surveillance à l'école ?	Surveillance cameras at school?
+11	medias	La télévision : avantages et inconvénients	Television: pros and cons
+12	education	Les devoirs à la maison	Homework
+13	sante	Des distributeurs de boissons au lycée ?	Drinks machines in high schools?
+14	environnement	La chasse	Hunting
+15	consommation	Fabriquer ses produits bio à la maison	Making your own organic products
+16	culture	La lecture face aux écrans	Reading versus screens
+17	societe	Donner aux personnes dans le besoin	Giving to people in need
+18	agriculture	La livraison de repas	Meal delivery
+19	education	Les nouvelles technologies à l'école	New technology at school
+20	technologie	Les objets connectés	Connected devices
+21	environnement	Des transports en commun gratuits ?	Free public transport?
+22	societe	Vivre chez ses parents à 22 ans	Living with your parents at 22
+23	egalite	L'égalité femmes-hommes au travail	Gender equality at work
+24	culture	Des musées gratuits ?	Free museums?
+25	education	L'école privée	Private schools
+26	education	L'uniforme scolaire	School uniforms
+27	cadre-de-vie	Vivre en ville ou à la campagne	Living in the city or the countryside
+28	education	Apprendre une langue en ligne	Learning a language online
+29	consommation	La publicité	Advertising
+30	travail	L'amitié entre collègues	Friendship between colleagues
+31	culture	Livre numérique ou livre papier ?	E-book or paper book?
+32	agriculture	Acheter à la ferme ou au supermarché ?	Buying at the farm or the supermarket?
+33	cadre-de-vie	Les villes qui grandissent	Growing cities
+34	culture	L'art dans la ville	Art in the city
+35	travail	La sieste au travail	Napping at work
+36	egalite	Une photo sur le CV ?	A photo on your CV?
+37	travail	Les animaux au bureau	Pets at the office
+38	consommation	Supermarchés ou petits commerces ?	Supermarkets or small shops?
+39	travail	Le travail des jeunes	Teenagers working
+40	societe	Les maisons de retraite	Care homes
+41	justice	La vidéosurveillance en ville	CCTV in cities
+42	agriculture	Des menus sans viande à la cantine	Meat-free school meals
+43	cadre-de-vie	Le vélo en ville	Cycling in the city
+44	environnement	Les zoos	Zoos
+45	technologie	Les jeux vidéo rendent-ils bêtes ?	Do video games make us stupid?
+46	agriculture	Manger de la viande ?	Eating meat?
+47	environnement	Le plastique	Plastic
+48	societe	Les jeunes adultes chez leurs parents	Young adults at home
+49	education	L'uniforme au Québec	School uniforms in Quebec
+50	travail	Les bureaux réglables	Standing desks
+51	medias	La publicité et les enfants	Advertising and children
+52	travail	Diplômes ou expérience ?	Degrees or experience?
+53	voyages	Voyager seul	Travelling alone
+54	temps	La réduction du temps de travail	Shorter working hours
+55	politique	Les grands événements sportifs	Major sporting events
+56	technologie	Les enfants et la technologie	Children and technology
+57	consommation	Achats en ligne ou en magasin ?	Shopping online or in shops?
+58	consommation	Fabriquer soi-même ses produits	Making your own products
+59	cadre-de-vie	Interdire les voitures en ville : Oslo	Car-free cities: Oslo
+60	societe	Les maisons de retraite : pour ou contre ?	Care homes: for or against?
+61	travail	Le travail est-il bon pour nous ?	Is work good for us?
+62	education	L'école à la maison	Home-schooling
+63	economie	Les salaires des sportifs	Athletes' salaries
+64	economie	Louer son logement aux voyageurs	Renting your home to travellers
+65	logement	La colocation et l'amitié	Flatsharing and friendship
+66	voyages	La location de courte durée	Short-term rentals
+67	education	Travailler pendant les vacances étudiantes	Working during student holidays
+68	environnement	Les jardins communautaires	Community gardens
+69	agriculture	Pour ou contre la restauration rapide ?	For or against fast food?
+70	travail	Le diplôme et l'emploi	Degrees and jobs
+71	agriculture	Le végétarisme	Vegetarianism
+72	agriculture	Manger dehors ou cuisiner chez soi ?	Eating out or cooking at home?
+73	societe	Les écrans et les parents	Screens and parenting
+74	temps	Cuisiner quand on manque de temps	Cooking when you're short of time
+75	voyages	Les animaux dans les locations	Pets in holiday rentals
+76	sante	Les consultations médicales à distance	Remote medical consultations
+77	environnement	Le covoiturage	Carpooling
+78	environnement	Les efforts contre le réchauffement climatique	Efforts against global warming
+79	culture	Les graffitis en ville	Graffiti in the city
+80	education	Les cours en ligne	Online courses
+81	environnement	Le plastique : pollution ou nécessité ?	Plastic: pollution or necessity?
+82	culture	Le livre numérique	E-books
+83	environnement	Le plastique dans les océans	Plastic in the oceans
+84	temps	Travailler quatre jours par semaine	A four-day week
+85	education	Les cours à distance	Distance learning
+86	technologie	Le contrôle parental sur Internet	Parental controls online
+87	agriculture	La restauration rapide : deux avis	Fast food: two views
+88	agriculture	Cuisiniers amateurs et professionnels	Amateur and professional cooks
+89	travail	Le bien-être au travail	Well-being at work
+90	education	La lecture pour les enfants	Reading for children
+91	technologie	Les objets connectés et la santé	Connected devices and health
+92	technologie	Les outils électroniques	Electronic devices
+93	education	Reprendre ses études à l'âge adulte	Going back to school as an adult
+94	logement	La colocation entre adultes	Flatsharing as an adult
+95	logement	Le logement intergénérationnel	Intergenerational housing
+96	technologie	Le téléphone portable	The mobile phone

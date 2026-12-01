@@ -288,7 +288,7 @@
             $('task-view').classList.remove('hidden');
             const st = LEVEL_STYLE[levelOf(t)];
             $('crumb').className = `text-xs font-bold px-2 py-1 rounded-full ${st[1]} ${st[0]}`;
-            $('crumb').textContent = t.tcf ? `Exam-style question · ${t.type} · ${t.subject}` : t.noLevel ? `Writing · ${kindLabel(t)}` : `Writing · ${t.level} · ${kindLabel(t)}${t.subject ? ' · ' + t.subject : ''}`;
+            $('crumb').textContent = t.tcf ? `${t.examNo ? `📋 Past exam #${t.examNo}${t.freq ? ` · seen ${t.freq}×${t.last ? ', last ' + t.last : ''}` : ''}` : 'Exam-style question'} · ${t.type} · ${t.subject}` : t.noLevel ? `Writing · ${kindLabel(t)}` : `Writing · ${t.level} · ${kindLabel(t)}${t.subject ? ' · ' + t.subject : ''}`;
             $('back').textContent = '← All questions';
             $('task-title').textContent = t.title;
             document.title = `${t.title} - Writing`;
@@ -402,6 +402,12 @@
         }
 
         // A sample reply written by the AI, for any task (kept, so it costs one AI use per task)
+        // TCF Canada writing: what each task expects (official descriptions), for the AI sample of a past exam question
+        const tcfShape = (t) => !t.tcf ? '' : ({
+            W1: 'This is TCF Canada writing task 1: a message that describes, tells and/or explains, to the reader named in the task, with a greeting and a closing suited to that reader. ',
+            W2: 'This is TCF Canada writing task 2: an article, a letter or a note for several readers that tells an experience or a story, with comments, opinions or arguments suited to the goal of the task. Introduction, two or three developed points, conclusion. ',
+            W3: 'This is TCF Canada writing task 3: first compare the two points of view of the documents neutrally, in your own words (about 40-60 words), then give your own opinion with two arguments and linking words. '
+        }[t.tcf.prompt.slice(0, 2)] || '');
         async function showSample(fresh) {
             const box = $('model-box');
             if (!fresh && !box.classList.contains('hidden') && box.dataset.kind === 'sample') { box.classList.add('hidden'); return; }
@@ -413,7 +419,7 @@
                 $('btn-sample').disabled = true;
                 try {
                     const r = await askAI([
-                        { role: 'system', content: `${window.FRANCE_FR || ''} You write model answers to French writing tasks for CEFR level ${task.level} learners. Write a natural, correct reply of ${task.words[0]}-${task.words[1]} words that a strong ${task.level} student could write: use structures and vocabulary of that level, and cover every point of the task. Reply with JSON only: {"fr": "the reply in French (use \\n between paragraphs)", "en": "an English translation"}` },
+                        { role: 'system', content: `${window.FRANCE_FR || ''} You write model answers to French writing tasks for CEFR level ${task.tcf ? 'B2–C1' : task.level} learners. ${tcfShape(task)}Write a natural, correct reply of ${task.words[0]}-${task.words[1]} words (never fewer, never more: in the exam a text outside the range is marked below A1) that a strong ${task.tcf ? 'B2–C1' : task.level} student could write: use structures and vocabulary of that level, and cover every point of the task. Reply with JSON only: {"fr": "the reply in French (use \\n between paragraphs)", "en": "an English translation"}` },
                         { role: 'user', content: `Task: ${task.fr}${task.include.length ? '\nInclude: ' + task.include.join('; ') : ''}` }
                     ], { json: true, temperature: 0.7, feature: 'writing-sample' });
                     if (!r.fr) throw new Error('The AI reply could not be read. Please try again.');

@@ -109,7 +109,7 @@ function answerWordsHtml(t, p, tone = 'amber') {
         <div class="grid sm:grid-cols-2 gap-1.5">${glossHtml(list)}</div></div>`;
 }
 // The small label on a question card: "S2.3", or "Past exam #12" for the questions from past exams (tools/exam-bank)
-const badge = (p) => p.src === 'exam' ? `📋 Past exam #${p.exam}` : p.id;
+const badge = (p) => p.src === 'exam' ? `📋 Past exam #${p.exam}${p.freq ? ` · seen ${p.freq}×` : ''}` : p.id;
 const answerText = (p) => p.answer.map(x => x.replace(/^- /, '• ')).join('\n');
 const answerTextEn = (p) => (p.answer_en || []).map(x => x.replace(/^- /, '• ')).join('\n');
 // The English of a sample answer, hidden until "English" is tapped (empty when there is none)
@@ -132,7 +132,7 @@ function taskBase(t, p) {
     const T = TASKS[p.task];
     return { id: `tcf-${t.slug}-${p.id}`, tcf: { theme: t.slug, prompt: p.id }, level: 'B2', type: T.label, kindLabel: T.label,
         subject: t.en, title: p.title, include: T.include.slice(), bank: wordsFor(t, p, 12).map(w => [w.fr, w.en]), examNo: p.exam || 0,
-        task: p.task, th: p.th || 0 };
+        task: p.task, th: p.th || 0, freq: p.freq || 0, last: p.last || '' };
 }
 function writingTask(t, p) {
     const T = TASKS[p.task];
