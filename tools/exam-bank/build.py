@@ -131,3 +131,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import themes   # then give every question its theme (1–70)
+    themes.main()

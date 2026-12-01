@@ -21,12 +21,54 @@
     <script src="js/scenes.js"></script>
     <script src="js/task-angles.js"></script>
     <script src="js/tcf.js"></script>
+    <script src="js/themes.js"></script>
     <script src="js/nclc.js"></script>
     <script src="js/ai-maker.js"></script>
     <style>
         .fix-del { text-decoration: line-through; text-decoration-thickness: 2px; }
         @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(244,63,94,.45); } 100% { box-shadow: 0 0 0 14px rgba(244,63,94,0); } }
         .mic-on { animation: pulse-ring 1.2s infinite; }
+        /* Questions page (renderQuestions) */
+        .sq-bar, .sq-row { display: flex; flex-direction: column; gap: 12px; }
+        .sq-tasks, .sq-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .sq-task { min-height: 76px; padding: 10px 6px; border-radius: 14px; border: 2px solid #e2e8f0; background: #fff; color: #334155; text-align: center; }
+        .sq-task:hover { border-color: #a5b4fc; }
+        .sq-task[aria-selected="true"] { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+        .sq-task b { display: block; font-size: 1rem; font-weight: 800; }
+        .sq-task span { display: block; font-size: .875rem; font-weight: 600; }
+        .sq-task small { display: block; font-size: .75rem; font-weight: 600; opacity: .85; padding-top: 2px; }
+        .sq-act { min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; color: #0f172a; font-weight: 700; }
+        .sq-act:hover { border-color: #a5b4fc; }
+        .sq-act.sq-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; font-weight: 800; }
+        .sq-act.sq-primary:hover { background: #4338ca; }
+        .sq-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .sq-chip { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: .875rem; font-weight: 700; }
+        .sq-chip[aria-pressed="true"] { background: #0f172a; border-color: #0f172a; color: #fff; }
+        .sq-chip span { font-weight: 600; opacity: .8; }
+        .sq-levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+        .sq-level { min-height: 44px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; color: #334155; font-weight: 800; }
+        .sq-level[aria-pressed="true"] { border: 2px solid #4f46e5; background: #eef2ff; color: #3730a3; }
+        .sq-prog { display: flex; align-items: center; gap: 10px; }
+        .sq-prog > div { flex: 1; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+        .sq-prog > div > div { height: 100%; background: #10b981; border-radius: 99px; }
+        .sq-card[aria-current="true"] { border: 2px solid #4f46e5; background: #eef2ff; }
+        .sq-wide, .sq-side { display: none; }
+        @media (min-width: 1024px) {
+            .sq-bar { flex-direction: row; align-items: center; justify-content: space-between; }
+            .sq-tasks, .sq-acts { display: flex; }
+            .sq-task { min-height: 56px; padding: 6px 16px; text-align: left; }
+            .sq-task span { display: inline; }
+            .sq-task b { display: inline; }
+            .sq-task b::after { content: " · "; }
+            .sq-row { flex-direction: row; flex-wrap: wrap; align-items: center; }
+            .sq-row .sq-prog { margin-left: auto; min-width: 220px; }
+            .sq-row select { width: 260px; }
+            .sq-row .sq-chips { flex-wrap: nowrap; }
+            .sq-row .sq-chip { white-space: nowrap; }
+            .sq-wide { display: block; }
+            .sq-split { display: grid; grid-template-columns: 26rem minmax(0, 1fr); gap: 24px; align-items: start; }
+            .sq-side { display: block; position: sticky; top: 0; max-height: calc(100vh - 10rem); overflow-y: auto; padding-right: 4px; }
+        }
     </style>
 </head>
 <body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
@@ -62,18 +104,11 @@
                     <div id="track-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </section>
 
-                <!-- Questions: a new one from the AI, your own, then the exam-style questions (the mode is still called "exam" in the code) -->
+                <!-- Questions: the three TCF speaking tasks, one list of every question (past exam, practice, your own).
+                     The mode is still called "exam" in the code. Controls and cards: renderQuestions() below. -->
                 <section id="mode-exam" class="hidden space-y-4">
-                    <!-- ✨ AI writes a new question for you · and the Library of exam-style questions (js/ai-maker.js) -->
-                    <section id="q-maker" aria-label="AI writes a new question for you"></section>
-                    <div id="q-bank"><p class="text-sm text-slate-400 animate-pulse">Loading the questions…</p></div>
-                    <section class="space-y-2 pt-2">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h2 class="text-lg font-black text-slate-900">Your questions</h2>
-                            <button id="open-post" type="button" class="min-h-[40px] px-3 text-sm bg-white border border-slate-200 hover:border-indigo-300 font-bold rounded-xl">📝 Paste your own question</button>
-                        </div>
-                        <div id="made-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-                    </section>
+                    <div id="q-controls"></div>
+                    <div id="q-list" class="space-y-3"><p class="text-sm text-slate-400 animate-pulse">Loading the questions…</p></div>
 
                     <!-- Your own question: a panel over the page (from the bottom on phones) -->
                     <div id="sheet" class="hidden fixed inset-0 z-[60] flex items-end sm:items-start justify-center sm:pt-20 bg-slate-900/40" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
@@ -88,6 +123,32 @@
                                 </div>
                                 <p id="post-error" class="hidden text-sm text-rose-700"></p>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- ✨ New question: the AI writes one for the chosen task (a panel over the page, from the bottom on phones) -->
+                    <div id="new-sheet" class="hidden fixed inset-0 z-[60] flex items-end sm:items-start justify-center sm:pt-20 bg-slate-900/40" role="dialog" aria-modal="true" aria-labelledby="new-title">
+                        <div class="w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-xl">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="space-y-1">
+                                    <h2 id="new-title" class="text-lg font-black text-slate-900">✨ New question</h2>
+                                    <p id="new-sub" class="text-sm text-slate-500"></p>
+                                </div>
+                                <button type="button" data-new-close class="shrink-0 w-11 h-11 rounded-xl text-slate-500 hover:bg-slate-100 text-xl" aria-label="Close">✕</button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="text-xs font-bold uppercase tracking-wide text-slate-500">About</div>
+                                <div id="new-about" class="flex flex-wrap gap-2" role="group" aria-label="About"></div>
+                                <input id="new-own" type="text" maxlength="80" placeholder="…or type your own, e.g. renting a canoe" class="w-full min-h-[44px] px-3 text-base bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="new-about-note" class="text-sm text-slate-500"></p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Level</div>
+                                <div id="new-level" class="sq-levels" role="group" aria-label="Level"></div>
+                                <p class="text-sm text-slate-500">B2 is the NCLC 7 target. Your choice is remembered.</p>
+                            </div>
+                            <p id="new-error" class="hidden text-sm text-rose-700"></p>
+                            <button id="new-go" type="button" class="w-full min-h-[52px] px-5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-lg font-black rounded-xl">✨ Write my question</button>
                         </div>
                     </div>
                 </section>
@@ -154,6 +215,10 @@
 
             <!-- ===== EXAM TASK ===== -->
             <div id="exam-view" class="hidden space-y-4">
+                <div id="x-controls" class="sq-wide"></div>
+                <div class="sq-split">
+                <aside id="x-list" class="sq-side space-y-3" data-scroll-ok aria-label="Questions"></aside>
+                <div class="sq-main space-y-4 min-w-0">
                 <button type="button" data-back id="exam-back" class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All tasks</button>
                 <div class="flex flex-col sm:flex-row sm:items-end gap-3">
                     <div class="min-w-0 flex-1">
@@ -162,8 +227,8 @@
                     </div>
                     <button id="exam-another" type="button" class="hidden shrink-0 self-start sm:self-end min-h-[44px] px-4 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 font-semibold rounded-xl">🔀 New task</button>
                 </div>
-                <div class="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] gap-4 lg:gap-6">
-                    <aside class="space-y-3 lg:order-2 lg:sticky lg:top-4 lg:self-start">
+                <div class="flex flex-col gap-4">
+                    <aside class="space-y-3">
                         <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
                             <div class="flex items-center justify-between gap-2">
                                 <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Your task</h2>
@@ -184,7 +249,7 @@
                             <div id="exam-bank" class="space-y-1.5"></div>
                         </section>
                     </aside>
-                    <div class="space-y-4 lg:order-1 min-w-0">
+                    <div class="space-y-4 min-w-0">
                         <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
                             <div class="flex items-center gap-4">
                                 <button id="exam-mic" type="button" class="shrink-0 w-16 h-16 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-2xl" aria-label="Start speaking">🎙️</button>
@@ -208,7 +273,10 @@
                         </div>
                         <section id="exam-sample-box" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2"></section>
                         <section id="exam-feedback" class="hidden space-y-3"></section>
+                        <section id="exam-attempts" class="hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-2"></section>
                     </div>
+                </div>
+                </div>
                 </div>
             </div>
         </div>
@@ -279,18 +347,8 @@
             ['conversation', 'shadowing', 'exam'].forEach(x => $('mode-' + x).classList.toggle('hidden', x !== mode));
             if (mode === 'conversation') { renderScenes(); convMaker.render(); }
             if (mode === 'shadowing') renderTracks();
-            if (mode === 'exam') { renderExamHome(); qMaker.render(); renderMade(); initBank(); }
+            if (mode === 'exam') renderQuestions();
             if (push) history.pushState({}, '', 'speaking.html?mode=' + (mode === 'exam' ? 'questions' : mode));
-        }
-        let bankReady = false, picker = null;
-        function initBank() {
-            if (bankReady) return;
-            bankReady = true;
-            const q = new URLSearchParams(location.search);
-            TCF.picker($('q-bank'), { kind: 'speaking', extra: EXTRA, status: statusHtml,
-                href: (id) => `speaking.html?task=${encodeURIComponent(id)}`, say: (t) => speakFrench(t, 0.9),
-                askAI: (th) => qMaker.set({ about: 'theme', own: th.en }) })
-                .then(p => { picker = p; if (p && (q.get('t') || q.get('theme'))) p.set(q.get('t'), q.get('theme')); });
         }
         function showHome(push) {
             showView('home-view');
@@ -670,23 +728,271 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
         let bankTasks = [], bankTheme = null;   // questions from the exam question bank (exam.html), opened by their id
         const timeFor = (t) => t.seconds || SECONDS[t.level] || SECONDS.A1;
         const fmtTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-        function renderExamHome() { if (picker) picker.redraw(); }
         function statusHtml(id) {
             const r = examResults[id];
             return r ? `<span class="shrink-0 flex flex-wrap justify-end gap-1"><span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ ${r.score}/20</span>${r.exam ? NCLC.badge20(r.score) : ''}</span>` : '';
         }
-        function mineCard(t) {
-            return `<a href="speaking.html?task=${encodeURIComponent(t.id)}" data-task="${escapeHtml(t.id)}" class="group flex flex-col gap-1.5 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                <span class="flex items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wide text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full">${escapeHtml(t.level)} · ${escapeHtml(t.source === 'posted' ? 'Your question' : t.kindLabel)}</span>${statusHtml(t.id)}</span>
-                <span class="font-bold text-slate-900 leading-snug group-hover:text-indigo-700">${escapeHtml(t.title)}</span>
-                <span class="text-sm text-slate-500 line-clamp-2">${escapeHtml(t.en || t.fr)}</span></a>`;
+        // =====================================================================
+        // QUESTIONS PAGE: the three TCF tasks, one list (past exam · practice · your own), ✨ New, 🔀 Random, 📝 Paste
+        // Bank questions come from content/tcf/speaking-list.json (tools/exam-bank); your own from speak_tasks and the
+        // speaking_questions table; every answer is kept (speaking_attempts, or this device until the table exists).
+        // =====================================================================
+        const KIND_TASK = { monologue: 'S1', interaction: 'S2', opinion: 'S3' };
+        const TASK_KIND = { S1: 'monologue', S2: 'interaction', S3: 'opinion' };
+        const TASKS = {
+            S1: { name: 'Tâche 1', kind: 'Interview', time: '1–2 min', about: 'The examiner asks about you. Answer in full sentences, with details and examples.' },
+            S2: { name: 'Tâche 2', kind: 'Role-play', time: '2 min prep · 3–5.5 min', about: 'You ask the questions; the examiner plays the other person. Greet, ask varied questions, react, and close politely.' },
+            S3: { name: 'Tâche 3', kind: 'Opinion', time: '2–4.5 min', about: 'Give your opinion and defend it: your position, two arguments with examples, a concession, a conclusion.' }
+        };
+        const SQ = Object.assign({ task: 'S2', theme: 'all', src: 'all' }, store.get('speak_q', {}));
+        if (!TASKS[SQ.task]) SQ.task = 'S2';
+        const saveSQ = () => store.set('speak_q', { task: SQ.task, theme: SQ.theme, src: SQ.src });
+        let bankList = null, bankLoading = null, listShown = 60;
+        function loadBankList() {
+            if (bankList) return Promise.resolve(bankList);
+            return bankLoading || (bankLoading = fetch('content/tcf/speaking-list.json').then(r => { if (!r.ok) throw new Error('Could not load the questions.'); return r.json(); })
+                .then(d => (bankList = d.q)).catch(e => { bankLoading = null; throw e; }));
         }
-        const EXTRA = [];
-        // Your questions: the tasks the AI wrote for you and the questions you pasted, newest first
-        function renderMade() {
-            $('made-grid').innerHTML = examTasks.length ? examTasks.slice(0, 12).map(mineCard).join('')
-                : '<p class="text-sm text-slate-500">The questions the AI writes for you appear here, so you can practise them again.</p>';
+        const themeOf = (n) => (window.themeById && window.themeById(n)) || null;
+        const mineItems = () => examTasks.map(t => ({ id: t.id, t: t.task || KIND_TASK[t.kind] || 'S1', th: Number(t.th) || 0, s: 'mine', posted: t.source === 'posted',
+            fr: t.title, en: '', l: String(t.fr || '').slice(0, 110), level: t.level }));
+        const allItems = () => [...mineItems(), ...(bankList || [])];
+        const inTask = () => allItems().filter(q => q.t === SQ.task);
+        const inTopic = (list) => SQ.theme === 'all' ? list : list.filter(q => q.th === Number(SQ.theme));
+        const inSrc = (list) => SQ.src === 'all' ? list : list.filter(q => q.s === SQ.src);
+        const filtered = () => inSrc(inTopic(inTask()));
+        const practisedIds = () => { const ids = new Set(Object.keys(examResults)); Object.keys(SpeakDB.localAll()).forEach(k => ids.add(k)); return ids; };
+        function controlsHtml() {
+            const task = inTask(), topic = inTopic(task), done = practisedIds();
+            const byTheme = {};
+            task.forEach(q => { if (q.th) byTheme[q.th] = (byTheme[q.th] || 0) + 1; });
+            const themes = Object.keys(byTheme).map(Number).sort((a, b) => a - b);
+            if (SQ.theme !== 'all' && !byTheme[SQ.theme]) themes.push(Number(SQ.theme));
+            const n = (s) => topic.filter(q => s === 'all' || q.s === s).length;
+            const list = filtered(), did = list.filter(q => done.has(q.id)).length;
+            const pct = list.length ? Math.max(did ? 2 : 0, Math.round(did / list.length * 100)) : 0;
+            return `<div class="space-y-3">
+                <div class="sq-bar">
+                    <div class="sq-tasks" role="tablist" aria-label="Task">${Object.entries(TASKS).map(([k, T]) => `<button type="button" role="tab" class="sq-task" data-sq-task="${k}" aria-selected="${k === SQ.task}"><b>${T.name}</b><span>${T.kind}</span><small>${T.time}</small></button>`).join('')}</div>
+                    <div class="sq-acts">
+                        <button type="button" class="sq-act sq-primary" data-sq-act="new">✨ New<span class="hidden sm:inline"> question</span></button>
+                        <button type="button" class="sq-act" data-sq-act="random">🔀 Random</button>
+                        <button type="button" class="sq-act" data-sq-act="paste">📝 Paste</button>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600">${escapeHtml(TASKS[SQ.task].about)}</p>
+                <div class="sq-row">
+                    <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2"><span class="text-xs font-bold uppercase tracking-wide text-slate-500">Topic</span>
+                        <select data-sq-topic class="min-h-[44px] w-full sm:w-auto px-3 text-base bg-white border border-slate-200 rounded-xl">
+                            <option value="all">All topics (${task.length})</option>
+                            ${themes.map(id => { const th = themeOf(id); return th ? `<option value="${id}" ${String(id) === String(SQ.theme) ? 'selected' : ''}>${th.e} ${id}. ${escapeHtml(th.name)} (${byTheme[id] || 0})</option>` : ''; }).join('')}
+                        </select></label>
+                    <div class="sq-chips" role="group" aria-label="Show">${[['all', 'All'], ['exam', '📋 Past exam'], ['pack', '📖 Practice'], ['mine', '✨ Mine']].map(([k, label]) =>
+                        `<button type="button" class="sq-chip" data-sq-src="${k}" aria-pressed="${k === SQ.src}">${label} <span>${n(k)}</span></button>`).join('')}</div>
+                    <div class="sq-prog"><div><div style="width:${pct}%"></div></div><span class="text-sm font-semibold text-slate-600 whitespace-nowrap">${did} of ${list.length} practised</span></div>
+                </div>
+            </div>`;
         }
+        function cardHtml(q, current) {
+            const r = examResults[q.id], th = themeOf(q.th);
+            const badge = q.s === 'exam' ? `<span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">📋 Past exam #${q.n}</span>`
+                : q.s === 'pack' ? `<span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">📖 ${th ? th.e + ' ' + escapeHtml(th.name) : 'Practice'}</span>`
+                : `<span class="text-xs font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full">${q.posted ? '📝 Pasted' : '✨ Made for you'}${q.level ? ' · ' + escapeHtml(q.level) : ''}</span>`;
+            return `<a href="speaking.html?task=${encodeURIComponent(q.id)}" data-sq-open="${escapeHtml(q.id)}" ${current ? 'aria-current="true"' : ''} class="sq-card group flex flex-col gap-1.5 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
+                <span class="flex items-center justify-between gap-2">${badge}${r ? statusHtml(q.id) : ''}</span>
+                <span ${q.s === 'mine' ? '' : 'lang="fr"'} class="font-bold text-slate-900 leading-snug group-hover:text-indigo-700">${escapeHtml(q.fr)}</span>
+                ${q.l ? `<span lang="fr" class="text-sm text-slate-600 leading-snug line-clamp-2">${escapeHtml(q.l)}</span>` : ''}
+            </a>`;
+        }
+        function listHtml(currentId) {
+            const list = filtered();
+            if (!list.length) return `<p class="text-sm text-slate-500 bg-white border border-slate-200 rounded-2xl p-4">${SQ.src === 'mine' ? 'Questions you make with ✨ New or 📝 Paste appear here.' : 'No questions here yet. Try another topic, or ✨ New.'}</p>`;
+            return list.slice(0, listShown).map(q => cardHtml(q, q.id === currentId)).join('')
+                + (list.length > listShown ? `<button type="button" data-sq-more class="w-full min-h-[48px] bg-white border border-slate-200 hover:border-indigo-300 rounded-xl font-semibold">Show more (${list.length - listShown} left)</button>` : '');
+        }
+        async function renderQuestions() {
+            try { await loadBankList(); } catch (e) { $('q-list').innerHTML = errorBox(e.message); return; }
+            $('q-controls').innerHTML = controlsHtml();
+            $('q-list').innerHTML = listHtml(null);
+            if (!$('exam-view').classList.contains('hidden')) renderSide();
+        }
+        // Beside an open question on a laptop: the same controls and list
+        async function renderSide() {
+            try { await loadBankList(); } catch (e) { return; }
+            $('x-controls').innerHTML = controlsHtml();
+            $('x-list').innerHTML = listHtml(exam && exam.id);
+            const cur = $('x-list').querySelector('[aria-current="true"]');
+            if (cur) $('x-list').scrollTop = cur.offsetTop - $('x-list').offsetTop - 80;
+        }
+        function refreshLists() { listShown = 60; saveSQ(); if ($('home-view').classList.contains('hidden')) renderSide(); else renderQuestions(); }
+        async function randomQuestion() {
+            await loadBankList();
+            const list = filtered(), done = practisedIds();
+            const fresh = list.filter(q => !done.has(q.id) && q.id !== (exam && exam.id));
+            const pool = fresh.length ? fresh : list;
+            if (!pool.length) return;
+            openAnyTask(pool[Math.floor(Math.random() * pool.length)].id, true);
+        }
+
+        // ---------- ✨ New question: the AI writes one for the chosen task ----------
+        const NEW_LEVELS = ['A2', 'B1', 'B2', 'C1'];
+        const newSt = { about: 'topic', level: NEW_LEVELS.includes(store.get('speak_new_level', 'B2')) ? store.get('speak_new_level', 'B2') : 'B2' };
+        function recentLessons() {
+            const R = typeof RecentLessons !== 'undefined' ? RecentLessons : { list: () => [] };
+            return { vocab: R.list('vocab')[0] || null, grammar: R.list('grammar')[0] || null };
+        }
+        function drawNewSheet() {
+            const th = SQ.theme !== 'all' ? themeOf(SQ.theme) : null, L = recentLessons();
+            if (newSt.about === 'topic' && !th) newSt.about = 'any';
+            if (newSt.about === 'lessons' && !L.vocab && !L.grammar) newSt.about = th ? 'topic' : 'any';
+            $('new-title').textContent = `✨ New ${TASKS[SQ.task].name} question`;
+            $('new-sub').textContent = `The AI writes a new ${TASKS[SQ.task].kind.toLowerCase()} question. It is saved to your list, so you can come back to it.`;
+            const chip = (k, label, on) => `<button type="button" class="sq-chip" data-new-about="${k}" aria-pressed="${on}">${label}</button>`;
+            const own = $('new-own').value.trim();
+            $('new-about').innerHTML = (th ? chip('topic', `${th.e} ${escapeHtml(th.name)}`, !own && newSt.about === 'topic') : '')
+                + chip('any', '🎲 Any topic', !own && newSt.about === 'any')
+                + ((L.vocab || L.grammar) ? chip('lessons', '📚 My lessons', !own && newSt.about === 'lessons') : '');
+            $('new-about-note').textContent = own ? 'Your own subject.' : newSt.about === 'lessons'
+                ? `Uses words from ${[L.vocab && L.vocab.title, L.grammar && L.grammar.title].filter(Boolean).join(' and ')}.`
+                : newSt.about === 'topic' ? 'The topic chosen in the list. The AI picks a precise situation inside it.' : 'A topic picked at random; the AI picks a precise situation inside it.';
+            $('new-level').innerHTML = NEW_LEVELS.map(l => `<button type="button" class="sq-level" data-new-level="${l}" aria-pressed="${l === newSt.level}">${l}</button>`).join('');
+        }
+        function openNewSheet() { $('new-error').classList.add('hidden'); $('new-own').value = ''; drawNewSheet(); $('new-sheet').classList.remove('hidden'); }
+        const closeNewSheet = () => $('new-sheet').classList.add('hidden');
+        async function writeNewQuestion() {
+            const own = $('new-own').value.trim(), L = recentLessons();
+            let subject, focus = null, th = 0;
+            if (own) { subject = own; th = Number(SQ.theme) || 0; }
+            else if (newSt.about === 'lessons') {
+                subject = L.vocab ? L.vocab.title : 'everyday life';
+                th = L.vocab && L.vocab.n ? Number(L.vocab.n) : 0;
+                focus = { words: L.vocab ? L.vocab.words || [] : [], grammar: L.grammar ? `${L.grammar.title}${L.grammar.rule ? ' (' + L.grammar.rule + ')' : ''}` : '' };
+            } else {
+                let pick = newSt.about === 'topic' ? Number(SQ.theme) : 0;
+                if (!pick) {   // 🎲 Any topic: one of the themes this task has questions in
+                    const ids = [...new Set(inTask().map(q => q.th).filter(Boolean))];
+                    pick = ids[Math.floor(Math.random() * ids.length)] || 26;
+                }
+                th = pick; subject = (themeOf(pick) || { name: 'everyday life' }).name;
+                focus = { note: 'Choose the exact topic yourself, inside this area: something specific and interesting, not the obvious one.' };
+            }
+            const btn = $('new-go'), label = btn.textContent;
+            btn.disabled = true; btn.textContent = '✨ The AI is writing your question…'; $('new-error').classList.add('hidden');
+            try {
+                const t = await generateTask(subject, TASK_KIND[SQ.task], newSt.level, focus, { task: SQ.task, th });
+                closeNewSheet(); openExam(t.id, true);
+            } catch (err) { $('new-error').textContent = err.message; $('new-error').classList.remove('hidden'); }
+            finally { btn.disabled = false; btn.textContent = label; }
+        }
+
+        // ---------- Keeping every question and every answer (supabase/speaking) ----------
+        // Your own questions go to speaking_questions; every answer to speaking_attempts. Until those tables exist
+        // (or when signed out), answers stay on this device (speak_attempts, the latest 300) and are copied in later.
+        const SpeakDB = (function () {
+            const LKEY = 'speak_attempts';
+            let userP = null, missing = false;
+            const user = () => userP || (userP = db ? db.auth.getUser().then(r => (r.data && r.data.user) || null).catch(() => null) : Promise.resolve(null));
+            const isMissing = (error) => error && /does not exist|schema cache|PGRST20[45]|42P01/i.test(`${error.code || ''} ${error.message || ''}`);
+            const localAll = () => store.get(LKEY, {});
+            function keepLocal(a) {
+                const all = localAll();
+                (all[a.question_id] = all[a.question_id] || []).unshift(a);
+                // keep the latest 300 answers on this device
+                const flat = Object.entries(all).flatMap(([k, v]) => v.map(x => [k, x])).sort((x, y) => y[1].at - x[1].at);
+                const keep = {}; flat.slice(0, 300).forEach(([k, x]) => { (keep[k] = keep[k] || []).push(x); });
+                store.set(LKEY, keep);
+            }
+            const row = (a) => ({ question_id: a.question_id, task: a.task || null, theme: a.theme || null, said: a.said, seconds: a.seconds, score: a.score, exam: !!a.exam, feedback: a.feedback, created_at: new Date(a.at).toISOString() });
+            return {
+                localAll,
+                async addAttempt(a) {
+                    a.at = a.at || Date.now();
+                    const u = await user();
+                    if (u && !missing) {
+                        try {
+                            const { error } = await db.from('speaking_attempts').insert(row(a));
+                            if (!error) return true;
+                            if (isMissing(error)) missing = true;
+                        } catch (e) { /* offline: keep it here */ }
+                    }
+                    keepLocal(Object.assign({ pending: true }, a));
+                    return false;
+                },
+                // Every attempt at a question, newest first: from the account, plus any still on this device
+                async attempts(qid) {
+                    const local = (localAll()[qid] || []).filter(x => x.pending);
+                    const u = await user();
+                    let rows = [];
+                    if (u && !missing) {
+                        try {
+                            const { data, error } = await db.from('speaking_attempts').select('said, seconds, score, exam, feedback, created_at').eq('question_id', qid).order('created_at', { ascending: false }).limit(50);
+                            if (error) { if (isMissing(error)) missing = true; }
+                            else rows = (data || []).map(r => ({ said: r.said, seconds: r.seconds, score: r.score, exam: r.exam, feedback: r.feedback, at: Date.parse(r.created_at) }));
+                        } catch (e) { /* offline */ }
+                    }
+                    if (missing || !u) return (localAll()[qid] || []).slice();
+                    return [...local, ...rows].sort((x, y) => y.at - x.at);
+                },
+                // Answers kept on this device go into the account once the table is there
+                async flush() {
+                    const u = await user(); if (!u || missing) return;
+                    const all = localAll(), pending = Object.values(all).flat().filter(x => x.pending);
+                    if (!pending.length) return;
+                    try {
+                        const { error } = await db.from('speaking_attempts').insert(pending.map(row));
+                        if (error) { if (isMissing(error)) missing = true; return; }
+                        Object.values(all).forEach(v => v.forEach(x => { delete x.pending; }));
+                        store.set(LKEY, all);
+                    } catch (e) { /* try again next time */ }
+                },
+                async addQuestion(t) {
+                    const u = await user(); if (!u || missing) return;
+                    try {
+                        const { error } = await db.from('speaking_questions').insert({ id: t.id, task: t.task || KIND_TASK[t.kind] || 'S1', source: t.source === 'posted' ? 'posted' : 'ai',
+                            theme: t.th || null, level: LEVELS.includes(t.level) ? t.level : null, title: String(t.title).slice(0, 400), fr: String(t.fr).slice(0, 4000), en: String(t.en || '').slice(0, 4000) || null,
+                            points: t.include || [], phrases: t.bank || [], owner: u.id });
+                        if (isMissing(error)) missing = true;
+                    } catch (e) { /* kept on this device (speak_tasks) */ }
+                },
+                // Your questions from the account (every device), added to the list
+                async loadMine() {
+                    const u = await user(); if (!u || missing) return false;
+                    try {
+                        const { data, error } = await db.from('speaking_questions').select('*').eq('owner', u.id).order('created_at', { ascending: false }).limit(1000);
+                        if (error) { if (isMissing(error)) missing = true; return false; }
+                        const have = new Set(examTasks.map(t => t.id));
+                        const add = (data || []).filter(r => !have.has(r.id)).map(r => ({ id: r.id, source: r.source, level: r.level || 'B2', task: r.task, kind: TASK_KIND[r.task], th: r.theme || 0,
+                            kindLabel: r.source === 'posted' ? 'Your question' : (KINDS.find(([k]) => k === TASK_KIND[r.task]) || [, ''])[1], title: r.title, fr: r.fr, en: r.en || '',
+                            include: r.points || [], bank: r.phrases || [], at: Date.parse(r.created_at) }));
+                        // questions made on this device before the table existed go in now
+                        examTasks.filter(t => !(data || []).some(r => r.id === t.id)).forEach(t => this.addQuestion(t));
+                        if (add.length) { examTasks = [...examTasks, ...add].sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 1000); store.set('speak_tasks', examTasks); }
+                        return add.length > 0;
+                    } catch (e) { return false; }
+                }
+            };
+        })();
+        async function renderAttempts() {
+            const box = $('exam-attempts'), id = exam && exam.id;
+            const list = await SpeakDB.attempts(id);
+            if (!exam || exam.id !== id) return;
+            box.classList.toggle('hidden', !list.length);
+            if (!list.length) return;
+            const when = (t) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+            box.innerHTML = `<div class="flex items-baseline justify-between gap-2"><h2 class="text-base font-black text-slate-900">Your attempts <span class="font-semibold text-slate-400">(${list.length})</span></h2>
+                <span class="text-xs text-slate-500">${list.some(a => a.pending) ? 'on this device' : 'saved to your account'}</span></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${list.map((a, i) => {
+                    const corr = a.feedback && Array.isArray(a.feedback.corrections) ? a.feedback.corrections.length : 0;
+                    const tone = a.score >= 10 ? 'text-emerald-700 bg-emerald-50' : 'text-amber-800 bg-amber-50';
+                    return `<button type="button" data-attempt="${i}" class="text-left flex flex-col gap-1 p-3 border border-slate-200 hover:border-indigo-300 rounded-xl bg-slate-50">
+                        <span class="flex items-center justify-between gap-2 w-full"><span class="text-sm font-bold text-slate-900">${when(a.at)}${a.seconds ? ' · ' + fmtTime(a.seconds) : ''}</span>
+                        <span class="text-xs font-bold ${tone} px-2 py-0.5 rounded-full">${a.score}/20${a.exam ? ' · ' + NCLC.label(NCLC.from20(a.score)) : ''}</span></span>
+                        <span lang="fr" class="text-sm text-slate-600 line-clamp-2">« ${escapeHtml(String(a.said || '').slice(0, 90))}${String(a.said || '').length > 90 ? '…' : ''} »${corr ? ` · ${corr} correction${corr === 1 ? '' : 's'}` : ''}</span></button>`;
+                }).join('')}</div>
+                <p class="text-xs text-slate-500">Tap one to see what you said, the corrections and the score.</p>`;
+            box._list = list;
+        }
+
         // ---------- The panel: Your own question ----------
         function openSheet() {
             $('sheet').classList.remove('hidden');
@@ -694,16 +1000,6 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             setTimeout(() => $('post-text').focus(), 0);
         }
         const closeSheet = () => $('sheet').classList.add('hidden');
-        // ---------- ✨ AI writes a new question for you (the card is in js/ai-maker.js) ----------
-        const qMaker = AIMaker.mount($('q-maker'), {
-            key: 'speaking_q', noun: 'question', title: '✨ AI writes a new question for you', sub: 'Every question is new, made for you in seconds, with points to cover and useful phrases. Then the AI corrects what you say.',
-            formats: KINDS.map(([, label]) => label), freeNoun: 'questions', library: $('q-bank'),
-            async write({ subject, focus, level, formatName }) {
-                const kind = formatName ? KINDS.find(([, label]) => label === formatName)[0] : DEFAULT_KIND[level];
-                const t = await generateTask(subject, kind, level, focus);
-                openExam(t.id, true);
-            }
-        });
         // Open a question by its id: your own, or one from the exam-style bank
         async function openAnyTask(id, push) {
             if (!examTasks.find(t => t.id === id) && !bankTasks.find(t => t.id === id) && TCF.parseId(id)) {
@@ -716,9 +1012,9 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             include: (t.include || []).map(String).filter(Boolean).slice(0, 5),
             bank: (t.bank || []).filter(x => Array.isArray(x) && x.length >= 2).map(([a, b]) => [String(a), String(b)]).slice(0, 10)
         });
-        function saveTask(t) { examTasks = [t, ...examTasks.filter(x => x.id !== t.id)].slice(0, 30); store.set('speak_tasks', examTasks); }
+        function saveTask(t) { examTasks = [t, ...examTasks.filter(x => x.id !== t.id)].slice(0, 500); store.set('speak_tasks', examTasks); SpeakDB.addQuestion(t); }
         // focus (from the card): { words, grammar } from « My lessons », { note } for a theme or Any topic
-        async function generateTask(subject, kind, level, focus) {
+        async function generateTask(subject, kind, level, focus, where) {
             const f = focus || {};
             const kindLabel = (KINDS.find(([k]) => k === kind) || [, kind])[1];
             const earlier = examTasks.filter(x => x.subject === subject).slice(0, 8);
@@ -750,15 +1046,16 @@ Reply with JSON only:
                 } catch (e) { /* keep the first task */ }
             }
             if (!t.fr) throw new Error('The AI reply could not be read. Please try again.');
-            const task = { id: 'sp-' + Date.now().toString(36), source: 'ai', level, subject, angle, kind, kindLabel, title: String(t.title || subject), fr: String(t.fr), en: String(t.en || ''), ...cleanLists(t) };
+            const w = where || {};
+            const task = { id: 'sp-' + Date.now().toString(36), source: 'ai', level, subject, angle, kind, kindLabel, task: w.task || KIND_TASK[kind] || 'S1', th: w.th || 0, at: Date.now(), title: String(t.title || subject), fr: String(t.fr), en: String(t.en || ''), ...cleanLists(t) };
             saveTask(task);
             return task;
         }
-        async function onGenerate(btn, showError, subject, kind, level) {
+        async function onGenerate(btn, showError, subject, kind, level, where) {
             showError('');
             const label = btn.textContent;
             btn.disabled = true; btn.textContent = 'Preparing a task…';
-            try { const t = await generateTask(subject, kind, level); closeSheet(); openExam(t.id, true); }
+            try { const t = await generateTask(subject, kind, level, null, where); closeSheet(); openExam(t.id, true); }
             catch (err) { showError(err.message + ' Meanwhile, Shadowing works without AI.'); }
             finally { btn.disabled = false; btn.textContent = label; }
         }
@@ -768,7 +1065,7 @@ Reply with JSON only:
             const level = myLevel();   // only for the length and the phrases
             $('post-error').classList.add('hidden');
             $('post-btn').disabled = true; $('post-btn').textContent = 'Reading your question…';
-            let task = { id: 'spq-' + Date.now().toString(36), source: 'posted', level, kindLabel: 'Your question', title: text.split(/[.?!\n]/)[0].slice(0, 60) || 'My question', fr: text, en: '', include: [], bank: [] };
+            let task = { id: 'spq-' + Date.now().toString(36), source: 'posted', level, kindLabel: 'Your question', task: SQ.task, kind: TASK_KIND[SQ.task], th: Number(SQ.theme) || 0, at: Date.now(), title: text.split(/[.?!\n]/)[0].slice(0, 60) || 'My question', fr: text, en: '', include: [], bank: [] };
             try {
                 const t = await askAI([
                     { role: 'system', content: `A ${level} learner of French pasted a speaking question. Keep their question; do not change what it asks. Reply with JSON only:
@@ -791,7 +1088,9 @@ Reply with JSON only:
             if (push) history.pushState({}, '', `speaking.html?task=${encodeURIComponent(t.id)}`);
             showView('exam-view');
             document.title = `${t.title} - Speaking`;
-            $('exam-crumb').textContent = t.tcf ? `${t.examNo ? `📋 Past exam #${t.examNo}` : 'Exam-style question'} · ${t.kindLabel} · ${t.subject}` : `Speaking task · ${t.level} · ${t.source === 'posted' ? 'Your question' : t.kindLabel}${t.subject ? ' · ' + t.subject : ''}`;
+            const tk = TASKS[t.task || (t.tcf && t.tcf.prompt.slice(0, 2)) || KIND_TASK[t.kind]], thm = themeOf(t.th);
+            const where = [tk ? `${tk.name} · ${tk.kind}` : t.kindLabel, thm ? `${thm.e} ${thm.name}` : t.subject].filter(Boolean).join(' · ');
+            $('exam-crumb').textContent = t.tcf ? `${t.examNo ? `📋 Past exam #${t.examNo}` : '📖 Practice'} · ${where}` : `${t.source === 'posted' ? '📝 Pasted' : '✨ Made for you'} · ${t.level} · ${where}`;
             $('exam-back').textContent = '← All questions';
             $('exam-sample').textContent = t.tcf && !t.examNo ? '📖 Sample answer' : '✨ Sample answer';
             $('exam-title').textContent = t.title;
@@ -814,6 +1113,9 @@ Reply with JSON only:
             resetPrep(!!(t.tcf && /^S2\./.test(t.tcf.prompt)));
             const [min, max] = timeFor(t);
             $('exam-target').textContent = `· aim for ${fmtTime(min)}–${fmtTime(max)}`;
+            $('exam-attempts').classList.add('hidden');
+            renderAttempts();
+            renderSide();
             if (r && r.feedback) renderExamFeedback(r.feedback, r.text);
             else if (t.note) { $('exam-feedback').innerHTML = errorBox(`Your question is saved. ${t.note} Without AI there are no talking points for it.`); $('exam-feedback').classList.remove('hidden'); }
             else $('exam-feedback').classList.add('hidden');
@@ -900,6 +1202,7 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
                 store.set('speak_results', examResults);
                 record();
                 saveProgress('speaking', exam.id, score);
+                SpeakDB.addAttempt({ question_id: exam.id, task: exam.task || (exam.tcf ? exam.tcf.prompt.slice(0, 2) : KIND_TASK[exam.kind]), theme: exam.th || null, said: text, seconds, score, exam: !!exam.tcf, feedback: fb }).then(renderAttempts);
                 renderExamFeedback(fb, text);
                 $('exam-feedback').scrollIntoView({ behavior: 'smooth', block: 'start' });
             } catch (err) {
@@ -1040,7 +1343,7 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
             const say = e.target.closest('[data-say]');
             if (say) { speakFrench(say.dataset.say); return; }
             if (e.target.closest('[data-back]')) {
-                if (e.target.closest('#exam-back') && exam && exam.tcf) { location.href = TCF.listHref(exam.id); return; }
+                if (e.target.closest('#exam-back')) { mode = 'exam'; const t = exam && (exam.task || (exam.tcf && exam.tcf.prompt.slice(0, 2))); if (TASKS[t] && t !== SQ.task) { SQ.task = t; SQ.theme = 'all'; saveSQ(); } }
                 showHome(true); return;
             }
             const sc = e.target.closest('[data-scene]');
@@ -1055,8 +1358,22 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
             if (en) { const p = document.querySelector(`[data-en="${en.dataset.showEn}"]`); const h = p.classList.toggle('hidden'); en.textContent = h ? 'English' : 'Hide English'; return; }
             const use = e.target.closest('[data-use]');
             if (use) { $('msg-input').value = use.dataset.use; $('suggestions').classList.add('hidden'); $('msg-input').focus(); return; }
-            const pk = e.target.closest('[data-pk-open]');
-            if (pk && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openAnyTask(pk.dataset.pkOpen, true).catch(() => { location.href = pk.href; }); return; }
+            const op = e.target.closest('[data-sq-open]');
+            if (op && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openAnyTask(op.dataset.sqOpen, true).catch(() => { location.href = op.href; }); return; }
+            const tk2 = e.target.closest('[data-sq-task]');
+            if (tk2) { if (SQ.task !== tk2.dataset.sqTask) { SQ.task = tk2.dataset.sqTask; SQ.theme = 'all'; } refreshLists(); return; }
+            const sr = e.target.closest('[data-sq-src]');
+            if (sr) { SQ.src = sr.dataset.sqSrc; refreshLists(); return; }
+            if (e.target.closest('[data-sq-more]')) { listShown += 60; const box = e.target.closest('#x-list') ? $('x-list') : $('q-list'); box.innerHTML = listHtml(box.id === 'x-list' && exam ? exam.id : null); return; }
+            const act = e.target.closest('[data-sq-act]');
+            if (act) { const a = act.dataset.sqAct; if (a === 'new') openNewSheet(); else if (a === 'paste') openSheet(); else randomQuestion(); return; }
+            const na = e.target.closest('[data-new-about]');
+            if (na) { newSt.about = na.dataset.newAbout; $('new-own').value = ''; drawNewSheet(); return; }
+            const nl = e.target.closest('[data-new-level]');
+            if (nl) { newSt.level = nl.dataset.newLevel; store.set('speak_new_level', newSt.level); drawNewSheet(); return; }
+            if (e.target.closest('[data-new-close]') || e.target.id === 'new-sheet') { closeNewSheet(); return; }
+            const at = e.target.closest('[data-attempt]');
+            if (at && $('exam-attempts')._list) { const a = $('exam-attempts')._list[Number(at.dataset.attempt)]; if (a && a.feedback) { renderExamFeedback(Object.assign({}, a.feedback, { score: a.score }), a.said); $('exam-feedback').classList.remove('hidden'); $('exam-feedback').scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
             if (e.target.closest('[data-sheet-close]') || e.target.id === 'sheet') { closeSheet(); return; }
         });
         // Conversation
@@ -1082,12 +1399,18 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
         $('sh-prev').addEventListener('click', () => { if (idx > 0) { idx--; renderPhrase(); } });
         $('sh-next').addEventListener('click', () => { if (idx < track.items.length - 1) { idx++; renderPhrase(); } });
         // Exam task
-        $('open-post').addEventListener('click', () => openSheet());
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').classList.contains('hidden')) closeSheet(); });
+        document.addEventListener('change', (e) => { if (e.target.matches('[data-sq-topic]')) { SQ.theme = e.target.value; refreshLists(); } });
+        $('new-own').addEventListener('input', drawNewSheet);
+        $('new-go').addEventListener('click', writeNewQuestion);
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (!$('sheet').classList.contains('hidden')) closeSheet();
+            if (!$('new-sheet').classList.contains('hidden')) closeNewSheet();
+        });
         $('post-btn').addEventListener('click', postQuestion);
         $('exam-another').addEventListener('click', () => {
             const showError = (m) => { if (m) { $('exam-feedback').innerHTML = errorBox(m); $('exam-feedback').classList.remove('hidden'); } };
-            onGenerate($('exam-another'), showError, exam.subject || exam.title, exam.kind || DEFAULT_KIND[exam.level], exam.level);
+            onGenerate($('exam-another'), showError, exam.subject || exam.title, exam.kind || DEFAULT_KIND[exam.level], exam.level, { task: exam.task, th: exam.th });
         });
         $('exam-say').addEventListener('click', () => speakFrench(exam.fr));
         $('exam-en-btn').addEventListener('click', () => { const h = $('exam-en').classList.toggle('hidden'); $('exam-en-btn').textContent = h ? 'English' : 'Hide English'; });
@@ -1120,10 +1443,13 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
                 return;
             }
             if (p.get('mode')) mode = p.get('mode');
+            if (TASKS[p.get('t')]) { SQ.task = p.get('t'); saveSQ(); }
             showHome(false);
         }
         window.addEventListener('popstate', route);
         route();
+        // Your questions from the account (any device) and answers kept on this device go in, then the list is redrawn
+        SpeakDB.loadMine().then(added => { if (added && mode === 'exam') refreshLists(); }).finally(() => SpeakDB.flush());
     </script>
 </body>
 </html>

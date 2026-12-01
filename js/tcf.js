@@ -131,7 +131,8 @@ function answerEnHtml(p, tone = 'amber') {
 function taskBase(t, p) {
     const T = TASKS[p.task];
     return { id: `tcf-${t.slug}-${p.id}`, tcf: { theme: t.slug, prompt: p.id }, level: 'B2', type: T.label, kindLabel: T.label,
-        subject: t.en, title: p.title, include: T.include.slice(), bank: wordsFor(t, p, 12).map(w => [w.fr, w.en]), examNo: p.exam || 0 };
+        subject: t.en, title: p.title, include: T.include.slice(), bank: wordsFor(t, p, 12).map(w => [w.fr, w.en]), examNo: p.exam || 0,
+        task: p.task, th: p.th || 0 };
 }
 function writingTask(t, p) {
     const T = TASKS[p.task];

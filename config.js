@@ -396,7 +396,7 @@ const ProgressSync = (function () {
         speak_samples: perKey((x) => x),
         speak_scenes: perKey((x, y) => String(x) >= String(y) ? x : y),
         speak_shadow: perKey((x, y) => ((x.best || 0) >= (y.best || 0) ? x : y)),
-        speak_tasks: byId(30),
+        speak_tasks: byId(1000),
         lib_results: latest,
         lib_mine: byId(40)
     };
