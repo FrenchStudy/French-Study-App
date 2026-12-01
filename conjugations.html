@@ -20,6 +20,7 @@
     <script src="js/tense-table.js"></script>
     <script src="js/word-bank.js"></script>
     <script src="js/by-ear-kit.js"></script>
+    <script src="js/verb-themes.js"></script>
 </head>
 <body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
@@ -65,7 +66,10 @@
         .tn .g{color:#64748b;font-style:italic}
         .tn .x{font-style:italic;color:#047857}
         .tn .box{border:1px solid #e2e8f0;border-left:4px solid #f43f5e;border-radius:10px;background:#fff7f8;padding:8px 14px;margin:8px 0}
-        @media (max-width: 767px){ .cj-search{flex-basis:100%} }
+        .cj-theme{min-height:44px;max-width:100%;padding:0 12px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#0f172a;font-size:16px;font-weight:700;cursor:pointer}
+        .cj-theme.on{background:#eef2ff;border-color:#818cf8;color:#3730a3}
+        .be-tag.th{background:#f1f5f9;color:#334155}
+        @media (max-width: 767px){ .cj-search{flex-basis:100%} .cj-theme{flex:1 1 100%} }
     </style>
 
     <main id="scroller" class="flex-1 overflow-y-auto">
@@ -85,6 +89,7 @@
             <section id="tab-tables" class="space-y-3">
                 <div class="cj-bar">
                     <input type="search" id="verb-search" class="cj-search" placeholder="Verb, form (mangeons), meaning or hook" aria-label="Find a verb, in French or English, or any of its forms">
+                    <select id="theme-select" class="cj-theme" aria-label="Theme"></select>
                     <button type="button" id="filter-btn" class="cj-btn" aria-expanded="false" aria-controls="filter-panel">Filters <span id="filter-badge" class="cj-badge" hidden></span></button>
                     <button type="button" id="play-btn" class="cj-btn pri"><span id="play-ico"></span> Play list</button>
                     <button type="button" id="copy-btn" class="cj-btn" title="Copy the verbs shown with every tense, to paste into Excel or Sheets">Copy</button>
@@ -239,7 +244,10 @@
         const TYPE_TAG = { er: '-er regular', ir: '-ir regular', re: '-re regular', irr: 'irregular' };
         const LIKE_TAG = { yes: ['yes', 'like English'], close: ['close', 'close to English'], 'false friend': ['ff', 'false friend'], no: ['', 'not like English'] };
         const keyOf = (d, g) => g === 'rf' ? (d.rf ? 'yes' : 'no') : d[g];
-        const F = Object.assign({ l: [], en: [], rf: [], t: [] }, LocalStore.get('conj_filters', {}));
+        const F = Object.assign({ l: [], en: [], rf: [], t: [], th: '' }, LocalStore.get('conj_filters', {}));
+        // Themes (js/verb-themes.js): one picked at a time; each verb has up to two (d.th)
+        const THEMES = Object.fromEntries((window.VERB_THEMES || []).map(t => [t.id, t]));
+        if (!THEMES[F.th]) F.th = '';
         F.l = (Array.isArray(F.l) ? F.l : []).filter(k => LEVELS.some(x => x[0] === k));   // levels saved before verbs moved to A1–C2 are dropped
         const opts = Object.assign({ mean: true, hook: true, hideLearned: false }, LocalStore.get('conj_play', {}));
         // Learned ticks live in the shared word bank (js/word-bank.js): one tick for Vocab, Review and every list, saved to the account
@@ -263,6 +271,7 @@
         const PRONOUN = /^(je |j'|tu |il |elle |on |nous |vous |ils |elles |que |qu'|me |m'|te |t'|se |s'|ne |n')/;
         function passes(d, skip) {
             if (opts.hideLearned && known(d)) return false;
+            if (F.th && !(d.th || []).includes(Number(F.th))) return false;
             return GROUPS.every(g => g.key === skip || !F[g.key].length || F[g.key].includes(keyOf(d, g.key)));
         }
         function computeList() {
@@ -285,7 +294,7 @@
                     <button type="button" class="be-chev" data-act="open" aria-expanded="${d.o === openO}" aria-label="All the tenses of ${esc(d.v)}">${ByEar.icons.CHEV}</button>
                     <span class="be-num">${d.o}</span>
                     <div class="be-w"><div class="be-word"><button type="button" class="be-spk main" data-act="say" aria-label="Hear ${esc(d.v)}">${ByEar.icons.SPK}</button><span lang="fr">${esc(d.v)}</span></div><span class="be-mean">${esc(d.e)}</span></div>
-                    <div class="be-tags"><span class="be-tag ${d.en}">${TYPE_TAG[d.en] || ''}</span>${d.rf ? '<span class="be-tag rf">reflexive</span>' : ''}<span class="be-tag ${like[0]}">${esc(like[1])}</span><span class="be-lvl">${esc(LVL[d.l] || '')}</span></div>
+                    <div class="be-tags"><span class="be-tag ${d.en}">${TYPE_TAG[d.en] || ''}</span>${d.rf ? '<span class="be-tag rf">reflexive</span>' : ''}<span class="be-tag ${like[0]}">${esc(like[1])}</span>${(d.th || []).map(id => THEMES[id] ? `<span class="be-tag th">${THEMES[id].e} ${esc(THEMES[id].name)}</span>` : '').join('')}<span class="be-lvl">${esc(LVL[d.l] || '')}</span></div>
                     <div class="be-hook">${d.pic ? `<span class="be-pic" role="img" aria-label="Picture for ${esc(d.v)}">${d.pic}</span>` : ''}${d.m ? `<button type="button" class="be-spk" data-act="hook" aria-label="Hear the memory hook">${ByEar.icons.SPK}</button><span>${esc(d.m)}</span>` : '<span class="be-empty">Same as the English word</span>'}</div>
                     <span class="cj-acts"><button type="button" class="cj-rev" data-act="review" aria-label="Add ${esc(d.v)} to Review" title="Add to Review"${inReview(d) ? ' disabled' : ''}>${inReview(d) ? 'In Review' : 'Review'}</button><button type="button" class="be-learn" data-act="learn" aria-pressed="${known(d)}" aria-label="I know ${esc(d.v)}" title="I know it">${ByEar.icons.TICK}</button></span>
                 </div>
@@ -300,10 +309,11 @@
             box.innerHTML = list.slice(0, shownN).map(rowHtml).join('') +
                 (list.length > shownN ? `<button type="button" class="be-more" data-act="more">Show ${Math.min(60, list.length - shownN)} more of ${list.length.toLocaleString()} verbs</button>` : '');
             if (!list.length) box.innerHTML = `<p class="p-4 text-sm text-slate-500">No verb matches. Try fewer filters or another spelling.</p>`;
-            const nf = GROUPS.reduce((n, g) => n + (F[g.key].length ? 1 : 0), 0) + (opts.hideLearned ? 1 : 0);
+            const nf = GROUPS.reduce((n, g) => n + (F[g.key].length ? 1 : 0), 0) + (opts.hideLearned ? 1 : 0) + (F.th ? 1 : 0);
+            $('theme-select').classList.toggle('on', !!F.th);
             $('filter-badge').hidden = !nf; $('filter-badge').textContent = nf;
             $('verb-count').innerHTML = `Showing <b>${list.length.toLocaleString()}</b> of ${DATA.length.toLocaleString()} verbs${nf || query ? ` <button type="button" id="clear-all">Clear search and filters</button>` : ''}`;
-            const c = $('clear-all'); if (c) c.onclick = () => { query = ''; $('verb-search').value = ''; GROUPS.forEach(g => F[g.key] = []); opts.hideLearned = false; $('opt-learned').checked = false; saveF(); chipsUi.redraw(); shownN = 60; draw(); };
+            const c = $('clear-all'); if (c) c.onclick = () => { query = ''; $('verb-search').value = ''; GROUPS.forEach(g => F[g.key] = []); F.th = ''; $('theme-select').value = ''; opts.hideLearned = false; $('opt-learned').checked = false; saveF(); chipsUi.redraw(); shownN = 60; draw(); };
             if (openO != null) { const d = DATA.find(x => x.o === openO); if (d && list.slice(0, shownN).includes(d)) fillDetail(d); }
         }
         const saveF = () => LocalStore.set('conj_filters', F);
@@ -383,6 +393,15 @@
         });
 
         let searchTimer = null;
+        // The Theme menu: everyday themes, then the Vocab topics; each with its number of verbs
+        function fillThemes() {
+            const n = {}; DATA.forEach(d => (d.th || []).forEach(id => { n[id] = (n[id] || 0) + 1; }));
+            const opt = (t) => `<option value="${t.id}">${t.e} ${esc(t.name)} (${n[t.id] || 0})</option>`;
+            const all = window.VERB_THEMES || [];
+            $('theme-select').innerHTML = `<option value="">All themes</option><optgroup label="Everyday verbs">${all.filter(t => t.id >= 57).map(opt).join('')}</optgroup><optgroup label="Vocab topics">${all.filter(t => t.id < 57).map(opt).join('')}</optgroup>`;
+            $('theme-select').value = F.th;
+        }
+        $('theme-select').addEventListener('change', (e) => { F.th = e.target.value; saveF(); shownN = 60; openO = null; draw(); });
         $('verb-search').addEventListener('input', (e) => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { query = e.target.value; shownN = 60; openO = null; draw(); }, 150); });
         $('verb-search').addEventListener('keydown', (e) => { if (e.key === 'Enter' && list[0]) { openO = null; toggleOpen(list[0]); } });
         $('filter-btn').addEventListener('click', () => { const p = $('filter-panel'); p.hidden = !p.hidden; $('filter-btn').setAttribute('aria-expanded', String(!p.hidden)); });
@@ -590,6 +609,7 @@
             const old = new Set(LocalStore.get('conj_learned', []));
             WordBank.migrate('conj_learned_moved', DATA.filter(d => old.has(d.o)).map(vword));
             refreshKnown();
+            fillThemes();
             chipsUi = ByEar.chips($('filter-chips'), GROUPS, F, (g, v) => DATA.filter(d => passes(d, g) && keyOf(d, g) === v).length, () => { saveF(); shownN = 60; draw(); });
             const p = new URLSearchParams(location.search);
             if (p.get('verb') && openVerbByName(p.get('verb'))) return;

@@ -87,6 +87,8 @@ def main(vp, wp, lp):
         out.append({k: d[k] for k in keep if k in d and d[k] not in ('', None)})
     missing = fixes.apply_verbs(out)
     if missing: sys.exit('verb_levels.txt names verbs that are not in the list: ' + ', '.join(missing))
+    nothemes = fixes.apply_verb_themes(out)
+    if nothemes: sys.exit('verbs without a theme in verb_themes.txt: ' + ', '.join(nothemes))
     W = json.load(open(wp, encoding='utf-8'))
     fixes.apply(W)
     for d in W['words']:
