@@ -31,7 +31,7 @@
         <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col gap-5 sm:block sm:space-y-5">
             <div>
                 <h1 class="text-2xl font-black text-slate-900">Exam guide</h1>
-                <p class="text-sm text-slate-500 mt-1">How a French exam is built, and where to practise each part. The questions live in each skill's page: in Writing, pick <b>Writing 1, 2 or 3</b> and a topic; in Speaking, open the <b>🎯 Questions</b> tab. The 1,066 exam words are in <b>Vocab</b>, in amber, under <a href="vocab.html?list=exam" class="font-semibold text-indigo-700 hover:underline">📋 Exam topics</a>.</p>
+                <p class="text-sm text-slate-500 mt-1">How a French exam is built, and where to practise each part. The questions live in each skill's page: in Writing, pick <b>Writing 1, 2 or 3</b> and a topic; in Speaking, open the <b>🎯 Questions</b> tab. The 1,066 exam words are inside the <a href="vocab.html" class="font-semibold text-indigo-700 hover:underline">Vocab</a> topics, in amber.</p>
             </div>
 
             <nav class="flex gap-1 sm:gap-6 text-sm font-semibold shadow-[inset_0_-1px_0_#e2e8f0]" role="tablist" aria-label="Exam guide">
@@ -95,9 +95,9 @@
             <section id="tab-lexique" class="hidden space-y-2" aria-label="Mon lexique TCF">
                 <div class="bg-white border-2 rounded-2xl p-5 space-y-3" style="border-color:#f59e0b">
                     <h2 class="text-lg font-black" style="color:#78350f">📋 Mon lexique TCF is now in Vocab</h2>
-                    <p class="text-base text-slate-700">The 1,066 exam words are inside the Vocab topics they belong to, in amber, after each topic's own words (Health &amp; Medicine has the health words, and so on). Five new topics hold the subjects Vocab didn't have: 66 Immigration &amp; integration, 67 Equality &amp; diversity, 68 Time management, 69 The future &amp; sustainability, 70 Globalisation.</p>
+                    <p class="text-base text-slate-700">The 1,066 exam words are inside the Vocab topics they belong to, in amber, after each topic's own words (Health &amp; Medicine has the health words, and so on). Topics with exam words show 📋 +50 in the list. Five new B2 topics hold the subjects Vocab didn't have: 66 Immigration &amp; integration, 67 Equality &amp; diversity, 68 Time management, 69 The future &amp; sustainability, 70 Globalisation.</p>
                     <p class="text-sm text-slate-600">Your ticks are kept. In a topic's word list, the filter shows 📋 exam words only, or by core / useful / specialised.</p>
-                    <a href="vocab.html?list=exam" class="inline-flex items-center min-h-[48px] px-5 rounded-xl text-white font-bold" style="background:#d97706">📋 Open the exam topics in Vocab</a>
+                    <a href="vocab.html" class="inline-flex items-center min-h-[48px] px-5 rounded-xl text-white font-bold" style="background:#d97706">Open Vocab</a>
                 </div>
             </section>
         </div>
@@ -189,7 +189,7 @@
             document.getElementById('tab-guide').style.display = name === 'guide' ? '' : 'none';   // sm:block would beat « hidden »
             document.getElementById('tab-lexique').classList.toggle('hidden', name !== 'lexique');
             if (name !== 'lexique' && window.ByEar && ByEar.Player.current) ByEar.Player.current.stop();
-            /* Mon lexique TCF now lives in Vocab (vocab.html?list=exam) */
+            /* Mon lexique TCF now lives in Vocab, inside the topics */
             LocalStore.set('exam_tab', name);
             if (push) history.pushState({}, '', name === 'lexique' ? 'exam.html?tab=lexique' : 'exam.html');
         }
