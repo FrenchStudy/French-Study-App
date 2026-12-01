@@ -1,6 +1,8 @@
 # Verb themes, applied by tools/by-ear/build.py (up to two per verb; 30 Nov 2026).
 # Themes 1–56 are the Vocab topics (same numbers); 57–65 are everyday themes the topics do not cover:
 #   57 Core verbs · 58 Daily routine · 59 Moving & position · 60 Speaking & communicating · 61 The senses · 62 Giving & taking · 63 Change & states · 64 Handling things · 65 Conflict & fighting
+#   66 Immigration & integration · 67 Equality & diversity · 68 Time management · 69 The future & sustainability · 70 Globalisation
+# Names and emoji of all 70: js/themes.js (shared with Speaking, and next Vocab and Mon lexique TCF).
 # A reflexive verb (se lever) takes its base verb's themes unless it has its own line.
 # Format:  verb: theme, theme
 abaisser: 64
@@ -32,7 +34,7 @@ acquitter: 43
 acquérir: 62
 activer: 48
 adapter: 63
-s'adapter: 63
+s'adapter: 63, 66
 adhérer: 41
 admettre: 50
 administrer: 41
@@ -53,7 +55,7 @@ s'agrandir: 63
 agréer: 54
 aider: 35, 25
 aimer: 13, 35
-ajourner: 54
+ajourner: 54, 68
 ajouter: 32
 ajuster: 64
 alerter: 25
@@ -78,7 +80,7 @@ ancrer: 22
 animer: 39
 annoncer: 38, 60
 annuler: 22
-anticiper: 44
+anticiper: 69, 44
 anéantir: 65
 apaiser: 13
 apercevoir: 61
@@ -111,7 +113,7 @@ assassiner: 65
 asseoir: 59
 s'asseoir: 58, 59
 assigner: 54
-assimiler: 34
+assimiler: 34, 66
 assister: 26, 27
 associer: 44
 assortir: 19
@@ -299,7 +301,7 @@ conquérir: 49
 consacrer: 55
 conseiller: 60
 consentir: 43
-conserver: 33
+conserver: 33, 69
 considérer: 44, 55
 consigner: 54
 consister: 52
@@ -349,7 +351,7 @@ convertir: 63
 convoiter: 46
 convoquer: 54
 convoyer: 22
-coopérer: 27
+coopérer: 27, 70
 coordonner: 27
 copier: 48
 corner: 22
@@ -465,7 +467,7 @@ discontinuer: 63
 disconvenir: 50
 discorder: 50
 discourir: 60
-discriminer: 41
+discriminer: 67, 41
 discréditer: 50
 disculper: 43
 discuter: 50, 60
@@ -613,7 +615,7 @@ dédoubler: 63
 déduire: 44
 défaire: 64
 défalquer: 24
-défavoriser: 41
+défavoriser: 67, 41
 défendre: 43, 65
 déferler: 29
 défier: 65
@@ -678,7 +680,7 @@ délisser: 39
 délivrer: 43
 déloger: 37
 délustrer: 64
-déléguer: 27
+déléguer: 27, 68
 démagnétiser: 42
 démanger: 20
 démanteler: 65
@@ -748,10 +750,10 @@ dépriser: 50
 déprécier: 24
 dépuceler: 56
 dépérir: 63
-dépêcher: 58
+dépêcher: 58, 68
 se dépêcher: 58
 dépêtrer: 64
-déraciner: 29
+déraciner: 29, 66
 dérader: 22
 déraisonner: 60
 déranger: 13
@@ -1156,20 +1158,20 @@ estropier: 20
 exagérer: 50
 examiner: 45, 34
 exciter: 13
-exclure: 41
+exclure: 67, 41
 excuser: 1
 s'excuser: 1
 excéder: 55
 exercer: 31, 27
 exhorter: 50
 exiger: 54
-exiler: 49
+exiler: 66, 49
 exister: 52
 expliquer: 60, 34
 exploiter: 40
 explorer: 42
 exploser: 65
-exporter: 40
+exporter: 40, 70
 exposer: 39
 exprimer: 60, 44
 expulser: 41
@@ -1259,10 +1261,10 @@ ignorer: 46
 illustrer: 39
 imaginer: 39, 44
 imiter: 39
-immigrer: 41
+immigrer: 66, 41
 implanter: 40
 impliquer: 55
-importer: 40
+importer: 40, 70
 imposer: 41
 impressionner: 13
 imprimer: 48
@@ -1272,7 +1274,7 @@ inaugurer: 41
 incarner: 39
 inciter: 46
 incliner: 59
-inclure: 55
+inclure: 55, 67
 incomber: 54
 incorporer: 32
 inculper: 43
@@ -1293,7 +1295,7 @@ s'inscrire: 34
 insister: 50
 inspirer: 39
 installer: 37, 48
-s'installer: 37
+s'installer: 37, 66
 instaurer: 41
 instituer: 41
 instruire: 34
@@ -1308,7 +1310,7 @@ intervenir: 41
 intimider: 65
 intituler: 51
 introduire: 60
-intégrer: 41
+intégrer: 66, 41
 intéresser: 13
 s'intéresser: 13, 26
 inventer: 42
@@ -1399,7 +1401,7 @@ noyer: 25
 nuire: 46
 nécessiter: 55
 négliger: 46
-négocier: 40
+négocier: 40, 70
 obliger: 41
 observer: 61, 42
 obséder: 46
@@ -1463,7 +1465,7 @@ plaire: 13
 plaisanter: 35
 plancher: 56
 planer: 22
-planifier: 27
+planifier: 27, 68
 planter: 29
 pleurer: 13
 pleuvoir: 8
@@ -1494,8 +1496,8 @@ produire: 40, 42
 profiter: 26
 programmer: 48
 progresser: 34
-projeter: 44
-prolonger: 5
+projeter: 69, 44
+prolonger: 5, 68
 promener: 26
 se promener: 26
 promettre: 35
@@ -1512,7 +1514,7 @@ précipiter: 59
 préciser: 55
 préconiser: 55
 précéder: 5
-prédire: 44
+prédire: 69, 44
 préférer: 13
 prélever: 24
 préoccuper: 13
@@ -1520,13 +1522,13 @@ se préoccuper: 13
 préparer: 32, 58
 se préparer: 58
 présenter: 60, 1
-préserver: 33
+préserver: 33, 69
 présider: 41
 présumer: 44
 prétendre: 30, 44
 prévaloir: 54
 prévenir: 25, 60
-prévoir: 44
+prévoir: 69, 44
 prêter: 24, 62
 prôner: 50
 publier: 38, 51
@@ -1626,7 +1628,7 @@ repasser: 15
 repenser: 44
 replacer: 64
 replier: 64
-reporter: 5
+reporter: 5, 68
 reposer: 58, 20
 se reposer: 58, 20
 repousser: 64
@@ -1646,7 +1648,7 @@ restaurer: 49
 rester: 63, 59
 restituer: 62
 restreindre: 55
-retarder: 22
+retarder: 22, 68
 retenir: 46
 retirer: 24
 retomber: 59
@@ -1793,7 +1795,7 @@ sévir: 55
 tailler: 64
 taire: 60
 taper: 48
-tarder: 5
+tarder: 5, 68
 taxer: 24
 tendre: 64
 tenir: 64
@@ -1802,7 +1804,7 @@ terminer: 63
 tester: 42
 tirer: 64, 65
 tisser: 39
-tolérer: 46
+tolérer: 46, 67
 tomber: 59, 20
 torturer: 65
 toucher: 61, 64
@@ -1892,7 +1894,7 @@ vêtir: 19
 écharper: 65
 échauder: 32
 échauffer: 31
-échelonner: 5
+échelonner: 5, 68
 échiner: 27
 échopper: 39
 échouer: 34
@@ -1954,7 +1956,7 @@ s'éloigner: 59
 élucider: 55
 éluder: 55
 émailler: 39
-émanciper: 41
+émanciper: 67, 41
 émaner: 55
 émarger: 54
 émasculer: 20
@@ -1965,7 +1967,7 @@ s'éloigner: 59
 émettre: 33
 émier: 32
 émietter: 32
-émigrer: 41
+émigrer: 66, 41
 émincer: 32
 émonder: 29
 émoucher: 29

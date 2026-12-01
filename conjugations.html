@@ -20,7 +20,7 @@
     <script src="js/tense-table.js"></script>
     <script src="js/word-bank.js"></script>
     <script src="js/by-ear-kit.js"></script>
-    <script src="js/verb-themes.js"></script>
+    <script src="js/themes.js"></script>
 </head>
 <body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
@@ -245,8 +245,8 @@
         const LIKE_TAG = { yes: ['yes', 'like English'], close: ['close', 'close to English'], 'false friend': ['ff', 'false friend'], no: ['', 'not like English'] };
         const keyOf = (d, g) => g === 'rf' ? (d.rf ? 'yes' : 'no') : d[g];
         const F = Object.assign({ l: [], en: [], rf: [], t: [], th: '' }, LocalStore.get('conj_filters', {}));
-        // Themes (js/verb-themes.js): one picked at a time; each verb has up to two (d.th)
-        const THEMES = Object.fromEntries((window.VERB_THEMES || []).map(t => [t.id, t]));
+        // Themes (js/themes.js, the 70 shared with Speaking): one picked at a time; each verb has up to two (d.th)
+        const THEMES = Object.fromEntries((window.THEMES || []).map(t => [t.id, t]));
         if (!THEMES[F.th]) F.th = '';
         F.l = (Array.isArray(F.l) ? F.l : []).filter(k => LEVELS.some(x => x[0] === k));   // levels saved before verbs moved to A1–C2 are dropped
         const opts = Object.assign({ mean: true, hook: true, hideLearned: false }, LocalStore.get('conj_play', {}));
@@ -393,12 +393,13 @@
         });
 
         let searchTimer = null;
-        // The Theme menu: everyday themes, then the Vocab topics; each with its number of verbs
+        // The Theme menu: the 70 shared themes that have verbs (same numbers as Vocab and Speaking), each with its number of verbs
         function fillThemes() {
             const n = {}; DATA.forEach(d => (d.th || []).forEach(id => { n[id] = (n[id] || 0) + 1; }));
-            const opt = (t) => `<option value="${t.id}">${t.e} ${esc(t.name)} (${n[t.id] || 0})</option>`;
-            const all = window.VERB_THEMES || [];
-            $('theme-select').innerHTML = `<option value="">All themes</option><optgroup label="Everyday verbs">${all.filter(t => t.id >= 57).map(opt).join('')}</optgroup><optgroup label="Vocab topics">${all.filter(t => t.id < 57).map(opt).join('')}</optgroup>`;
+            const opt = (t) => `<option value="${t.id}">${t.id}. ${t.e} ${esc(t.name)} (${n[t.id]})</option>`;
+            const all = (window.THEMES || []).filter(t => n[t.id]);
+            const group = (label, kind) => { const ts = all.filter(t => t.kind === kind); return ts.length ? `<optgroup label="${label}">${ts.map(opt).join('')}</optgroup>` : ''; };
+            $('theme-select').innerHTML = `<option value="">All themes</option>${group('Everyday verbs', 'verbs')}${group('Vocab topics', 'topic')}${group('Exam subjects', 'exam')}`;
             $('theme-select').value = F.th;
         }
         $('theme-select').addEventListener('change', (e) => { F.th = e.target.value; saveF(); shownN = 60; openO = null; draw(); });
