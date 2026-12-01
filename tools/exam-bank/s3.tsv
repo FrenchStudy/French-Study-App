@@ -1,0 +1,315 @@
+# Speaking 3 (Tâche 3) opinion topics from past exams: number | topic | English
+# The number is the line in source-s3.txt; the French comes from there. Topic "-" = left out (near-duplicate).
+1	education	Do studies lead to career success?
+2	immigration	Does living abroad have more advantages or disadvantages?
+3	immigration	Is learning the local language essential to integrate?
+4	medias	What role does TV play in children's education?
+5	education	Is authority essential in raising a child?
+6	cadre-de-vie	Is the car indispensable in our lives?
+7	immigration	Integrate into the host culture or keep your own?
+8	technologie	Do video games help children develop?
+9	technologie	Should every child and teenager have their own phone?
+10	travail	Is working until 70 a good idea?
+11	technologie	Does the Internet isolate people?
+12	mondialisation	What is the value of work or study experience abroad?
+13	culture	Must you live in a country to know its culture well?
+14	voyages	Some people choose to travel alone. What do you think?
+15	travail	Working abroad is easy. What do you think?
+16	medias	Can we do without television today?
+17	environnement	Should public transport be free to protect the environment?
+18	travail	Do you need to love your job to succeed in your career?
+19	psychologie	Stress is a good stimulant. What do you think?
+20	societe	Is it easier to live alone than with family?
+21	egalite	Would you rather work for a man or a woman?
+22	culture	Should cultural activities (museums, theatres) be free?
+23	immigration	The ease and challenges of a young person moving abroad
+24	voyages	Tourism can damage some regions. What do you think?
+25	psychologie	Everyone wants to look good. What do you think of beauty?
+26	travail	Can you change careers at any age?
+27	technologie	Should parents ban the Internet at home?
+28	technologie	Is it impossible to live without technology today?
+29	societe	Is it better to have a big family or close friends?
+30	travail	Is salary the main motivation for employees?
+31	psychologie	Does your clothing style matter in daily life?
+32	psychologie	Can you be fulfilled living alone?
+33	economie	Do professional athletes earn too much?
+34	agriculture	Are vegetarian menus a healthy, sustainable alternative?
+35	technologie	The effects and risks of using phones, computers and tablets every day
+36	temps	Does remote work really balance work and personal life?
+37	egalite	Should a government have as many women as men?
+38	travail	Should the hardest jobs be the best paid?
+39	technologie	The mobile phone is indispensable. What do you think?
+40	innovation	With new technology, will we no longer need to work?
+41	economie	Why would a country want to develop tourism?
+42	environnement	Are zoos useful?
+43	agriculture	What do you think of the food in your country?
+44	education	There is no age limit for learning. Do you agree?
+45	immigration	Is it hard to live in a foreign country?
+46	medias	People hardly send letters any more. Is that a shame?
+47	technologie	Do children spend too much time in front of screens?
+48	immigration	If you moved to Canada, would you find a job easily?
+49	agriculture	Eating habits change over a lifetime. What do you think?
+50	education	Which school subjects would capture pupils' interest more?
+51	medias	Some people refuse to watch the TV news. What do you think?
+52	sante	Is it possible to live without medicine?
+53	immigration	If you immigrate, is it important to know the host country well?
+54	travail	Should you avoid working with friends or family?
+55	education	Which school subject did you like most, and why?
+56	travail	How can companies help new employees fit in?
+57	mondialisation	Which great cause (social, humanitarian, cultural) should be the priority today?
+58	egalite	Is it important to have a day for women's rights?
+59	psychologie	Is it easy to make friends when you move to a new country?
+60	economie	How does tourism help a country's economy and development?
+61	sante	Should the state ban the sale of tobacco and alcohol?
+62	agriculture	What do you think of the growth of organic farming?
+63	travail	Has the Internet changed behaviour at work?
+64	environnement	Can small daily actions really protect the planet?
+65	mondialisation	The Internet has turned the world into a village. What do you think?
+66	societe	Some people choose never to have children. What do you think?
+67	medias	Should TV news avoid showing violent images?
+68	travail	Is it good to have several jobs over a career?
+69	politique	The state cannot control everything. Do you agree?
+70	societe	Do adults see young people in a pessimistic way?
+71	egalite	Should everyone in a company earn the same salary?
+72	psychologie	You don't need friends to be happy. What do you think?
+73	innovation	Space travel is too expensive and useless. What do you think?
+74	travail	Should personal phones be banned at work?
+75	culture	Books have become useless today. Do you agree?
+76	psychologie	Everyone wants to stay young today. What do you think?
+77	voyages	Travel makes you a better person. Do you agree?
+78	sante	Are pets essential for older people's well-being?
+79	societe	Many young Canadian adults stay living with their parents. What do you think?
+80	voyages	Is travelling really useful?
+81	sante	Are the summer diet tips in magazines useful and serious?
+82	immigration	Three key questions to ask before immigrating to Quebec
+83	technologie	Do social networks make it easier to make new friends?
+84	societe	Do pets have too important a place in society?
+85	environnement	Should ecology be taught from a very young age?
+86	sante	Is it healthier to live in the countryside than in the city?
+87	travail	Is allowing naps at work a good idea?
+88	culture	Do you have to read to be cultured?
+89	immigration	Leaving your country is often a forced decision. What do you think?
+90	justice	Should freedom of expression have limits?
+91	psychologie	Many people have cosmetic surgery to look younger. What do you think?
+92	travail	Is it harder to find a job when you are young?
+93	societe	Which citizen actions (food aid, visiting the sick, green projects) do you admire?
+94	immigration	Can everyone adapt to a foreign country?
+95	consommation	Many people change phones regularly. What do you think?
+96	education	The school's priority is teaching the curriculum. What do you think?
+97	immigration	Deciding to leave your country is easy. What do you think?
+98	immigration	How can a state help foreigners to integrate?
+99	education	Should arts subjects (music, drawing, drama) be dropped from school?
+100	environnement	What do you think of your country's measures against pollution?
+101	sante	Should health care be free for everyone?
+102	medias	Why do celebrities' lives attract so much public attention?
+103	psychologie	Does kindness always help you be heard and respected?
+104	societe	Some people volunteer in associations in their free time. What do you think?
+105	immigration	At what age is it best to emigrate?
+106	education	Should parents control who their children spend time with?
+107	societe	Young people are less and less polite. Do you agree?
+108	immigration	Abroad, is it essential to stay within your home community?
+109	culture	Is cooking a great way to make your country known?
+110	sante	Should children be encouraged to take part in sports competitions?
+111	technologie	Does the Internet have a positive impact on children's education?
+112	societe	Can living with your parents after 25 be practical?
+113	culture	Do you prefer plays or films? Why?
+114	environnement	Why would someone want a pet at home?
+115	education	Do you need long studies to succeed in life?
+116	travail	Is everyone capable of being a manager?
+117	medias	Are we better informed thanks to the Internet?
+118	environnement	Should governments limit citizens' plane journeys to protect the planet?
+119	mondialisation	Is a world without borders, passports or visas possible?
+120	justice	Do cameras in public places really improve safety?
+121	education	Is it essential to learn foreign languages?
+122	education	Should universities receive more funding?
+123	voyages	What would you suggest to a tourist visiting your country for the first time?
+124	sante	How could people be encouraged to do more sport?
+125	travail	Should employers offer training throughout working life?
+126	travail	To get ahead in a company, is competence what matters most?
+127	consommation	Can you really do all your shopping online?
+128	cadre-de-vie	Is life easier for older people in the city than in the countryside?
+129	sante	Should children be made to do a sport?
+130	immigration	Do immigrants bring real value to a country?
+131	avenir	Can the economy grow while respecting the environment?
+132	education	Learning a foreign language is difficult. Do you agree?
+133	immigration	What are the main reasons people immigrate?
+134	egalite	Should parents raise girls and boys in the same way?
+135	avenir	Is it important to develop renewable energy?
+136	societe	Are associations and NGOs the only ones able to help the poorest?
+137	immigration	Is speaking the host country's language enough to integrate well?
+138	economie	Do you need long studies to earn a lot of money?
+139	psychologie	Can you be friends with someone whose beliefs are opposed to yours?
+140	technologie	Should children learn new technologies from a very young age?
+141	travail	The most important thing in life is being happy at work. What do you think?
+142	education	It is normal for young people to work to pay for their studies. What do you think?
+143	education	Can young people learn a foreign language easily?
+144	cadre-de-vie	Is city life more stressful than country life?
+145	politique	Some people choose not to follow politics. What do you think?
+146	societe	Is family the most important thing in life?
+147	sante	Is eating well the most essential thing for staying healthy?
+148	economie	Should tourism be developed more in your country?
+149	immigration	Moving abroad as a family is easier than alone. Do you agree?
+150	technologie	Are online friendships as solid as family relationships?
+151	education	Some parents pay their children for good school results. What do you think?
+152	culture	Can you know a country only through books?
+153	travail	Should a company put its employees' well-being first?
+154	education	Should you always tell children the truth?
+155	consommation	Is buying organic only for the richest people?
+156	technologie	What are the effects of video games on children?
+157	travail	Until what age can you work, and why?
+158	technologie	Can you still live without the Internet today?
+159	environnement	To protect the environment, should we buy local, seasonal products?
+160	travail	Which job would you like to try one day?
+161	environnement	Should all endangered animals be protected?
+162	politique	Does social assistance weaken family solidarity?
+163	psychologie	Can two very different people be friends for life?
+164	technologie	Do digital tools save us time in everyday life?
+165	education	What are the advantages of learning a foreign language in childhood?
+166	economie	What do you think of games of chance?
+167	politique	Do celebrities have a place in politics?
+168	consommation	What do you think of consumption habits in rich countries?
+169	immigration	Integrating in a new country is easier if you have children. What do you think?
+170	egalite	Do you need to be good-looking to succeed at work?
+171	innovation	Do new technologies have a positive impact on society?
+172	immigration	There is no age limit for integrating in a host country. Do you agree?
+173	technologie	Do mobile phones make communication easier?
+174	education	Some parents take their child out of school and teach them at home. What do you think?
+175	economie	Do you need to earn a lot of money to enjoy life?
+176	medias	Which media do you prefer to keep informed, and why?
+177	immigration	Abroad, is it essential to build relationships with local people?
+178	immigration	Abroad, should you speak to your children in your mother tongue or the local language?
+179	immigration	Is it easy to keep a link with your culture when living abroad?
+180	technologie	Should mobile phones be banned for children?
+181	immigration	It is easier to integrate in a new country when you are young. What do you think?
+182	-	Is it easier to settle abroad when you are young?
+183	sante	To stay healthy, should you eat only organic products?
+184	medias	Some people decide never to watch television. What do you think?
+185	immigration	Can you live in a country without speaking its language?
+186	voyages	Many people don't like travelling alone. Do you agree?
+187	cadre-de-vie	Why are people interested in travelling by train, plane or bus?
+188	mondialisation	Why might someone choose to take part in humanitarian work?
+189	agriculture	Do people still cook a lot today?
+190	medias	Do you trust the information you find online?
+191	immigration	Leaving your country to settle abroad takes courage. Do you agree?
+192	egalite	Does social mixing at school help develop tolerance?
+193	agriculture	Can you really change your eating habits as an adult?
+194	egalite	Does diversity in schools help every pupil thrive?
+195	medias	Is it necessary to keep informed every day to understand the world?
+196	technologie	Do social networks make us waste time?
+197	temps	To enjoy life, should we work less?
+198	temps	Is the growth of remote work progress for everyone?
+199	politique	Should celebrities take a greater part in public life?
+200	voyages	Is it essential to speak English when travelling abroad?
+201	education	Should school curricula give more room to the arts?
+202	education	Are school trips (museums, zoos, galleries) good for children?
+203	culture	Artistic careers (cinema, music, painting) are not serious jobs. What do you think?
+204	societe	Older people always give good advice. What do you think?
+205	economie	Does money buy happiness?
+206	politique	Who should help people in difficulty: the state or citizens?
+207	education	Working and studying at the same time is hard. Do you agree?
+208	education	Should mobile phones be banned at school?
+209	-	Kindness always gets you heard and respected. Do you agree?
+210	medias	Watching TV helps you learn. What do you think?
+211	-	Books have become useless today. Do you agree?
+212	environnement	What is your opinion on having a pet at home?
+213	medias	What do you think of the news published by media on the Internet?
+214	immigration	How do you succeed in fitting into a new environment?
+215	immigration	Is it up to the host country to make efforts to integrate immigrants?
+216	logement	Is sharing an apartment with other people a good idea?
+217	immigration	Why might someone want to live abroad?
+218	culture	Is reading a waste of time?
+219	immigration	Do the benefits of living abroad outweigh the drawbacks?
+220	immigration	Does settling in another country necessarily mean adopting a new culture?
+221	environnement	Are each person's actions (sorting waste, saving energy) essential to save the environment?
+222	technologie	Why do we accept showing our private lives on social networks?
+223	technologie	We live better with the Internet. What do you think?
+224	sante	Can we trust remote medical consultations?
+225	travail	Some jobs are more useful than others. What do you think?
+226	consommation	Do people consume too many things, like clothes or phones?
+227	temps	Should all employers limit their staff's remote work?
+228	egalite	Should girls and boys receive the same education?
+229	travail	At work, must you always follow your boss's instructions?
+230	technologie	Do digital tools like social networks or apps make us less active?
+231	egalite	Do people with disabilities have enough of a place in society?
+232	culture	Exploring a country also means discovering its artists. Do you agree?
+233	sante	Is it a good idea to start a sport after 50?
+234	egalite	Does school guarantee the same opportunities for every pupil?
+235	medias	What do you think of the programmes shown on television?
+236	voyages	Travel is only for rich people. Do you agree?
+237	cadre-de-vie	Is it nicer to live in the city or the countryside?
+238	justice	The impact of public surveillance cameras on safety and privacy
+239	voyages	Too many tourists in a city is a problem for residents. What do you think?
+240	travail	Experience matters more than diplomas for finding a job. Do you agree?
+241	temps	Do household chores matter in our daily lives?
+242	societe	What kind of solidarity action would you like to do?
+243	agriculture	Many people are becoming vegetarian. What do you think of this choice?
+244	travail	Is salary the most important thing in a job?
+245	societe	Can family members be our best friends?
+246	travail	What reasons can push someone to work abroad?
+247	education	Why would someone want to study abroad?
+248	technologie	Some people prefer to live without technology. What do you think?
+249	sante	Children should be made to do sport. Do you agree?
+250	mondialisation	Is experience abroad necessary during a career?
+251	travail	Is it good for society that older people work?
+252	education	Teaching can be a frightening job. How do you explain this?
+253	psychologie	Can animals make people happy?
+254	travail	How should a young person go about finding work?
+255	cadre-de-vie	Is it necessary to limit car traffic in cities?
+256	technologie	What do you think of the Internet in general?
+257	medias	Time spent watching TV is time wasted. Do you agree?
+258	education	Should new technologies (social networks, Internet) be taught at school?
+259	technologie	Should parents let their children use social networks?
+260	temps	Everyone should be able to work remotely. What do you think?
+261	culture	To understand a country's culture, must you speak its language?
+262	immigration	What does life abroad bring to immigrants?
+263	immigration	Why might someone return to their country after years away?
+264	technologie	Video games lead to violent behaviour. What do you think?
+265	egalite	Do you prefer working in female or male teams? Why?
+266	psychologie	Many people suffer from loneliness today. Why?
+267	environnement	To protect the planet, we must stop travelling. What do you think?
+268	education	Do good school results guarantee success in life?
+269	psychologie	Young people today refuse to grow old. What do you think?
+270	environnement	Saving water and electricity at home: strategies and benefits
+271	travail	How important is choosing clothes for work, especially when working remotely?
+272	technologie	Does the Internet play a role in solidarity during disasters or major events?
+273	technologie	How useful are social networks today?
+274	societe	Is it easy to live far from your family?
+275	technologie	Do mobile phones give us the right information?
+276	travail	The importance of work in life
+277	immigration	Immigrating alone or as a family: what do you think?
+278	consommation	Many people buy second-hand goods. Is it a good idea?
+279	cadre-de-vie	Many city dwellers move to the countryside to live without stress. What do you think?
+280	education	Should teenagers have lots of freedom or many limits?
+281	societe	Growing up with brothers and sisters has many advantages. What do you think?
+282	consommation	Is advertising useful?
+283	technologie	The Internet makes people lonely. What do you think?
+284	technologie	Thanks to the Internet, can long-distance relationships be as strong as close ones?
+285	education	Younger generations learn foreign languages much more easily. What do you think?
+286	politique	Why are some people not very interested in politics?
+287	technologie	Some people refuse to have a mobile phone. What do you think of this choice?
+288	economie	Should gambling be banned?
+289	sante	Is having a pet a good idea for an older person?
+290	environnement	Should all endangered animal species be protected?
+291	technologie	Why should we avoid sharing our private lives on social networks?
+292	sante	To be healthy, you must stop eating meat. What do you think?
+293	education	Universities should be open to all without selection. Do you agree?
+294	psychologie	You cannot fight stress. What do you think?
+295	travail	Do you need to love your job to be more productive?
+296	politique	Is it the state's role to pay for citizens' health care?
+297	innovation	Companies keep creating new products. What do you think?
+298	temps	Why would someone prefer to work from home?
+299	consommation	With online sales growing, will shops disappear?
+300	avenir	Are young people less engaged today (environment, politics, health)?
+301	temps	Should remote work be compulsory for everyone who can do it?
+302	mondialisation	Should all young people live abroad for at least 6 months?
+303	education	School trips are as important as school subjects. Do you agree?
+304	environnement	It is easy to respect the environment in daily life. Do you agree?
+305	psychologie	Is it important to photograph every important moment of your life?
+306	culture	Does sharing films, music and exhibitions online open culture to everyone?
+307	psychologie	The most important thing in life is friends. What do you think?
+308	immigration	Children integrate easily in a foreign country. What do you think?
+309	economie	Is tourism a worthwhile path to development for every country?
+310	voyages	Some people never photograph their trips, to enjoy the moment. What do you think?
+311	technologie	Do online reviews stop us making our own discoveries?
+312	psychologie	Is it a good idea not to tell people about your plans before carrying them out?
+313	economie	Is it a good thing to turn hobbies into a source of income?

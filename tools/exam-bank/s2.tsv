@@ -1,0 +1,351 @@
+# Speaking 2 (Tâche 2) role-plays from past exams: number | topic | short French title | short English title
+# The number is the line in source-s2.txt. Topic "-" = left out (duplicate of another line).
+1	loisirs	S'inscrire dans un club sportif	Joining a sports club
+2	societe	Garder l'enfant du voisin	Babysitting a neighbour's child
+3	logement	Une chambre en colocation	A room in a flatshare
+4	voyages	Choisir un séjour en agence	Choosing a holiday at a travel agency
+5	cadre-de-vie	Les transports publics de la ville	The city's public transport
+6	societe	Garder le chat d'un ami	Looking after a friend's cat
+7	logement	L'organisation de l'immeuble	How the building is run
+8	cadre-de-vie	Découvrir le quartier	Getting to know the neighbourhood
+9	voyages	Un week-end dans une ville conseillée	A weekend in a recommended city
+10	culture	Le nouveau centre culturel	The new cultural centre
+11	logement	Trouver un appartement au Canada	Finding an apartment in Canada
+12	immigration	L'expérience d'un ami immigré au Québec	A friend's experience of immigrating to Quebec
+13	loisirs	S'inscrire à l'école de musique	Signing up at a music school
+14	voyages	Louer une voiture	Renting a car
+15	logement	Surveiller l'appartement d'un ami	Watching a friend's apartment
+16	logement	Aider un ami à déménager	Helping a friend move
+17	travail	Conseils pour un entretien d'embauche	Advice for a job interview
+18	consommation	Un ami vend ses affaires	A friend sells their things
+19	cadre-de-vie	Se déplacer à vélo à Ottawa	Getting around Ottawa by bike
+20	voyages	Des vacances à la montagne	A mountain holiday
+21	culture	Une sortie familiale au musée	A family outing to the museum
+22	travail	Le fonctionnement de l'entreprise	How the company works
+23	medias	Participer à un jeu télévisé	Taking part in a TV game show
+24	voyages	Visiter un parc à thème au Québec	Visiting a theme park in Quebec
+25	societe	La fête des voisins	The neighbours' party
+26	voyages	Louer une maison au bord de la mer	Renting a seaside house
+27	culture	Un film vu au cinéma	A film seen at the cinema
+28	culture	Des idées de films pour un article	Film ideas for an article
+29	societe	Organiser une fête entre voisins	Organising a neighbours' party
+30	psychologie	Faire des rencontres dans une nouvelle ville	Meeting people in a new city
+31	travail	Le rythme de travail au Canada	Working hours in Canada
+32	culture	S'inscrire à la bibliothèque	Joining the library
+33	voyages	Un séjour au Canada en agence	A trip to Canada through an agency
+34	voyages	Des vacances au bord de la mer	A seaside holiday
+35	societe	Devenir bénévole pour les sans-abri	Volunteering for the homeless
+36	voyages	Un week-end pas cher	A cheap weekend away
+37	societe	Un cadeau pour la sœur d'un ami	A gift for a friend's sister
+38	voyages	Réserver une chambre d'hôtel	Booking a hotel room
+39	logement	Acheter un appartement	Buying an apartment
+40	immigration	Première fête au Québec	First party in Quebec
+41	societe	Faire du bénévolat dans le quartier	Volunteering in the neighbourhood
+42	education	Prendre des cours particuliers de français	Private French lessons
+43	loisirs	Des cours de théâtre	Theatre classes
+44	loisirs	La passion de la montagne	A passion for the mountains
+45	culture	Choisir une séance de cinéma	Choosing a film showing
+46	cadre-de-vie	Faire du covoiturage	Carpooling
+47	education	Activités après l'école pour les enfants	After-school activities for children
+48	travail	Le nouveau travail d'un ancien collègue	A former colleague's new job
+49	cadre-de-vie	La vie du quartier	Neighbourhood life
+50	culture	Deux places pour un spectacle	Two tickets for a show
+51	education	La vie étudiante à Toronto	Student life in Toronto
+52	culture	Le Nouvel An au Canada	New Year in Canada
+53	loisirs	La piscine municipale	The local swimming pool
+54	culture	Les activités culturelles de la ville	The city's cultural activities
+55	consommation	Acheter un vélo électrique d'occasion	Buying a used e-bike
+56	sante	Trouver un médecin au Québec	Finding a doctor in Quebec
+57	loisirs	Des cours de danse	Dance classes
+58	culture	Des idées de livres pour un article	Book ideas for an article
+59	education	Apprendre une langue étrangère	Learning a foreign language
+60	sante	Des séances de yoga au travail	Yoga sessions at work
+61	loisirs	Des cours de photographie	Photography classes
+62	voyages	Les activités de la région	Things to do in the region
+63	voyages	Le voyage d'un collègue au Canada	A colleague's trip to Canada
+64	loisirs	Les entraînements d'une association sportive	Training at a sports association
+65	voyages	Une croisière au Canada	A cruise in Canada
+66	culture	Le mariage en France	Weddings in France
+67	agriculture	Des cours de cuisine chez le voisin	Cooking classes at a neighbour's
+68	societe	Le travail dans une association	Working for an association
+69	voyages	Un week-end pour se reposer	A restful weekend
+70	travail	La première journée d'un ami au travail	A friend's first day at work
+71	voyages	Se loger dans une région du Québec	Accommodation in a Quebec region
+72	agriculture	Un restaurant pour un anniversaire à Toronto	A birthday restaurant in Toronto
+73	education	Inscrire ses enfants à l'école à Edmonton	Enrolling children at school in Edmonton
+74	loisirs	Les week-ends des Canadiens	How Canadians spend their weekends
+75	sante	Une course à pied à Vancouver	A running race in Vancouver
+76	voyages	Des vacances dans une région connue	A holiday in a region a colleague knows
+77	societe	Préparer la fête d'anniversaire d'un ami	Preparing a friend's birthday party
+78	agriculture	Un nouveau restaurant à Ottawa	A new restaurant in Ottawa
+79	cadre-de-vie	Sortir le week-end dans une nouvelle ville	Going out at weekends in a new city
+80	education	Un séjour linguistique à l'étranger	A language stay abroad
+81	societe	Faire garder ses enfants au Canada	Childcare in Canada
+82	environnement	Adopter un animal à l'animalerie	Adopting a pet from a pet shop
+83	voyages	Un week-end en famille dans la région	A family weekend in the region
+84	loisirs	Enquête : le week-end d'un Français	Survey: a French person's weekend
+85	sante	Un concours sportif francophone	A French-language sports competition
+86	voyages	Un séjour dans une ville francophone	A stay in a French-speaking city
+87	education	Une formation professionnelle	Vocational training
+88	agriculture	Un repas d'anniversaire au restaurant	A birthday meal at a restaurant
+89	loisirs	Un club de randonnée	A hiking club
+90	environnement	Une association de défense des animaux	An animal protection association
+91	societe	Recevoir ses neveux	Having your nephews to stay
+92	agriculture	Un atelier de cuisine	A cooking workshop
+93	voyages	Louer un vélo pour visiter la ville	Renting a bike to see the city
+94	loisirs	Le club de sport d'un ami	A friend's sports club
+95	travail	Le nouveau poste d'un collègue	A colleague's new position
+96	consommation	Acheter une voiture d'occasion	Buying a used car
+97	societe	Garder le chien d'un voisin	Dog-sitting for a neighbour
+98	societe	La baby-sitter d'un ami	A friend's babysitter
+99	immigration	Comment vivent les Canadiens	How Canadians live
+100	loisirs	Des randonnées autour de Toronto	Hikes around Toronto
+101	voyages	Les voyages organisés	Package tours
+102	loisirs	Des cours de dessin	Drawing classes
+103	sante	La course à pied du printemps	The spring running race
+104	loisirs	Un parc d'attractions	An amusement park
+105	culture	Un ami musicien	A friend who plays music
+106	travail	Chercher du travail au Canada	Looking for work in Canada
+107	voyages	Réserver un chalet au bord de la mer	Booking a seaside chalet
+108	education	Une école pour ses enfants au Canada	A school for your children in Canada
+109	consommation	Faire ses courses à Vancouver	Grocery shopping in Vancouver
+110	culture	Les activités du centre culturel	Cultural centre activities
+111	loisirs	Une sortie bon marché	A cheap outing
+112	consommation	Des vêtements d'enfants d'occasion	Second-hand children's clothes
+113	education	Le voyage linguistique d'un enfant	A child's language trip
+114	culture	Des idées de villes pour un article	City ideas for an article
+115	culture	Un festival de musique en ville	A music festival in town
+116	medias	Choisir une série télévisée	Choosing a TV series
+117	societe	Organiser la fête d'anniversaire d'un ami	Organising a friend's birthday party
+118	education	Le projet d'études d'un ami au Canada	A friend's plan to study in Canada
+119	consommation	Transporter des objets lourds	Moving heavy items
+120	voyages	Un week-end de détente au Canada	A relaxing weekend in Canada
+121	societe	Des vacances avec la famille du voisin	A holiday with the neighbours' family
+122	sante	Le remplaçant du médecin	The doctor's replacement
+123	travail	Le nouvel emploi d'un ami à Toronto	A friend's new job in Toronto
+124	consommation	Se faire livrer un meuble	Getting furniture delivered
+125	sante	Le ski de fond	Cross-country skiing
+126	immigration	L'accueil à la mairie pour un nouvel arrivant	Newcomer help at the town hall
+127	culture	Un concert avec un ami	A concert with a friend
+128	culture	Les sorties culturelles de la mairie	Town hall cultural outings
+129	consommation	Faire ses courses à Montréal	Grocery shopping in Montreal
+130	agriculture	Un nouveau restaurant dans le quartier	A new restaurant in the neighbourhood
+131	education	Aider à la fête de l'école	Helping with the school party
+132	logement	Des travaux dans le logement	Work on your home
+133	culture	Les soirées des Français	How French people spend their evenings
+134	voyages	Les vacances aux sports d'hiver	Winter sports holidays
+135	technologie	Un site de sorties en groupe	A website for group outings
+136	societe	Un cadeau pour l'enfant d'un ami	A gift for a friend's child
+137	agriculture	Un dîner entre collègues au restaurant	A dinner with colleagues at a restaurant
+138	cadre-de-vie	Les transports au Canada	Transport in Canada
+139	logement	Acheter la maison d'un ami	Buying a friend's house
+140	travail	Des cours de langue payés par l'entreprise	Company-paid language classes
+141	education	Apprendre à conduire	Learning to drive
+142	sante	Un partenaire de sport	A sports partner
+143	environnement	Une association pour l'environnement	An environmental association
+144	voyages	Des excursions à la journée	Day trips
+145	culture	Un spectacle avec un collègue	A show with a colleague
+146	economie	Une assurance auto	Car insurance
+147	loisirs	Des cours de guitare	Guitar lessons
+148	logement	Louer la maison d'un collègue l'été	Renting a colleague's house for the summer
+149	education	Des cours de langues à Calgary	Language courses in Calgary
+150	logement	Louer dans une grande ville	Renting in a big city
+151	loisirs	La ludothèque	The toy and game library
+152	culture	Des billets pour un festival	Festival tickets
+153	logement	Quelqu'un pour les petits travaux	A handyman
+154	voyages	Préparer un voyage au Canada en décembre	Preparing a December trip to Canada
+155	loisirs	Inscrire son enfant au centre de loisirs	Enrolling your child at a leisure centre
+156	education	La fête de l'école	The school party
+157	medias	Créer un blog de voyage	Starting a travel blog
+158	societe	Garder la fille d'un ami	Looking after a friend's daughter
+159	culture	Une sortie au spectacle	An outing to a show
+160	economie	Une panne de voiture et l'assurance	A breakdown and your insurance
+161	societe	Aider les personnes âgées	Helping older people
+162	loisirs	Une visite au zoo	A visit to the zoo
+163	voyages	Les sports d'hiver au Canada	Winter sports in Canada
+164	agriculture	Les restaurants du quartier	Restaurants in the neighbourhood
+165	immigration	S'installer au Canada	Settling in Canada
+166	logement	Aider un ami à trouver un appartement	Helping a friend find an apartment
+167	culture	Un mariage le week-end dernier	A wedding last weekend
+168	technologie	Vendre des objets sur Internet	Selling things online
+169	logement	S'occuper de la maison du voisin	Looking after a neighbour's house
+170	cadre-de-vie	Se déplacer à Vancouver	Getting around Vancouver
+171	voyages	Partir au bord de la mer en agence	A seaside holiday through an agency
+172	societe	Chercher les parents d'un collègue à l'aéroport	Picking up a colleague's parents at the airport
+173	-	S'inscrire à l'école de musique	Signing up at a music school
+174	logement	Devenir colocataire d'un collègue	Sharing a flat with a colleague
+175	culture	Le mariage du fils d'un ami	A friend's son's wedding
+176	loisirs	Un club de jeux de société	A board game club
+177	travail	La fête de départ à la retraite	A retirement party
+178	environnement	Des ateliers de jardinage	Gardening workshops
+179	culture	Emprunter à la bibliothèque	Borrowing from the library
+180	sante	Des cours de natation	Swimming lessons
+181	consommation	La livraison d'un meuble	Furniture delivery
+182	voyages	Le voyage d'une personne rencontrée	The trip of someone you've just met
+183	voyages	Découvrir la ville avec des amis	Discovering the city with friends
+184	logement	Trouver un logement dans une ville francophone	Finding housing in a French-speaking city
+185	societe	Des nouvelles d'un ami canadien	News from a Canadian friend
+186	societe	Poster un paquet pour un ami	Posting a parcel for a friend
+187	psychologie	Rencontrer des gens au Canada	Meeting people in Canada
+188	logement	Choisir un quartier	Choosing a neighbourhood
+189	culture	Aider au festival culturel	Helping at the cultural festival
+190	logement	Une entreprise de petits travaux	A home repair company
+191	voyages	Une semaine de randonnée au Canada	A hiking week in Canada
+192	voyages	Le séjour d'un collègue au Canada	A colleague's stay in Canada
+193	sante	Se soigner au Canada	Health care in Canada
+194	logement	L'immeuble de l'ancien locataire	The building, from the previous tenant
+195	politique	Louer la salle des fêtes de la mairie	Renting the town's function hall
+196	societe	Une association pour les personnes âgées	An association for older people
+197	societe	L'anniversaire d'un ami	A friend's birthday
+198	psychologie	Se faire des amis au Canada	Making friends in Canada
+199	cadre-de-vie	Aller au travail à vélo	Cycling to work
+200	culture	Les musées de Vancouver	Vancouver's museums
+201	temps	Le télétravail d'un collègue	A colleague's remote work
+202	agriculture	L'ouverture d'un grand restaurant	A big restaurant's opening night
+203	consommation	Les meubles d'un collègue	A colleague's furniture
+204	agriculture	Un producteur bio	An organic farmer
+205	loisirs	Une sortie en famille	A family outing
+206	consommation	Un meuble à vendre dans l'immeuble	Furniture for sale in the building
+207	logement	Louer un appartement au Canada	Renting an apartment in Canada
+208	voyages	Organiser son séjour à l'hôtel	Planning your hotel stay
+209	cadre-de-vie	La fête des nouveaux habitants	The newcomers' welcome party
+210	agriculture	Un chef à domicile	A private chef at home
+211	culture	Visiter un musée entre amis	Visiting a museum with friends
+212	agriculture	Manger végétarien au Canada	Eating vegetarian in Canada
+213	logement	Une colocation à Toronto	A flatshare in Toronto
+214	loisirs	Les cours de danse d'un collègue	A colleague's dance classes
+215	travail	La fête d'une promotion	A promotion party
+216	education	Enquête : la vie d'un étudiant francophone	Survey: a French-speaking student's life
+217	culture	Un jeu à la librairie	A bookshop game
+218	culture	Une activité artistique	An artistic activity
+219	voyages	Les pays visités par un ami	Countries a friend has visited
+220	travail	Un emploi dans un restaurant	A job in a restaurant
+221	agriculture	Des cours de pâtisserie	Pastry classes
+222	logement	Une aide à la maison	Help around the house
+223	loisirs	Des cours de musique à domicile	Music lessons at home
+224	voyages	Une sortie à la campagne	A trip to the countryside
+225	consommation	Se faire livrer ses courses	Grocery delivery
+226	economie	Louer son appartement pour les vacances	Renting out your apartment for holidays
+227	culture	Des idées de spectacles pour un article	Show ideas for an article
+228	education	Un jeu à l'école de langues	A game at the language school
+229	travail	Un poste à l'étranger	A job abroad
+230	loisirs	Une idée de sortie ce soir	An idea for tonight
+231	voyages	Un voyage d'anniversaire au Canada	A birthday trip in Canada
+232	immigration	Organiser un anniversaire au Canada	Organising a birthday in Canada
+233	logement	Chercher un logement à Toronto	Looking for housing in Toronto
+234	travail	Le parcours d'un nouveau collègue	A new colleague's career path
+235	agriculture	Les services d'un chef à domicile	A private chef's services
+236	travail	Le travail au Canada	Work in Canada
+237	travail	Faire connaissance avec un collègue	Getting to know a colleague
+238	agriculture	Les habitudes alimentaires des Canadiens	Canadian eating habits
+239	loisirs	La maison des associations	The community association centre
+240	sante	Un stage de sport le week-end	A weekend sports course
+241	voyages	Une ville visitée par un collègue	A city a colleague visited
+242	societe	Recevoir un groupe d'amis	Hosting a group of friends
+243	voyages	Rendre visite à un ami dans une autre ville	Visiting a friend in another city
+244	voyages	Choisir une ville en France	Choosing a city in France
+245	education	Des cours du soir à l'université	Evening classes at university
+246	sante	Pratiquer un sport avec un ami	Doing a sport with a friend
+247	loisirs	S'inscrire au centre de loisirs	Joining a leisure centre
+248	societe	Aider un ami à trouver une baby-sitter	Helping a friend find a babysitter
+249	travail	Nouveau dans l'entreprise	New at the company
+250	voyages	Louer une voiture au Québec	Renting a car in Quebec
+251	sante	Choisir un sport au club du quartier	Choosing a sport at the local club
+252	logement	Partager un logement	Sharing accommodation
+253	immigration	La vie au Canada d'un ami	A friend's life in Canada
+254	immigration	Pourquoi aimer le Canada	Why someone loves Canada
+255	voyages	Des vacances au Canada	A holiday in Canada
+256	environnement	Adopter un animal en colocation	Adopting a pet with a flatmate
+257	voyages	Le voyage du voisin au Canada	A neighbour's trip to Canada
+258	loisirs	Organiser un pique-nique	Planning a picnic
+259	culture	Choisir un spectacle au Canada	Choosing a show in Canada
+260	societe	Faire garder son enfant par le voisin	Asking a neighbour to look after your child
+261	sante	Les soins dans un pays francophone	Health care in a French-speaking country
+262	voyages	La croisière d'un ami	A friend's cruise
+263	education	Inscrire son enfant dans une école au Québec	Enrolling your child in a Quebec school
+264	loisirs	Un anniversaire sur un bateau	A birthday on a boat
+265	voyages	Un emplacement de camping	A campsite pitch
+266	voyages	Conseils après un voyage au Canada	Tips after a trip to Canada
+267	voyages	Un séjour à la montagne	A mountain stay
+268	travail	Le petit accident d'un collègue	A colleague's minor accident
+269	medias	Lire la presse canadienne	Reading the Canadian press
+270	education	Étudier à l'étranger	Studying abroad
+271	travail	Un stage de formation au Canada	A training placement in Canada
+272	culture	Un mariage canadien	A Canadian wedding
+273	loisirs	Le professeur de musique de la voisine	The neighbour's music teacher
+274	voyages	Accueillir des amis étrangers	Hosting friends from abroad
+275	voyages	Un circuit touristique au Canada	A guided tour of Canada
+276	medias	Dans le public d'une émission de télé	In the audience of a TV show
+277	travail	Un dîner entre collègues	A dinner with colleagues
+278	culture	Invité au mariage d'un ami	Invited to a friend's wedding
+279	sante	Le yoga du voisin	The neighbour's yoga
+280	logement	Une société de rénovation	A renovation company
+281	culture	Des idées de livres pour la revue	Book ideas for the magazine
+282	cadre-de-vie	Les transports en commun à Montréal	Public transport in Montreal
+283	consommation	Les meubles du voisin qui déménage	A departing neighbour's furniture
+284	travail	Un collègue veut changer de service	A colleague wants to change department
+285	voyages	Choisir la ville d'un voyage gagné	Choosing the city for a prize trip
+286	societe	Accompagner des enfants à l'école	Taking children to school
+287	culture	Un festival de cinéma francophone	A French-language film festival
+288	culture	Un concert de musique	A music concert
+289	cadre-de-vie	Les transports d'une nouvelle ville	Transport in a new city
+290	agriculture	Un repas québécois traditionnel	A traditional Quebec meal
+291	logement	Une soirée entre colocataires	A party with flatmates
+292	sante	La salle de sport près du travail	The gym near work
+293	education	Progresser vite en français	Improving your French fast
+294	cadre-de-vie	Se promener dans une ville francophone	Walking around a French-speaking city
+295	societe	Le bénévolat dans une ville francophone	Volunteering in a French-speaking city
+296	travail	Un poste de vendeur	A sales assistant job
+297	technologie	Acheter un ordinateur	Buying a computer
+298	immigration	Les soirées des Canadiens	How Canadians spend their evenings
+299	sante	Des cours de sport au centre social	Sports classes at the community centre
+300	travail	Préparer un entretien d'embauche	Preparing for a job interview
+301	culture	Choisir un film	Choosing a film
+302	voyages	Un séjour à la campagne	A stay in the countryside
+303	loisirs	Des cours de piano	Piano lessons
+304	voyages	L'agence de tourisme au Québec	The Quebec tourist agency
+305	logement	Louer une chambre	Renting a room
+306	logement	La sécurité de l'immeuble	Building security
+307	immigration	Le conseiller en immigration	The immigration adviser
+308	medias	Créer un blog	Starting a blog
+309	agriculture	Des fruits et légumes bio	Organic fruit and vegetables
+310	culture	Un spectacle intéressant	An interesting show
+311	agriculture	Une ferme ouverte au public	A farm open to the public
+312	education	Une formation à distance	A distance learning course
+313	education	Les séjours de vacances pour enfants	Summer camps for children
+314	agriculture	Le cours de cuisine d'un ami	A friend's cooking class
+315	logement	S'occuper de l'appartement d'un ami	Looking after a friend's apartment
+316	loisirs	L'école de musique du quartier	The local music school
+317	sante	Les entraînements d'un animateur sportif	A sports coach's training sessions
+318	voyages	Les hébergements d'une région québécoise	Accommodation in a Quebec region
+319	agriculture	Un repas de famille avec un chef	A family meal with a chef
+320	voyages	Préparer ses bagages pour l'hiver canadien	Packing for a Canadian winter
+321	culture	Les films vus récemment	Films seen recently
+322	sante	La piscine du voisin	The neighbour's pool
+323	voyages	Prendre l'avion pour le Canada	Flying to Canada
+324	loisirs	Un cours au centre de loisirs	A class at the leisure centre
+325	travail	Un nouveau collègue	A new colleague
+326	psychologie	Se faire de nouveaux amis au Canada	Making new friends in Canada
+327	consommation	Acheter des meubles d'occasion	Buying second-hand furniture
+328	societe	L'anniversaire manqué	The birthday party you missed
+329	societe	Une personne pour garder les enfants	Someone to look after the children
+330	-	Une personne pour garder les enfants	Someone to look after the children
+331	sante	Malade dans un nouveau pays	Ill in a new country
+332	societe	Recruter une baby-sitter	Hiring a babysitter
+333	culture	Les ateliers artistiques de la mairie	Town hall art workshops
+334	economie	Ouvrir un commerce	Opening a shop
+335	consommation	Louer un déguisement	Renting a costume
+336	voyages	Se loger une semaine à Montréal	A week's accommodation in Montreal
+337	justice	Un vol de sac	A stolen bag
+338	technologie	Un premier téléphone pour un enfant	A first phone for a child
+339	logement	Le logement prêté pour les vacances	A home lent for the holidays
+340	sante	Un entraîneur personnel à la maison	A personal trainer at home
+341	agriculture	Un concours de cuisine	A cooking competition
+342	immigration	Rencontrer des compatriotes au Québec	Meeting people from your country in Quebec
+343	immigration	Découvrir sa future ville au Québec	Getting to know your future Quebec city
+344	culture	Le Nouvel An en France	New Year in France
+345	agriculture	Les habitudes alimentaires des Québécois	Quebec eating habits
+346	psychologie	Un dîner entre inconnus	A dinner with strangers
+347	consommation	Louer des objets rarement utilisés	Renting rarely used items
+348	psychologie	Organiser une sortie surprise	Planning a surprise outing
+349	economie	Un groupe d'échange de compétences	A skill-swap group
