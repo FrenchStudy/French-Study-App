@@ -613,6 +613,7 @@ function mount(T, root, { say, grade, words }) {
         return (it.a ? it.a + ' ' : '') + f + (/'$/.test(f) || /^,/.test(it.b) ? '' : ' ') + it.b;
     };
     function questions(t) {
+        if (t.type === 'ctrapquiz' && window.ConnectorPage) return ConnectorPage.trapQuestions();
         const CL = window.ConnectorLessons;
         if (CL && CL.types.includes(t.type)) return CL.questions(t.type, { speak, joinSay, markWord });
         const Q = [];
@@ -730,11 +731,44 @@ function mount(T, root, { say, grade, words }) {
         ask();
     }
 
+    // Topic 3, Practice: Which job? (Le lien) · Fill a text (Le texte) · Trap quiz · the TCF Tâche 3 frame
+    function practice(t) {
+        const back = () => body.insertAdjacentHTML('afterbegin', '<button type="button" class="st-btn" id="st-pback" style="margin-bottom:8px">← All practice</button>');
+        const card = (k, title, what) => `<button type="button" class="st-btn" data-pr="${k}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;min-height:72px;background:#fff;border:1px solid #e2e8f0;border-radius:16px"><b style="font-size:var(--fs-base)">${title}</b><span style="font-size:var(--fs-sm);color:#475569;font-weight:500">${what}</span></button>`;
+        body.innerHTML = `<div style="display:grid;gap:10px">
+            <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))">
+              ${card('link', '🔗 Which job?', 'Read two ideas, pick the job, then the word.')}
+              ${card('text', '📄 Fill a text', 'A short text with gaps: fill them in order, then listen.')}
+              ${card('traps', '⚠️ Trap quiz', 'or, car, alors que, en effet… what do they really mean?')}
+            </div>
+            <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:16px;padding:14px 16px;display:grid;gap:8px">
+              <b style="font-size:var(--fs-base);color:#78350f">📋 TCF Tâche 3 frame · learn it by heart</b>
+              <p lang="fr" style="margin:0;font-size:var(--fs-base);line-height:1.6;color:#1e293b;cursor:pointer" data-frame>${window.ConnectorPage ? ConnectorPage.frameHtml() : ''}</p>
+              <a href="writing.html?t=W3" style="justify-self:start;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;font-weight:700;background:#fff;border:1px solid #fcd34d;border-radius:12px;color:#78350f">✍️ Use it in Writing → Tâche 3</a>
+            </div></div>`;
+        body.onclick = (ev) => {
+            if (ev.target.closest('#st-pback')) { practice(t); return; }
+            if (ev.target.closest('[data-frame]')) { speak(ev.target.closest('[data-frame]').textContent.replace(/…/g, ',')); return; }
+            const b = ev.target.closest('[data-pr]'); if (!b) return;
+            body.onclick = (e2) => { if (e2.target.closest('#st-pback')) practice(t); };
+            const k = b.dataset.pr;
+            if (k === 'link') exploreLink({ hint: 'First decide what the second idea does (which job?), then pick the word that says it.' });
+            else if (k === 'text') exploreText({ hint: 'Connectors hold a whole text together. Fill each gap in order, then listen to the text.' });
+            else check({ type: 'ctrapquiz' });
+            back();
+        };
+    }
+
     function show() {
         clearTimeout(timer);
         const t = T.tabs[tabI];
         root.querySelectorAll('.st-tab').forEach((b, i) => b.setAttribute('aria-selected', i === tabI));
         root.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
+        const plain = t.plain || (window.ConnectorPage && ConnectorPage.types.includes(t.type)) || t.type === 'cpractice';
+        root.querySelector('.st-end .st-seg').style.display = plain ? 'none' : '';   // Groups · Traps · Verb + · Practice: no Explore / Check
+        body.onclick = null; body.onkeydown = null;
+        if (t.type === 'cpractice') return practice(t);
+        if (window.ConnectorPage && ConnectorPage.types.includes(t.type)) return ConnectorPage.explore(t.type, body, { speak });
         if (mode === 'check') return check(t);
         const CL = window.ConnectorLessons;
         if (CL && CL.types.includes(t.type)) return CL.explore(t.type, body, { speak, joinSay, markWord });

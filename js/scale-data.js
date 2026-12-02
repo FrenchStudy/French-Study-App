@@ -289,70 +289,11 @@ window.SCALE_DATA = {
 
 // ---------------- 3 Connectors & Small Words ----------------
 3: { name: 'Connectors', next: 'Join ideas and put things in order', tabs: [
-  // Teaching first (js/connector-lessons.js): the road signs, the comics, the dress code, the doors; then practice (js/connectors-data.js)
-  { type: 'signs', title: 'Les panneaux', group: "Apprendre", hint: '' },
-  { type: 'comics', title: 'Les histoires', group: "Apprendre", hint: '' },
-  { type: 'dress', title: 'Le dress code', group: "Apprendre", hint: '' },
-  { type: 'doors', title: 'Les portes', group: "Apprendre", hint: '' },
-  { type: 'link', title: 'Le lien', group: "S'entraîner", hint: 'Practice: first decide what the second idea does (which sign?), then pick the word that says it.' },
-  { type: 'text', title: 'Le texte', group: "S'entraîner", hint: 'Practice: connectors hold a whole text together. Fill each gap in order, then listen to the text.' },
-  { type: 'sequence', title: 'Dans l\'ordre', group: 'Petits mots', hint: 'First, then, finally: the steps of a story. Tap a step, or play the whole story.', note: 'Ensuite, puis and après are the middle steps: you can swap them. D\'abord starts, enfin ends.', steps: [
-    { key: 'd\'abord', fr: 'd\'abord', en: 'first' },
-    { key: 'ensuite', fr: 'ensuite', en: 'next' },
-    { key: 'puis', fr: 'puis', en: 'then' },
-    { key: 'après', fr: 'après', en: 'afterwards' },
-    { key: 'enfin', fr: 'enfin', en: 'finally' },
-  ],
-  more: [
-    {"key": "tout d'abord", "fr": "tout d'abord", "en": "first of all", "ex": ["Tout d'abord, vérifions les faits.", "First of all, let's check the facts."], "note": "A little more formal than d'abord."},
-    {"key": "premièrement / deuxièmement", "fr": "premièrement / deuxièmement", "en": "firstly / secondly", "ex": ["Premièrement, lisez le texte. Deuxièmement, répondez aux questions.", "Firstly, read the text. Secondly, answer the questions."], "note": "Formal lists: then troisièmement…"},
-    {"key": "en premier lieu / en second lieu", "fr": "en premier lieu / en second lieu", "en": "in the first place / secondly", "ex": ["En premier lieu, signez le contrat.", "In the first place, sign the contract."], "note": "Formal (essays, speeches)."},
-    {"key": "en dernier lieu", "fr": "en dernier lieu", "en": "lastly", "ex": ["En dernier lieu, nous ferons le bilan.", "Lastly, we will review the results."], "note": "Formal: the last point of a list."},
-    {"key": "d'une part… d'autre part", "fr": "d'une part… d'autre part", "en": "on the one hand… on the other", "ex": ["D'une part, la méthode est rapide ; d'autre part, elle coûte cher.", "On the one hand, the method is fast; on the other, it is expensive."], "note": "Formal: two sides of an argument."},
-  ],
-  stories: [
-    { title: 'Ma journée', lines: [
-      ['fe-shower', 'D\'abord, je prends une douche.', 'First, I have a shower.'],
-      ['fe-croissant', 'Ensuite, je mange un croissant.', 'Next, I eat a croissant.'],
-      ['fe-bus', 'Puis je prends le bus.', 'Then I take the bus.'],
-      ['fe-deciduous-tree', 'Après le travail, je vais au parc.', 'After work, I go to the park.'],
-      ['fe-bed', 'Enfin, je me couche.', 'Finally, I go to bed.'],
-    ] },
-    { title: 'Les crêpes', lines: [
-      ['fe-egg', 'D\'abord, on casse les œufs.', 'First, you break the eggs.'],
-      ['fe-glass-of-milk', 'Ensuite, on ajoute le lait.', 'Next, you add the milk.'],
-      ['fe-bowl-with-spoon', 'Puis on mélange bien.', 'Then you mix well.'],
-      ['fe-cooking', 'Après, on fait cuire les crêpes.', 'Afterwards, you cook the pancakes.'],
-      ['fe-pancakes', 'Enfin, on mange !', 'Finally, we eat!'],
-    ] },
-  ] },
-  { type: 'scale', title: 'Combien ?', group: 'Petits mots', hint: 'From a little (left) to too much (right).', left: 'peu', right: 'trop', color: '#d97706', ask: 'Which one is more?', stops: [
-    { p: 0, key: 'peu', fr: 'peu', en: 'not much, little', ex: ['Il mange peu.', 'He does not eat much.'] },
-    { p: 33, key: 'assez', fr: 'assez', en: 'enough; quite', ex: ['J\'ai assez d\'argent.', 'I have enough money.'] },
-    { p: 66, key: 'beaucoup', fr: 'beaucoup', en: 'a lot', ex: ['Merci beaucoup !', 'Thank you very much!'], note: 'Beaucoup de + noun: beaucoup de gens (never « très de »).' },
-    { p: 100, key: 'trop', fr: 'trop', en: 'too, too much', ex: ['C\'est trop cher !', 'It is too expensive!'], note: 'Trop = more than you want: a problem.' },
-  ] },
-  { type: 'groups', title: 'Où ? Avec qui ?', group: 'Petits mots', hint: 'Where? With whom? How much? Tap a word to see and hear it in a sentence.', ask: 'What does it say?', groups: [
-    { name: 'Où ?', en: 'place', color: '#059669', words: [
-      { key: 'sur', fr: 'sur', en: 'on', ex: ['Le livre est sur la table.', 'The book is on the table.'] },
-      { key: 'sous', fr: 'sous', en: 'under', ex: ['Le chat est sous le lit.', 'The cat is under the bed.'] },
-      { key: 'dans', fr: 'dans', en: 'in', ex: ['Les clés sont dans mon sac.', 'The keys are in my bag.'] },
-      { key: 'chez', fr: 'chez', en: 'at (someone\'s home)', ex: ['Je suis chez moi.', 'I am at home.'] },
-    ] },
-    { name: 'Avec qui, pour quoi ?', en: 'with, without, for', color: '#4f46e5', words: [
-      { key: 'avec', fr: 'avec', en: 'with', ex: ['Je pars avec mes amis.', 'I am going with my friends.'] },
-      { key: 'sans', fr: 'sans', en: 'without', ex: ['Un café sans sucre, s\'il vous plaît.', 'A coffee without sugar, please.'] },
-      { key: 'pour', fr: 'pour', en: 'for, in order to', ex: ['C\'est pour toi.', 'It is for you.'] },
-    ] },
-    { name: 'Plus ou moins fort', en: 'how much, how sure', color: '#d97706', words: [
-      { key: 'très', fr: 'très', en: 'very', ex: ['Il est très gentil.', 'He is very kind.'] },
-      { key: 'vraiment', fr: 'vraiment', en: 'really', ex: ['C\'est vraiment bon !', 'It is really good!'] },
-      { key: 'plus', fr: 'plus', en: 'more', ex: ['Paris est plus grand que Lyon.', 'Paris is bigger than Lyon.'] },
-      { key: 'moins', fr: 'moins', en: 'less', ex: ['C\'est moins cher ici.', 'It is cheaper here.'] },
-      { key: 'seulement', fr: 'seulement', en: 'only', ex: ['J\'ai seulement dix euros.', 'I only have ten euros.'] },
-      { key: 'peut-être', fr: 'peut-être', en: 'maybe', ex: ['Il va peut-être pleuvoir.', 'It may rain.'] },
-    ] },
-  ] },
+  // js/connector-page.js: Groups (what the second idea does) · Traps · Verb + (subjonctif); Practice (scale-tool.js) uses js/connectors-data.js
+  { type: 'cgroups', title: 'Groups', hint: '' },
+  { type: 'ctraps', title: 'Traps', hint: '' },
+  { type: 'cverbs', title: 'Verb +', hint: '' },
+  { type: 'cpractice', title: 'Practice', hint: '' },
 ] },
 
 // ---------------- 50 Arguing & Debating ----------------
