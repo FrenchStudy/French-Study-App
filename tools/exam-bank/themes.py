@@ -58,11 +58,38 @@ RULES = [
     (43, r"justice|loi\b|liberté d'expression|caméras|surveillance|vol\b|stolen|freedom of expression|camera"),
     (8,  r"météo|climat dans votre ville|saison|weather|season"),
 ]
+# Reading and Listening texts: their subjects and topic cards (checked after RULES; js/theme-guess.js)
+TEXT_RULES = [
+    (52, r"philosoph|morale|libre arbitre|liberté, bonheur|free will"),
+    (51, r"littérat|roman\b|écrivain|poésie|poème|literary|novel|writer|poetry"),
+    (49, r"histoire|mémoire|commémor|patrimoine|history|heritage"),
+    (42, r"science|scientif|recherche|cerveau|bioéthique|innovation|research|brain"),
+    (50, r"débat|rhétorique|plaidoirie|discours|debate|rhetoric|speech"),
+    (53, r"humour|chronique humoristique|expressions?|idiom"),
+    (66, r"langue & identité|francophonie|identité|belonging"),
+    (58, r"ma journée|routine|daily life|vie quotidienne"),
+    (9,  r"moi et ma famille|family and friends"),
+    (15, r"ma maison|home\b"),
+    (21, r"directions|la ville|places in town"),
+    (41, r"démocratie|society|société|vote"),
+]
 # every keyword must start a word (so 'eat' doesn't match 'theatre', 'site' doesn't match 'visite')
+JS_RULES = RULES + TEXT_RULES
 RULES = [(n, re.compile(r'(?<!\w)(?:' + p + ')', re.I)) for n, p in RULES]
 
 
+def write_js():
+    """js/theme-guess.js: the same rules for texts in the app (Reading, Listening): ThemeGuess.guess('title subject…') -> theme or 0"""
+    body = ',\n'.join(f'    [{n}, {json.dumps(p, ensure_ascii=False)}]' for n, p in JS_RULES)
+    js = ('// theme-guess.js - made by tools/exam-bank/themes.py: do not edit by hand.\n'
+          '// ThemeGuess.guess(text) -> the first of the 70 themes (js/themes.js) whose keywords start a word in the text, or 0.\n'
+          'window.ThemeGuess = (function () {\n    const RULES = [\n' + body + '\n    ].map(([n, p]) => [n, new RegExp(\'(?<![\\\\p{L}\\\\d_])(?:\' + p + \')\', \'iu\')]);\n'
+          '    return { guess: (text) => { const s = String(text || \'\'); const r = RULES.find(([, rx]) => rx.test(s)); return r ? r[0] : 0; } };\n})();\n')
+    (ROOT / 'js' / 'theme-guess.js').write_text(js, encoding='utf-8')
+
+
 def main():
+    write_js()
     fixes = {}
     fx = HERE / 'themes-fix.tsv'
     if fx.exists():
