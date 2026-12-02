@@ -94,12 +94,12 @@ function mount(el, cfg) {
     }
     function row(it) {
         const open = it.id === openId;
-        return `<div class="be-item${open ? ' be-open' : ''}${known(it) ? ' be-done' : ''}" data-id="${esc(it.id)}" role="listitem">
+        return `<div class="be-item${open ? ' be-open' : ''}${known(it) ? ' be-done' : ''}" data-id="${esc(it.id)}" role="listitem"${it.exam ? ' style="background:#fffbeb;box-shadow:inset 4px 0 0 #fcd34d"' : ''}>
             <div class="be-top">
                 <button type="button" class="be-chev" data-act="open" aria-expanded="${open}" aria-label="More about ${esc(it.fr)}">${ByEar.icons.CHEV}</button>
                 <span class="be-num">${it.n}</span>
                 <div class="be-w"><div class="be-word"><button type="button" class="be-spk main" data-act="say" aria-label="Hear ${esc(it.fr)}">${ByEar.icons.SPK}</button><span lang="fr">${esc(it.fr)}</span></div><span class="be-mean">${esc(it.en)}</span></div>
-                <div class="be-tags">${it.tags.map(([c, t]) => c === 'lvl' ? `<span class="be-lvl">${esc(t)}</span>` : `<span class="be-tag ${c}">${esc(t)}</span>`).join('')}</div>
+                <div class="be-tags">${it.tags.map(([c, t]) => c === 'lvl' ? `<span class="be-lvl">${esc(t)}</span>` : c === 'xb' ? `<span class="be-tag" style="background:#fef3c7;color:#92400e">${esc(t)}</span>` : `<span class="be-tag ${c}">${esc(t)}</span>`).join('')}</div>
                 <div class="be-hook">${it.pic ? `<span class="be-pic" role="img" aria-label="Picture for ${esc(it.fr)}">${it.pic}</span>` : ''}${it.hooks.length ? `<button type="button" class="be-spk" data-act="hook" aria-label="Hear the memory hook">${ByEar.icons.SPK}</button><span class="wl-hooks">${it.hooks.map(h => `<span>${esc(h)}</span>`).join('')}</span>` : '<span class="be-empty">No hook needed</span>'}</div>
                 <span class="wl-acts"><button type="button" class="wl-rev" data-act="review" aria-label="Add ${esc(it.fr)} to Review" title="Add to Review"${inReview(it) ? ' disabled' : ''}>${inReview(it) ? 'In Review' : 'Review'}</button>
                 <button type="button" class="be-learn" data-act="learn" aria-pressed="${known(it)}" aria-label="I know ${esc(it.fr)}" title="I know it">${ByEar.icons.TICK}</button></span>
