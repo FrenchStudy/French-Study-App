@@ -925,7 +925,7 @@
             ['learn-body', 'chapter-nav', 'learn-hint'].forEach(id => $(id).classList.toggle('hidden', list));
             if (list) {
                 $('learn-words').classList.toggle('hidden', !listBase().length);
-                $('learn-words-title').textContent = `${listBase().length} words`;
+                $('learn-words-title').textContent = filtering() ? `Showing ${shownWords().length} of ${listBase().length} words` : `${listBase().length} words`;
                 $('learn-easy').classList.add('hidden');
                 renderList();
             } else renderLearn();
@@ -943,6 +943,7 @@
             $('chapter-nav').classList.toggle('hidden', !chapters);
             if (!chapters) {
                 $('learn-words-title').textContent = `Words in this ${topic && topic.freq ? 'set' : 'topic'} (${deck.words.length})`;
+                if (vis) $('learn-words-title').textContent = `Showing ${vis.size} of ${listBase().length} words`;
                 const groups = !vis && topic && TILE_GROUPS[topic.n] && groupTiles(deck.words, TILE_GROUPS[topic.n]);
                 $('learn-body').innerHTML = groups || `<div class="${TILE_GRID}">${asTile(deck.words).map(w => tileHtml(w, false)).join('')}</div>`;
                 renderEasy();
@@ -952,10 +953,12 @@
             }
             const easyN = ((deck && deck.easy) || []).length;
             $('learn-words-title').textContent = `${chapters.length} chapters · ${deck.words.length + easyN} words` + (easyN ? ` (${easyN} you already know)` : '');
+            if (vis) $('learn-words-title').textContent = `Showing ${vis.size} of ${deck.words.length + easyN} words`;
             $('chapter-nav').innerHTML = chapters.map((c, i) => {
+                if (vis && !asTile(c.words).length) return '';
                 const done = chapterDone(c);
                 return `<a href="#chapter-${i + 1}" data-chapter-jump="${i}" ${c.exam ? 'style="background:#fffbeb;border-color:#f59e0b;color:#78350f"' : ''} class="shrink-0 min-h-[52px] px-3 py-1.5 rounded-xl border text-left ${done ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-white border-slate-200 text-slate-800'} hover:border-indigo-400">
-                    <span class="block text-xs font-bold ${done ? 'text-emerald-700' : 'text-slate-500'}" ${c.exam ? 'style="color:#92400e"' : ''}>${c.exam ? '📋 TCF' : `Chapter ${i + 1}`} ${done ? '✓' : `· ${knownIn(c.words)}/${c.words.length}`}</span>
+                    <span class="block text-xs font-bold ${done ? 'text-emerald-700' : 'text-slate-500'}" ${c.exam ? 'style="color:#92400e"' : ''}>${c.exam ? '📋 TCF' : `Chapter ${i + 1}`} ${vis ? `· ${asTile(c.words).length} shown` : done ? '✓' : `· ${knownIn(c.words)}/${c.words.length}`}</span>
                     <span class="block text-sm font-semibold whitespace-nowrap">${escapeHtml(c.title)}</span></a>`;
             }).join('');
             const byKey = Object.fromEntries(deck.words.map(w => [w.key, w]));
@@ -971,6 +974,8 @@
                     ${asTile(c.words).length ? `<div class="${TILE_GRID}">${asTile(c.words).map(w => tileHtml(w, false)).join('')}</div>` : ''}
                 </section>`).join('');
             if (vis && !$('learn-body').children.length) $('learn-body').innerHTML = '<p class="text-sm text-slate-500">No words match. Try another search or filter.</p>';
+            if (vis) $('learn-body').insertAdjacentHTML('afterbegin', `<p class="flex flex-wrap items-center gap-2 text-sm font-semibold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2">🔎 ${vis.size} word${vis.size === 1 ? '' : 's'} match: ${escapeHtml($('list-filter').selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, ''))}${$('list-search').value.trim() ? ` · “${escapeHtml($('list-search').value.trim())}”` : ''}
+                <button type="button" data-clear-filter class="ml-auto min-h-[36px] px-3 bg-white border border-indigo-200 hover:border-indigo-400 rounded-lg">Show all</button></p>`);
             renderEasy();
             if (slot) {
                 const rest = deck.words.filter(w => !onCard.has(w));
@@ -1950,6 +1955,7 @@
         $('btn-hook-save').addEventListener('click', saveOwnHook);
         $('list-search').addEventListener('input', renderWords);
         $('list-filter').addEventListener('change', renderWords);
+        document.addEventListener('click', (e) => { if (e.target.closest('[data-clear-filter]')) { $('list-filter').value = 'all'; $('list-search').value = ''; renderWords(); } });
         $('words-view').addEventListener('click', (e) => {
             const b = e.target.closest('[data-view]'); if (!b) return;
             wordsView = b.dataset.view; store.set('vocab_words_view', wordsView); renderWords();
