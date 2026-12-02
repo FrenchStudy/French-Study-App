@@ -16,8 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 # Lexique topic -> theme (Vocab topic number, or 66–70 for the exam subjects the topics don't cover)
 TO_THEME = {
-    'sante': 45, 'travail': 27, 'environnement': 33, 'voyages': 22, 'loisirs': 26, 'technologie': 48, 'logement': 37,
-    'education': 34, 'societe': 41, 'consommation': 19, 'immigration': 66, 'agriculture': 18, 'culture': 39, 'egalite': 67,
+    'sante': 45, 'travail': 27, 'environnement': 31, 'voyages': 22, 'loisirs': 26, 'technologie': 48, 'logement': 37,
+    'education': 33, 'societe': 41, 'consommation': 19, 'immigration': 66, 'agriculture': 18, 'culture': 39, 'egalite': 67,
     'economie': 40, 'temps': 68, 'changement': 42, 'avenir': 69, 'psychologie': 46, 'justice': 43, 'medias': 38,
     'politique': 41, 'mondialisation': 70, 'cadre': 47,
 }
