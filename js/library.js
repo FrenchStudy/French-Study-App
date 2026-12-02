@@ -421,8 +421,15 @@ Reply with JSON only: {"title": "a short French title", "kind": "the type of tex
 
     // ---------- Results ----------
     const results = () => store.get('lib_results', {});
+    // Every try is kept too (lib_attempts, the latest 500, synced to the account): « Your attempts » under a text
+    const attempts = (page, id) => store.get('lib_attempts', []).filter(a => a.page === page && a.text === id).sort((a, b) => b.at - a.at);
+    // The theme (js/themes.js) of each text written with ✨ New: lib_th, text id -> theme number
+    const themeOfText = (id) => store.get('lib_th', {})[id] || 0;
+    const setTheme = (id, th) => { if (!th) return; const m = store.get('lib_th', {}); m[id] = th; store.set('lib_th', m); };
     function saveResult(id, page, score, total) {
         if (typeof Activity !== 'undefined') Activity.record();
+        const at = Date.now();
+        store.set('lib_attempts', [{ id: page + ':' + id + ':' + at, page, text: id, score, total, at }, ...store.get('lib_attempts', [])].slice(0, 500));
         // Keep your best score: a weaker retry does not replace it
         const all = results(), old = all[page + ':' + id];
         if (old && old.total && old.score / old.total > score / total) return;
@@ -442,5 +449,5 @@ Reply with JSON only: {"title": "a short French title", "kind": "the type of tex
     }
 
     return { renderText, allSentences, openWord, closeWord, LEVELS, BUILT_IN, loadLibrary, fetchOne, libraryReady: () => libraryReady, mine, made, find, generate, fromPasted, sentences, candidates, lookupWord, explainWord,
-        addToReview, inReview, say, stop, voiceCheck, results, saveResult, shuffled, plain, store };
+        addToReview, inReview, say, stop, voiceCheck, results, saveResult, attempts, themeOfText, setTheme, shuffled, plain, store };
 })();

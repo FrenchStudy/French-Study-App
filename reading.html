@@ -19,7 +19,9 @@
     <script src="js/conjugate.js"></script>
     <script src="js/texts.js"></script>
     <script src="js/library.js"></script>
-    <script src="js/ai-maker.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/theme-guess.js"></script>
+    <script src="js/text-list.js"></script>
     <style>
         .w { cursor: pointer; border-radius: 4px; transition: background-color .12s; }
         .w:hover { background: #e0e7ff; }
@@ -39,30 +41,13 @@
             <div id="list-view" class="space-y-5">
                 <div>
                     <h1 class="text-2xl font-black text-slate-900">Reading</h1>
-                    <p class="text-sm text-slate-500 mt-1">The AI writes a text for you. Tap any word for its meaning, then answer the questions. Getting ready for the TCF? Take the <a href="exam-test.html?part=reading" class="font-semibold text-indigo-600 hover:underline">⏱️ timed test</a> (39 questions).</p>
+                    <p class="text-sm text-slate-500 mt-1">Read a text, tap any word for its meaning, then answer the questions.</p>
                 </div>
 
-                <!-- ===== ✨ AI WRITES A NEW TEXT FOR YOU · and the Library (js/ai-maker.js) ===== -->
-                <section id="maker" aria-label="AI writes a new text for you"></section>
-                <!-- 📖 Library: texts already in the app, no AI needed -->
-                <div id="ready" class="space-y-2">
-                    <div id="levels" class="flex flex-wrap gap-1.5 pb-1" role="tablist" aria-label="Level"></div>
-                    <div class="flex items-baseline justify-between gap-2">
-                        <p id="texts-heading" class="text-sm text-slate-500"></p>
-                        <span id="lib-note" class="shrink-0 text-xs text-slate-400"></span>
-                    </div>
-                    <p id="list-error" class="hidden text-sm text-rose-700"></p>
-                    <div id="text-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-                </div>
-
-                <!-- ===== YOUR TEXTS ===== -->
-                <section class="space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h2 class="text-lg font-black text-slate-900">Your texts</h2>
-                        <button id="open-post" type="button" class="min-h-[40px] px-3 text-sm bg-white border border-slate-200 hover:border-indigo-300 font-bold rounded-xl">📋 Paste your own text</button>
-                    </div>
-                    <div id="made-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-                </section>
+                <!-- Levels, ✨ New · 🔀 Random · 📝 Paste, Theme, one list (js/text-list.js) -->
+                <div id="q-controls"></div>
+                <p id="list-error" class="hidden text-sm text-rose-700"></p>
+                <div id="q-list"><p class="text-sm text-slate-400 animate-pulse">Loading the texts…</p></div>
 
                 <!-- New text (AI) and Your own text: a panel over the page (from the bottom on phones) -->
                 <div id="sheet" class="hidden fixed inset-0 z-[60] flex items-end sm:items-start justify-center sm:pt-20 bg-slate-900/40" role="dialog" aria-modal="true" aria-labelledby="post-title">
@@ -83,13 +68,17 @@
 
             <!-- ===== ONE TEXT ===== -->
             <div id="text-view" class="hidden space-y-4">
+                <div id="x-controls" class="tl-wide"></div>
+                <div class="tl-split">
+                <aside id="x-list" class="tl-side space-y-3" data-scroll-ok aria-label="Texts"></aside>
+                <div class="space-y-4 min-w-0">
                 <button id="back" type="button" class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All texts</button>
                 <div>
                     <span id="crumb" class="text-xs font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600"></span>
                     <h1 id="text-title" class="text-2xl lg:text-3xl font-black text-slate-900 leading-tight mt-2"></h1>
                 </div>
 
-                <div class="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] gap-4 lg:gap-6">
+                <div class="flex flex-col gap-4">
                     <div class="space-y-3 min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <button id="btn-play" type="button" class="min-h-[44px] px-4 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">▶ Read it to me</button>
@@ -101,7 +90,7 @@
                         <p id="text-note" class="hidden text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3"></p>
                     </div>
 
-                    <aside class="space-y-3 lg:sticky lg:top-4 lg:self-start">
+                    <aside class="space-y-3">
                         <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
                             <div class="flex items-center justify-between gap-2">
                                 <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Questions</h2>
@@ -115,7 +104,10 @@
                             <div id="saved-words" class="flex flex-wrap gap-1.5"></div>
                             <a href="vocab.html?topic=review&amp;step=practise" class="inline-block text-sm font-semibold text-indigo-700 hover:underline">Review them in Vocab →</a>
                         </section>
+                        <section id="attempts" class="hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-2"></section>
                     </aside>
+                </div>
+                </div>
                 </div>
             </div>
         </div>
@@ -139,8 +131,7 @@
         let answers = {};           // question index -> chosen option (shuffled index)
 
         // The list filter: a level, or 'mine' (your own texts, all levels)
-        const filterOn = () => currentLevel();   // (your own texts are in « Your texts » now)
-        function currentLevel() {
+                function currentLevel() {
             const saved = store.get('reading_level', null);
             if (LEVELS.includes(saved)) return saved;
             const lv = (LocalStore.get('fs_profile', {}) || {}).level;
@@ -159,59 +150,50 @@
         const wordCount = (fr) => (String(fr).match(/[\p{L}]+/gu) || []).length;
         const result = (id) => LIB.results()[PAGE + ':' + id];
 
-        // ---------- List ----------
-        function renderList() {
-            const level = currentLevel();
-            const chip = (on) => `shrink-0 min-h-[40px] px-3 rounded-xl text-sm font-semibold border whitespace-nowrap transition ${on ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-300'}`;
-            const f = filterOn(), mineN = LIB.mine().length;
-            $('levels').innerHTML = LEVELS.map(lv => {
-                const list = textsFor(lv), tps = topicsFor(lv);
-                const n = list.filter(t => result(t.id)).length + tps.filter(tp => { const t = topicText(tp); return t && result(t.id); }).length;
-                const on = lv === f;
-                return `<button type="button" role="tab" aria-selected="${on}" data-level="${lv}" class="${chip(on)}">${lv} <span class="text-xs font-medium ${on ? 'text-indigo-100' : 'text-slate-400'}">${n}/${list.length + tps.length}</span></button>`;
-            }).join('') + '';
-            if (f === 'mine') { renderMine(); return; }
-            const st = LEVEL_STYLE[level];
-            const list = textsFor(level);
-            const topicCard = (tp) => {
-                const t = topicText(tp), r = t && result(t.id);
-                const status = r ? `<span class="shrink-0 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ ${r.score}/${r.total}</span>`
-                    : t ? '' : '<span class="shrink-0 text-xs font-semibold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full" title="Written by AI the first time someone opens it, then shared">✨ New</span>';
-                const words = t ? wordCount(t.fr) : 0;
-                return `<a href="reading.html" data-topic="${tp.id}" class="group flex flex-col gap-1.5 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                    <span class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wide ${st[0]} ${st[1]} px-2 py-0.5 rounded-full truncate">${escapeHtml(tp.category || 'Topic')}</span>${status}
-                    </span>
-                    <span class="font-bold text-slate-900 group-hover:text-indigo-700 leading-snug">${escapeHtml(t ? t.title : tp.title)}</span>
-                    <span data-topic-meta class="text-xs text-slate-500">${t ? escapeHtml([t.kind, words + ' words', Math.max(1, Math.round(words / 120)) + ' min'].filter(Boolean).join(' · ')) : escapeHtml(tp.description || 'Written for you when you open it')}</span>
-                </a>`;
-            };
-            { const all = list.length + topicsFor(level).length, done = list.filter(t => result(t.id)).length + topicsFor(level).filter(tp => { const t = topicText(tp); return t && result(t.id); }).length;
-              $('texts-heading').textContent = all ? `${all} texts for ${level} · ${done} done` : ''; }
-            $('text-grid').innerHTML = (list.length || topicsFor(level).length) ? topicsFor(level).map(topicCard).join('') + list.map(t => textCard(t, st)).join('') : '<p class="text-sm text-slate-500">No ready-made texts at this level yet. Let the AI write one in the Topics tab.</p>';
-            $('lib-note').textContent = '';   // (the shared library state is for the admin page, not for learners)
+        // ---------- The list (js/text-list.js): one level's texts, topic cards and your own, each with a theme ----------
+        const thOf = (t, extra) => LIB.themeOfText(t.id) || ThemeGuess.guess([t.subject, t.topic, t.about, t.title, extra].filter(Boolean).join(' | '));
+        const minutes = (t) => Math.max(1, Math.round(wordCount(t.fr) / 120));
+        const textItem = (t, src, extra) => ({ id: t.id, src, kind: t.kind === 'Your text' ? 'Pasted' : t.kind, title: t.title, th: thOf(t, extra),
+            line: String(t.fr || '').slice(0, 110) + '…', meta: `${wordCount(t.fr)} words · ${minutes(t)} min`, done: result(t.id) || null });
+        function listItems(lv) {
+            const out = [], seen = new Set();
+            const add = (q) => { if (!seen.has(q.id)) { seen.add(q.id); out.push(q); } };
+            const mineIds = new Set([...LIB.made(PAGE), ...LIB.mine()].map(t => t.id));
+            topicsFor(lv).forEach(tp => {
+                const t = topicText(tp), about = [tp.title, tp.category, tp.description].join(' | ');
+                if (t) add(textItem(t, mineIds.has(t.id) ? 'mine' : 'ready', about));
+                else add({ id: 'topic:' + tp.id, topic: tp.id, src: 'idea', title: tp.title, th: ThemeGuess.guess(about), line: tp.description || '', meta: 'The AI writes this text the first time you open it.' });
+            });
+            textsFor(lv).forEach(t => add(textItem(t, mineIds.has(t.id) ? 'mine' : 'ready')));
+            [...LIB.made(PAGE), ...LIB.mine().filter(t => (t.skill || 'reading') === PAGE || t.kind === 'Your text')].filter(t => t.level === lv).forEach(t => add(textItem(t, 'mine')));
+            return out.sort((a, b) => (a.src === 'mine' ? 0 : 1) - (b.src === 'mine' ? 0 : 1));
         }
-        function textCard(t, st) {
-            const r = result(t.id);
-            const status = r ? `<span class="shrink-0 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ ${r.score}/${r.total}</span>` : '';
-            const badge = t.source === 'mine' ? ['Your text', 'text-violet-700 bg-violet-50'] : t.source === 'library' ? ['Library', 'text-amber-700 bg-amber-50'] : [t.kind, st[0] + ' ' + st[1]];
-            const words = wordCount(t.fr);
-            return `<a href="reading.html?text=${encodeURIComponent(t.id)}" data-text="${escapeHtml(t.id)}" class="group flex flex-col gap-1.5 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                <span class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold uppercase tracking-wide ${badge[1]} px-2 py-0.5 rounded-full">${escapeHtml(badge[0])}</span>${status}
-                </span>
-                <span class="font-bold text-slate-900 group-hover:text-indigo-700 leading-snug">${escapeHtml(t.title)}</span>
-                <span class="text-xs text-slate-500">${escapeHtml([filterOn() === 'mine' ? t.level : '', t.source === 'built-in' ? t.subject : t.kind !== 'Your text' ? t.kind + ' · ' + t.subject : '', words + ' words', Math.max(1, Math.round(words / 120)) + ' min'].filter(Boolean).join(' · '))}</span>
-                <span class="text-sm text-slate-500 line-clamp-2">${escapeHtml(t.fr.slice(0, 140))}…</span>
-            </a>`;
+        const TL = TextList.mount({
+            page: PAGE, noun: 'texts', verb: 'read', testHref: 'exam-test.html?part=reading', testLabel: '⏱️ TCF reading test · 39 questions',
+            about: { A1: 'Short everyday texts: signs, messages, simple stories.', A2: 'Everyday texts: emails, adverts, short articles.', B1: 'Articles and messages about work, studies and daily life.',
+                B2: 'Articles and opinions on society topics, like the TCF B2 questions.', C1: 'Long, demanding articles: analysis and argument.', C2: 'Complex texts: essays, literature, fine shades of meaning.' },
+            level: currentLevel, setLevel: (lv) => { store.set('reading_level', lv); $('list-error').classList.add('hidden'); if (!libTexts[lv]) loadLevel(lv); },
+            items: listItems,
+            open: (q, el) => { if (q.topic) openTopic(q.topic, el); else openText(q.id, true); },
+            write: async ({ subject, focus, level, th }) => {
+                const t = await LIB.generate({ subject, kind: 'whichever fits the subject best (article, story, message, advert, blog post…), on one concrete angle', level, purpose: PAGE, focus });
+                LIB.setTheme(t.id, th);
+                if (t.source === 'library') libTexts[t.level] = [t, ...(libTexts[t.level] || []).filter(x => x.id !== t.id)];
+                openText(t.id, true);
+            },
+            paste: () => openSheet()
+        });
+        function renderList() { if (text) TL.side(text.id); else TL.render(); }
+        // « Your attempts »: every time you finished the questions of this text
+        function renderAttempts() {
+            const list = text ? LIB.attempts(PAGE, text.id) : [];
+            $('attempts').classList.toggle('hidden', !list.length);
+            if (!list.length) return;
+            const when = (t) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+            $('attempts').innerHTML = `<h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Your attempts (${list.length})</h2>
+                <div class="flex flex-wrap gap-1.5">${list.slice(0, 12).map(a => `<span class="text-sm font-semibold px-2.5 py-1 rounded-lg border ${a.score === a.total ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-700'}">${when(a.at)} · ${a.score}/${a.total}</span>`).join('')}</div>`;
         }
-        function renderMine() {
-            const list = LIB.mine();
-            $('texts-heading').textContent = list.length ? 'Texts you pasted, kept on this device' : '';
-            $('text-grid').innerHTML = list.length ? list.map(t => textCard(t, LEVEL_STYLE[t.level] || ['text-slate-600', 'bg-slate-100'])).join('')
-                : '<p class="text-sm text-slate-500">Nothing here yet. Tap 📋 Paste to add a French text of your own.</p>';
-            $('lib-note').textContent = '';
-        }
+
         // ---------- The panel: New text (AI) and Your own text ----------
         const LEVEL_NAME = { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper intermediate', C1: 'Advanced', C2: 'Mastery' };
         function openSheet() {
@@ -222,7 +204,7 @@
         const closeSheet = () => $('sheet').classList.add('hidden');
         async function loadLevel(lv) {
             libTexts[lv] = await LIB.loadLibrary(lv);
-            if (!text) renderList();
+            renderList();
         }
         async function loadDbTopics() {
             try {
@@ -230,7 +212,7 @@
                 if (error) ({ data, error } = await window.mySupabase.from('reading_topics').select('id, title, level, category').order('id', { ascending: true }));
                 if (error || !data) return;
                 dbTopics = data.filter(r => r && r.title).map(r => ({ id: String(r.id), title: String(r.title).trim(), level: String(r.level || '').trim().toUpperCase(), category: String(r.category || '').trim(), description: String(r.description || '').trim() }));
-                if (!text) renderList();
+                renderList();
             } catch (e) { /* no topic table: the built-in texts are enough */ }
         }
         // Open a topic: the text someone already made for it, or a new one written now and shared
@@ -245,10 +227,11 @@
             if (meta) meta.textContent = 'Writing this text for you…';
             try {
                 const t = await LIB.generate({ subject: tp.title, kind: 'whichever fits the topic best (article, interview, blog post, report…), on one concrete angle of the topic' + (tp.description ? ' (' + tp.description + ')' : ''), level: tp.level, purpose: PAGE });
+                LIB.setTheme(t.id, ThemeGuess.guess([tp.title, tp.category, tp.description].join(' | ')));
                 if (t.source === 'library') libTexts[t.level] = [t, ...(libTexts[t.level] || []).filter(x => x.id !== t.id)];
                 openText(t.id, true);
             } catch (err) {
-                if (meta) meta.textContent = tp.description || 'Written for you when you open it';
+                if (meta) meta.textContent = 'The AI writes this text the first time you open it.';
                 $('list-error').textContent = err.message; $('list-error').classList.remove('hidden');
                 $('list-error').scrollIntoView({ block: 'center', behavior: 'smooth' });
             }
@@ -259,12 +242,13 @@
         function openText(id, push) {
             const t = LIB.find(id);
             if (!t) { showList(false); return; }
-            text = t; answers = {};
+            text = t; answers = {}; t._saved = false;
             LIB.stop(); stopPlay();
             if (push) history.pushState({ text: id }, '', 'reading.html?text=' + encodeURIComponent(id));
             $('list-view').classList.add('hidden');
             $('text-view').classList.remove('hidden');
-            $('crumb').textContent = [t.level, t.source === 'mine' ? 'Your text' : t.kind, t.source === 'mine' ? '' : t.subject].filter(Boolean).join(' · ');
+            const th = window.themeById && themeById(thOf(t));
+            $('crumb').textContent = [t.level, t.kind === 'Your text' ? 'Your text' : t.kind, th ? `${th.e} ${th.name}` : t.subject].filter(Boolean).join(' · ');
             $('crumb').className = `text-xs font-bold px-2 py-1 rounded-full ${LEVEL_STYLE[t.level] ? LEVEL_STYLE[t.level].join(' ') : 'bg-slate-100 text-slate-600'}`;
             $('text-title').textContent = t.title;
             $('text-body').innerHTML = LIB.renderText(t.fr).html;
@@ -276,6 +260,8 @@
             $('text-note').textContent = t.note ? 'The AI could not add questions and a translation: ' + t.note : '';
             renderQuestions();
             renderSaved();
+            renderAttempts();
+            TL.side(t.id);
             $('scroller').scrollTop = 0;
         }
         function showList(push) {
@@ -283,7 +269,7 @@
             if (push) history.pushState({}, '', 'reading.html');
             $('text-view').classList.add('hidden');
             $('list-view').classList.remove('hidden');
-            renderList(); maker.render(); renderMade();
+            TL.render();
         }
         function renderQuestions() {
             const qs = text.questions || [];
@@ -305,7 +291,7 @@
                     ${chosen !== undefined ? `<p class="text-sm ${opts[chosen].right ? 'text-emerald-800' : 'text-rose-800'}"><b>${opts[chosen].right ? 'Right.' : 'Not quite.'}</b> ${escapeHtml(q.why || '')}</p>` : ''}
                 </div>`;
             }).join('') + (done === qs.length ? `<div class="rounded-xl p-3 text-center font-bold ${right === qs.length ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-50 text-slate-700'}">${right === qs.length ? '🎉 All right!' : `You got ${right} out of ${qs.length}.`}</div>` : '');
-            if (done === qs.length) LIB.saveResult(text.id, PAGE, right, qs.length);
+            if (done === qs.length && !text._saved) { text._saved = true; LIB.saveResult(text.id, PAGE, right, qs.length); renderAttempts(); TL.side(text.id); }
         }
         function renderSaved() {
             const words = [...$('text-body').querySelectorAll('.w')].map(w => w.dataset.w);
@@ -333,33 +319,6 @@
             LIB.say(sents[i].textContent, 0.9, () => { if (playing) setTimeout(() => playFrom(i + 1), 250); });
         }
 
-        // ---------- ✨ AI writes a new text for you (the card is in js/ai-maker.js) ----------
-        const FORMATS = ['Story', 'Message / email', 'Article', 'Advert', 'Blog post'];
-        const maker = AIMaker.mount($('maker'), {
-            key: 'reading', noun: 'text', title: '✨ AI writes a new text for you', sub: 'Every text is new, made for you in seconds.',
-            formats: FORMATS, anyFormat: 'whichever fits the subject best (story, message, article, advert, blog post…)', freeNoun: 'texts', library: $('ready'),
-            async write({ subject, focus, level, format }) {
-                const t = await LIB.generate({ subject, kind: format, level, purpose: PAGE, focus });
-                if (t.source === 'library') { libTexts[t.level] = [t, ...(libTexts[t.level] || []).filter(x => x.id !== t.id)]; }
-                openText(t.id, true);
-            }
-        });
-        // Your texts: the ones the AI wrote for you, then the ones you pasted
-        function renderMade() {
-            const list = [...LIB.made(PAGE), ...LIB.mine().filter(t => t.source === 'mine' && t.kind === 'Your text')];
-            $('made-grid').innerHTML = list.length ? list.slice(0, 12).map(t => madeCard(t)).join('')
-                : '<p class="text-sm text-slate-500">The texts the AI writes for you appear here, so you can read them again.</p>';
-        }
-        function madeCard(t) {
-            const r = result(t.id), st = LEVEL_STYLE[t.level] || ['text-slate-600', 'bg-slate-100'], words = wordCount(t.fr);
-            const tag = t.kind === 'Your text' ? '📋 Yours' : `✨ AI · ${t.level}`;
-            return `<a href="reading.html?text=${encodeURIComponent(t.id)}" data-text="${escapeHtml(t.id)}" class="group flex flex-col gap-1.5 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                <span class="flex items-center justify-between gap-2"><span class="text-xs font-bold px-2 py-0.5 rounded-full ${st[0]} ${st[1]}">${escapeHtml(tag)}</span>${r ? `<span class="shrink-0 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ ${r.score}/${r.total}</span>` : ''}</span>
-                <span class="font-bold text-slate-900 group-hover:text-indigo-700 leading-snug">${escapeHtml(t.title)}</span>
-                <span class="text-xs text-slate-500">${escapeHtml((t.kind === 'Your text' ? [t.level, words + ' words'] : [t.about || t.subject, t.kind, words + ' words']).filter(Boolean).join(' · '))}</span>
-                <span class="text-sm text-slate-500 line-clamp-1">${escapeHtml(t.fr.slice(0, 140))}…</span>
-            </a>`;
-        }
         async function pasteText() {
             const fr = $('paste-text').value.trim();
             $('paste-error').classList.add('hidden');
@@ -373,8 +332,6 @@
 
         // ---------- Events ----------
         document.addEventListener('click', (e) => {
-            const lv = e.target.closest('[data-level]');
-            if (lv) { store.set('reading_level', lv.dataset.level); $('list-error').classList.add('hidden'); renderList(); if (lv.dataset.level !== 'mine' && !libTexts[lv.dataset.level]) loadLevel(lv.dataset.level); return; }
             const tpc = e.target.closest('[data-topic]');
             if (tpc && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openTopic(tpc.dataset.topic, tpc); return; }
             const card = e.target.closest('[data-text]');
@@ -391,10 +348,9 @@
             if (w && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); LIB.openWord(w, text.id); }
         });
         $('back').addEventListener('click', () => showList(true));
-        $('open-post').addEventListener('click', () => openSheet());
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').classList.contains('hidden')) closeSheet(); });
         $('paste-btn').addEventListener('click', pasteText);
-        $('btn-retry').addEventListener('click', () => { answers = {}; renderQuestions(); });
+        $('btn-retry').addEventListener('click', () => { answers = {}; text._saved = false; renderQuestions(); });
         $('btn-en').addEventListener('click', () => {
             const hidden = $('en-box').classList.toggle('hidden');
             $('btn-en').textContent = hidden ? 'Show English' : 'Hide English';
@@ -413,7 +369,6 @@
         if (startId && LIB.find(startId)) openText(startId, false);
         else if (startId) { renderList(); LIB.fetchOne(startId).then(t => { if (t) openText(t.id, false); }); }
         else { renderList(); }
-        renderMade();
         loadLevel(currentLevel());
         loadDbTopics();
     </script>
