@@ -398,7 +398,9 @@ const ProgressSync = (function () {
         speak_shadow: perKey((x, y) => ((x.best || 0) >= (y.best || 0) ? x : y)),
         speak_tasks: byId(1000),
         lib_results: latest,
-        lib_mine: byId(40)
+        lib_mine: byId(40),
+        lib_attempts: byId(500),
+        lib_th: perKey((x) => x)
     };
     const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
     const nativeSet = Storage.prototype.setItem;
