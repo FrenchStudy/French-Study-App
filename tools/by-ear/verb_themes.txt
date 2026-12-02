@@ -16,7 +16,7 @@ absorber: 42
 abuser: 43
 accentuer: 60
 accepter: 44, 50
-accompagner: 35, 22
+accompagner: 34, 22
 accomplir: 55
 accorder: 41
 accrocher: 64
@@ -53,10 +53,10 @@ agiter: 64
 agrandir: 63
 s'agrandir: 63
 agréer: 54
-aider: 35, 25
-aimer: 13, 35
+aider: 34, 25
+aimer: 13, 34
 ajourner: 54, 68
-ajouter: 32
+ajouter: 35
 ajuster: 64
 alerter: 25
 aligner: 64
@@ -91,10 +91,10 @@ s'appeler: 1
 applaudir: 39
 appliquer: 42
 apporter: 62
-apprendre: 34
+apprendre: 33
 approcher: 59
 s'approcher: 59
-approfondir: 34
+approfondir: 33
 approprier: 62
 approuver: 50
 apprécier: 13
@@ -113,7 +113,7 @@ assassiner: 65
 asseoir: 59
 s'asseoir: 58, 59
 assigner: 54
-assimiler: 34, 66
+assimiler: 33, 66
 assister: 26, 27
 associer: 44
 assortir: 19
@@ -152,7 +152,7 @@ barrer: 21
 basculer: 59
 baser: 44
 se baser: 44
-battre: 65, 31
+battre: 65, 32
 se battre: 65
 blesser: 20
 se blesser: 20
@@ -165,7 +165,7 @@ bosser: 56, 27
 boucher: 15
 boucler: 64
 bouger: 59
-bouillir: 32
+bouillir: 35
 bouleverser: 13
 bousculer: 59
 boutonner: 19
@@ -174,8 +174,8 @@ brandir: 64
 briller: 8
 briser: 64
 brouiller: 44
-broyer: 32
-brûler: 32
+broyer: 35
+brûler: 35
 buter: 59
 bâtir: 37
 bénéficier: 40
@@ -215,7 +215,7 @@ cloner: 42
 clôturer: 15
 coder: 48
 codifier: 43
-coexister: 35
+coexister: 34
 cohabiter: 37
 coiffer: 58, 19
 se coiffer: 58
@@ -244,30 +244,30 @@ comparer: 44
 compartimenter: 55
 compenser: 24
 compiler: 48
-complaire: 35
-complimenter: 35
+complaire: 34
+complimenter: 34
 compliquer: 55
 comploter: 41
 compléter: 54
 comporter: 46
 composer: 39, 28
 composter: 22
-comprendre: 44, 34
+comprendre: 44, 33
 compresser: 48
 comprimer: 64
 compromettre: 55
 compter: 4, 24
 compulser: 51
-concasser: 32
-concentrer: 34, 46
-se concentrer: 34
+concasser: 35
+concentrer: 33, 46
+se concentrer: 33
 concerner: 54
 concerter: 41
 concevoir: 42
-concilier: 35
+concilier: 34
 conclure: 50
 concorder: 55
-concourir: 31
+concourir: 32
 concrétiser: 55
 concéder: 50
 condamner: 43
@@ -277,7 +277,7 @@ conditionner: 40
 conduire: 22
 confectionner: 39
 confesser: 36
-confier: 35
+confier: 34
 configurer: 48
 confiler: 64
 confiner: 45
@@ -289,25 +289,25 @@ conforter: 13
 confronter: 50
 confédérer: 41
 conférer: 54
-congeler: 32
+congeler: 35
 congestionner: 47
 congratuler: 1
-conjuguer: 34
+conjuguer: 33
 conjurer: 60
-connaître: 44, 35
+connaître: 44, 34
 connecter: 48
 connoter: 51
 conquérir: 49
 consacrer: 55
 conseiller: 60
 consentir: 43
-conserver: 33, 69
+conserver: 31, 69
 considérer: 44, 55
 consigner: 54
 consister: 52
 consoler: 13
 consolider: 55
-consommer: 33, 18
+consommer: 31, 18
 conspirer: 41
 constater: 54
 consterner: 13
@@ -356,25 +356,25 @@ coordonner: 27
 copier: 48
 corner: 22
 correspondre: 28
-corriger: 34
+corriger: 33
 corroborer: 55
 corroder: 42
 corrompre: 43
 corréler: 42
-corser: 32
+corser: 35
 costumer: 36
 coter: 40
 cotiser: 24
 coucher: 58
 se coucher: 58
 couder: 64
-coudoyer: 35
+coudoyer: 34
 coudre: 19
 couler: 29
 coulisser: 64
-couper: 32, 64
+couper: 35, 64
 coupler: 64
-courir: 31, 59
+courir: 32, 59
 couronner: 49
 couvrir: 64
 coïncider: 5
@@ -405,11 +405,11 @@ créer: 39, 42
 crépir: 37
 crépiter: 61
 cueillir: 29
-cuire: 32
+cuire: 35
 cultiver: 29
 céder: 62
 célébrer: 36
-côtoyer: 35
+côtoyer: 34
 damer: 64
 damner: 52
 danser: 26, 39
@@ -420,7 +420,7 @@ demander: 60
 se demander: 44
 demeurer: 37, 54
 descendre: 59, 22
-dessaler: 32
+dessaler: 35
 dessangler: 29
 desseller: 29
 desserrer: 64
@@ -431,10 +431,10 @@ dessoucher: 29
 dessouder: 64
 dessouler: 20
 dessuinter: 39
-dessécher: 33
+dessécher: 31
 destiner: 55
 destituer: 41
-devancer: 31
+devancer: 32
 devenir: 63
 deviner: 44
 deviser: 60
@@ -443,26 +443,26 @@ diagnostiquer: 45
 dialoguer: 60
 dialyser: 45
 diaprer: 39
-dicter: 34
+dicter: 33
 diffamer: 43
 diffracter: 42
 diffuser: 38
 différencier: 44
 différer: 44
 digitaliser: 48
-diguer: 33
+diguer: 31
 dilacérer: 20
 dilapider: 24
 dilater: 45
-diluer: 32
+diluer: 35
 dimensionner: 4
 diminuer: 63
-diplômer: 34
+diplômer: 33
 dire: 60
 se dire: 44
 diriger: 27, 40
 discerner: 61
-discipliner: 34
+discipliner: 33
 discontinuer: 63
 disconvenir: 50
 discorder: 50
@@ -478,10 +478,10 @@ disparaître: 63
 dispenser: 54
 disperser: 64
 disposer: 64
-disputer: 35
-se disputer: 35
-disqualifier: 31
-disserter: 34
+disputer: 34
+se disputer: 34
+disqualifier: 32
+disserter: 33
 dissimuler: 64
 dissiper: 8
 dissocier: 44
@@ -490,10 +490,10 @@ dissoudre: 41
 dissuader: 50
 disséminer: 64
 disséquer: 42
-distancer: 31
+distancer: 32
 distancier: 59
 distendre: 64
-distiller: 32
+distiller: 35
 distinguer: 44
 distraire: 26
 distribuer: 62
@@ -505,14 +505,14 @@ diviser: 4
 divorcer: 9
 divulguer: 38
 diéser: 39
-documenter: 34
+documenter: 33
 domestiquer: 29
 domicilier: 37
 dominer: 41
 dompter: 29
 donner: 62
-doper: 31
-dorer: 32
+doper: 32
+dorer: 35
 dorloter: 9
 dormir: 58
 doser: 45
@@ -523,13 +523,13 @@ se doucher: 58
 douer: 12
 douter: 44
 drageonner: 29
-draguer: 35
+draguer: 34
 drainer: 29
 dramatiser: 39
 draper: 19
 drayer: 29
 dresser: 64
-dribbler: 31
+dribbler: 32
 droguer: 45
 duper: 43
 dupliquer: 48
@@ -544,7 +544,7 @@ débarrasser: 15
 se débarrasser: 15
 débattre: 50
 débaucher: 27
-débiter: 32
+débiter: 35
 débloquer: 64
 déborder: 29
 déboucher: 15
@@ -566,7 +566,7 @@ décerner: 54
 décevoir: 13
 décharger: 64
 déchaîner: 65
-déchiffrer: 34
+déchiffrer: 33
 déchiqueter: 64
 déchirer: 64
 décider: 44
@@ -589,9 +589,9 @@ déconner: 56
 déconsidérer: 50
 déconstruire: 52
 décorer: 36, 15
-décortiquer: 32
+décortiquer: 35
 découler: 42
-découper: 32
+découper: 35
 décourager: 46
 découvrir: 42
 décrasser: 15
@@ -625,11 +625,11 @@ définir: 52
 défleurir: 29
 déflorer: 56
 défléchir: 42
-défolier: 33
+défolier: 31
 défoncer: 64
 déformer: 63
 défouler: 46
-défourner: 32
+défourner: 35
 défrayer: 24
 défricher: 29
 défriser: 58
@@ -643,18 +643,18 @@ dégarnir: 64
 dégauchir: 64
 dégazer: 42
 dégeler: 8
-dégorger: 32
-dégouliner: 32
+dégorger: 35
+dégouliner: 35
 dégourdir: 20
 dégoutter: 8
 dégoûter: 13
-dégrader: 33
-dégraisser: 32
+dégrader: 31
+dégraisser: 35
 dégravoyer: 37
 dégrever: 24
 dégringoler: 59
 dégriser: 20
-dégrossir: 34
+dégrossir: 33
 déguiser: 36
 déguster: 18, 61
 dégénérer: 63
@@ -669,7 +669,7 @@ déjouer: 55
 déjucher: 29
 délabrer: 37
 délacer: 19
-délaisser: 35
+délaisser: 34
 délaver: 19
 délecter: 13
 délester: 64
@@ -706,7 +706,7 @@ dénationaliser: 40
 dénatter: 58
 dénaturaliser: 41
 dénaturer: 63
-déniaiser: 34
+déniaiser: 33
 dénicher: 62
 dénigrer: 50
 dénombrer: 4
@@ -714,15 +714,15 @@ dénommer: 60
 dénoncer: 43
 dénoter: 51
 dénouer: 64
-dénoyauter: 32
+dénoyauter: 35
 dénuder: 64
 dépanner: 22
 dépaqueter: 22
-départager: 31
+départager: 32
 dépasser: 22
 dépaver: 47
 dépayser: 22
-dépecer: 32
+dépecer: 35
 dépeigner: 58
 dépeindre: 51
 dépendre: 46
@@ -741,7 +741,7 @@ déplorer: 55
 déployer: 64
 déplumer: 29
 déplâtrer: 37
-dépolluer: 33
+dépolluer: 31
 déposer: 24, 64
 dépouiller: 43
 dépraver: 46
@@ -796,7 +796,7 @@ désanimer: 63
 désannexer: 49
 désannoncer: 38
 désappointer: 13
-désapprendre: 34
+désapprendre: 33
 désapprouver: 50
 désapprovisionner: 40
 désargenter: 24
@@ -825,7 +825,7 @@ désencrasser: 15
 désenfiler: 19
 désenflammer: 45
 désenfler: 45
-désenfourner: 32
+désenfourner: 35
 désengager: 41
 désengorger: 47
 désengourdir: 20
@@ -837,7 +837,7 @@ désenrhumer: 45
 désenrouler: 64
 désensabler: 22
 désensanglanter: 15
-désenseigner: 34
+désenseigner: 33
 désensibiliser: 45
 désentasser: 64
 désenterrer: 49
@@ -849,13 +849,13 @@ désenvenimer: 45
 désenverguer: 22
 désenvisager: 44
 déserter: 65
-désertifier: 33
+désertifier: 31
 désespérer: 13
 déshabiller: 58, 19
 se déshabiller: 58
 déshabituer: 63
 déshonorer: 46
-déshuiler: 32
+déshuiler: 35
 déshumaniser: 46
 déshumidifier: 15
 déshydrater: 45
@@ -882,10 +882,10 @@ désinsérer: 64
 désintégrer: 42
 désintéresser: 13
 désinvestir: 24
-désinviter: 35
+désinviter: 34
 désirer: 13
 désister: 43
-désobliger: 35
+désobliger: 34
 désobstruer: 15
 désobéir: 43
 désoler: 13
@@ -893,9 +893,9 @@ désolidariser: 41
 désordonner: 15
 désorganiser: 27
 désorienter: 21
-désosser: 32
+désosser: 35
 désulfurer: 42
-désunir: 35
+désunir: 34
 désâmer: 52
 détacher: 64
 détailler: 60
@@ -918,7 +918,7 @@ détordre: 64
 détorquer: 50
 détourner: 59
 détraquer: 64
-détremper: 32
+détremper: 35
 détresser: 58
 détrousser: 43
 détruire: 65, 49
@@ -933,7 +933,7 @@ développer: 42, 40
 déventer: 22
 dévergonder: 46
 déverrouiller: 15
-déverser: 33
+déverser: 31
 dévider: 64
 dévier: 21
 dévisager: 61
@@ -973,11 +973,11 @@ emboutir: 64
 emboîter: 64
 embrancher: 64
 embraser: 65
-embrasser: 35
+embrasser: 34
 embrayer: 22
 embrigader: 41
 embringuer: 56
-embrocher: 32
+embrocher: 35
 embrouiller: 44
 embroussailler: 29
 embrunir: 63
@@ -1021,18 +1021,18 @@ empresser: 46
 emprisonner: 43
 emprunter: 24
 empuantir: 61
-empâter: 32
+empâter: 35
 empêcher: 55
 empêtrer: 64
 encadrer: 27
 encaisser: 24
-encanailler: 35
+encanailler: 34
 encapuchonner: 19
-encaquer: 32
+encaquer: 35
 encarter: 38
 encastrer: 64
 encaustiquer: 15
-encaver: 32
+encaver: 35
 encenser: 50
 enchanter: 13
 enchaîner: 64
@@ -1047,16 +1047,16 @@ encoffrer: 62
 encoller: 64
 encombrer: 15
 encorder: 64
-encourager: 35, 31
+encourager: 34, 32
 encourir: 55
 encrasser: 15
 encrer: 51
 encroûter: 63
 encrypter: 48
-encuver: 32
-endauber: 32
+encuver: 35
+endauber: 35
 endetter: 24
-endiguer: 33
+endiguer: 31
 endimancher: 19
 endoctriner: 41
 endolorir: 20
@@ -1091,7 +1091,7 @@ enrôler: 41
 ensabler: 29
 ensacher: 64
 ensanglanter: 65
-enseigner: 34
+enseigner: 33
 ensemencer: 29
 enserrer: 64
 ensevelir: 36
@@ -1108,8 +1108,8 @@ entonner: 39
 entortiller: 64
 entourer: 64
 entraver: 55
-entraîner: 31
-s'entraîner: 31
+entraîner: 32
+s'entraîner: 32
 entre-tuer: 65
 entrechoquer: 64
 entrecouper: 60
@@ -1125,7 +1125,7 @@ entrouvrir: 64
 entuber: 56
 envahir: 65
 envelopper: 64
-envenimer: 35
+envenimer: 34
 envier: 13
 environner: 21
 envisager: 55, 44
@@ -1133,7 +1133,7 @@ envoler: 22, 29
 envoyer: 28, 62
 envoûter: 46
 errer: 59
-escalader: 31
+escalader: 32
 escamoter: 43
 escompter: 40
 escorter: 59
@@ -1142,7 +1142,7 @@ espacer: 64
 espionner: 43
 espérer: 13
 esquisser: 39
-esquiver: 31
+esquiver: 32
 essaimer: 29
 essanger: 15
 essarter: 29
@@ -1156,18 +1156,18 @@ estiver: 22
 estomper: 39
 estropier: 20
 exagérer: 50
-examiner: 45, 34
+examiner: 45, 33
 exciter: 13
 exclure: 67, 41
 excuser: 1
 s'excuser: 1
 excéder: 55
-exercer: 31, 27
+exercer: 32, 27
 exhorter: 50
 exiger: 54
 exiler: 66, 49
 exister: 52
-expliquer: 60, 34
+expliquer: 60, 33
 exploiter: 40
 explorer: 42
 exploser: 65
@@ -1189,8 +1189,8 @@ se fatiguer: 20
 favoriser: 55
 fermer: 64, 15
 ficher: 56
-fier: 35, 13
-se fier: 35
+fier: 34, 13
+se fier: 34
 figer: 63
 figurer: 39
 filer: 56
@@ -1201,10 +1201,10 @@ fixer: 64
 flotter: 29
 fonctionner: 42, 48
 fonder: 49, 40
-fondre: 8, 32
+fondre: 8, 35
 forcer: 65
 forger: 64
-former: 27, 34
+former: 27, 33
 formuler: 60
 fouiller: 43
 fournir: 40
@@ -1212,14 +1212,14 @@ franchir: 59
 frapper: 65
 freiner: 22
 frustrer: 13
-fréquenter: 35
+fréquenter: 34
 fuir: 25
 fumer: 20
 fâcher: 13
 se fâcher: 13
 féliciter: 1, 36
 fêter: 36
-gagner: 31, 24
+gagner: 32, 24
 garantir: 40
 garder: 62
 geler: 8
@@ -1228,12 +1228,12 @@ gonfler: 64
 gouverner: 41
 goûter: 18, 61
 grandir: 63, 9
-grimper: 31
+grimper: 32
 grossir: 20
 guetter: 61
 guider: 21
 guérir: 45
-gâcher: 33
+gâcher: 31
 généraliser: 44
 générer: 42
 gérer: 40, 27
@@ -1276,7 +1276,7 @@ inciter: 46
 incliner: 59
 inclure: 55, 67
 incomber: 54
-incorporer: 32
+incorporer: 35
 inculper: 43
 indiquer: 21, 60
 induire: 42
@@ -1285,21 +1285,21 @@ infliger: 65
 influencer: 46
 influer: 46
 informer: 38, 60
-initier: 34
+initier: 33
 injecter: 45
-inonder: 33
+inonder: 31
 inquiéter: 13
 s'inquiéter: 13
-inscrire: 34, 54
-s'inscrire: 34
+inscrire: 33, 54
+s'inscrire: 33
 insister: 50
 inspirer: 39
 installer: 37, 48
 s'installer: 37, 66
 instaurer: 41
 instituer: 41
-instruire: 34
-insulter: 35
+instruire: 33
+insulter: 34
 insérer: 48
 interdire: 43
 interpeller: 43
@@ -1316,18 +1316,18 @@ s'intéresser: 13, 26
 inventer: 42
 inverser: 63
 investir: 24, 40
-inviter: 35, 36
+inviter: 34, 36
 invoquer: 52
 isoler: 15
-jeter: 33, 64
+jeter: 31, 64
 joindre: 28, 64
-jouer: 26, 31
+jouer: 26, 32
 jouir: 13
 juger: 43
 jurer: 43
 justifier: 50
 laisser: 62
-lancer: 31, 64
+lancer: 32, 64
 lasser: 13
 laver: 15, 58
 se laver: 58
@@ -1350,17 +1350,17 @@ manger: 18, 58
 manifester: 41
 manipuler: 46
 manquer: 13
-marcher: 59, 31
-marier: 9, 35
-se marier: 9, 35
-marquer: 31, 64
+marcher: 59, 32
+marier: 9, 34
+se marier: 9, 34
+marquer: 32, 64
 masquer: 64
 massacrer: 65
-maîtriser: 34
+maîtriser: 33
 menacer: 65
 mener: 59, 40
 mentionner: 60
-mentir: 35
+mentir: 34
 mesurer: 42, 4
 mettre: 64, 19
 se mettre: 63
@@ -1374,8 +1374,8 @@ modifier: 63
 modérer: 55
 monter: 59, 22
 montrer: 60, 64
-moquer: 35
-se moquer: 35
+moquer: 34
+se moquer: 34
 mordre: 29
 motiver: 46
 mourir: 20, 9
@@ -1384,17 +1384,17 @@ murmurer: 60
 médire: 50
 méfier: 46
 se méfier: 46
-mélanger: 32
+mélanger: 35
 ménager: 15
-mépriser: 35
+mépriser: 34
 mériter: 46
-mêler: 32
+mêler: 35
 naviguer: 22, 48
 naître: 9
 nettoyer: 15
 nier: 50
 nommer: 41
-noter: 34
+noter: 33
 nouer: 64
 nourrir: 29, 18
 noyer: 25
@@ -1405,7 +1405,7 @@ négocier: 40, 70
 obliger: 41
 observer: 61, 42
 obséder: 46
-obtenir: 62, 34
+obtenir: 62, 33
 obéir: 43
 occasionner: 42
 occuper: 15, 27
@@ -1426,12 +1426,12 @@ ouvrir: 64, 15
 paralyser: 45
 paraître: 44
 parcourir: 22
-pardonner: 35
+pardonner: 34
 parer: 64
 parier: 26
 parler: 60
-partager: 35, 48
-participer: 31, 35
+partager: 34, 48
+participer: 32, 34
 partir: 59, 22
 parvenir: 55
 passer: 59, 5
@@ -1445,7 +1445,7 @@ pendre: 64
 penser: 44
 percer: 64
 percevoir: 61
-perdre: 62, 31
+perdre: 62, 32
 permettre: 41, 54
 perpétuer: 49
 persister: 46
@@ -1462,7 +1462,7 @@ plaider: 43
 plaindre: 13, 60
 se plaindre: 13
 plaire: 13
-plaisanter: 35
+plaisanter: 34
 plancher: 56
 planer: 22
 planifier: 27, 68
@@ -1470,7 +1470,7 @@ planter: 29
 pleurer: 13
 pleuvoir: 8
 plier: 19, 64
-plonger: 31
+plonger: 32
 se plonger: 46
 pointer: 27
 porter: 19, 64
@@ -1481,11 +1481,11 @@ poursuivre: 43
 pourvoir: 54
 pousser: 64, 29
 pouvoir: 57
-pratiquer: 31, 26
+pratiquer: 32, 26
 prendre: 62, 57
 prescrire: 45
 pressentir: 46
-presser: 32, 64
+presser: 35, 64
 prier: 36
 priver: 41
 privilégier: 55
@@ -1495,18 +1495,18 @@ procéder: 54
 produire: 40, 42
 profiter: 26
 programmer: 48
-progresser: 34
+progresser: 33
 projeter: 69, 44
 prolonger: 5, 68
 promener: 26
 se promener: 26
-promettre: 35
+promettre: 34
 promouvoir: 40
 prononcer: 60
 propager: 45
 proposer: 50, 60
 protester: 41
-protéger: 33, 43
+protéger: 31, 43
 prouver: 43, 42
 provenir: 59
 provoquer: 46, 65
@@ -1519,10 +1519,10 @@ préférer: 13
 prélever: 24
 préoccuper: 13
 se préoccuper: 13
-préparer: 32, 58
+préparer: 35, 58
 se préparer: 58
 présenter: 60, 1
-préserver: 33, 69
+préserver: 31, 69
 présider: 41
 présumer: 44
 prétendre: 30, 44
@@ -1538,11 +1538,11 @@ purger: 43
 pénaliser: 43
 pénétrer: 59
 périr: 49
-pétrir: 32
+pétrir: 35
 pêcher: 26, 29
-qualifier: 31
+qualifier: 32
 questionner: 60
-quitter: 59, 35
+quitter: 59, 34
 raccrocher: 28
 racheter: 40
 raconter: 51, 60
@@ -1553,11 +1553,11 @@ ramener: 62, 59
 ranger: 15
 rappeler: 28, 60
 rapporter: 38
-rapprocher: 59, 35
-se rapprocher: 35
+rapprocher: 59, 34
+se rapprocher: 34
 raser: 58
 se raser: 58
-rassembler: 35
+rassembler: 34
 rassurer: 13
 rater: 22
 ratifier: 41
@@ -1577,7 +1577,7 @@ reconstruire: 37
 recourir: 55
 recouvrir: 64
 recruter: 27
-rectifier: 34
+rectifier: 33
 recueillir: 62
 reculer: 59
 redevenir: 63
@@ -1592,7 +1592,7 @@ refuser: 50
 regagner: 59
 regarder: 61, 26
 regretter: 13
-regrouper: 35
+regrouper: 34
 rejeter: 50
 rejoindre: 59
 relancer: 63
@@ -1601,7 +1601,7 @@ relever: 64
 relier: 64
 relire: 51
 relâcher: 64
-reléguer: 31
+reléguer: 32
 remarquer: 61
 rembourser: 24
 remercier: 1
@@ -1609,14 +1609,14 @@ remettre: 64, 62
 remonter: 59
 remplacer: 63
 remplir: 64, 54
-remporter: 31
+remporter: 32
 remédier: 55
-rencontrer: 35
+rencontrer: 34
 rendre: 62
 se rendre: 59
 renfermer: 64
 renforcer: 55
-renier: 35
+renier: 34
 renoncer: 46
 renouveler: 54
 renseigner: 60
@@ -1633,12 +1633,12 @@ reposer: 58, 20
 se reposer: 58, 20
 repousser: 64
 reprendre: 63
-reprocher: 35
+reprocher: 34
 reproduire: 42
 représenter: 41, 39
 repérer: 61
 requérir: 54
-respecter: 35, 41
+respecter: 34, 41
 respirer: 20
 ressembler: 12, 9
 ressentir: 13
@@ -1654,18 +1654,18 @@ retirer: 24
 retomber: 59
 retourner: 59
 retrancher: 4
-retrouver: 62, 35
-se retrouver: 35
+retrouver: 62, 34
+se retrouver: 34
 revendiquer: 41
 revenir: 59
 revivre: 63
-revoir: 34
+revoir: 33
 revêtir: 19
 rigoler: 56, 13
 rire: 13
 risquer: 46
-rivaliser: 31
-rompre: 35
+rivaliser: 32
+rompre: 34
 rouler: 22
 rouvrir: 64
 ruiner: 24
@@ -1675,10 +1675,10 @@ réaliser: 42, 27
 réclamer: 54
 récolter: 29
 récompenser: 46
-réconcilier: 35
+réconcilier: 34
 récupérer: 62
 rédiger: 51
-réduire: 33, 40
+réduire: 31, 40
 réfléchir: 44
 réformer: 41
 réfugier: 41, 25
@@ -1697,19 +1697,19 @@ répartir: 62
 répliquer: 60
 répondre: 60
 réprimer: 41
-répéter: 60, 34
+répéter: 60, 33
 réserver: 23, 22
 résider: 37
 résister: 65
 résoudre: 42
 résulter: 42
-résumer: 34
+résumer: 33
 rétablir: 45
-réunir: 35, 36
-réussir: 34, 27
+réunir: 34, 36
+réussir: 33, 27
 réveiller: 58
 se réveiller: 58
-réviser: 34
+réviser: 33
 révolter: 41
 révéler: 38
 rêver: 58, 13
@@ -1718,7 +1718,7 @@ saisir: 64
 saluer: 1
 sanctionner: 43
 satisfaire: 46
-sauter: 31
+sauter: 32
 sauver: 25
 savoir: 57, 44
 scandaliser: 13
@@ -1757,10 +1757,10 @@ sourire: 13
 sous-estimer: 44
 souscrire: 24
 soustraire: 4
-soutenir: 50, 35
+soutenir: 50, 34
 se souvenir: 46
-spécialiser: 34
-se spécialiser: 34
+spécialiser: 33
+se spécialiser: 33
 spécifier: 55
 stabiliser: 42
 stimuler: 46
@@ -1774,7 +1774,7 @@ succéder: 49
 suffire: 55
 suggérer: 60, 50
 suicider: 46
-suivre: 59, 34
+suivre: 59, 33
 supplier: 60
 supporter: 30, 13
 supposer: 44
@@ -1788,9 +1788,9 @@ survivre: 25
 susciter: 55
 suspendre: 54
 symboliser: 39
-séduire: 35
+séduire: 34
 sélectionner: 48
-séparer: 35
+séparer: 34
 sévir: 55
 tailler: 64
 taire: 60
@@ -1811,8 +1811,8 @@ toucher: 61, 64
 tourner: 21, 59
 se tourner: 59
 tracer: 39
-traduire: 34, 60
-trahir: 35
+traduire: 33, 60
+trahir: 34
 traire: 29
 traiter: 45, 55
 trancher: 55
@@ -1824,8 +1824,8 @@ travailler: 27
 traverser: 21
 traîner: 64
 trembler: 20
-triompher: 31
-tromper: 35, 46
+triompher: 32
+tromper: 34, 46
 se tromper: 46
 troubler: 13
 trouver: 62, 44
@@ -1836,7 +1836,7 @@ téléphoner: 28
 se téléphoner: 28
 téléviser: 38
 témoigner: 43
-unir: 35, 41
+unir: 34, 41
 user: 63
 utiliser: 48, 64
 vaincre: 65
@@ -1847,7 +1847,7 @@ veiller: 9, 58
 vendre: 19, 40
 venger: 65
 venir: 57, 59
-verser: 24, 32
+verser: 24, 35
 vider: 64
 vieillir: 63, 9
 violer: 43
@@ -1857,7 +1857,7 @@ visiter: 22, 26
 vivre: 63, 37
 voiler: 64
 voir: 61
-se voir: 35
+se voir: 34
 voler: 43, 22
 voter: 41
 vouer: 55
@@ -1871,7 +1871,7 @@ vêtir: 19
 ébaucher: 39
 éblouir: 61
 éborgner: 20
-ébouillanter: 32
+ébouillanter: 35
 ébouler: 29
 ébourgeonner: 29
 ébouriffer: 58
@@ -1881,8 +1881,8 @@ vêtir: 19
 ébrouer: 29
 ébruiter: 38
 ébrécher: 64
-écailler: 32
-écaler: 32
+écailler: 35
+écaler: 35
 écarquiller: 61
 écarteler: 65
 écarter: 59
@@ -1892,12 +1892,12 @@ vêtir: 19
 échantillonner: 42
 échapper: 25
 écharper: 65
-échauder: 32
-échauffer: 31
+échauder: 35
+échauffer: 32
 échelonner: 5, 68
 échiner: 27
 échopper: 39
-échouer: 34
+échouer: 33
 éclabousser: 64
 éclaircir: 8
 éclairer: 15
@@ -1910,7 +1910,7 @@ vêtir: 19
 écorcher: 20
 écorner: 64
 écornifler: 56
-écosser: 32
+écosser: 35
 écouler: 40
 écourter: 5
 écouter: 61, 26
@@ -1918,27 +1918,27 @@ vêtir: 19
 écrabouiller: 56
 écraser: 64
 écrier: 60
-écrire: 51, 34
+écrire: 51, 33
 écrouler: 63
-écroûter: 32
-écrémer: 32
+écroûter: 35
+écrémer: 35
 éculer: 19
-écumer: 32
+écumer: 35
 écurer: 15
 édicter: 43
 édifier: 37
 éditer: 51
-éduquer: 34
+éduquer: 33
 égaler: 4
-égaliser: 31
+égaliser: 32
 égayer: 13
 égosiller: 60
-égoutter: 32
-égrainer: 32
+égoutter: 35
+égrainer: 35
 égratigner: 20
-égrener: 32
+égrener: 35
 égriser: 64
-égruger: 32
+égruger: 35
 égueuler: 64
 éjaculer: 20
 éjecter: 64
@@ -1949,7 +1949,7 @@ vêtir: 19
 électrifier: 42
 électrocuter: 25
 élever: 9, 29
-éliminer: 31
+éliminer: 32
 élire: 41
 éloigner: 59
 s'éloigner: 59
@@ -1964,37 +1964,37 @@ s'éloigner: 59
 émerger: 63
 émerillonner: 64
 émerveiller: 13
-émettre: 33
-émier: 32
-émietter: 32
+émettre: 31
+émier: 35
+émietter: 35
 émigrer: 66, 41
-émincer: 32
+émincer: 35
 émonder: 29
 émoucher: 29
 émousser: 64
 émoustiller: 13
 émouvoir: 13
-émulsifier: 32
-émulsionner: 32
+émulsifier: 35
+émulsionner: 35
 énerver: 13
 énoncer: 60
 énucléer: 45
 énumérer: 60
-épaissir: 32
+épaissir: 35
 épancher: 13
 épanouir: 46
 épargner: 24
 éparpiller: 64
 épater: 56
-épauler: 35
-épeler: 34, 60
+épauler: 34
+épeler: 33, 60
 éperonner: 29
-épicer: 32
+épicer: 35
 épier: 61
 épiler: 58
 épiloguer: 60
 épingler: 64
-éplucher: 32
+éplucher: 35
 éponger: 15
 épouiller: 58
 épouser: 9
@@ -2002,7 +2002,7 @@ s'éloigner: 59
 épouvanter: 13
 éprouver: 13
 épuiser: 20
-épurer: 33
+épurer: 31
 équarrir: 64
 équerrer: 64
 équilibrer: 42
@@ -2012,11 +2012,11 @@ s'éloigner: 59
 érafler: 20
 éreinter: 20
 ériger: 49
-éroder: 33
+éroder: 31
 éructer: 20
 établir: 54
 étager: 64
-étaler: 32
+étaler: 35
 étalonner: 42
 étamer: 64
 étancher: 18
@@ -2024,13 +2024,13 @@ s'éloigner: 59
 étatiser: 40
 éteindre: 15, 28
 étendre: 64
-étirer: 31
+étirer: 32
 étonner: 13
 étouffer: 20
-étreindre: 35
-étudier: 34
+étreindre: 34
+étudier: 33
 évacuer: 25
-évaluer: 34
+évaluer: 33
 éveiller: 46
 éviter: 55
 évoluer: 63
