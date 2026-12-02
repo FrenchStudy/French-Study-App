@@ -285,6 +285,8 @@
     <script>
         const db = window.mySupabase;
         const $ = (id) => document.getElementById(id);
+        // The panels (📝 Paste, ✨ New) live at the page's end, so they also open while a question is open (its list is hidden)
+        ['sheet', 'new-sheet'].forEach(id => { const el = document.getElementById(id); if (el) document.body.appendChild(el); });
         const SCENES = window.SCENES || [];
         const CS = window.CHEATSHEET;
         const C = window.Conjugator;

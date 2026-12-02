@@ -168,6 +168,8 @@
 
     <script>
         const $ = (id) => document.getElementById(id);
+        // The panels (📝 Paste, ✨ New) live at the page's end, so they also open while a question is open (its list is hidden)
+        ['sheet', 'new-sheet'].forEach(id => { const el = document.getElementById(id); if (el) document.body.appendChild(el); });
         const store = LIB.store;
         const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
         const LEVEL_STYLE = {
