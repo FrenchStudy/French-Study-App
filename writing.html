@@ -19,12 +19,53 @@
     <script src="js/writing-tasks.js"></script>
     <script src="js/task-angles.js"></script>
     <script src="js/tcf.js"></script>
+    <script src="js/themes.js"></script>
     <script src="js/nclc.js"></script>
-    <script src="js/ai-maker.js"></script>
     <style>
         .fix-del { text-decoration: line-through; text-decoration-thickness: 2px; }
         details > summary { list-style: none; } details > summary::-webkit-details-marker { display: none; }
         details[open] .chev { transform: rotate(180deg); }
+        /* Questions page (renderQuestions) */
+        .sq-bar, .sq-row { display: flex; flex-direction: column; gap: 12px; }
+        .sq-tasks, .sq-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .sq-task { min-height: 76px; padding: 10px 6px; border-radius: 14px; border: 2px solid #e2e8f0; background: #fff; color: #334155; text-align: center; }
+        .sq-task:hover { border-color: #a5b4fc; }
+        .sq-task[aria-selected="true"] { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+        .sq-task b { display: block; font-size: 1rem; font-weight: 800; }
+        .sq-task span { display: block; font-size: .875rem; font-weight: 600; }
+        .sq-task small { display: block; font-size: .75rem; font-weight: 600; opacity: .85; padding-top: 2px; }
+        .sq-act { min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; color: #0f172a; font-weight: 700; }
+        .sq-act:hover { border-color: #a5b4fc; }
+        .sq-act.sq-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; font-weight: 800; }
+        .sq-act.sq-primary:hover { background: #4338ca; }
+        .sq-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .sq-chip { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: .875rem; font-weight: 700; }
+        .sq-chip[aria-pressed="true"] { background: #0f172a; border-color: #0f172a; color: #fff; }
+        .sq-chip span { font-weight: 600; opacity: .8; }
+        .sq-levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+        .sq-level { min-height: 44px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; color: #334155; font-weight: 800; }
+        .sq-level[aria-pressed="true"] { border: 2px solid #4f46e5; background: #eef2ff; color: #3730a3; }
+        .sq-prog { display: flex; align-items: center; gap: 10px; }
+        .sq-prog > div { flex: 1; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+        .sq-prog > div > div { height: 100%; background: #10b981; border-radius: 99px; }
+        .sq-card[aria-current="true"] { border: 2px solid #4f46e5; background: #eef2ff; }
+        .sq-wide, .sq-side { display: none; }
+        @media (min-width: 1024px) {
+            .sq-bar { flex-direction: row; align-items: center; justify-content: space-between; }
+            .sq-tasks, .sq-acts { display: flex; }
+            .sq-task { min-height: 56px; padding: 6px 16px; text-align: left; }
+            .sq-task span { display: inline; }
+            .sq-task b { display: inline; }
+            .sq-task b::after { content: " · "; }
+            .sq-row { flex-direction: row; flex-wrap: wrap; align-items: center; }
+            .sq-row .sq-prog { margin-left: auto; min-width: 220px; }
+            .sq-row select { width: 260px; }
+            .sq-row .sq-chips { flex-wrap: nowrap; }
+            .sq-row .sq-chip { white-space: nowrap; }
+            .sq-wide { display: block; }
+            .sq-split { display: grid; grid-template-columns: 26rem minmax(0, 1fr); gap: 24px; align-items: start; }
+            .sq-side { display: block; position: sticky; top: 0; max-height: calc(100vh - 10rem); overflow-y: auto; padding-right: 4px; }
+        }
     </style>
 </head>
 <body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
@@ -38,7 +79,7 @@
             <div id="list-view" class="space-y-5">
                 <div>
                     <h1 class="text-2xl font-black text-slate-900">Writing</h1>
-                    <p class="text-sm text-slate-500 mt-1">The AI writes a question for you. Write your answer and the AI corrects it.</p>
+                    <p class="text-sm text-slate-500 mt-1">The three TCF Canada writing tasks. Pick one, then a question: write your text and the AI corrects it.</p>
                 </div>
                 <!-- Your last unfinished text -->
                 <a id="continue" href="#" class="hidden flex items-center gap-3 bg-amber-50 border border-amber-200 hover:border-amber-400 rounded-2xl p-3">
@@ -51,19 +92,9 @@
                     <span class="text-xl" aria-hidden="true">🚀</span><span id="nudge-text" class="flex-1"></span>
                     <button id="nudge-close" type="button" class="shrink-0 min-h-[32px] px-2 font-bold text-emerald-800 hover:text-emerald-950" aria-label="Hide this tip">✕</button>
                 </div>
-                <!-- ===== ✨ AI WRITES A NEW QUESTION FOR YOU · and the Library (js/ai-maker.js) ===== -->
-                <section id="maker" aria-label="AI writes a new question for you"></section>
-                <!-- 📖 Library: the exam-style and everyday questions already in the app -->
-                <div id="picker"><p class="text-sm text-slate-400 animate-pulse">Loading the questions…</p></div>
-
-                <!-- ===== YOUR QUESTIONS ===== -->
-                <section class="space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h2 class="text-lg font-black text-slate-900">Your questions</h2>
-                        <button id="open-post" type="button" class="min-h-[40px] px-3 text-sm bg-white border border-slate-200 hover:border-indigo-300 font-bold rounded-xl">📝 Paste your own question</button>
-                    </div>
-                    <div id="made-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-                </section>
+                <!-- The three TCF writing tasks, one list of every question (past exam, practice, everyday, your own): renderQuestions() -->
+                <div id="q-controls"></div>
+                <div id="q-list" class="space-y-3"><p class="text-sm text-slate-400 animate-pulse">Loading the questions…</p></div>
             </div>
 
             <!-- Your own question: a panel over the page (from the bottom on phones) -->
@@ -82,8 +113,38 @@
                 </div>
             </div>
 
+            <!-- ✨ New question: the AI writes one for the chosen task (a panel over the page, from the bottom on phones) -->
+            <div id="new-sheet" class="hidden fixed inset-0 z-[60] flex items-end sm:items-start justify-center sm:pt-20 bg-slate-900/40" role="dialog" aria-modal="true" aria-labelledby="new-title">
+                <div class="w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-xl">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <h2 id="new-title" class="text-lg font-black text-slate-900">✨ New question</h2>
+                            <p id="new-sub" class="text-sm text-slate-500"></p>
+                        </div>
+                        <button type="button" data-new-close class="shrink-0 w-11 h-11 rounded-xl text-slate-500 hover:bg-slate-100 text-xl" aria-label="Close">✕</button>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wide text-slate-500">About</div>
+                        <div id="new-about" class="flex flex-wrap gap-2" role="group" aria-label="About"></div>
+                        <input id="new-own" type="text" maxlength="80" placeholder="…or type your own, e.g. renting a canoe" class="w-full min-h-[44px] px-3 text-base bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <p id="new-about-note" class="text-sm text-slate-500"></p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Level</div>
+                        <div id="new-level" class="sq-levels" role="group" aria-label="Level"></div>
+                        <p class="text-sm text-slate-500">B2 is the NCLC 7 target. Your choice is remembered.</p>
+                    </div>
+                    <p id="new-error" class="hidden text-sm text-rose-700"></p>
+                    <button id="new-go" type="button" class="w-full min-h-[52px] px-5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-lg font-black rounded-xl">✨ Write my question</button>
+                </div>
+            </div>
+
             <!-- ===== ONE TASK ===== -->
             <div id="task-view" class="hidden space-y-4">
+                <div id="x-controls" class="sq-wide"></div>
+                <div class="sq-split">
+                <aside id="x-list" class="sq-side space-y-3" data-scroll-ok aria-label="Questions"></aside>
+                <div class="sq-main space-y-4 min-w-0">
                 <button id="back" type="button" class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All questions</button>
                 <div class="flex flex-col sm:flex-row sm:items-end gap-3">
                     <div class="min-w-0 flex-1">
@@ -93,9 +154,9 @@
                     <button id="btn-another" type="button" class="hidden shrink-0 self-start sm:self-end min-h-[44px] px-4 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 font-semibold rounded-xl">🔀 New question</button>
                 </div>
 
-                <div class="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] gap-4 lg:gap-6">
+                <div class="flex flex-col gap-4">
                     <!-- Task, checklist and word bank -->
-                    <aside class="space-y-3 lg:order-2 lg:sticky lg:top-4 lg:self-start">
+                    <aside class="space-y-3">
                         <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
                             <div class="flex items-center justify-between gap-2">
                                 <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Your task</h2>
@@ -124,7 +185,7 @@
                     </aside>
 
                     <!-- Editor, model answer and feedback -->
-                    <div class="space-y-4 lg:order-1 min-w-0">
+                    <div class="space-y-4 min-w-0">
                         <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500">
                             <textarea id="text" rows="10" spellcheck="false" lang="fr" placeholder="Write your text in French here…" class="block w-full min-h-[14rem] p-4 text-base leading-relaxed text-slate-900 resize-y focus:outline-none"></textarea>
                             <div class="flex flex-wrap gap-1 px-3 py-2 border-t border-slate-100 bg-slate-50" aria-label="French letters">
@@ -148,7 +209,10 @@
 
                         <section id="model-box" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2"></section>
                         <section id="feedback" class="hidden space-y-3"></section>
+                        <section id="attempts" class="hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-2"></section>
                     </div>
+                </div>
+                </div>
                 </div>
             </div>
         </div>
@@ -192,7 +256,7 @@
         }
         const lastEstimate = () => { const r = Object.values(results).filter(x => x && x.feedback && LEVELS.includes(x.feedback.level)).sort((a, b) => b.at - a.at)[0]; return r ? r.feedback.level : null; };
 
-        // ---------- Choose a question: Type (Writing 1–3, Everyday, Mine) and Topic (js/tcf.js picker) ----------
+        // ---------- Question cards: score or draft ----------
         const badge = (cls, text) => `<span class="text-xs font-bold uppercase tracking-wide ${cls} px-2 py-0.5 rounded-full">${escapeHtml(text)}</span>`;
         function statusHtml(id) {
             const r = results[id];
@@ -200,31 +264,8 @@
             if (drafts[id]) return '<span class="shrink-0 text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Draft</span>';
             return '';
         }
-        function card(t) {
-            const lv = levelOf(t), st = LEVEL_STYLE[lv];
-            const tag = t.own ? badge('text-violet-700 bg-violet-50', `${t.source === 'posted' ? 'Your question' : lv + ' · AI question'}`) : badge(`${st[0]} ${st[1]}`, `${lv} · ${t.type}`);
-            return `<a href="writing.html?task=${encodeURIComponent(t.id)}" data-task="${escapeHtml(t.id)}" class="group flex flex-col gap-1.5 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                <span class="flex items-center justify-between gap-2">${tag}${statusHtml(t.id)}</span>
-                <span class="font-bold text-slate-900 leading-snug group-hover:text-indigo-700">${escapeHtml(t.title)}</span>
-                <span class="text-sm text-slate-500 leading-snug line-clamp-2">${escapeHtml(t.en || t.fr)}</span>
-                <span class="text-xs font-semibold text-slate-400 mt-auto pt-1">${t.subject ? escapeHtml(t.subject) + ' · ' : ''}${t.words[0]}–${t.words[1]} words</span>
-            </a>`;
-        }
-        const everyday = () => window.WRITING_TASKS.slice().sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
-        const EXTRA = [
-            { key: 'everyday', label: 'Everyday', sub: 'A1–C2', note: () => 'Everyday writing: messages, postcards, descriptions and opinions, easiest first. Each card shows its level.', html: () => everyday().map(card).join('') }
-        ];
-        let picker = null;
-        async function initPicker(type, slug) {
-            if (picker) { if (type || slug) await picker.set(type, slug); else picker.redraw(); return; }
-            picker = await TCF.picker($('picker'), { kind: 'writing', extra: EXTRA, status: statusHtml,
-                href: (id) => `writing.html?task=${encodeURIComponent(id)}`, say: (t) => speakFrench(t, 0.9),
-                askAI: (th) => maker.set({ about: 'theme', own: th.en }) });
-            if (picker && (type || slug)) await picker.set(type, slug);
-        }
         function renderList() {
-            if (picker) picker.redraw();
-            maker.render(); renderMade();
+            renderQuestions();
             renderContinue();
             renderNudge();
         }
@@ -250,8 +291,271 @@
             $('nudge-text').innerHTML = m && m[1] !== '3'
                 ? `Three scores of 16/20 or more in a row! Try <button type="button" data-nudge-type="W${Number(m[1]) + 1}" class="font-bold underline">Writing ${Number(m[1]) + 1}</button>.`
                 : lv === 'C2' ? 'Three scores of 16/20 or more in a row: excellent work!'
-                : `Three scores of 16/20 or more in a row! Try a <b>${next}</b> question: ask the <button type="button" data-nudge-ai="${next}" class="font-bold underline">✨ AI for one</button> or pick one in <button type="button" data-nudge-type="everyday" class="font-bold underline">Everyday</button>.`;
+                : `Three scores of 16/20 or more in a row! Try a <b>${next}</b> question: <button type="button" data-nudge-ai="${next}" class="font-bold underline">✨ New</button>, or one from <button type="button" data-nudge-type="everyday" class="font-bold underline">📗 Everyday</button>.`;
             box.classList.remove('hidden');
+        }
+
+
+        // =====================================================================
+        // QUESTIONS PAGE: the three TCF tasks, one list (past exam · practice · everyday · your own), ✨ New, 🔀 Random, 📝 Paste
+        // Bank questions come from content/tcf/writing-list.json (tools/exam-bank); everyday ones from js/writing-tasks.js;
+        // your own from writing_own and the writing_questions table; every checked text is kept (writing_attempts,
+        // or this device until the table exists). Same layout as Speaking.
+        // =====================================================================
+        const TASKS = {
+            W1: { name: 'Tâche 1', kind: 'Message', time: '60–120 words', fmt: 'message', about: 'A message to describe, tell or explain, to the reader named in the task. Answer every point.' },
+            W2: { name: 'Tâche 2', kind: 'Experience', time: '120–150 words', fmt: 'article', about: 'An article, letter or note for several readers: tell an experience and give your opinion, for the goal of the task.' },
+            W3: { name: 'Tâche 3', kind: 'Two views', time: '120–180 words', fmt: 'opinion', about: 'Compare the two documents\' points of view in your own words, then give your opinion with arguments.' }
+        };
+        const TASK_WORDS = { W1: [60, 120], W2: [120, 150], W3: [120, 180] };   // the TCF lengths
+        const FMT_TASK = { message: 'W1', email: 'W1', story: 'W2', article: 'W2', opinion: 'W3', essay: 'W3' };
+        const TYPE_TASK = (type) => /story|review|article|report|blog/i.test(type) ? 'W2' : /opinion|essay|reflection/i.test(type) ? 'W3' : 'W1';
+        const SQ = Object.assign({ task: 'W1', theme: 'all', src: 'all' }, store.get('writing_q', {}));
+        if (!TASKS[SQ.task]) SQ.task = 'W1';
+        const saveSQ = () => store.set('writing_q', { task: SQ.task, theme: SQ.theme, src: SQ.src });
+        let bankList = null, bankLoading = null, listShown = 60;
+        function loadBankList() {
+            if (bankList) return Promise.resolve(bankList);
+            return bankLoading || (bankLoading = fetch('content/tcf/writing-list.json').then(r => { if (!r.ok) throw new Error('Could not load the questions.'); return r.json(); })
+                .then(d => (bankList = d.q)).catch(e => { bankLoading = null; throw e; }));
+        }
+        const themeOf = (n) => (window.themeById && window.themeById(n)) || null;
+        const taskOfOwn = (t) => t.task || FMT_TASK[t.format] || 'W1';
+        const taskOfAny = (t) => t.tcf ? (t.task || String(t.id).replace(/^.*-(W\d)\..*$/, '$1')) : t.own ? taskOfOwn(t) : TYPE_TASK(t.type || '');
+        const ownItems = () => ownTasks.map(t => ({ id: t.id, t: taskOfOwn(t), th: Number(t.th) || 0, s: 'mine', posted: t.source === 'posted', fr: t.title, l: String(t.fr || '').slice(0, 110), level: t.level }));
+        const everydayItems = () => window.WRITING_TASKS.slice().sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level))
+            .map(t => ({ id: t.id, t: TYPE_TASK(t.type), th: 0, s: 'everyday', fr: t.title, l: String(t.en || t.fr).slice(0, 110), level: t.level, type: t.type }));
+        const allItems = () => [...ownItems(), ...(bankList || []), ...everydayItems()];
+        const inTask = () => allItems().filter(q => q.t === SQ.task);
+        const inTopic = (list) => SQ.theme === 'all' ? list : list.filter(q => q.th === Number(SQ.theme));
+        const inSrc = (list) => SQ.src === 'all' ? list : list.filter(q => q.s === SQ.src);
+        const filtered = () => inSrc(inTopic(inTask()));
+        const practisedIds = () => { const ids = new Set(Object.keys(results)); Object.keys(WriteDB.localAll()).forEach(k => ids.add(k)); return ids; };
+        const SOURCES = [['all', 'All'], ['exam', '📋 Past exam'], ['pack', '📖 Practice'], ['everyday', '📗 Everyday'], ['mine', '✨ Mine']];
+        function controlsHtml() {
+            const task = inTask(), topic = inTopic(task), done = practisedIds();
+            const byTheme = {};
+            task.forEach(q => { if (q.th) byTheme[q.th] = (byTheme[q.th] || 0) + 1; });
+            const themes = Object.keys(byTheme).map(Number).sort((a, b) => a - b);
+            if (SQ.theme !== 'all' && !byTheme[SQ.theme]) themes.push(Number(SQ.theme));
+            const n = (s) => topic.filter(q => s === 'all' || q.s === s).length;
+            const list = filtered(), did = list.filter(q => done.has(q.id)).length;
+            const pct = list.length ? Math.max(did ? 2 : 0, Math.round(did / list.length * 100)) : 0;
+            return `<div class="space-y-3">
+                <div class="sq-bar">
+                    <div class="sq-tasks" role="tablist" aria-label="Task">${Object.entries(TASKS).map(([k, T]) => `<button type="button" role="tab" class="sq-task" data-sq-task="${k}" aria-selected="${k === SQ.task}"><b>${T.name}</b><span>${T.kind}</span><small>${T.time}</small></button>`).join('')}</div>
+                    <div class="sq-acts">
+                        <button type="button" class="sq-act sq-primary" data-sq-act="new">✨ New<span class="hidden sm:inline"> question</span></button>
+                        <button type="button" class="sq-act" data-sq-act="random">🔀 Random</button>
+                        <button type="button" class="sq-act" data-sq-act="paste">📝 Paste</button>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600">${escapeHtml(TASKS[SQ.task].about)}</p>
+                <div class="sq-row">
+                    <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2"><span class="text-xs font-bold uppercase tracking-wide text-slate-500">Theme</span>
+                        <select data-sq-topic aria-label="Theme" class="min-h-[44px] w-full sm:w-auto px-3 text-base bg-white border border-slate-200 rounded-xl">
+                            <option value="all">All themes</option>
+                            ${themes.map(id => { const th = themeOf(id); return th ? `<option value="${id}" ${String(id) === String(SQ.theme) ? 'selected' : ''}>${id}. ${th.e} ${escapeHtml(th.name)} (${byTheme[id] || 0})</option>` : ''; }).join('')}
+                        </select></label>
+                    <div class="sq-chips" role="group" aria-label="Show">${SOURCES.filter(([k]) => k === 'all' || n(k) || SQ.src === k || k === 'mine').map(([k, label]) =>
+                        `<button type="button" class="sq-chip" data-sq-src="${k}" aria-pressed="${k === SQ.src}">${label} <span>${n(k)}</span></button>`).join('')}</div>
+                    <div class="sq-prog"><div><div style="width:${pct}%"></div></div><span class="text-sm font-semibold text-slate-600 whitespace-nowrap">${did} of ${list.length} practised</span></div>
+                </div>
+            </div>`;
+        }
+        function qCardHtml(q, current) {
+            const th = themeOf(q.th), st = LEVEL_STYLE[q.level] || LEVEL_STYLE.B1;
+            const badge = q.s === 'exam' ? `<span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">📋 Past exam #${q.n}${q.f ? ` · seen ${q.f}×` : ''}</span>`
+                : q.s === 'pack' ? `<span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">📖 ${th ? th.e + ' ' + escapeHtml(th.name) : 'Practice'}</span>`
+                : q.s === 'everyday' ? `<span class="text-xs font-bold ${st[0]} ${st[1]} px-2 py-0.5 rounded-full">📗 ${escapeHtml(q.level)} · ${escapeHtml(q.type)}</span>`
+                : `<span class="text-xs font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full">${q.posted ? '📝 Pasted' : '✨ Made for you'}${q.level ? ' · ' + escapeHtml(q.level) : ''}</span>`;
+            return `<a href="writing.html?task=${encodeURIComponent(q.id)}" data-sq-open="${escapeHtml(q.id)}" ${current ? 'aria-current="true"' : ''} class="sq-card group flex flex-col gap-1.5 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
+                <span class="flex items-center justify-between gap-2">${badge}${statusHtml(q.id)}</span>
+                <span ${q.s === 'exam' || q.s === 'pack' ? 'lang="fr"' : ''} class="font-bold text-slate-900 leading-snug group-hover:text-indigo-700">${escapeHtml(q.fr)}</span>
+                ${q.l ? `<span class="text-sm text-slate-600 leading-snug line-clamp-2">${escapeHtml(q.l)}</span>` : ''}
+            </a>`;
+        }
+        function listHtml(currentId) {
+            const list = filtered();
+            if (!list.length) return `<p class="text-sm text-slate-500 bg-white border border-slate-200 rounded-2xl p-4">${SQ.src === 'mine' ? 'Questions you make with ✨ New or 📝 Paste appear here.' : 'No questions here yet. Try another theme, or ✨ New.'}</p>`;
+            return list.slice(0, listShown).map(q => qCardHtml(q, q.id === currentId)).join('')
+                + (list.length > listShown ? `<button type="button" data-sq-more class="w-full min-h-[48px] bg-white border border-slate-200 hover:border-indigo-300 rounded-xl font-semibold">Show more (${list.length - listShown} left)</button>` : '');
+        }
+        async function renderQuestions() {
+            try { await loadBankList(); } catch (e) { $('q-list').innerHTML = `<p class="text-sm text-rose-700">${escapeHtml(e.message)}</p>`; return; }
+            $('q-controls').innerHTML = controlsHtml();
+            $('q-list').innerHTML = listHtml(null);
+        }
+        async function renderSide() {
+            try { await loadBankList(); } catch (e) { return; }
+            $('x-controls').innerHTML = controlsHtml();
+            $('x-list').innerHTML = listHtml(task && task.id);
+            const cur = $('x-list').querySelector('[aria-current="true"]');
+            if (cur) $('x-list').scrollTop = cur.offsetTop - $('x-list').offsetTop - 80;
+        }
+        function refreshLists() { listShown = 60; saveSQ(); if ($('list-view').classList.contains('hidden')) renderSide(); else renderQuestions(); }
+        async function randomQuestion() {
+            await loadBankList();
+            const list = filtered(), done = practisedIds();
+            const fresh = list.filter(q => !done.has(q.id) && q.id !== (task && task.id));
+            const pool = fresh.length ? fresh : list;
+            if (pool.length) openAny(pool[Math.floor(Math.random() * pool.length)].id, true);
+        }
+
+        // ---------- ✨ New question: the AI writes one for the chosen task ----------
+        const NEW_LEVELS = ['A2', 'B1', 'B2', 'C1'];
+        const newSt = { about: 'topic', level: NEW_LEVELS.includes(store.get('writing_new_level', 'B2')) ? store.get('writing_new_level', 'B2') : 'B2' };
+        function recentLessons() {
+            const R = typeof RecentLessons !== 'undefined' ? RecentLessons : { list: () => [] };
+            return { vocab: R.list('vocab')[0] || null, grammar: R.list('grammar')[0] || null };
+        }
+        function drawNewSheet() {
+            const th = SQ.theme !== 'all' ? themeOf(SQ.theme) : null, L = recentLessons();
+            if (newSt.about === 'topic' && !th) newSt.about = 'any';
+            if (newSt.about === 'lessons' && !L.vocab && !L.grammar) newSt.about = th ? 'topic' : 'any';
+            $('new-title').textContent = `✨ New ${TASKS[SQ.task].name} question`;
+            $('new-sub').textContent = `The AI writes a new question for ${TASKS[SQ.task].name} (${TASKS[SQ.task].time}). It is saved to your list, so you can come back to it.`;
+            const chip = (k, label, on) => `<button type="button" class="sq-chip" data-new-about="${k}" aria-pressed="${on}">${label}</button>`;
+            const own = $('new-own').value.trim();
+            $('new-about').innerHTML = (th ? chip('topic', `${th.e} ${escapeHtml(th.name)}`, !own && newSt.about === 'topic') : '')
+                + chip('any', '🎲 Any theme', !own && newSt.about === 'any')
+                + ((L.vocab || L.grammar) ? chip('lessons', '📚 My lessons', !own && newSt.about === 'lessons') : '');
+            $('new-about-note').textContent = own ? 'Your own subject.' : newSt.about === 'lessons'
+                ? `Uses words from ${[L.vocab && L.vocab.title, L.grammar && L.grammar.title].filter(Boolean).join(' and ')}.`
+                : newSt.about === 'topic' ? 'The theme chosen in the list. The AI picks a precise situation inside it.' : 'A theme picked at random; the AI picks a precise situation inside it.';
+            $('new-level').innerHTML = NEW_LEVELS.map(l => `<button type="button" class="sq-level" data-new-level="${l}" aria-pressed="${l === newSt.level}">${l}</button>`).join('');
+        }
+        function openNewSheet(level) { if (NEW_LEVELS.includes(level)) newSt.level = level; $('new-error').classList.add('hidden'); $('new-own').value = ''; drawNewSheet(); $('new-sheet').classList.remove('hidden'); }
+        const closeNewSheet = () => $('new-sheet').classList.add('hidden');
+        async function writeNewQuestion() {
+            const own = $('new-own').value.trim(), L = recentLessons();
+            let subject, focus = null, th = 0;
+            if (own) { subject = own; th = Number(SQ.theme) || 0; }
+            else if (newSt.about === 'lessons') {
+                subject = L.vocab ? L.vocab.title : 'everyday life';
+                th = L.vocab && L.vocab.n ? Number(L.vocab.n) : 0;
+                focus = { words: L.vocab ? L.vocab.words || [] : [], grammar: L.grammar ? `${L.grammar.title}${L.grammar.rule ? ' (' + L.grammar.rule + ')' : ''}` : '' };
+            } else {
+                let pick = newSt.about === 'topic' ? Number(SQ.theme) : 0;
+                if (!pick) { const ids = [...new Set(inTask().map(q => q.th).filter(Boolean))]; pick = ids[Math.floor(Math.random() * ids.length)] || 26; }
+                th = pick; subject = (themeOf(pick) || { name: 'everyday life' }).name;
+                focus = { note: 'Choose the exact topic yourself, inside this area: something specific and interesting, not the obvious one.' };
+            }
+            const btn = $('new-go'), label = btn.textContent;
+            btn.disabled = true; btn.textContent = '✨ The AI is writing your question…'; $('new-error').classList.add('hidden');
+            try {
+                const q = await generateQuestion(subject, TASKS[SQ.task].fmt, newSt.level, focus, { task: SQ.task, th });
+                closeNewSheet(); openTask(q.id, true);
+            } catch (err) { $('new-error').textContent = err.message; $('new-error').classList.remove('hidden'); }
+            finally { btn.disabled = false; btn.textContent = label; }
+        }
+
+        // ---------- Keeping every question and every answer (supabase/writing) ----------
+        // Your own questions go to writing_questions; every answer to writing_attempts. Until those tables exist
+        // (or when signed out), answers stay on this device (speak_attempts, the latest 300) and are copied in later.
+        const WriteDB = (function () {
+            const LKEY = 'writing_attempts';
+            let userP = null, missing = false;
+            const user = () => userP || (userP = db ? db.auth.getUser().then(r => (r.data && r.data.user) || null).catch(() => null) : Promise.resolve(null));
+            const isMissing = (error) => error && /does not exist|schema cache|PGRST20[45]|42P01/i.test(`${error.code || ''} ${error.message || ''}`);
+            const localAll = () => store.get(LKEY, {});
+            function keepLocal(a) {
+                const all = localAll();
+                (all[a.question_id] = all[a.question_id] || []).unshift(a);
+                // keep the latest 300 answers on this device
+                const flat = Object.entries(all).flatMap(([k, v]) => v.map(x => [k, x])).sort((x, y) => y[1].at - x[1].at);
+                const keep = {}; flat.slice(0, 300).forEach(([k, x]) => { (keep[k] = keep[k] || []).push(x); });
+                store.set(LKEY, keep);
+            }
+            const row = (a) => ({ question_id: a.question_id, task: a.task || null, theme: a.theme || null, text: a.text, words: a.words, score: a.score, level: a.level || null, exam: !!a.exam, feedback: a.feedback, created_at: new Date(a.at).toISOString() });
+            return {
+                localAll,
+                async addAttempt(a) {
+                    a.at = a.at || Date.now();
+                    const u = await user();
+                    if (u && !missing) {
+                        try {
+                            const { error } = await db.from('writing_attempts').insert(row(a));
+                            if (!error) return true;
+                            if (isMissing(error)) missing = true;
+                        } catch (e) { /* offline: keep it here */ }
+                    }
+                    keepLocal(Object.assign({ pending: true }, a));
+                    return false;
+                },
+                // Every attempt at a question, newest first: from the account, plus any still on this device
+                async attempts(qid) {
+                    const local = (localAll()[qid] || []).filter(x => x.pending);
+                    const u = await user();
+                    let rows = [];
+                    if (u && !missing) {
+                        try {
+                            const { data, error } = await db.from('writing_attempts').select('text, words, score, level, exam, feedback, created_at').eq('question_id', qid).order('created_at', { ascending: false }).limit(50);
+                            if (error) { if (isMissing(error)) missing = true; }
+                            else rows = (data || []).map(r => ({ text: r.text, words: r.words, score: r.score, level: r.level, exam: r.exam, feedback: r.feedback, at: Date.parse(r.created_at) }));
+                        } catch (e) { /* offline */ }
+                    }
+                    if (missing || !u) return (localAll()[qid] || []).slice();
+                    return [...local, ...rows].sort((x, y) => y.at - x.at);
+                },
+                // Answers kept on this device go into the account once the table is there
+                async flush() {
+                    const u = await user(); if (!u || missing) return;
+                    const all = localAll(), pending = Object.values(all).flat().filter(x => x.pending);
+                    if (!pending.length) return;
+                    try {
+                        const { error } = await db.from('writing_attempts').insert(pending.map(row));
+                        if (error) { if (isMissing(error)) missing = true; return; }
+                        Object.values(all).forEach(v => v.forEach(x => { delete x.pending; }));
+                        store.set(LKEY, all);
+                    } catch (e) { /* try again next time */ }
+                },
+                async addQuestion(t) {
+                    const u = await user(); if (!u || missing) return;
+                    try {
+                        const { error } = await db.from('writing_questions').insert({ id: t.id, task: taskOfOwn(t), source: t.source === 'posted' ? 'posted' : 'ai',
+                            theme: t.th || null, level: LEVELS.includes(t.level) ? t.level : null, title: String(t.title).slice(0, 400), fr: String(t.fr).slice(0, 4000), en: String(t.en || '').slice(0, 4000) || null,
+                            points: t.include || [], phrases: t.bank || [], owner: u.id });
+                        if (isMissing(error)) missing = true;
+                    } catch (e) { /* kept on this device (speak_tasks) */ }
+                },
+                // Your questions from the account (every device), added to the list
+                async loadMine() {
+                    const u = await user(); if (!u || missing) return false;
+                    try {
+                        const { data, error } = await db.from('writing_questions').select('*').eq('owner', u.id).order('created_at', { ascending: false }).limit(1000);
+                        if (error) { if (isMissing(error)) missing = true; return false; }
+                        const have = new Set(ownTasks.map(t => t.id));
+                        const add = (data || []).filter(r => !have.has(r.id)).map(r => ({ id: r.id, own: true, source: r.source, level: r.level || 'B2', task: r.task, format: TASKS[r.task] ? TASKS[r.task].fmt : 'message', th: r.theme || 0,
+                            type: r.source === 'posted' ? 'Your question' : TASKS[r.task] ? TASKS[r.task].kind : '', noLevel: r.source === 'posted', title: r.title, fr: r.fr, en: r.en || '',
+                            words: WORDS[r.level] || WORDS.B2, include: r.points || [], bank: r.phrases || [], plan: [], at: Date.parse(r.created_at) }));
+                        // questions made on this device before the table existed go in now
+                        ownTasks.filter(t => !(data || []).some(r => r.id === t.id)).forEach(t => this.addQuestion(t));
+                        if (add.length) { ownTasks = [...ownTasks, ...add].sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 1000); store.set('writing_own', ownTasks); }
+                        return add.length > 0;
+                    } catch (e) { return false; }
+                }
+            };
+        })();
+        async function renderAttempts() {
+            const box = $('attempts'), id = task && task.id;
+            const list = await WriteDB.attempts(id);
+            if (!task || task.id !== id) return;
+            box.classList.toggle('hidden', !list.length);
+            if (!list.length) return;
+            const when = (t) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+            box.innerHTML = `<div class="flex items-baseline justify-between gap-2"><h2 class="text-base font-black text-slate-900">Your attempts <span class="font-semibold text-slate-400">(${list.length})</span></h2>
+                <span class="text-xs text-slate-500">${list.some(a => a.pending) ? 'on this device' : 'saved to your account'}</span></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${list.map((a, i) => {
+                    const corr = a.feedback && Array.isArray(a.feedback.corrections) ? a.feedback.corrections.length : 0;
+                    const tone = a.score >= 10 ? 'text-emerald-700 bg-emerald-50' : 'text-amber-800 bg-amber-50';
+                    return `<button type="button" data-attempt="${i}" class="text-left flex flex-col gap-1 p-3 border border-slate-200 hover:border-indigo-300 rounded-xl bg-slate-50">
+                        <span class="flex items-center justify-between gap-2 w-full"><span class="text-sm font-bold text-slate-900">${when(a.at)}${a.words ? ' · ' + a.words + ' words' : ''}</span>
+                        <span class="text-xs font-bold ${tone} px-2 py-0.5 rounded-full">${a.score}/20${a.exam ? ' · ' + NCLC.label(NCLC.from20(a.score)) : a.level ? ' · ' + escapeHtml(a.level) : ''}</span></span>
+                        <span lang="fr" class="text-sm text-slate-600 line-clamp-2">« ${escapeHtml(String(a.text || '').slice(0, 90))}${String(a.text || '').length > 90 ? '…' : ''} »${corr ? ` · ${corr} correction${corr === 1 ? '' : 's'}` : ''}</span></button>`;
+                }).join('')}</div>
+                <p class="text-xs text-slate-500">Tap one to see the text, the corrections and the score.</p>`;
+            box._list = list;
         }
 
         // ---------- The panel: Your own question ----------
@@ -261,22 +565,6 @@
             setTimeout(() => $('post-text').focus(), 0);
         }
         const closeSheet = () => $('sheet').classList.add('hidden');
-
-        // ---------- ✨ AI writes a new question for you (the card is in js/ai-maker.js) ----------
-        const maker = AIMaker.mount($('maker'), {
-            key: 'writing', noun: 'question', title: '✨ AI writes a new question for you', sub: 'Every question is new, made for you in seconds. Then the AI corrects what you write.',
-            formats: FORMATS.map(([, label]) => label), freeNoun: 'questions', library: $('picker'),
-            async write({ subject, focus, level, formatName }) {
-                const format = formatName ? FORMATS.find(([, label]) => label === formatName)[0] : DEFAULT_FORMAT[level];
-                const q = await generateQuestion(subject, format, level, focus);
-                openTask(q.id, true);
-            }
-        });
-        // Your questions: the ones the AI wrote for you and the ones you pasted, newest first
-        function renderMade() {
-            $('made-grid').innerHTML = ownTasks.length ? ownTasks.slice(0, 12).map(card).join('')
-                : '<p class="text-sm text-slate-500">The questions the AI writes for you appear here, so you can come back to them.</p>';
-        }
 
         // ---------- One task ----------
         function openTask(id, push) {
@@ -288,7 +576,11 @@
             $('task-view').classList.remove('hidden');
             const st = LEVEL_STYLE[levelOf(t)];
             $('crumb').className = `text-xs font-bold px-2 py-1 rounded-full ${st[1]} ${st[0]}`;
-            $('crumb').textContent = t.tcf ? `${t.examNo ? `📋 Past exam #${t.examNo}${t.freq ? ` · seen ${t.freq}×${t.last ? ', last ' + t.last : ''}` : ''}` : 'Exam-style question'} · ${t.type} · ${t.subject}` : t.noLevel ? `Writing · ${kindLabel(t)}` : `Writing · ${t.level} · ${kindLabel(t)}${t.subject ? ' · ' + t.subject : ''}`;
+            const tk = taskOfAny(t), th = themeOf(Number(t.th) || 0);
+            if (TASKS[tk] && tk !== SQ.task) { SQ.task = tk; SQ.theme = 'all'; saveSQ(); }
+            const where = [TASKS[tk] ? `${TASKS[tk].name} · ${TASKS[tk].kind}` : '', th ? `${th.e} ${th.name}` : ''].filter(Boolean).join(' · ');
+            $('crumb').textContent = t.tcf ? `${t.examNo ? `📋 Past exam #${t.examNo}${t.freq ? ` · seen ${t.freq}×${t.last ? ', last ' + t.last : ''}` : ''}` : '📖 Practice'} · ${where}`
+                : t.own ? `${t.source === 'posted' ? '📝 Pasted' : '✨ Made for you'}${t.noLevel ? '' : ' · ' + t.level} · ${where}` : `📗 Everyday · ${t.level} · ${t.type}`;
             $('back').textContent = '← All questions';
             $('task-title').textContent = t.title;
             document.title = `${t.title} - Writing`;
@@ -312,6 +604,8 @@
             const r = results[t.id];
             if (r && r.feedback) renderFeedback(r.feedback, r.text); else $('feedback').classList.add('hidden');
             if (t.note && !results[t.id]) showError(`Your question is saved. ${t.note} Without AI there is no word bank or checklist for it.`);
+            $('attempts').classList.add('hidden'); renderAttempts();
+            renderSide();
             $('scroller').scrollTop = 0;
         }
         function showList(push) {
@@ -483,6 +777,8 @@ Only list real mistakes, at most 12, in the order they appear. "wrong" must be c
                 delete drafts[task.id]; store.set('writing_drafts', drafts);
                 if (typeof Activity !== 'undefined') Activity.record();
                 saveProgress(task.id, score);
+                WriteDB.addAttempt({ question_id: task.id, task: taskOfAny(task), theme: Number(task.th) || null, text, words: countWords(text), score, level: fb.level, exam: !!task.tcf, feedback: fb, at: Date.now() })
+                    .then(() => renderAttempts());
                 renderFeedback(fb, text);
                 $('feedback').scrollIntoView({ behavior: 'smooth', block: 'start' });
             } catch (err) {
@@ -578,11 +874,15 @@ Only list real mistakes, at most 12, in the order they appear. "wrong" must be c
             plan: (t.plan || []).map(String).filter(Boolean).slice(0, 6)
         });
         function saveOwn(t) {
-            ownTasks = [t, ...ownTasks.filter(x => x.id !== t.id)].slice(0, 40);
+            ownTasks = [t, ...ownTasks.filter(x => x.id !== t.id)].slice(0, 500);
             store.set('writing_own', ownTasks);
+            WriteDB.addQuestion(t);
         }
+        const x0 = (extra) => !extra || !extra.task ? '' : extra.task === 'W1' ? ' This is TCF Canada Tâche 1: a short message (60-120 words) to a named reader, to describe, tell or explain, with 2-3 precise points to cover.'
+            : extra.task === 'W2' ? ' This is TCF Canada Tâche 2: an article, letter or note for several readers (120-150 words), telling an experience and giving opinions, for a stated goal.'
+            : ' This is TCF Canada Tâche 3 (120-180 words): put two short opposing documents (about 60-90 words each, labelled "Document 1." and "Document 2.") in "fr", then ask the learner to sum up both views and give their own opinion.';
         // focus (from the card): { words, grammar } from « My lessons », { note } for a theme or Any topic
-        async function generateQuestion(subject, format, level, focus) {
+        async function generateQuestion(subject, format, level, focus, extra) {
             const f = focus || {};
             const fmtLabel = (FORMATS.find(([k]) => k === format) || [, format])[1];
             const earlier = ownTasks.filter(x => x.subject === subject).slice(0, 8);
@@ -591,7 +891,7 @@ Only list real mistakes, at most 12, in the order they appear. "wrong" must be c
                 f.grammar ? `The task should make the learner use this grammar point: ${f.grammar}` : '', !angle && f.note ? f.note : ''].filter(Boolean).join('\n');
             const topic = angle ? `${subject}, and more precisely: ${angle}` : subject;
             const messages = [
-                { role: 'system', content: `${window.FRANCE_FR || ''} You write French writing tasks in the style of the DELF and TCF exams, for CEFR level ${level}.
+                { role: 'system', content: `${window.FRANCE_FR || ''} You write French writing tasks in the style of the DELF and TCF exams, for CEFR level ${level}.${x0(extra)}
 The task must be clearly and specifically about the topic given, never a general question about the subject. Set a concrete situation: who the learner is writing to, why, and what happened.
 - Messages, emails and letters: a precise reason to write linked to the topic (inviting, complaining, asking for information, apologising, thanking…).
 - Stories and articles: a precise event or experience linked to the topic.
@@ -616,17 +916,18 @@ Reply with JSON only:
                 } catch (e) { /* keep the first task */ }
             }
             if (!t.fr) throw new Error('The AI reply could not be read. Please try again.');
-            const q = { id: 'ai-' + Date.now().toString(36), own: true, source: 'ai', level, subject, angle, format, type: fmtLabel,
-                title: String(t.title || subject), fr: String(t.fr), en: String(t.en || ''), words: WORDS[level], ...cleanTask(t) };
+            const x = extra || {}, tk = x.task || FMT_TASK[format] || 'W1';
+            const q = { id: 'ai-' + Date.now().toString(36), own: true, source: 'ai', level, subject, angle, format, type: fmtLabel, task: tk, th: x.th || 0, at: Date.now(),
+                title: String(t.title || subject), fr: String(t.fr), en: String(t.en || ''), words: TASK_WORDS[tk] || WORDS[level], ...cleanTask(t) };
             saveOwn(q);
             return q;
         }
-        async function onGenerate(btn, showError, subject, format, level) {
+        async function onGenerate(btn, showError, subject, format, level, extra) {
             showError('');
             const label = btn.textContent;
             btn.disabled = true; btn.textContent = 'Writing a question…';
             try {
-                const q = await generateQuestion(subject, format, level);
+                const q = await generateQuestion(subject, format, level, null, extra);
                 closeSheet();
                 openTask(q.id, true);
             } catch (err) {
@@ -639,7 +940,7 @@ Reply with JSON only:
             const level = suggestedLevel();   // only for the length; the correction doesn't assume a level
             $('post-error').classList.add('hidden');
             $('post-btn').disabled = true; $('post-btn').textContent = 'Reading your question…';
-            let q = { id: 'my-' + Date.now().toString(36), own: true, source: 'posted', noLevel: true, level, type: 'Your question',
+            let q = { id: 'my-' + Date.now().toString(36), own: true, source: 'posted', noLevel: true, level, type: 'Your question', task: SQ.task, th: Number(SQ.theme) || 0, at: Date.now(),
                 title: text.split(/[.?!\n]/)[0].slice(0, 60) || 'My question', fr: text, en: '', words: WORDS[level], include: [], bank: [], plan: [] };
             try {
                 // Keep the student's question; the AI adds a translation, a checklist, a word bank and a sensible length
@@ -675,13 +976,28 @@ Reply with JSON only:
             if (pk) { e.preventDefault(); openAny(pk.dataset.pkOpen, true); return; }
             if (e.target.closest('[data-sheet-close]') || e.target.id === 'sheet') { closeSheet(); return; }
             const nt = e.target.closest('[data-nudge-type]');
-            if (nt && picker) { maker.set({ about: 'library' }); picker.set(nt.dataset.nudgeType); return; }
+            if (nt) { const v = nt.dataset.nudgeType; if (TASKS[v]) { SQ.task = v; SQ.src = 'all'; } else SQ.src = v; SQ.theme = 'all'; refreshLists(); return; }
             const na = e.target.closest('[data-nudge-ai]');
-            if (na) { maker.set({ about: 'theme', level: na.dataset.nudgeAi }); return; }
+            if (na) { openNewSheet(na.dataset.nudgeAi); return; }
+            const op = e.target.closest('[data-sq-open]');
+            if (op && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openAny(op.dataset.sqOpen, true).catch(() => { location.href = op.href; }); return; }
+            const tk2 = e.target.closest('[data-sq-task]');
+            if (tk2) { if (SQ.task !== tk2.dataset.sqTask) { SQ.task = tk2.dataset.sqTask; SQ.theme = 'all'; } refreshLists(); return; }
+            const sr = e.target.closest('[data-sq-src]');
+            if (sr) { SQ.src = sr.dataset.sqSrc; refreshLists(); return; }
+            if (e.target.closest('[data-sq-more]')) { listShown += 60; const box = e.target.closest('#x-list') ? $('x-list') : $('q-list'); box.innerHTML = listHtml(box.id === 'x-list' && task ? task.id : null); return; }
+            const act = e.target.closest('[data-sq-act]');
+            if (act) { const a = act.dataset.sqAct; if (a === 'new') openNewSheet(); else if (a === 'paste') openSheet(); else randomQuestion(); return; }
+            const nab = e.target.closest('[data-new-about]');
+            if (nab) { newSt.about = nab.dataset.newAbout; $('new-own').value = ''; drawNewSheet(); return; }
+            const nl = e.target.closest('[data-new-level]');
+            if (nl) { newSt.level = nl.dataset.newLevel; store.set('writing_new_level', newSt.level); drawNewSheet(); return; }
+            if (e.target.closest('[data-new-close]') || e.target.id === 'new-sheet') { closeNewSheet(); return; }
+            const at = e.target.closest('[data-attempt]');
+            if (at && $('attempts')._list) { const a = $('attempts')._list[Number(at.dataset.attempt)]; if (a && a.feedback) { renderFeedback(Object.assign({}, a.feedback, { score: a.score }), a.text); $('feedback').scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
         });
         $('text').addEventListener('input', () => { updateCount(); clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 400); });
         $('back').addEventListener('click', () => {
-            if (task && task.tcf) { location.href = TCF.listHref(task.id); return; }
             showList(true);
         });
         TCF.wire($('model-box'), () => examTheme, (t) => speakFrench(t, 0.9));
@@ -696,8 +1012,10 @@ Reply with JSON only:
             if ($('text').value.trim() && !confirm('Clear your text?')) return;
             $('text').value = ''; updateCount(); saveDraft();
         });
-        $('open-post').addEventListener('click', () => openSheet());
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').classList.contains('hidden')) closeSheet(); });
+        document.addEventListener('change', (e) => { if (e.target.matches('[data-sq-topic]')) { SQ.theme = e.target.value; refreshLists(); } });
+        $('new-go').addEventListener('click', writeNewQuestion);
+        $('new-own').addEventListener('input', drawNewSheet);
+        document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('sheet').classList.contains('hidden')) closeSheet(); if (!$('new-sheet').classList.contains('hidden')) closeNewSheet(); });
         $('nudge-close').addEventListener('click', () => {
             const at = Math.max(0, ...Object.values(results).map(r => r.at || 0));
             store.set('writing_nudge_off', at); $('nudge').classList.add('hidden');
@@ -715,7 +1033,7 @@ Reply with JSON only:
         $('btn-sample').addEventListener('click', () => showSample(false));
         $('btn-another').addEventListener('click', () => {
             const showError = (m) => { if (m) showErrorBox(m); };
-            onGenerate($('btn-another'), showError, task.subject || task.title, task.format || DEFAULT_FORMAT[task.level], task.level);
+            onGenerate($('btn-another'), showError, task.subject || task.title, task.format || DEFAULT_FORMAT[task.level], task.level, { task: taskOfOwn(task), th: task.th || 0 });
         });
 
         // ---------- Routing: ?task=…, ?t=W1&theme=sante (a list), older ?view=task / ?tab=prep / ?view=level ----------
@@ -727,12 +1045,13 @@ Reply with JSON only:
             if (id && !findTask(id) && TCF.parseId(id)) {
                 try { const t = await TCF.taskFromId(id); if (t) examTasks = [t, ...examTasks.filter(x => x.id !== t.id)]; } catch (e) { console.warn(e); }
             }
-            if (type || slug) maker.set({ about: 'library', scroll: false });   // back from an exam question: its list
+            if (TASKS[type]) { SQ.task = type; if (!slug) SQ.theme = 'all'; saveSQ(); }
+            else if (type === 'everyday') { SQ.src = 'everyday'; saveSQ(); }
             if (id && findTask(id)) openTask(id, false); else showList(false);
-            initPicker(type, slug);
         }
         window.addEventListener('popstate', route);
         route();
+        WriteDB.loadMine().then(added => { if (added) { if (task) renderSide(); else renderQuestions(); } }).finally(() => WriteDB.flush());
     </script>
 </body>
 </html>

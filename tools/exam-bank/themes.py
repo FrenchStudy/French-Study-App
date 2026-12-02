@@ -72,7 +72,7 @@ def main():
                 fixes[k.strip()] = int(v)
     ix = json.loads((TCF / 'index.json').read_text(encoding='utf-8'))
     counts, how = {}, {'rule': 0, 'default': 0, 'fix': 0}
-    rows, listing = [], []
+    rows, listing, wlisting = [], [], []
     for meta in ix['themes']:
         slug = meta['slug']
         path = TCF / f'{slug}.json'
@@ -96,15 +96,21 @@ def main():
                 counts[th] = counts.get(th, 0) + 1
             rows.append((p['task'], th, why, slug, p['id'], p.get('title', '')))
         path.write_text(json.dumps(t, ensure_ascii=False), encoding='utf-8')
-        for k, p in enumerate(q for q in t['prompts'] if q['task'][0] == 'S'):
-            line = '' if p['task'] != 'S2' else ' '.join(p['prompt'])
+        for k, p in enumerate(t['prompts']):
+            line = '' if p['task'] in ('S1', 'S3') else ' '.join(p['prompt'][:1])
+            line = line.replace('Document 1. ', '')
             if len(line) > 110:
                 line = line[:110].rsplit(' ', 1)[0] + '…'
-            listing.append({'id': f'tcf-{slug}-{p["id"]}', 't': p['task'], 'th': p['th'], 's': 'exam' if p.get('src') == 'exam' else 'pack',
-                            'n': p.get('exam', 0), 'fr': p.get('title', ''), 'en': p.get('title_en', ''), 'l': line})
-    # One small file with every speaking question for the Questions list (the full question loads its theme file)
+            q = {'id': f'tcf-{slug}-{p["id"]}', 't': p['task'], 'th': p['th'], 's': 'exam' if p.get('src') == 'exam' else 'pack',
+                 'n': p.get('exam', 0), 'fr': p.get('title', ''), 'en': p.get('title_en', ''), 'l': line}
+            if p.get('freq'):
+                q['f'] = p['freq']
+            (listing if p['task'][0] == 'S' else wlisting).append(q)
+    # Small files with every speaking / writing question for the Questions lists (the full question loads its theme file)
     listing.sort(key=lambda q: (q['t'], q['s'] != 'exam', q['n'] or 0, q['id']))
     (TCF / 'speaking-list.json').write_text(json.dumps({'v': 1, 'q': listing}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    wlisting.sort(key=lambda q: (q['t'], q['s'] != 'exam', q['n'] or 0, q['id']))
+    (TCF / 'writing-list.json').write_text(json.dumps({'v': 1, 'q': wlisting}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print('Speaking questions per theme:', dict(sorted(counts.items())))
     print('How:', how)
     if '--list' in sys.argv:
