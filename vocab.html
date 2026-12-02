@@ -48,6 +48,7 @@
     <script src="js/picture-page.js"></script>
     <script src="js/connectors-data.js"></script>
     <script src="js/connector-lessons.js"></script>
+    <script src="js/connector-page.js"></script>
     <script src="js/scale-data.js"></script>
     <script src="js/scale-tool.js"></script>
     <script src="js/nationalites.js"></script>
@@ -1626,7 +1627,7 @@
             if (push) history.pushState({}, '', topicUrl(topic.id, s));
             const palaceTab = document.querySelector('[data-step="palace"] .step-name');
             // "Palace" on phones so the five steps fit on one line
-            const shortName = (n) => /video/i.test(n) ? 'Video' : /palace/i.test(n) ? 'Palace' : /picture|map|house/i.test(n) ? 'Picture' : /chart|connect/i.test(n) ? 'Chart' : /clock/i.test(n) ? 'Clock' : /calendar/i.test(n) ? 'Calendar' : /builder/i.test(n) ? 'Builder' : n.split(/\s+/)[0].slice(0, 9);
+            const shortName = (n) => /video/i.test(n) ? 'Video' : /palace/i.test(n) ? 'Palace' : /picture|map|house/i.test(n) ? 'Picture' : /connect/i.test(n) ? 'Connectors' : /chart/i.test(n) ? 'Chart' : /clock/i.test(n) ? 'Clock' : /calendar/i.test(n) ? 'Calendar' : /builder/i.test(n) ? 'Builder' : n.split(/\s+/)[0].slice(0, 9);
             if (palaceTab) palaceTab.innerHTML = toolFor(topic) ? `<span class="lbl-long">${escapeHtml(toolFor(topic).name)}</span><span class="lbl-short">${escapeHtml(shortName(toolFor(topic).name))}</span>` : '<span class="lbl-short">Palace</span><span class="lbl-long">Memory palace</span>';
             STEP_LABEL.palace = toolFor(topic) ? toolFor(topic).next : 'Walk the memory palace';
             const nxStep = allowed[allowed.indexOf(s) + 1];
