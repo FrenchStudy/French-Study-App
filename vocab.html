@@ -69,7 +69,7 @@
             <div id="topics-view" class="space-y-4">
                 <div>
                     <h1 class="text-2xl font-black text-slate-900">Vocabulary</h1>
-                    <p class="text-sm text-slate-500 mt-1">Topics from A1 to C2, plus the 5,000 most common words. In each one: learn the words, practise them with flashcards, then play games to test yourself. <b class="text-slate-700">Words by ear</b>: 3,000 words with a memory hook each (Mon lexique TCF words in amber), to listen to as a list.</p>
+                    <p class="text-sm text-slate-500 mt-1">Topics from A1 to C2. In each one: learn the words, practise them with flashcards, then play games to test yourself.<span data-admin-only> Admin: you also see the 5,000 most common words, <b class="text-slate-700">Words by ear</b> and the 📋 TCF exam words.</span></p>
                 </div>
                 <div class="flex flex-col md:flex-row md:items-center gap-3">
                     <div id="topic-levels" class="flex gap-1 p-1 bg-slate-200/70 rounded-xl" style="flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;flex:0 1 auto;min-width:0" role="tablist" aria-label="Level"></div>
@@ -527,6 +527,10 @@
             ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].forEach(lv => TOPICS.filter(x => x.n && !x.exam && x.level === lv).forEach(x => { x.no = ++no; }));
         }
         const topicById = (id) => TOPICS.find(x => x.id === id);
+        // Admins only (config.js Admin): the 5,000 most common words, Words by ear, the 📋 TCF exam words and topics 66–70.
+        // Students see the topics' own words. Nothing is deleted: ticks on hidden words stay in the word bank.
+        const adm = () => !!(window.Admin && window.Admin.on);
+        const shownTopics = () => TOPICS.filter(x => adm() || (!x.exam && !x.freq));
         const lessonDone = (l) => !!LocalStore.get('lessons_done', {})['i:' + l.id];
         function topicState(tp) {
             if (tp.lesson && !tp.n) return { done: lessonDone(tp.lesson), started: lessonDone(tp.lesson), label: lessonDone(tp.lesson) ? 'Done' : 'Lesson' };
@@ -657,6 +661,7 @@
         const examWordsAll = () => examP || (examP = fetch('content/vocab/exam-words.json').then(r => r.ok ? r.json() : {}).catch(() => { examP = null; return {}; }));
         const examCount = (n) => ((window.themeById && themeById(n)) || {}).x || 0;
         async function addExamWords(d, n) {
+            if (!adm()) return;   // the exam words are for admins only
             const list = (await examWordsAll())[n] || [];
             if (!list.length) return;
             const byKey = new Map(d.words.map(w => [w.key, w]));
@@ -1293,11 +1298,12 @@
         const BULK_HEAD = ['Level', 'Topic', 'Chapter', 'Article', 'French', 'English', 'Example', 'Example (English)'];
         function renderBulkScope() {
             const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-            const levels = [...new Set(TOPICS.filter(x => x.n).map(x => x.level))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+            const T = shownTopics();
+            const levels = [...new Set(T.filter(x => x.n).map(x => x.level))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
             const keep = $('bulk-scope').value;
-            $('bulk-scope').innerHTML = levels.map(lv => `<option value="${lv}">${lv} topics (${TOPICS.filter(x => x.n && x.level === lv).length})</option>`).join('')
-                + `<option value="topics">Every topic, ${levels[0] || 'A1'} to ${levels[levels.length - 1] || 'C2'} (${TOPICS.filter(x => x.n).length})</option>
-                   <option value="TOP">The ${FREQ_TOTAL.toLocaleString('en')} most common words</option>`;
+            $('bulk-scope').innerHTML = levels.map(lv => `<option value="${lv}">${lv} topics (${T.filter(x => x.n && x.level === lv).length})</option>`).join('')
+                + `<option value="topics">Every topic, ${levels[0] || 'A1'} to ${levels[levels.length - 1] || 'C2'} (${T.filter(x => x.n).length})</option>`
+                + (adm() ? `<option value="TOP">The ${FREQ_TOTAL.toLocaleString('en')} most common words</option>` : '');
             const level = currentLevel();
             const has = (v) => [...$('bulk-scope').options].some(o => o.value === v);
             $('bulk-scope').value = keep && has(keep) ? keep : has(level) ? level : (levels[0] || 'topics');
@@ -1327,7 +1333,7 @@
                     return wordRow('Most common', `Words ${set}–${set + FREQ_DECK_SIZE - 1}`, WordMemory.easy(w) ? 'Same as in English' : '', w);
                 });
             }
-            const topics = TOPICS.filter(x => x.n && (scope === 'topics' || x.level === scope));
+            const topics = shownTopics().filter(x => x.n && (scope === 'topics' || x.level === scope));
             let wordsOf;
             if (dbThemes) {
                 const ids = new Set(topics.map(x => x.n));
@@ -1684,6 +1690,7 @@
         }
         function resolveTopic(id) {
             if (id === 'review') return { id: 'review', title: 'Review', level: '' };
+            if (!adm() && (String(id).startsWith('freq:') || (topicById(id) || {}).exam)) return null;   // admin-only lists
             if (String(id).startsWith('tcf:')) return { id, tcf: String(id).slice(4), title: 'Exam theme words', level: '' };
             return topicById(id) || (String(id).startsWith('freq:') ? freqTopic(id) : null);
         }
@@ -1758,9 +1765,9 @@
 
         // ---------- The topic list ----------
         function currentLevel() {
-            const levels = [...new Set(TOPICS.map(x => x.level))];
+            const levels = [...new Set(shownTopics().map(x => x.level))];
             const saved = store.get('vocab_level', null);
-            if (levels.includes(saved) || saved === 'EAR') return saved;
+            if (levels.includes(saved) || (saved === 'EAR' && adm())) return saved;
             const profileLevel = (LocalStore.get('fs_profile', {}) || {}).level;
             return levels.includes(profileLevel) ? profileLevel : levels[0];
         }
@@ -1826,14 +1833,14 @@
             renderBulkScope();
             const words = plain($('topic-search').value.trim()).split(/\s+/).filter(Boolean);
             const level = currentLevel();
-            const levels = [...new Set(TOPICS.map(x => x.level))];
+            const levels = [...new Set(shownTopics().map(x => x.level))];
             $('topic-levels').innerHTML = levels.map(lv => {
-                const list = TOPICS.filter(x => x.level === lv && (x.n || x.freq));   // the small lessons are not counted
+                const list = shownTopics().filter(x => x.level === lv && (x.n || x.freq));   // the small lessons are not counted
                 const n = list.filter(x => topicState(x).done).length;
                 const on = lv === level && !words.length;
                 return `<button type="button" role="tab" aria-selected="${on}" data-level="${lv}" style="white-space:nowrap" class="shrink-0 px-2.5 py-1.5 rounded-lg text-sm font-bold transition ${on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">
                     ${levelLabel(lv)}<span class="ml-1.5 text-xs font-semibold ${on ? lvStyle(lv)[0] : 'text-slate-400'}">${n}/${list.length}${lv === 'TOP' ? ' sets' : ''}</span></button>`;
-            }).join('') + `<button type="button" role="tab" aria-selected="${level === 'EAR' && !words.length}" data-level="EAR" style="white-space:nowrap" class="shrink-0 px-2.5 py-1.5 rounded-lg text-sm font-bold transition ${level === 'EAR' && !words.length ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">🎧 Words by ear<span class="ml-1.5 text-xs font-semibold text-slate-400">3,000</span></button>`;
+            }).join('') + (!adm() ? '' : `<button type="button" role="tab" aria-selected="${level === 'EAR' && !words.length}" data-level="EAR" style="white-space:nowrap" class="shrink-0 px-2.5 py-1.5 rounded-lg text-sm font-bold transition ${level === 'EAR' && !words.length ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">🎧 Words by ear<span class="ml-1.5 text-xs font-semibold text-slate-400">3,000</span></button>`);
             { const bar = $('topic-levels'), on = bar.querySelector('[aria-selected="true"]');   // one row: keep the chosen level in view
               if (on && (on.offsetLeft < bar.scrollLeft || on.offsetLeft + on.offsetWidth > bar.scrollLeft + bar.clientWidth)) bar.scrollLeft = on.offsetLeft - 8; }
             const ear = level === 'EAR' && !words.length;
@@ -1848,8 +1855,8 @@
             const hitsOf = (x) => x.n ? (wordIndex()[x.n] || []).filter(e => words.every(w => anyExact ? exact(e.t, w) : startsWord(e.t, w))) : [];
             const hits = {};
             const list = words.length
-                ? TOPICS.filter(x => !x.freq && (titleHit(x) || (hits[x.id] = hitsOf(x)).length)).sort((a, b) => titleHit(b) - titleHit(a))
-                : TOPICS.filter(x => x.level === level);
+                ? shownTopics().filter(x => !x.freq && (titleHit(x) || (hits[x.id] = hitsOf(x)).length)).sort((a, b) => titleHit(b) - titleHit(a))
+                : shownTopics().filter(x => x.level === level);
             const nxt = words.length ? null : nextTopicIn(list);
             const bandHeading = (x) => {
                 if (!x.freq || words.length) return '';
@@ -1874,7 +1881,7 @@
                         ${sub}
                         ${hits[x.id] && hits[x.id].length ? `<span class="block mt-1.5 text-sm text-slate-600">🔎 ${hits[x.id].slice(0, 3).map(e => `<b class="text-slate-800">${escapeHtml(e.fr)}</b>${e.en ? ' · ' + escapeHtml(e.en) : ''}`).join(' &nbsp; ')}${hits[x.id].length > 3 ? ` <span class="text-slate-400">+${hits[x.id].length - 3}</span>` : ''}</span>` : ''}
                         ${x.n && x.lesson ? `<span class="inline-block mt-2 text-xs font-bold uppercase tracking-wide text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">▶ Hands-on lesson</span>` : ''}
-                        ${x.n && examCount(x.n) ? `<span class="inline-block mt-2 text-xs font-bold px-2 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e">📋 ${x.exam ? examCount(x.n) + ' exam words' : '+' + examCount(x.n) + ' exam words'}</span>` : ''}
+                        ${x.n && adm() && examCount(x.n) ? `<span class="inline-block mt-2 text-xs font-bold px-2 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e">📋 ${x.exam ? examCount(x.n) + ' exam words' : '+' + examCount(x.n) + ' exam words'}</span>` : ''}
                     </span></a>`;
             })()).join('') : '<p class="text-sm text-slate-500">No topics match your search.</p>';
         }
@@ -2048,6 +2055,13 @@
             mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
             place();
         })();
+
+        // An admin's profile arrives after the page starts: show the admin-only topics then
+        document.addEventListener('admin-change', () => {
+            if (!TOPICS.length) return;
+            if (!$('topics-view').classList.contains('hidden')) renderTopics();
+            else { const id = new URLSearchParams(location.search).get('topic'); if (id && !topic) route(); }
+        });
 
         // ---------- Routing: ?topic=theme:9&step=practise, ?topic=freq:51, ?topic=review; older links still work ----------
         function route() {
