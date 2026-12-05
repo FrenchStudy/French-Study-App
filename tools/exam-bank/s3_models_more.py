@@ -139,5 +139,138 @@ add(64, [
 ["Chaque geste compte.","Les entreprises polluent plus que les particuliers.","Il faut éduquer les enfants dès le plus jeune âge.","Les gouvernements doivent montrer l'exemple.","Agir ensemble, c'est plus efficace."],
 ["Je ne pense pas que + subjonctif | Je ne pense pas que les individus puissent tout résoudre seuls.","Si + imparfait → conditionnel | Si chaque famille triait ses déchets, les émissions baisseraient.","Gérondif | En apprenant aux enfants à éteindre la lumière, on forme des citoyens conscients.","Pour que + subjonctif | …pour que nos efforts aient un véritable sens."])
 
+# ---- Batch 2 (5 Dec 2026): questions 65–76 ----
+add(65, [
+"On entend souvent dire qu'Internet a transformé le monde en un « village global ». Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je suis convaincu(e) qu'Internet a rapproché les gens, même si je ne pense pas qu'il ait supprimé toutes les distances.",
+"D'abord, Internet permet de communiquer instantanément avec n'importe qui. Grâce aux appels vidéo, je parle chaque semaine avec ma famille restée dans mon pays, ce qui aurait été impossible ou très cher il y a trente ans.",
+"Ensuite, l'information circule partout en quelques secondes. Ce qui se passe à l'autre bout du monde est connu immédiatement, si bien qu'on se sent concerné par des événements lointains, comme un village où tout le monde sait tout.",
+"Certes, bien qu'Internet nous relie, il n'en reste pas moins que des milliards de personnes n'y ont pas encore accès. De plus, on peut avoir des centaines d'amis en ligne et se sentir seul dans son propre quartier.",
+"En définitive, Internet a créé un village, mais un village inégal : l'essentiel est que chacun puisse y avoir accès et que les liens virtuels ne remplacent pas les vrais."],
+["le village global | global village","communiquer | to communicate","instantanément | instantly","un appel vidéo | video call","circuler | to circulate","se sentir concerné(e) | to feel involved","la fracture numérique | digital divide","relier | to connect","virtuel(le) | virtual","l'accès à Internet | Internet access"],
+["Internet rapproche les familles éloignées.","L'information circule en quelques secondes.","Tout le monde n'a pas accès à Internet.","On peut se sentir seul malgré les réseaux sociaux.","Les liens réels restent indispensables."],
+["Je ne pense pas que + subjonctif passé | Je ne pense pas qu'il ait supprimé toutes les distances.","Conditionnel passé | …ce qui aurait été impossible il y a trente ans.","Bien que + subjonctif | Bien qu'Internet nous relie, il n'en reste pas moins que…","L'essentiel est que + subjonctif | L'essentiel est que chacun puisse y avoir accès."])
+
+add(66, [
+"La question de savoir si l'on peut choisir de ne pas avoir d'enfants fait débat, surtout à une époque où de plus en plus de couples font ce choix.",
+"Pour ma part, je pense que c'est une décision personnelle qui doit être respectée, même si elle surprend encore beaucoup de gens.",
+"D'abord, avoir un enfant est un engagement pour toute la vie. Il vaut mieux ne pas en avoir que d'en avoir un sans vraiment le désirer. Une personne qui ne se sent pas prête a raison d'être honnête avec elle-même.",
+"Ensuite, les raisons de ce choix sont souvent réfléchies : la carrière, le coût de la vie, ou encore l'inquiétude pour l'avenir de la planète. En consacrant leur temps à d'autres projets, ces personnes peuvent aussi être très utiles à la société, par exemple dans le bénévolat.",
+"Certes, dans certaines cultures, ne pas avoir d'enfants est mal vu, et certains disent que ces personnes le regretteront en vieillissant. Il est vrai que la question de la solitude peut se poser. Toutefois, bien que ce risque existe, avoir des enfants ne garantit pas de ne jamais être seul.",
+"En somme, il me semble essentiel que chacun puisse choisir librement, sans être jugé, car il n'y a pas une seule façon de réussir sa vie."],
+["un choix personnel | a personal choice","un engagement | a commitment","désirer | to want","se sentir prêt(e) | to feel ready","la carrière | career","le coût de la vie | cost of living","être mal vu | to be frowned upon","regretter | to regret","la solitude | loneliness","juger | to judge"],
+["C'est un choix qui appartient à chacun.","Avoir un enfant est une grande responsabilité.","La pression sociale reste forte.","On peut être heureux sans enfants.","Il ne faut pas juger les autres."],
+["Il vaut mieux … que de … | Il vaut mieux ne pas en avoir que d'en avoir un sans le désirer.","Gérondif | En consacrant leur temps à d'autres projets, ces personnes sont utiles.","Bien que + subjonctif | Bien que ce risque existe, avoir des enfants ne garantit rien.","Il est essentiel que + subjonctif | Il me semble essentiel que chacun puisse choisir librement."])
+
+add(67, [
+"La question de savoir si les journaux télévisés doivent montrer des images violentes fait débat, surtout à une époque où ces images circulent déjà partout sur les réseaux sociaux.",
+"Pour ma part, je pense qu'il faudrait les limiter fortement, même si je ne crois pas qu'on puisse les supprimer complètement.",
+"D'abord, ces images peuvent choquer les enfants, qui regardent souvent le journal avec leurs parents à l'heure du repas. Un enfant qui voit des scènes de guerre ou d'accident peut faire des cauchemars ou devenir anxieux.",
+"Ensuite, à force de voir de la violence, on finit par s'y habituer, si bien que les images ne nous touchent plus. Ce qui devait réveiller notre conscience finit par nous rendre indifférents.",
+"Certes, certaines images sont nécessaires pour montrer la réalité. Sans les photos de certaines guerres, l'opinion publique n'aurait peut-être pas réagi. Il n'en reste pas moins qu'on peut informer sans tout montrer, par exemple en prévenant les téléspectateurs ou en floutant les scènes les plus dures.",
+"Tout bien considéré, l'essentiel est que les journalistes trouvent un équilibre entre le devoir d'informer et le respect des victimes et du public."],
+["le journal télévisé | TV news","une image violente | a violent image","choquer | to shock","un cauchemar | a nightmare","s'habituer à | to get used to","indifférent(e) | indifferent","l'opinion publique | public opinion","flouter | to blur","le devoir d'informer | duty to inform","un téléspectateur | a viewer"],
+["Les enfants regardent souvent le journal en famille.","Trop de violence nous rend indifférents.","Certaines images ont changé l'histoire.","On peut prévenir avant de montrer une scène choquante.","Il faut respecter les victimes."],
+["Il faudrait + conditionnel | Il faudrait les limiter fortement.","Si bien que | …si bien que les images ne nous touchent plus.","Conditionnel passé | Sans ces photos, l'opinion publique n'aurait peut-être pas réagi.","Gérondif | On peut informer en prévenant les téléspectateurs."])
+
+add(68, [
+"La question de savoir s'il est bon d'exercer plusieurs métiers dans sa carrière se pose de plus en plus, surtout à une époque où les métiers changent si vite.",
+"Pour ma part, je suis convaincu(e) que c'est une bonne chose, à condition que ces changements soient choisis et non subis.",
+"D'abord, changer de métier permet d'éviter la routine et l'ennui. Quelqu'un qui fait le même travail pendant quarante ans risque de perdre sa motivation. Mon oncle, par exemple, a été comptable, puis il est devenu enseignant à cinquante ans, et il dit qu'il n'a jamais été aussi heureux.",
+"Ensuite, en exerçant plusieurs métiers, on développe des compétences variées qui rendent plus adaptable. Sur un marché du travail incertain, c'est un véritable atout.",
+"Certes, changer souvent de métier peut inquiéter les employeurs, qui préfèrent parfois les profils stables. De plus, se reconvertir demande du temps et de l'argent pour se former. Néanmoins, ces obstacles peuvent être surmontés si l'on est bien accompagné.",
+"En somme, exercer plusieurs métiers enrichit la vie professionnelle, pourvu que chaque changement corresponde à un vrai projet."],
+["exercer un métier | to work in a profession","se reconvertir | to change careers","la routine | routine","l'ennui | boredom","une compétence | a skill","adaptable | adaptable","un atout | an asset","un profil stable | a stable profile","se former | to train","subir | to undergo (unwillingly)"],
+["Changer de métier évite la routine.","Chaque expérience apporte de nouvelles compétences.","Une reconversion demande du courage.","Les employeurs apprécient la polyvalence.","Il faut avoir un vrai projet."],
+["À condition que + subjonctif | …à condition que ces changements soient choisis.","Gérondif | En exerçant plusieurs métiers, on développe des compétences variées.","Relatif « qui » + conditionnel | …les employeurs, qui préfèrent parfois les profils stables.","Pourvu que + subjonctif | …pourvu que chaque changement corresponde à un vrai projet."])
+
+add(69, [
+"On entend souvent dire que l'État devrait tout gérer. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je suis d'accord avec cette affirmation : l'État ne peut pas tout contrôler, et ce n'est d'ailleurs pas souhaitable.",
+"D'abord, il est matériellement impossible de tout surveiller. Même avec beaucoup de policiers et d'inspecteurs, l'État ne peut pas vérifier chaque comportement. C'est pourquoi la société repose aussi sur la responsabilité de chaque citoyen.",
+"Ensuite, un État qui voudrait tout contrôler menacerait nos libertés. Si le gouvernement décidait de ce qu'on mange, de ce qu'on lit ou de ce qu'on dit, nous vivrions dans un régime autoritaire. Ce qui fait la force d'une démocratie, c'est justement l'équilibre entre règles et liberté.",
+"Certes, il y a des domaines dont l'État doit absolument s'occuper : la sécurité, la santé publique ou l'éducation. Bien qu'il ne puisse pas tout faire, il a le devoir de protéger les plus faibles.",
+"En définitive, l'État doit fixer un cadre, mais il faudrait que les citoyens, les associations et les entreprises prennent aussi leur part de responsabilité."],
+["l'État | the state","contrôler | to control","surveiller | to monitor","la responsabilité | responsibility","un citoyen | a citizen","menacer | to threaten","les libertés | freedoms","un régime autoritaire | an authoritarian regime","la démocratie | democracy","fixer un cadre | to set a framework"],
+["L'État ne peut pas être partout.","Trop de contrôle menace la liberté.","Chaque citoyen a sa part de responsabilité.","L'État doit protéger les plus faibles.","Les associations jouent un rôle important."],
+["Si + imparfait → conditionnel | Si le gouvernement décidait de tout, nous vivrions dans un régime autoritaire.","Mise en relief | Ce qui fait la force d'une démocratie, c'est l'équilibre.","Pronom relatif « dont » | Il y a des domaines dont l'État doit s'occuper.","Bien que + subjonctif | Bien qu'il ne puisse pas tout faire, il a le devoir de protéger."])
+
+add(70, [
+"La question de savoir si les adultes jugent les jeunes de façon pessimiste n'est pas nouvelle : déjà dans l'Antiquité, on se plaignait de « la jeunesse d'aujourd'hui ».",
+"Pour ma part, je suis plutôt d'accord : beaucoup d'adultes ont un regard trop négatif sur les jeunes, même si ce n'est pas le cas de tous.",
+"D'abord, on reproche souvent aux jeunes de passer leur vie sur leur téléphone et de ne pas faire d'efforts. Pourtant, ce sont eux qui manifestent pour le climat, qui font du bénévolat et qui apprennent seuls des compétences sur Internet.",
+"Ensuite, ce pessimisme vient souvent de la peur du changement. Les adultes comparent les jeunes à ce qu'ils étaient eux-mêmes, si bien que tout ce qui est différent leur paraît moins bien.",
+"Certes, certaines inquiétudes sont légitimes, comme l'isolement ou la dépendance aux écrans. Il n'en reste pas moins qu'une génération qu'on critique sans arrêt risque de perdre confiance en elle.",
+"En somme, il faudrait que les adultes fassent davantage confiance aux jeunes et les écoutent, car c'est eux qui construiront le monde de demain."],
+["un regard pessimiste | a pessimistic view","la jeunesse | youth","reprocher à | to criticise","manifester | to demonstrate","le bénévolat | volunteering","la peur du changement | fear of change","légitime | legitimate","la dépendance aux écrans | screen addiction","une génération | a generation","faire confiance à | to trust"],
+["Chaque génération critique la suivante.","Les jeunes s'engagent pour le climat.","Il faut écouter les jeunes.","Les écrans posent de vrais problèmes.","Les jeunes construiront le monde de demain."],
+["Mise en relief | Ce sont eux qui manifestent pour le climat.","Si bien que | …si bien que tout ce qui est différent leur paraît moins bien.","Il n'en reste pas moins que | Il n'en reste pas moins qu'une génération critiquée perd confiance.","Il faudrait que + subjonctif | Il faudrait que les adultes fassent davantage confiance aux jeunes."])
+
+add(71, [
+"L'idée que tout le monde devrait avoir le même salaire dans une entreprise peut sembler juste, surtout à une époque où les écarts de salaire sont parfois énormes.",
+"Pour ma part, je ne pense pas que ce soit une bonne idée, même si je suis convaincu(e) que les écarts actuels sont souvent excessifs.",
+"D'abord, les postes n'exigent pas tous les mêmes responsabilités ni les mêmes années d'études. Un chirurgien qui a étudié dix ans et qui prend des décisions vitales ne peut pas être payé comme un stagiaire.",
+"Ensuite, un salaire identique pour tous risquerait de démotiver les employés. Si l'on gagnait la même chose en travaillant beaucoup ou peu, pourquoi faire des efforts ? La possibilité de progresser est une source importante de motivation.",
+"Certes, dans certaines grandes entreprises, le patron gagne trois cents fois plus qu'un ouvrier, ce qui est difficile à justifier. Il est vrai aussi que des salaires plus proches créent un meilleur esprit d'équipe.",
+"En définitive, l'égalité totale n'est pas souhaitable, mais il faudrait que les écarts restent raisonnables pour que chacun se sente respecté."],
+["le salaire | salary","un écart de salaire | pay gap","exiger | to require","les responsabilités | responsibilities","démotiver | to demotivate","progresser | to advance","un stagiaire | an intern","l'esprit d'équipe | team spirit","justifier | to justify","raisonnable | reasonable"],
+["Tous les postes ne demandent pas les mêmes compétences.","Le mérite doit être récompensé.","Certains écarts sont injustes.","Un salaire juste motive les employés.","L'égalité totale est irréaliste."],
+["Je ne pense pas que + subjonctif | Je ne pense pas que ce soit une bonne idée.","Si + imparfait → conditionnel | Si l'on gagnait la même chose, pourquoi faire des efforts ?","Relatif « ce qui » | …ce qui est difficile à justifier.","Pour que + subjonctif | …pour que chacun se sente respecté."])
+
+add(72, [
+"On entend souvent dire qu'on peut être heureux seul, sans amis. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je ne pense pas qu'on puisse être vraiment heureux sans aucun ami, même si l'on peut très bien vivre avec peu d'amis.",
+"D'abord, l'être humain est un être social. Les amis nous écoutent, nous conseillent et nous soutiennent quand tout va mal. Quand j'ai perdu mon emploi, ce sont mes amis qui m'ont redonné confiance.",
+"Ensuite, partager ses joies les rend plus fortes. Un voyage, une bonne nouvelle ou un simple repas ont plus de saveur quand on les vit avec des gens qu'on aime. Plusieurs études montrent d'ailleurs que les personnes entourées vivent plus longtemps.",
+"Certes, certaines personnes aiment la solitude et trouvent leur bonheur dans la lecture, la nature ou leur famille. Il est vrai aussi que mieux vaut être seul que mal accompagné. Toutefois, même les plus solitaires ont généralement besoin d'un ou deux confidents.",
+"En somme, on n'a pas besoin de beaucoup d'amis pour être heureux, mais il me semble essentiel d'en avoir au moins quelques-uns sur qui compter."],
+["être heureux(se) | to be happy","un être social | a social being","soutenir | to support","redonner confiance | to restore confidence","partager | to share","être entouré(e) | to have people around","la solitude | solitude","un(e) confident(e) | a confidant","compter sur | to count on","mieux vaut … que | better … than"],
+["Les amis nous aident dans les moments difficiles.","Partager rend la joie plus grande.","La qualité compte plus que la quantité.","Certaines personnes aiment être seules.","Il faut avoir quelqu'un sur qui compter."],
+["Je ne pense pas que + subjonctif | Je ne pense pas qu'on puisse être heureux sans aucun ami.","Mise en relief | Ce sont mes amis qui m'ont redonné confiance.","Mieux vaut … que | Mieux vaut être seul que mal accompagné.","Pronom relatif « sur qui » | …quelques amis sur qui compter."])
+
+add(73, [
+"La question de savoir si les voyages dans l'espace sont trop coûteux fait débat, surtout à une époque où des milliardaires s'offrent des vols touristiques en orbite.",
+"Pour ma part, je pense que la recherche spatiale est utile, même si je suis convaincu(e) que le tourisme spatial est un luxe inutile.",
+"D'abord, la recherche spatiale a apporté de nombreuses découvertes dont nous profitons tous les jours : les satellites pour la météo et le GPS, certains matériaux ou encore des progrès en médecine. Sans elle, notre vie quotidienne serait très différente.",
+"Ensuite, observer la Terre depuis l'espace nous aide à comprendre le réchauffement climatique. En mesurant la fonte des glaces ou la déforestation, les satellites fournissent des données essentielles aux scientifiques.",
+"Certes, ces programmes coûtent des milliards, alors que des millions de personnes manquent de nourriture ou de soins. Il est vrai aussi que les vols touristiques polluent énormément pour le simple plaisir de quelques riches.",
+"Tout bien considéré, il faudrait distinguer la science, qui profite à l'humanité, du tourisme spatial, qui devrait être fortement taxé, voire limité."],
+["la recherche spatiale | space research","le tourisme spatial | space tourism","un satellite | a satellite","une découverte | a discovery","un milliardaire | a billionaire","la fonte des glaces | melting ice","la déforestation | deforestation","les données | data","coûteux / coûteuse | costly","voire | or even"],
+["Les satellites nous rendent de grands services.","Le tourisme spatial est réservé aux riches.","L'argent pourrait servir à d'autres causes.","La science spatiale aide à protéger la planète.","Il faut distinguer recherche et loisir."],
+["Pronom relatif « dont » | …des découvertes dont nous profitons tous les jours.","Gérondif | En mesurant la fonte des glaces, les satellites fournissent des données.","Alors que (opposition) | …alors que des millions de personnes manquent de nourriture.","Voire | …qui devrait être fortement taxé, voire limité."])
+
+add(74, [
+"La question de savoir s'il faut interdire le téléphone personnel au travail fait débat, surtout à une époque où nous le consultons des dizaines de fois par jour.",
+"Pour ma part, je ne pense pas qu'une interdiction totale soit nécessaire, mais il faudrait que son usage soit encadré.",
+"D'abord, le téléphone est une source de distraction importante. Chaque notification interrompt notre concentration, si bien qu'il faut ensuite plusieurs minutes pour se remettre au travail. Dans certains métiers, comme la conduite ou la chirurgie, une seconde d'inattention peut être dangereuse.",
+"Ensuite, il est parfois nécessaire de garder son téléphone : un parent doit pouvoir être joint si son enfant est malade à l'école. Interdire complètement le téléphone serait donc injuste et peu réaliste.",
+"Certes, certaines entreprises qui ont interdit les téléphones ont vu leur productivité augmenter. Bien que ces résultats soient intéressants, il n'en reste pas moins que la confiance est plus efficace que l'interdiction.",
+"En définitive, l'essentiel est que chaque employé utilise son téléphone de façon responsable, par exemple seulement pendant les pauses ou en cas d'urgence."],
+["le téléphone portable | mobile phone","interdire | to ban","une distraction | a distraction","une notification | a notification","la concentration | concentration","l'inattention | inattention","être joint(e) | to be reachable","la productivité | productivity","encadrer | to regulate","la confiance | trust"],
+["Les notifications nous déconcentrent.","Il faut pouvoir être joint en cas d'urgence.","Les pauses sont faites pour consulter son téléphone.","La confiance vaut mieux que l'interdiction.","Certains métiers exigent une attention totale."],
+["Je ne pense pas que + subjonctif | Je ne pense pas qu'une interdiction totale soit nécessaire.","Si bien que | …si bien qu'il faut plusieurs minutes pour se remettre au travail.","Conditionnel | Interdire complètement le téléphone serait injuste.","Bien que + subjonctif | Bien que ces résultats soient intéressants, il n'en reste pas moins que…"])
+
+add(75, [
+"On entend souvent dire qu'avec Internet et les écrans, le livre est devenu inutile. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je ne suis pas du tout d'accord : je suis convaincu(e) que le livre reste indispensable, même si sa forme évolue.",
+"D'abord, la lecture développe la concentration et l'imagination comme aucun autre support. En lisant un roman, on doit imaginer les lieux et les personnages, ce que la télévision ou les vidéos font à notre place.",
+"Ensuite, les livres transmettent des connaissances approfondies. Sur Internet, on trouve des informations rapides, mais souvent superficielles, alors qu'un livre permet d'explorer un sujet en détail. C'est d'ailleurs grâce aux livres que j'ai le plus progressé en français.",
+"Certes, les jeunes lisent moins de livres papier qu'avant, et les liseuses ou les livres audio remplacent parfois le papier. Néanmoins, bien que le support change, ce qui compte, c'est la lecture elle-même, et elle n'a pas disparu.",
+"En somme, le livre n'est pas inutile : il se transforme. Il faudrait simplement que l'école donne aux enfants le goût de lire dès le plus jeune âge."],
+["la lecture | reading","un roman | a novel","l'imagination | imagination","un support | a medium","approfondi(e) | in-depth","superficiel(le) | superficial","une liseuse | e-reader","un livre audio | audiobook","transmettre | to pass on","le goût de lire | love of reading"],
+["Lire développe l'imagination.","Les écrans ne remplacent pas les livres.","Les livres audio sont une bonne alternative.","On apprend beaucoup en lisant.","Il faut donner aux enfants le goût de la lecture."],
+["Gérondif | En lisant un roman, on doit imaginer les lieux.","Alors que (opposition) | …alors qu'un livre permet d'explorer un sujet en détail.","Mise en relief | C'est grâce aux livres que j'ai le plus progressé.","Bien que + subjonctif | Bien que le support change, ce qui compte, c'est la lecture."])
+
+add(76, [
+"La question de savoir pourquoi tout le monde veut rester jeune est intéressante, surtout à une époque où la publicité et les réseaux sociaux valorisent sans cesse la jeunesse.",
+"Pour ma part, je comprends ce désir, mais je pense qu'il devient excessif quand on refuse de vieillir.",
+"D'abord, vouloir rester jeune, c'est souvent vouloir rester en bonne santé. Faire du sport, bien manger et rester curieux sont d'excellentes habitudes, qui permettent de mieux vivre plus longtemps.",
+"Ensuite, ce qui me dérange, c'est la pression sur l'apparence. Beaucoup de gens dépensent des fortunes en crèmes ou en chirurgie esthétique, si bien qu'ils finissent par avoir honte de leurs rides. Les réseaux sociaux, avec leurs filtres, aggravent ce phénomène.",
+"Certes, il est normal de vouloir paraître en forme, surtout dans un monde du travail où l'âge peut être un obstacle. Toutefois, bien que la jeunesse ait ses avantages, la maturité apporte de l'expérience, de la sagesse et souvent plus de sérénité.",
+"En définitive, l'essentiel est que chacun accepte de vieillir tout en prenant soin de soi, car chaque âge a sa beauté."],
+["rester jeune | to stay young","vieillir | to grow old","la jeunesse | youth","l'apparence | appearance","la chirurgie esthétique | cosmetic surgery","une ride | a wrinkle","un filtre | a filter","la maturité | maturity","la sagesse | wisdom","prendre soin de soi | to take care of oneself"],
+["La publicité valorise la jeunesse.","Rester actif aide à bien vieillir.","Les filtres donnent une image fausse.","Chaque âge a ses avantages.","Il faut accepter de vieillir."],
+["Mise en relief | Ce qui me dérange, c'est la pression sur l'apparence.","Si bien que | …si bien qu'ils finissent par avoir honte de leurs rides.","Bien que + subjonctif | Bien que la jeunesse ait ses avantages, la maturité apporte de l'expérience.","Tout en + participe | …accepter de vieillir tout en prenant soin de soi."])
+
 json.dump(M, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('Tâche 3 models:', len(M))
