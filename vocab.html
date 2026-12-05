@@ -69,7 +69,7 @@
             <div id="topics-view" class="space-y-4">
                 <div>
                     <h1 class="text-2xl font-black text-slate-900">Vocabulary</h1>
-                    <p class="text-sm text-slate-500 mt-1">Topics from A1 to C2. In each one: learn the words, practise them with flashcards, then play games to test yourself.<span data-admin-only> Admin: you also see the 5,000 most common words, <b class="text-slate-700">Words by ear</b> and the 📋 TCF exam words.</span></p>
+                    <p class="text-sm text-slate-500 mt-1">Topics from A1 to C2. In each one: learn the words, practise them with flashcards, then play games to test yourself.<span data-admin-only> Admin: you also see the 5,000 most common words, <b class="text-slate-700">Words by ear</b> and 📋 Mon lexique (the TCF exam words, one list per topic).</span></p>
                 </div>
                 <div class="flex flex-col md:flex-row md:items-center gap-3">
                     <div id="topic-levels" class="flex gap-1 p-1 bg-slate-200/70 rounded-xl" style="flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;flex:0 1 auto;min-width:0" role="tablist" aria-label="Level"></div>
@@ -479,8 +479,8 @@
 
         // ---------- Topics: the 44 themes, plus small lesson-only topics for the basics ----------
         let TOPICS = [];
-        const LEVEL_NAMES = { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper intermediate', C1: 'Advanced', C2: 'Mastery', TOP: 'Most common words' };
-        const levelLabel = (lv) => lv === 'TOP' ? 'Most common' : lv;
+        const LEVEL_NAMES = { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper intermediate', C1: 'Advanced', C2: 'Mastery', TOP: 'Most common words', LEX: 'Mon lexique TCF' };
+        const levelLabel = (lv) => lv === 'TOP' ? 'Most common' : lv === 'LEX' ? '📋 Mon lexique' : lv;
         // The frequency list in bands, with the level each band roughly covers
         const FREQ_BANDS = [[1, 1000, 'A1–A2', 'The words you meet every day'], [1001, 2000, 'A2–B1', 'Everyday conversation and simple texts'],
             [2001, 3500, 'B1–B2', 'Newspapers, work and opinions'], [3501, 5000, 'B2–C1', 'Rich, precise vocabulary']];
@@ -492,6 +492,7 @@
             B2: ['text-indigo-700', 'bg-indigo-50', 'bg-indigo-500', 'border-indigo-400', 'ring-indigo-200', 'bg-indigo-600'],
             C1: ['text-purple-700', 'bg-purple-50', 'bg-purple-500', 'border-purple-400', 'ring-purple-200', 'bg-purple-600'],
             C2: ['text-rose-700', 'bg-rose-50', 'bg-rose-500', 'border-rose-400', 'ring-rose-200', 'bg-rose-600'],
+            LEX: ['text-amber-800', 'bg-amber-50', 'bg-amber-500', 'border-amber-400', 'ring-amber-200', 'bg-amber-600'],
             TOP: ['text-amber-700', 'bg-amber-50', 'bg-amber-500', 'border-amber-400', 'ring-amber-200', 'bg-amber-600']
         };
         const lvStyle = (lv) => LEVEL_STYLE[lv] || LEVEL_STYLE.A1;
@@ -513,10 +514,15 @@
                 TOPICS.push({ id: 'theme:' + th.n, n: th.n, title: th.title, level: th.level, lesson: lessons.find(x => x.theme === th.n) || null });
                 addLessonTopics(th.n);
             });
-            // 📋 Exam subjects the Vocab topics don't cover (themes 66–70): all TCF exam words; in the B2 list (the exam level), after the others
+            // 📋 Mon lexique TCF (admins only, its own tab): the exam words of each topic as a separate list (lex:n),
+            // never inside the topic's chapters; then the exam subjects the topics don't cover (themes 66–70)
+            themes.forEach(th => {
+                const t = window.themeById && themeById(th.n);
+                if (th.n < 66 && t && t.x) TOPICS.push({ id: 'lex:' + th.n, lex: th.n, title: `📋 ${th.title}`, short: th.title, emoji: t.e || '📋', level: 'LEX', exam: true });
+            });
             for (let n = 66; n <= 70; n++) {
                 const th = window.themeById && themeById(n);
-                if (th && th.x) TOPICS.push({ id: 'theme:' + n, n, no: n, title: th.name, emoji: th.e, level: 'B2', exam: true });
+                if (th && th.x) TOPICS.push({ id: 'theme:' + n, n, no: n, title: th.name, emoji: th.e, level: 'LEX', exam: true });
             }
             // The 5,000 most common words, in sets of 50
             for (let n = 1; n <= FREQ_TOTAL; n += FREQ_DECK_SIZE) {
@@ -540,7 +546,7 @@
         }
         function saveTopicStats() {
             const all = deck && deck.words;
-            if (!topic || !(topic.n || topic.freq) || !all || !all.length) return;
+            if (!topic || !(topic.n || topic.freq || topic.lex) || !all || !all.length) return;
             const own = all.filter(w => !w.exam), base = own.length ? own : all;   // 📋 exam words are extra, except in topics 66–70
             topicStats[topic.id] = { known: base.filter(w => statusOf(w) === 'known').length, total: base.length };
             store.set('vocab_topic_stats', topicStats);
@@ -595,7 +601,10 @@
             $('loading').classList.remove('hidden');
             $('load-error').classList.add('hidden');
             try {
-                if (type === 'theme' && n >= 66) {
+                if (type === 'lex') {
+                    const th = window.themeById && themeById(n);
+                    next = { id: `lex:${n}`, title: th ? th.name : 'Exam words', words: [] };
+                } else if (type === 'theme' && n >= 66) {
                     const th = window.themeById && themeById(n);
                     next = { id: `theme:${n}`, title: th ? th.name : 'Exam words', words: [], themeId: n };
                 } else if (type === 'theme' && dbThemes) {
@@ -632,11 +641,11 @@
                     const words = (data || []).map(rowToWord);
                     next = { id: value, title: `Most frequent words ${n}–${n + FREQ_DECK_SIZE - 1}`, words };
                 }
-                if (type === 'theme') await addExamWords(next, n);
+                if (type === 'lex' || (type === 'theme' && n >= 66)) await addExamWords(next, n);   // never inside a topic's own chapters
                 // Words the word bank has no example for get one from the built-in list
                 next.words.forEach(w => { const ex = !w.exFr && WordMemory.example(w); if (ex) { w.exFr = ex[0]; w.exEn = ex[1]; } });
                 cacheWords(next.words);
-                if (type === 'theme' || type === 'freq' || type === 'tcf') splitDeck(next);
+                if (type === 'theme' || type === 'freq' || type === 'tcf' || type === 'lex') splitDeck(next);
             } catch (err) {
                 console.error(err);
                 next = { id: value, title: 'Deck', words: [] };
@@ -653,7 +662,7 @@
             renderAll();
         }
 
-        // ---------- 📋 TCF exam words (Mon lexique TCF) inside the topics ----------
+        // ---------- 📋 TCF exam words (Mon lexique TCF): admin-only lists lex:n and topics 66–70, never inside a topic ----------
         // content/vocab/exam-words.json (tools/exam-bank/exam_words.py): theme number -> its exam words. They come after the
         // topic's own words as amber chapters (one per group). A topic word that is also an exam word gets the 📋 badge only.
         // Keys are the shared word-bank keys, so words ticked in Mon lexique TCF stay ticked.
@@ -1713,7 +1722,7 @@
             const st = lvStyle(tp.level);
             $('topic-crumb').className = `md:hidden text-xs font-bold px-2 py-1 rounded-full ${tp.level ? st[1] + ' ' + st[0] : 'bg-slate-100 text-slate-600'}`;
             $('topic-back').textContent = tp.tcf ? '← Back to the questions' : '← All topics';
-            $('topic-crumb').textContent = tp.tcf ? 'Exam-style questions · theme words' : tp.id === 'review' ? 'Words due today' : tp.freq ? `Most common words · Set ${tp.set || ''}` : tp.exam ? `📋 Exam subject · Topic ${tp.no}` : `Vocab · ${tp.level}${tp.no ? ' · Topic ' + tp.no : ''}`;
+            $('topic-crumb').textContent = tp.tcf ? 'Exam-style questions · theme words' : tp.id === 'review' ? 'Words due today' : tp.freq ? `Most common words · Set ${tp.set || ''}` : tp.lex ? '📋 Mon lexique TCF' : tp.exam ? `📋 Exam subject · Topic ${tp.no}` : `Vocab · ${tp.level}${tp.no ? ' · Topic ' + tp.no : ''}`;
             $('topic-crumb-md').className = $('topic-crumb').className.replace('md:hidden ', '') + ' hidden md:inline'; $('topic-crumb-md').textContent = $('topic-crumb').textContent;
             $('deck-title').textContent = tp.lesson && !tp.n ? `${tp.emoji || ''} ${tp.title}`.trim() : tp.title;
             document.title = `${tp.title} - Vocabulary`;
@@ -1730,7 +1739,7 @@
             step = s || stepsFor(tp)[0];
             $('learn-words').classList.add('hidden');
             $('topic-progress').classList.add('hidden');
-            loadDeck(tp.id === 'review' ? 'review' : tp.n ? `theme:${tp.n}` : tp.freq || tp.tcf ? tp.id : `lesson:${l.id}`);
+            loadDeck(tp.id === 'review' ? 'review' : tp.lex ? tp.id : tp.n ? `theme:${tp.n}` : tp.freq || tp.tcf ? tp.id : `lesson:${l.id}`);
         }
         function showTopics(push) {
             topic = null;
@@ -1835,7 +1844,7 @@
             const level = currentLevel();
             const levels = [...new Set(shownTopics().map(x => x.level))];
             $('topic-levels').innerHTML = levels.map(lv => {
-                const list = shownTopics().filter(x => x.level === lv && (x.n || x.freq));   // the small lessons are not counted
+                const list = shownTopics().filter(x => x.level === lv && (x.n || x.freq || x.lex));   // the small lessons are not counted
                 const n = list.filter(x => topicState(x).done).length;
                 const on = lv === level && !words.length;
                 return `<button type="button" role="tab" aria-selected="${on}" data-level="${lv}" style="white-space:nowrap" class="shrink-0 px-2.5 py-1.5 rounded-lg text-sm font-bold transition ${on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">
@@ -1855,7 +1864,7 @@
             const hitsOf = (x) => x.n ? (wordIndex()[x.n] || []).filter(e => words.every(w => anyExact ? exact(e.t, w) : startsWord(e.t, w))) : [];
             const hits = {};
             const list = words.length
-                ? shownTopics().filter(x => !x.freq && (titleHit(x) || (hits[x.id] = hitsOf(x)).length)).sort((a, b) => titleHit(b) - titleHit(a))
+                ? shownTopics().filter(x => !x.freq && !x.lex && (titleHit(x) || (hits[x.id] = hitsOf(x)).length)).sort((a, b) => titleHit(b) - titleHit(a))
                 : shownTopics().filter(x => x.level === level);
             const nxt = words.length ? null : nextTopicIn(list);
             const bandHeading = (x) => {
@@ -1871,7 +1880,7 @@
                 const isNext = x === nxt;
                 const status = s.done ? '<span class="shrink-0 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Done</span>'
                     : isNext ? `<span class="shrink-0 text-xs font-bold ${ls[0]} ${ls[1]} px-2 py-0.5 rounded-full">Next</span>` : '';
-                const sub = x.n || x.freq
+                const sub = x.n || x.freq || x.lex
                     ? (s.total ? `<span class="mt-2 flex items-center gap-2"><span class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><span class="block h-full bg-emerald-500" style="width:${Math.round(s.known / s.total * 100)}%"></span></span><span class="text-xs text-slate-500">${s.known}/${s.total} known</span></span>` : '')
                     : `<span class="block text-sm text-slate-500 mt-0.5">${escapeHtml(x.lesson.blurb)}</span>`;
                 return `<a href="${topicUrl(x.id)}" data-topic="${escapeHtml(x.id)}" class="group flex gap-3 ${sub ? '' : 'items-center'} bg-white border ${isNext ? ls[3] + ' ring-2 ' + ls[4] : 'border-slate-200'} hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
@@ -1881,7 +1890,7 @@
                         ${sub}
                         ${hits[x.id] && hits[x.id].length ? `<span class="block mt-1.5 text-sm text-slate-600">🔎 ${hits[x.id].slice(0, 3).map(e => `<b class="text-slate-800">${escapeHtml(e.fr)}</b>${e.en ? ' · ' + escapeHtml(e.en) : ''}`).join(' &nbsp; ')}${hits[x.id].length > 3 ? ` <span class="text-slate-400">+${hits[x.id].length - 3}</span>` : ''}</span>` : ''}
                         ${x.n && x.lesson ? `<span class="inline-block mt-2 text-xs font-bold uppercase tracking-wide text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">▶ Hands-on lesson</span>` : ''}
-                        ${x.n && adm() && examCount(x.n) ? `<span class="inline-block mt-2 text-xs font-bold px-2 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e">📋 ${x.exam ? examCount(x.n) + ' exam words' : '+' + examCount(x.n) + ' exam words'}</span>` : ''}
+                        ${x.exam && adm() && examCount(x.n || x.lex) ? `<span class="inline-block mt-2 text-xs font-bold px-2 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e">📋 ${examCount(x.n || x.lex)} exam words</span>` : ''}
                     </span></a>`;
             })()).join('') : '<p class="text-sm text-slate-500">No topics match your search.</p>';
         }
