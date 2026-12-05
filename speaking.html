@@ -56,6 +56,10 @@
         .sq-prog > div > div { height: 100%; background: #10b981; border-radius: 99px; }
         .sq-card[aria-current="true"] { border: 2px solid #4f46e5; background: #eef2ff; }
         .sq-wide, .sq-side { display: none; }
+        .xq-grid { display: flex; flex-direction: column; gap: 16px; }
+        .xq-help { max-height: 65vh; overflow-y: auto; }
+        .xq-help [data-help] { display: none; }
+        .xq-help [data-help].on { display: block; }
         @media (min-width: 1024px) {
             .sq-bar { flex-direction: row; align-items: center; justify-content: space-between; }
             .sq-tasks, .sq-acts { display: flex; }
@@ -70,6 +74,9 @@
             .sq-row .sq-chip { white-space: nowrap; }
             .sq-wide { display: block; }
             .sq-split { display: grid; grid-template-columns: 26rem minmax(0, 1fr); gap: 24px; align-items: start; }
+            .xq-grid { display: grid; grid-template-columns: 24rem minmax(0, 1fr); grid-template-areas: "help head" "help main"; gap: 16px 24px; align-items: start; }
+            .xq-head { grid-area: head; } .xq-main { grid-area: main; }
+            .xq-help { grid-area: help; position: sticky; top: 0; max-height: calc(100vh - 6rem); overflow-y: auto; }
             .sq-side { display: block; position: sticky; top: 0; max-height: calc(100vh - 10rem); overflow-y: auto; padding-right: 4px; }
         }
     </style>
@@ -218,22 +225,24 @@
                 </div>
             </div>
 
-            <!-- ===== EXAM TASK ===== -->
-            <div id="exam-view" class="hidden space-y-4">
-                <div id="x-controls" class="sq-wide"></div>
-                <div class="sq-split">
-                <aside id="x-list" class="sq-side space-y-3" data-scroll-ok aria-label="Questions"></aside>
-                <div class="sq-main space-y-4 min-w-0">
-                <button type="button" data-back id="exam-back" class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All tasks</button>
-                <div class="flex flex-col sm:flex-row sm:items-end gap-3">
-                    <div class="min-w-0 flex-1">
-                        <span id="exam-crumb" class="text-xs font-bold px-2 py-1 rounded-full bg-indigo-50 text-indigo-700"></span>
-                        <h1 id="exam-title" class="text-2xl lg:text-3xl font-black text-slate-900 leading-tight mt-2"></h1>
-                    </div>
-                    <button id="exam-another" type="button" class="hidden shrink-0 self-start sm:self-end min-h-[44px] px-4 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 font-semibold rounded-xl">🔀 New task</button>
+            <!-- ===== EXAM TASK =====
+                 Laptop: help on the left (tabs: structure / words / scene / phrases), the question and your answer on the right.
+                 Phone: the question, then the help tabs, then your answer. The question list is on the Questions page. -->
+            <div id="exam-view" class="hidden space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-back id="exam-back" class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All questions</button>
+                    <span class="flex-1"></span>
+                    <span id="exam-pos" class="text-sm text-slate-500"></span>
+                    <button id="exam-prev" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40">‹ Previous</button>
+                    <button id="exam-next" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40">Next ›</button>
+                    <button id="exam-another" type="button" class="hidden min-h-[40px] px-3 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 text-sm font-semibold rounded-xl">🔀 New task</button>
                 </div>
-                <div class="flex flex-col gap-4">
-                    <aside class="space-y-3">
+                <div class="xq-grid">
+                    <div class="xq-head space-y-3 min-w-0">
+                        <div>
+                            <span id="exam-crumb" class="text-xs font-bold px-2 py-1 rounded-full bg-indigo-50 text-indigo-700"></span>
+                            <h1 id="exam-title" class="text-xl lg:text-2xl font-black text-slate-900 leading-tight mt-2"></h1>
+                        </div>
                         <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
                             <div class="flex items-center justify-between gap-2">
                                 <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Your task</h2>
@@ -245,18 +254,25 @@
                             <p id="exam-fr" lang="fr" class="text-base text-slate-900 leading-relaxed whitespace-pre-line"></p>
                             <p id="exam-en" class="hidden text-sm text-slate-500 leading-relaxed border-t border-slate-100 pt-2"></p>
                         </section>
-                        <section id="exam-include-box" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                            <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Talk about</h2>
-                            <ul id="exam-include" class="space-y-1.5 text-sm text-slate-700"></ul>
-                        </section>
-                        <section id="exam-bank-box" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                            <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Useful phrases</h2>
-                            <div id="exam-bank" class="space-y-1.5"></div>
-                        </section>
-                        <!-- Past-exam help: Tâche 2 picture scene (js/s2-scenes.js), Tâche 3 structure and words (js/s3-guide.js) -->
-                        <section id="exam-guide" class="hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-2"></section>
+                    </div>
+                    <!-- Help: one tab at a time -->
+                    <aside id="exam-help" class="xq-help bg-white border border-slate-200 rounded-2xl p-3 space-y-3" data-scroll-ok aria-label="Help">
+                        <div id="help-tabs" class="sq-chips" role="tablist"></div>
+                        <div data-help="plan" class="space-y-2"></div>
+                        <div data-help="words"></div>
+                        <div data-help="scene"></div>
+                        <div data-help="phrases" class="space-y-3">
+                            <section id="exam-include-box" class="space-y-2">
+                                <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Talk about</h2>
+                                <ul id="exam-include" class="space-y-1.5 text-sm text-slate-700"></ul>
+                            </section>
+                            <section id="exam-bank-box" class="space-y-2">
+                                <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Useful phrases</h2>
+                                <div id="exam-bank" class="space-y-1.5"></div>
+                            </section>
+                        </div>
                     </aside>
-                    <div class="space-y-4 min-w-0">
+                    <div class="xq-main space-y-4 min-w-0">
                         <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
                             <div class="flex items-center gap-4">
                                 <button id="exam-mic" type="button" class="shrink-0 w-16 h-16 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-2xl" aria-label="Start speaking">🎙️</button>
@@ -282,8 +298,6 @@
                         <section id="exam-feedback" class="hidden space-y-3"></section>
                         <section id="exam-attempts" class="hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-2"></section>
                     </div>
-                </div>
-                </div>
                 </div>
             </div>
         </div>
@@ -831,8 +845,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             </a>`;
         }
         function listHtml(currentId) {
-            let list = filtered();
-            if (SQ.task === 'S3' && s3Models) list = list.filter(q => hasModel(q)).concat(list.filter(q => !hasModel(q)));   // 📖 sample answers first
+            const list = orderedList();
             if (!list.length) return `<p class="text-sm text-slate-500 bg-white border border-slate-200 rounded-2xl p-4">${SQ.src === 'mine' ? 'Questions you make with ✨ New or 📝 Paste appear here.' : 'No questions here yet. Try another theme, or ✨ New.'}</p>`;
             return list.slice(0, listShown).map(q => cardHtml(q, q.id === currentId)).join('')
                 + (list.length > listShown ? `<button type="button" data-sq-more class="w-full min-h-[48px] bg-white border border-slate-200 hover:border-indigo-300 rounded-xl font-semibold">Show more (${list.length - listShown} left)</button>` : '');
@@ -845,13 +858,21 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             $('q-list').innerHTML = showList ? listHtml(null) : '';
             if (!$('exam-view').classList.contains('hidden')) renderSide();
         }
-        // Beside an open question on a laptop: the same controls and list
+        // The list in the order shown (Tâche 3: 📖 sample answers first)
+        function orderedList() {
+            const list = filtered();
+            return SQ.task === 'S3' && s3Models ? list.filter(q => hasModel(q)).concat(list.filter(q => !hasModel(q))) : list;
+        }
+        // On an open question: its place in the chosen list, with ‹ Previous / Next ›
+        let examNav = { prev: null, next: null };
         async function renderSide() {
             try { await loadBankList(); } catch (e) { return; }
-            $('x-controls').innerHTML = controlsHtml();
-            $('x-list').innerHTML = listHtml(exam && exam.id);
-            const cur = $('x-list').querySelector('[aria-current="true"]');
-            if (cur) $('x-list').scrollTop = cur.offsetTop - $('x-list').offsetTop - 80;
+            if (SQ.task === 'S3' && !s3Models && window.S3Guide) s3Models = await S3Guide.models();
+            const list = orderedList(), i = exam ? list.findIndex(q => q.id === exam.id) : -1;
+            examNav = { prev: i > 0 ? list[i - 1].id : null, next: i >= 0 && i < list.length - 1 ? list[i + 1].id : null };
+            $('exam-pos').textContent = i >= 0 ? `${i + 1} of ${list.length}` : '';
+            $('exam-prev').disabled = !examNav.prev; $('exam-next').disabled = !examNav.next;
+            $('exam-prev').classList.toggle('hidden', i < 0); $('exam-next').classList.toggle('hidden', i < 0);
         }
         // ---------- Tâche 2 / 3: tabs instead of one long page ----------
         // No theme chosen: [🗂️ Themes | 🎯 All questions]. A theme chosen: [🎯 Questions | 🖼️ Scene] (Tâche 2) or
@@ -1166,7 +1187,10 @@ Reply with JSON only:
             showView('exam-view');
             document.title = `${t.title} - Speaking`;
             const tk = TASKS[t.task || (t.tcf && t.tcf.prompt.slice(0, 2)) || KIND_TASK[t.kind]], thm = themeOf(t.th);
-            const where = [tk ? `${tk.name} · ${tk.kind}` : t.kindLabel, thm ? `${thm.e} ${thm.name}` : t.subject].filter(Boolean).join(' · ');
+            const tkey = t.task || (t.tcf && t.tcf.prompt.slice(0, 2)) || KIND_TASK[t.kind];
+            const xk = t.examNo ? (((window.EXAM_THEME_OF || {})[tkey] || {})[t.examNo] || '') : '';
+            const xth = xk ? (((window.EXAM_THEMES || {})[tkey]) || []).find(x => x.k === xk) : null;
+            const where = [tk ? `${tk.name} · ${tk.kind}` : t.kindLabel, xth ? `${xth.e} ${xth.name}` : thm ? `${thm.e} ${thm.name}` : t.subject].filter(Boolean).join(' · ');
             $('exam-crumb').textContent = t.tcf ? `${t.examNo ? `📋 Past exam #${t.examNo}` : '📖 Practice'} · ${where}` : `${t.source === 'posted' ? '📝 Pasted' : '✨ Made for you'} · ${t.level} · ${where}`;
             $('exam-back').textContent = '← All questions';
             $('exam-sample').textContent = t.tcf && !t.examNo ? '📖 Sample answer' : '✨ Sample answer';
@@ -1201,26 +1225,43 @@ Reply with JSON only:
         // Past-exam help beside the task: Tâche 2 → the picture scene of its exam theme; Tâche 3 → the 6-step structure,
         // and, for the questions with a written model answer (content/tcf/s3-models.json), its words and the 📖 sample answer
         const taskOf = (t) => t.task || (t.tcf && t.tcf.prompt.slice(0, 2)) || KIND_TASK[t.kind];
+        // The help panel's tabs: Tâche 3 → 🧱 Structure, 🔤 Words (questions with a sample answer), 💬 Phrases;
+        // Tâche 2 → 🖼️ Scene (its exam theme's picture), 💬 Phrases; others → 💬 Phrases
+        let helpTab = store.get('speak_help_tab', '');
+        function showHelp(k) {
+            const tabs = [...document.querySelectorAll('#help-tabs [data-help-tab]')].map(b => b.dataset.helpTab);
+            if (!tabs.includes(k)) k = tabs[0];
+            helpTab = k; store.set('speak_help_tab', k);
+            document.querySelectorAll('#help-tabs [data-help-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.helpTab === k)));
+            document.querySelectorAll('#exam-help [data-help]').forEach(el => el.classList.toggle('on', el.dataset.help === k));
+            const sc = document.querySelector('#exam-help [data-help="scene"]');
+            if (k === 'scene' && sc && !sc.innerHTML && sc.dataset.key && window.S2Scenes) S2Scenes.render(sc, sc.dataset.key, (w) => speakFrench(w));
+        }
+        function setHelpTabs(tabs) {
+            $('help-tabs').innerHTML = tabs.map(([k, label]) => `<button type="button" role="tab" class="sq-chip" data-help-tab="${k}">${label}</button>`).join('');
+            $('help-tabs').classList.toggle('hidden', tabs.length < 2);
+            showHelp(helpTab);
+        }
         function renderGuide(t) {
-            const box = $('exam-guide'), tk = taskOf(t);
+            const tk = taskOf(t), box = (k) => document.querySelector(`#exam-help [data-help="${k}"]`);
             const key = t.examNo ? (((window.EXAM_THEME_OF || {})[tk] || {})[t.examNo] || '') : '';
-            const sum = 'cursor-pointer min-h-[44px] flex items-center gap-2 font-bold text-slate-900';
-            box.innerHTML = ''; box.classList.add('hidden');
+            ['plan', 'words', 'scene'].forEach(k => { box(k).innerHTML = ''; delete box(k).dataset.key; });
+            const phrases = t.include.length || t.bank.length ? [['phrases', '💬 Phrases']] : [];
             if (tk === 'S2' && key && window.S2Scenes && S2Scenes.has(key)) {
-                box.innerHTML = `<details id="exam-scene" open><summary class="${sum}">🖼️ Scene: words for this role-play</summary><div id="exam-scene-body" class="pt-2"></div></details>`;
-                box.classList.remove('hidden');
-                S2Scenes.render($('exam-scene-body'), key, (w) => speakFrench(w));
-                $('exam-scene').addEventListener('toggle', () => { if ($('exam-scene').open && !$('exam-scene-body').innerHTML) S2Scenes.render($('exam-scene-body'), key, (w) => speakFrench(w)); });
+                box('scene').dataset.key = key;
+                setHelpTabs([['scene', '🖼️ Scene & words'], ...phrases]);
             } else if (tk === 'S3' && t.examNo && window.S3Guide) {
-                box.innerHTML = `<details><summary class="${sum}">🧱 Structure: 6 steps, 3 ways to say each</summary><div class="pt-2 space-y-2">${S3Guide.structureHtml(key)}</div></details><div id="exam-words-slot"></div>`;
-                box.classList.remove('hidden');
+                box('plan').innerHTML = `<p class="text-sm text-slate-600">6 steps, 3 ways to say each. The red line names the grammar.</p>${S3Guide.structureHtml(key)}`;
+                setHelpTabs([['plan', '🧱 Structure'], ...phrases]);
                 S3Guide.models().then(M => {
                     const m = M[t.examNo];
                     if (exam !== t || !m) return;
-                    $('exam-words-slot').innerHTML = `<details open class="border-t border-slate-100 pt-1"><summary class="${sum}">🔤 Words for this question</summary>${S3Guide.wordsHtml(m)}</details>`;
+                    box('words').innerHTML = S3Guide.wordsHtml(m);
+                    setHelpTabs([['plan', '🧱 Structure'], ['words', '🔤 Words'], ...phrases]);
                     $('exam-sample').textContent = '📖 Sample answer';
                 });
-            }
+            } else setHelpTabs(phrases);
+            $('exam-help').classList.toggle('hidden', !$('help-tabs').children.length);
         }
         // Speaking 2: the exam gives 2 minutes to prepare before the role-play starts
         const PREP = 120;
@@ -1476,7 +1517,11 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
             if (tk2) { if (SQ.task !== tk2.dataset.sqTask) { SQ.task = tk2.dataset.sqTask; SQ.theme = 'all'; qView = null; } refreshLists(); return; }
             const sr = e.target.closest('[data-sq-src]');
             if (sr) { SQ.src = sr.dataset.sqSrc; refreshLists(); return; }
-            if (e.target.closest('[data-sq-more]')) { listShown += 60; const box = e.target.closest('#x-list') ? $('x-list') : $('q-list'); box.innerHTML = listHtml(box.id === 'x-list' && exam ? exam.id : null); return; }
+            if (e.target.closest('[data-sq-more]')) { listShown += 60; $('q-list').innerHTML = listHtml(null); return; }
+            if (e.target.closest('#exam-prev') && examNav.prev) { openAnyTask(examNav.prev, true); return; }
+            if (e.target.closest('#exam-next') && examNav.next) { openAnyTask(examNav.next, true); return; }
+            const ht = e.target.closest('[data-help-tab]');
+            if (ht) { showHelp(ht.dataset.helpTab); return; }
             const act = e.target.closest('[data-sq-act]');
             if (act) { const a = act.dataset.sqAct; if (a === 'new') openNewSheet(); else if (a === 'paste') openSheet(); else randomQuestion(); return; }
             const na = e.target.closest('[data-new-about]');
