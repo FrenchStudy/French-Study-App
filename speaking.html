@@ -111,6 +111,8 @@
                      The mode is still called "exam" in the code. Controls and cards: renderQuestions() below. -->
                 <section id="mode-exam" class="hidden space-y-4">
                     <div id="q-controls"></div>
+                    <!-- Tâche 2 and 3: pick an exam theme, then its picture / words / answer plan (the former standalone pages) -->
+                    <section id="q-theme" class="hidden"></section>
                     <div id="q-list" class="space-y-3"><p class="text-sm text-slate-400 animate-pulse">Loading the questions…</p></div>
 
                     <!-- Your own question: a panel over the page (from the bottom on phones) -->
@@ -823,13 +825,14 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
                 : q.s === 'pack' ? `<span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">📖 ${th ? th.e + ' ' + escapeHtml(th.name) : 'Practice'}</span>`
                 : `<span class="text-xs font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full">${q.posted ? '📝 Pasted' : '✨ Made for you'}${q.level ? ' · ' + escapeHtml(q.level) : ''}</span>`;
             return `<a href="speaking.html?task=${encodeURIComponent(q.id)}" data-sq-open="${escapeHtml(q.id)}" ${current ? 'aria-current="true"' : ''} class="sq-card group flex flex-col gap-1.5 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                <span class="flex items-center justify-between gap-2">${badge}${r ? statusHtml(q.id) : ''}</span>
+                <span class="flex items-center justify-between gap-2"><span class="flex flex-wrap gap-1">${badge}${hasModel(q) ? '<span class="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">📖 Sample answer</span>' : ''}</span>${r ? statusHtml(q.id) : ''}</span>
                 <span ${q.s === 'mine' ? '' : 'lang="fr"'} class="font-bold text-slate-900 leading-snug group-hover:text-indigo-700">${escapeHtml(q.fr)}</span>
                 ${q.l ? `<span lang="fr" class="text-sm text-slate-600 leading-snug line-clamp-2">${escapeHtml(q.l)}</span>` : ''}
             </a>`;
         }
         function listHtml(currentId) {
-            const list = filtered();
+            let list = filtered();
+            if (SQ.task === 'S3' && s3Models) list = list.filter(q => hasModel(q)).concat(list.filter(q => !hasModel(q)));   // 📖 sample answers first
             if (!list.length) return `<p class="text-sm text-slate-500 bg-white border border-slate-200 rounded-2xl p-4">${SQ.src === 'mine' ? 'Questions you make with ✨ New or 📝 Paste appear here.' : 'No questions here yet. Try another theme, or ✨ New.'}</p>`;
             return list.slice(0, listShown).map(q => cardHtml(q, q.id === currentId)).join('')
                 + (list.length > listShown ? `<button type="button" data-sq-more class="w-full min-h-[48px] bg-white border border-slate-200 hover:border-indigo-300 rounded-xl font-semibold">Show more (${list.length - listShown} left)</button>` : '');
@@ -837,6 +840,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
         async function renderQuestions() {
             try { await loadBankList(); } catch (e) { $('q-list').innerHTML = errorBox(e.message); return; }
             $('q-controls').innerHTML = controlsHtml();
+            await renderThemePanel();
             $('q-list').innerHTML = listHtml(null);
             if (!$('exam-view').classList.contains('hidden')) renderSide();
         }
@@ -847,6 +851,50 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             $('x-list').innerHTML = listHtml(exam && exam.id);
             const cur = $('x-list').querySelector('[aria-current="true"]');
             if (cur) $('x-list').scrollTop = cur.offsetTop - $('x-list').offsetTop - 80;
+        }
+        // ---------- Tâche 2 / 3: the exam themes as cards; a chosen theme shows its study panel above its questions ----------
+        // Tâche 2: the picture with numbered words (js/s2-scenes.js). Tâche 3: the answer plan with advanced grammar and the
+        // words of the theme's sample answers (js/s3-guide.js, content/tcf/s3-models.json). The list then shows the theme's questions.
+        let s3Models = null;
+        const hasModel = (q) => !!(s3Models && q.t === 'S3' && q.s === 'exam' && s3Models[q.n]);
+        const sayBtn = (t) => `<button type="button" data-say="${escapeHtml(t)}" class="shrink-0 w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm" aria-label="Listen">🔊</button>`;
+        async function renderThemePanel() {
+            const box = $('q-theme'), xt = examThemes();
+            if (!xt || SQ.src === 'mine' || SQ.src === 'pack') { box.classList.add('hidden'); box.innerHTML = ''; return; }
+            if (SQ.task === 'S3' && !s3Models && window.S3Guide) s3Models = await S3Guide.models();
+            const of = (window.EXAM_THEME_OF || {})[SQ.task] || {};
+            const exams = inTask().filter(q => q.s === 'exam');
+            const count = (k) => exams.filter(q => examKey(q) === k).length;
+            const models = (k) => SQ.task === 'S3' && s3Models ? Object.keys(s3Models).filter(n => of[n] === k).length : 0;
+            const sum = 'cursor-pointer min-h-[48px] flex items-center gap-2 text-lg font-black text-slate-900';
+            box.classList.remove('hidden');
+            if (!String(SQ.theme).startsWith('x:')) {
+                box.innerHTML = `<div class="space-y-2"><h2 class="text-lg font-black text-slate-900">1. Pick a theme</h2>
+                    <p class="text-sm text-slate-600">${SQ.task === 'S2' ? 'Each theme has a picture with the words you need for the role-play, then its past-exam questions.' : 'Each theme has an answer plan with advanced grammar, words and sample answers, then its past-exam questions.'}</p>
+                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-2">${xt.map(t => `<button type="button" data-sq-xtheme="${t.k}" class="text-left bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md rounded-2xl p-3">
+                        <span class="block text-2xl">${t.e}</span><b class="block text-slate-900 leading-snug">${escapeHtml(t.name)}</b>
+                        <span class="block text-xs text-slate-500">${count(t.k)} questions${models(t.k) ? ` · 📖 ${models(t.k)} sample answers` : ''}</span></button>`).join('')}</div>
+                    <h2 class="text-lg font-black text-slate-900 pt-2">Or practise any question</h2></div>`;
+                return;
+            }
+            const k = String(SQ.theme).slice(2), t = xt.find(x => x.k === k) || { e: '', name: k };
+            const head = `<div class="flex items-center justify-between gap-2"><h2 class="text-xl font-black text-slate-900">${t.e} ${escapeHtml(t.name)}</h2>
+                <button type="button" data-sq-xtheme="" class="min-h-[44px] px-3 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All themes</button></div>`;
+            if (SQ.task === 'S2') {
+                box.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">${head}
+                    <details open><summary class="${sum}">🖼️ 1. The scene: words for this role-play</summary><p class="text-sm text-slate-600 pb-2">Tap a number: you see the word, hear it and get a question you can ask with it.</p><div id="q-scene"></div></details>
+                    <h3 class="text-lg font-black text-slate-900">🎯 2. Questions: open one, prepare 2 minutes, then speak</h3></div>`;
+                if (window.S2Scenes && S2Scenes.has(k)) S2Scenes.render($('q-scene'), k, (w) => speakFrench(w));
+                return;
+            }
+            // Tâche 3: the words of the theme's sample answers (no repeats)
+            const seen = new Set(), words = [];
+            Object.keys(s3Models || {}).filter(n => of[n] === k).forEach(n => (s3Models[n].w || []).forEach(w => { const key = w[0].toLowerCase(); if (!seen.has(key)) { seen.add(key); words.push(w); } }));
+            box.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">${head}
+                <details open><summary class="${sum}">🧱 1. Answer structure: 6 steps, 3 ways to say each</summary><p class="text-sm text-slate-600 pb-2">The red line names the grammar. Use a different way each time to show variety; the grey box is an example for this theme.</p><div class="space-y-2">${window.S3Guide ? S3Guide.structureHtml(k) : ''}</div></details>
+                ${words.length ? `<details><summary class="${sum}">🔤 2. Words for this theme (${words.length})</summary><ul class="divide-y divide-slate-100">${words.map(w => `<li class="py-2 flex gap-2 items-center">${sayBtn(w[0])}<span><b lang="fr" class="text-slate-900">${escapeHtml(w[0])}</b> <span class="text-slate-500">· ${escapeHtml(w[1])}</span></span></li>`).join('')}</ul></details>` : ''}
+                <h3 class="text-lg font-black text-slate-900">🎯 3. Questions: the ones with 📖 a sample answer come first</h3>
+                <p class="text-sm text-slate-600">Open a question, speak (🎙️), then ✨ Get feedback: each mistake, the right French and why. 📖 shows the sample answer with its grammar explained.</p></div>`;
         }
         function refreshLists() { listShown = 60; saveSQ(); if ($('home-view').classList.contains('hidden')) renderSide(); else renderQuestions(); }
         async function randomQuestion() {
@@ -1154,8 +1202,9 @@ Reply with JSON only:
             const sum = 'cursor-pointer min-h-[44px] flex items-center gap-2 font-bold text-slate-900';
             box.innerHTML = ''; box.classList.add('hidden');
             if (tk === 'S2' && key && window.S2Scenes && S2Scenes.has(key)) {
-                box.innerHTML = `<details id="exam-scene"><summary class="${sum}">🖼️ Scene: words for this role-play</summary><div id="exam-scene-body" class="pt-2"></div></details>`;
+                box.innerHTML = `<details id="exam-scene" open><summary class="${sum}">🖼️ Scene: words for this role-play</summary><div id="exam-scene-body" class="pt-2"></div></details>`;
                 box.classList.remove('hidden');
+                S2Scenes.render($('exam-scene-body'), key, (w) => speakFrench(w));
                 $('exam-scene').addEventListener('toggle', () => { if ($('exam-scene').open && !$('exam-scene-body').innerHTML) S2Scenes.render($('exam-scene-body'), key, (w) => speakFrench(w)); });
             } else if (tk === 'S3' && t.examNo && window.S3Guide) {
                 box.innerHTML = `<details><summary class="${sum}">🧱 Structure: 6 steps, 3 ways to say each</summary><div class="pt-2 space-y-2">${S3Guide.structureHtml(key)}</div></details><div id="exam-words-slot"></div>`;
@@ -1163,7 +1212,7 @@ Reply with JSON only:
                 S3Guide.models().then(M => {
                     const m = M[t.examNo];
                     if (exam !== t || !m) return;
-                    $('exam-words-slot').innerHTML = `<details class="border-t border-slate-100 pt-1"><summary class="${sum}">🔤 Words for this question</summary>${S3Guide.wordsHtml(m)}</details>`;
+                    $('exam-words-slot').innerHTML = `<details open class="border-t border-slate-100 pt-1"><summary class="${sum}">🔤 Words for this question</summary>${S3Guide.wordsHtml(m)}</details>`;
                     $('exam-sample').textContent = '📖 Sample answer';
                 });
             }
@@ -1458,6 +1507,7 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
         $('sh-next').addEventListener('click', () => { if (idx < track.items.length - 1) { idx++; renderPhrase(); } });
         // Exam task
         document.addEventListener('change', (e) => { if (e.target.matches('[data-sq-topic]')) { SQ.theme = e.target.value; refreshLists(); } });
+        document.addEventListener('click', (e) => { const b = e.target.closest('[data-sq-xtheme]'); if (!b) return; SQ.theme = b.dataset.sqXtheme ? 'x:' + b.dataset.sqXtheme : 'all'; refreshLists(); $('q-theme').scrollIntoView({ block: 'start' }); });
         $('new-own').addEventListener('input', drawNewSheet);
         $('new-go').addEventListener('click', writeNewQuestion);
         document.addEventListener('keydown', (e) => {
