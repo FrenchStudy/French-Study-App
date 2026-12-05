@@ -25,6 +25,7 @@
     <script src="js/exam-themes.js"></script>
     <script src="js/s2-scenes.js"></script>
     <script src="js/s3-guide.js"></script>
+    <script src="js/s2-models.js"></script>
     <script src="js/nclc.js"></script>
     <script src="js/ai-maker.js"></script>
     <style>
@@ -861,13 +862,13 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
         // The list in the order shown (Tâche 3: 📖 sample answers first)
         function orderedList() {
             const list = filtered();
-            return SQ.task === 'S3' && s3Models ? list.filter(q => hasModel(q)).concat(list.filter(q => !hasModel(q))) : list;
+            return curModels() ? list.filter(q => hasModel(q)).concat(list.filter(q => !hasModel(q))) : list;   // 📖 sample answers first
         }
         // On an open question: its place in the chosen list, with ‹ Previous / Next ›
         let examNav = { prev: null, next: null };
         async function renderSide() {
             try { await loadBankList(); } catch (e) { return; }
-            if (SQ.task === 'S3' && !s3Models && window.S3Guide) s3Models = await S3Guide.models();
+            await loadModels();
             const list = orderedList(), i = exam ? list.findIndex(q => q.id === exam.id) : -1;
             examNav = { prev: i > 0 ? list[i - 1].id : null, next: i >= 0 && i < list.length - 1 ? list[i + 1].id : null };
             $('exam-pos').textContent = i >= 0 ? `${i + 1} of ${list.length}` : '';
@@ -878,19 +879,26 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
         // No theme chosen: [🗂️ Themes | 🎯 All questions]. A theme chosen: [🎯 Questions | 🖼️ Scene] (Tâche 2) or
         // [🎯 Questions | 🧱 Structure | 🔤 Words] (Tâche 3); only the chosen tab shows. Scene: js/s2-scenes.js;
         // structure and words: js/s3-guide.js and the theme's sample answers (content/tcf/s3-models.json).
-        let s3Models = null, qView = null;   // qView: 'themes' | 'q' | 'scene' | 'plan' | 'words' (null = the default)
-        const hasModel = (q) => !!(s3Models && q.t === 'S3' && q.s === 'exam' && s3Models[q.n]);
+        let s3Models = null, s2Models = null, qView = null;   // qView: 'themes' | 'q' | 'scene' | 'plan' | 'words' (null = the default)
+        // Written sample answers: Tâche 2 content/tcf/s2-models.json (js/s2-models.js), Tâche 3 content/tcf/s3-models.json
+        async function loadModels() {
+            if (!s3Models && window.S3Guide) s3Models = await S3Guide.models();
+            if (!s2Models && window.S2Models) s2Models = await S2Models.models();
+        }
+        const modelsFor = (t) => t === 'S2' ? s2Models : t === 'S3' ? s3Models : null;
+        const curModels = () => modelsFor(SQ.task);
+        const hasModel = (q) => !!(q.s === 'exam' && modelsFor(q.t) && modelsFor(q.t)[q.n]);
         const sayBtn = (t) => `<button type="button" data-say="${escapeHtml(t)}" class="shrink-0 w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm" aria-label="Listen">🔊</button>`;
         const tabBar = (tabs, on) => `<div class="sq-chips" role="tablist">${tabs.map(([k, label]) => `<button type="button" role="tab" class="sq-chip" data-sq-view="${k}" aria-pressed="${k === on}" aria-selected="${k === on}">${label}</button>`).join('')}</div>`;
         // Draws the tabs; returns true when the question list should show
         async function renderThemePanel() {
             const box = $('q-theme'), xt = examThemes();
             if (!xt || SQ.src === 'mine' || SQ.src === 'pack') { box.classList.add('hidden'); box.innerHTML = ''; return true; }
-            if (SQ.task === 'S3' && !s3Models && window.S3Guide) s3Models = await S3Guide.models();
+            await loadModels();
             const of = (window.EXAM_THEME_OF || {})[SQ.task] || {};
             const exams = inTask().filter(q => q.s === 'exam');
             const count = (k) => exams.filter(q => examKey(q) === k).length;
-            const models = (k) => SQ.task === 'S3' && s3Models ? Object.keys(s3Models).filter(n => of[n] === k).length : 0;
+            const models = (k) => curModels() ? Object.keys(curModels()).filter(n => of[n] === k).length : 0;
             box.classList.remove('hidden');
             if (!String(SQ.theme).startsWith('x:')) {
                 const view = qView === 'q' ? 'q' : 'themes';
@@ -906,7 +914,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
                 : [['q', `🎯 Questions (${filtered().length})`], ['plan', '🧱 Answer structure'], ['words', '🔤 Words']];
             const view = tabs.some(x => x[0] === qView) ? qView : 'q';
             let body = '';
-            if (view === 'q') body = `<p class="text-sm text-slate-600">${SQ.task === 'S2' ? 'Open a question, prepare 2 minutes, then speak. The 🖼️ tab has the words.' : 'Open a question, speak (🎙️), then ✨ Get feedback. Questions with 📖 have a sample answer with its grammar explained; they come first.'}</p>`;
+            if (view === 'q') body = `<p class="text-sm text-slate-600">${SQ.task === 'S2' ? 'Open a question, prepare 2 minutes, then speak. Questions with 📖 have a sample role-play; they come first. The 🖼️ tab has the words.' : 'Open a question, speak (🎙️), then ✨ Get feedback. Questions with 📖 have a sample answer with its grammar explained; they come first.'}</p>`;
             else if (view === 'scene') body = `<p class="text-sm text-slate-600">Tap a number: you see the word, hear it and get a question you can ask with it.</p><div id="q-scene"></div>`;
             else if (view === 'plan') body = `<p class="text-sm text-slate-600">6 steps, 3 ways to say each. The red line names the grammar; use a different way each time to show variety. The grey box is an example for this theme.</p><div class="space-y-2">${window.S3Guide ? S3Guide.structureHtml(k) : ''}</div>`;
             else {
@@ -1250,6 +1258,13 @@ Reply with JSON only:
             if (tk === 'S2' && key && window.S2Scenes && S2Scenes.has(key)) {
                 box('scene').dataset.key = key;
                 setHelpTabs([['scene', '🖼️ Scene & words'], ...phrases]);
+                if (window.S2Models) S2Models.models().then(M => {
+                    const m = M[t.examNo];
+                    if (exam !== t || !m) return;
+                    box('words').innerHTML = S2Models.wordsHtml(m);
+                    setHelpTabs([['scene', '🖼️ Scene & words'], ['words', '🔤 Words'], ...phrases]);
+                    $('exam-sample').textContent = '📖 Sample answer';
+                });
             } else if (tk === 'S3' && t.examNo && window.S3Guide) {
                 box('plan').innerHTML = `<p class="text-sm text-slate-600">6 steps, 3 ways to say each. The red line names the grammar.</p>${S3Guide.structureHtml(key)}`;
                 setHelpTabs([['plan', '🧱 Structure'], ...phrases]);
@@ -1403,6 +1418,15 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
             const box = $('exam-sample-box');
             if (!fresh && !box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
             box.classList.remove('hidden');
+            if (exam.tcf && exam.examNo && taskOf(exam) === 'S2' && window.S2Models) {   // a written model role-play (content/tcf/s2-models.json)
+                const m = (await S2Models.models())[exam.examNo];
+                if (m) {
+                    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">📖 Sample role-play (B2)</h2>
+                        <button type="button" id="sample-say" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">🔊 Listen</button></div>${S2Models.modelHtml(m)}`;
+                    $('sample-say').onclick = () => speakFrench(S2Models.text(m));
+                    return;
+                }
+            }
             if (exam.tcf && exam.examNo && taskOf(exam) === 'S3' && window.S3Guide) {   // a written model answer (content/tcf/s3-models.json)
                 const m = (await S3Guide.models())[exam.examNo];
                 if (m) {
