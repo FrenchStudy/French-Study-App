@@ -254,6 +254,33 @@ function renderAppHeader() {
     }
 }
 
+// Admin-only parts of a page. Students see only the main course; some extra material
+// (the 720 practice questions in Speaking, the 5,000 most common words, Words by ear,
+// the Mon lexique TCF exam words and Vocab topics 66–70) is kept for admins.
+// Mark an element with data-admin-only and it shows only to admins. In code, read
+// Admin.on, and listen for the 'admin-change' event (detail: true/false), which fires
+// once the profile has loaded. This only hides things: it is not a security check.
+const Admin = {
+    on: false,
+    isRole(r) { return String(r || '').trim().toLowerCase() === 'admin'; },
+    cached() { try { return this.isRole(sessionStorage.getItem('fs_role')); } catch (e) { return false; } },
+    set(on) {
+        on = !!on;
+        const changed = on !== this.on;
+        this.on = on;
+        document.documentElement.classList.toggle('is-admin', on);
+        if (changed) document.dispatchEvent(new CustomEvent('admin-change', { detail: on }));
+    }
+};
+window.Admin = Admin;
+(function () {
+    const css = document.createElement('style');
+    css.textContent = 'html:not(.is-admin) [data-admin-only]{display:none!important}';
+    document.head.appendChild(css);
+    Admin.on = Admin.cached();
+    if (Admin.on) document.documentElement.classList.add('is-admin');
+})();
+
 // Wire every Logout button (id="logoutBtn" or data-logout) on page load,
 // and show the Admin links only to admins.
 document.addEventListener('DOMContentLoaded', () => {
@@ -262,14 +289,13 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', logout);
     });
     const adminLinks = document.querySelectorAll('a[href="admin.html"]');
-    let role = '';
-    try { role = sessionStorage.getItem('fs_role') || ''; } catch (e) {}
-    const isAdmin = (r) => String(r || '').trim().toLowerCase() === 'admin';
-    adminLinks.forEach(a => { a.style.display = isAdmin(role) ? '' : 'none'; });
-    if (adminLinks.length && window.mySupabase) {
-        Account.profile().then(({ profile }) => {
-            adminLinks.forEach(a => { a.style.display = profile && isAdmin(profile.role) ? '' : 'none'; });
-        });
+    const showAdmin = (on) => {
+        adminLinks.forEach(a => { a.style.display = on ? '' : 'none'; });
+        Admin.set(on);
+    };
+    showAdmin(Admin.cached());
+    if (window.mySupabase) {
+        Account.profile().then(({ profile }) => showAdmin(Admin.isRole(profile && profile.role)));
     }
     GuestBanner.show();
 });

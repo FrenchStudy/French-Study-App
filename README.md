@@ -24,6 +24,18 @@ A browser-based French learning suite backed by Supabase (schema `French-schema`
 | `translator.html` | Translator French ⇄ English with grammar notes, a tutor chat and Save to Vocab; one visit counts as one AI use |
 | `admin.html` | Admins only: AI status and a dashboard (students, activity, AI use); needs `supabase/admin/01_dashboard.sql` |
 
+## Admin-only parts (5 Dec 2026)
+
+To keep the course simple for students, some material shows only to accounts with `profiles.role = 'admin'`
+(`Admin` in `config.js`; mark an element `data-admin-only`, or read `Admin.on` and listen for the `admin-change` event):
+the 720 practice questions of the theme packs in Speaking, and in Vocab the 5,000 most common words, Words by ear,
+the 📋 TCF exam words and topics 66–70. Nothing is deleted; ticks on hidden words stay in the word bank.
+
+Speaking's past-exam questions use the exam themes of `js/exam-themes.js` (7 for Tâche 2, 9 for Tâche 3) instead of the 70
+shared themes. Tâche 2 past-exam questions have a 🖼️ Scene (`js/s2-scenes.js`); Tâche 3 past-exam questions have a 🧱 Structure
+(6 steps, 3 ways each) and, for those with a written model answer (`content/tcf/s3-models.json`, keyed by past-exam number),
+🔤 words and a 📖 sample answer with the advanced grammar highlighted (`js/s3-guide.js`).
+
 ## Shared configuration
 
 `config.js` holds the Supabase schema and placeholders for the URL and anon key, creates the shared client

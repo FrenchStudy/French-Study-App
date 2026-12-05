@@ -22,6 +22,9 @@
     <script src="js/task-angles.js"></script>
     <script src="js/tcf.js"></script>
     <script src="js/themes.js"></script>
+    <script src="js/exam-themes.js"></script>
+    <script src="js/s2-scenes.js"></script>
+    <script src="js/s3-guide.js"></script>
     <script src="js/nclc.js"></script>
     <script src="js/ai-maker.js"></script>
     <style>
@@ -248,6 +251,8 @@
                             <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Useful phrases</h2>
                             <div id="exam-bank" class="space-y-1.5"></div>
                         </section>
+                        <!-- Past-exam help: Tâche 2 picture scene (js/s2-scenes.js), Tâche 3 structure and words (js/s3-guide.js) -->
+                        <section id="exam-guide" class="hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-2"></section>
                     </aside>
                     <div class="space-y-4 min-w-0">
                         <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
@@ -758,18 +763,35 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
         const themeOf = (n) => (window.themeById && window.themeById(n)) || null;
         const mineItems = () => examTasks.map(t => ({ id: t.id, t: t.task || KIND_TASK[t.kind] || 'S1', th: Number(t.th) || 0, s: 'mine', posted: t.source === 'posted',
             fr: t.title, en: '', l: String(t.fr || '').slice(0, 110), level: t.level }));
-        const allItems = () => [...mineItems(), ...(bankList || [])];
+        // The 720 practice questions of the theme packs are for admins only: students see their real exam questions
+        const isAdmin = () => !!(window.Admin && window.Admin.on);
+        const allItems = () => [...mineItems(), ...(bankList || []).filter(q => q.s !== 'pack' || isAdmin())];
+        // Tâche 2 and 3: the past-exam questions are grouped by the big exam themes (js/exam-themes.js)
+        const examThemes = () => (window.EXAM_THEMES || {})[SQ.task] || null;
+        const examKey = (q) => q.s === 'exam' ? (((window.EXAM_THEME_OF || {})[q.t] || {})[q.n] || '') : '';
         const inTask = () => allItems().filter(q => q.t === SQ.task);
-        const inTopic = (list) => SQ.theme === 'all' ? list : list.filter(q => q.th === Number(SQ.theme));
+        const inTopic = (list) => SQ.theme === 'all' ? list
+            : String(SQ.theme).startsWith('x:') ? list.filter(q => examKey(q) === String(SQ.theme).slice(2))
+            : list.filter(q => q.th === Number(SQ.theme));
         const inSrc = (list) => SQ.src === 'all' ? list : list.filter(q => q.s === SQ.src);
-        const filtered = () => inSrc(inTopic(inTask()));
+        function normSQ() {
+            if (SQ.src === 'pack' && !isAdmin()) SQ.src = 'all';
+            if (SQ.theme !== 'all' && String(SQ.theme).startsWith('x:') !== !!examThemes()) SQ.theme = 'all';   // a theme from the other kind of list
+        }
+        const filtered = () => { normSQ(); return inSrc(inTopic(inTask())); };
         const practisedIds = () => { const ids = new Set(Object.keys(examResults)); Object.keys(SpeakDB.localAll()).forEach(k => ids.add(k)); return ids; };
         function controlsHtml() {
+            normSQ();
             const task = inTask(), topic = inTopic(task), done = practisedIds();
             const byTheme = {};
             task.forEach(q => { if (q.th) byTheme[q.th] = (byTheme[q.th] || 0) + 1; });
             const themes = Object.keys(byTheme).map(Number).sort((a, b) => a - b);
-            if (SQ.theme !== 'all' && !byTheme[SQ.theme]) themes.push(Number(SQ.theme));
+            if (SQ.theme !== 'all' && !String(SQ.theme).startsWith('x:') && !byTheme[SQ.theme]) themes.push(Number(SQ.theme));
+            const xt = examThemes(), byX = {};
+            if (xt) task.forEach(q => { const k = examKey(q); if (k) byX[k] = (byX[k] || 0) + 1; });
+            const themeOptions = xt
+                ? xt.map(t => `<option value="x:${t.k}" ${'x:' + t.k === String(SQ.theme) ? 'selected' : ''}>${t.e} ${escapeHtml(t.name)} (${byX[t.k] || 0})</option>`).join('')
+                : themes.map(id => { const th = themeOf(id); return th ? `<option value="${id}" ${String(id) === String(SQ.theme) ? 'selected' : ''}>${id}. ${th.e} ${escapeHtml(th.name)} (${byTheme[id] || 0})</option>` : ''; }).join('');
             const n = (s) => topic.filter(q => s === 'all' || q.s === s).length;
             const list = filtered(), did = list.filter(q => done.has(q.id)).length;
             const pct = list.length ? Math.max(did ? 2 : 0, Math.round(did / list.length * 100)) : 0;
@@ -787,9 +809,9 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
                     <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2"><span class="text-xs font-bold uppercase tracking-wide text-slate-500">Theme</span>
                         <select data-sq-topic aria-label="Theme" class="min-h-[44px] w-full sm:w-auto px-3 text-base bg-white border border-slate-200 rounded-xl">
                             <option value="all">All themes</option>
-                            ${themes.map(id => { const th = themeOf(id); return th ? `<option value="${id}" ${String(id) === String(SQ.theme) ? 'selected' : ''}>${id}. ${th.e} ${escapeHtml(th.name)} (${byTheme[id] || 0})</option>` : ''; }).join('')}
+                            ${themeOptions}
                         </select></label>
-                    <div class="sq-chips" role="group" aria-label="Show">${[['all', 'All'], ['exam', '📋 Past exam'], ['pack', '📖 Practice'], ['mine', '✨ Mine']].map(([k, label]) =>
+                    <div class="sq-chips" role="group" aria-label="Show">${[['all', 'All'], ['exam', '📋 Past exam'], ...(isAdmin() ? [['pack', '📖 Practice']] : []), ['mine', '✨ Mine']].map(([k, label]) =>
                         `<button type="button" class="sq-chip" data-sq-src="${k}" aria-pressed="${k === SQ.src}">${label} <span>${n(k)}</span></button>`).join('')}</div>
                     <div class="sq-prog"><div><div style="width:${pct}%"></div></div><span class="text-sm font-semibold text-slate-600 whitespace-nowrap">${did} of ${list.length} practised</span></div>
                 </div>
@@ -1107,6 +1129,7 @@ Reply with JSON only:
             $('exam-bank').innerHTML = t.bank.map(([fr, en]) => `<button type="button" data-say="${escapeHtml(fr)}" class="w-full text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-100">
                 <span class="block text-sm font-semibold text-slate-900">🔊 ${escapeHtml(fr)}</span><span class="block text-xs text-slate-500">${escapeHtml(en)}</span></button>`).join('');
             $('exam-another').classList.toggle('hidden', t.source === 'posted' || !!t.tcf);
+            renderGuide(t);
             const r = examResults[t.id];
             $('exam-text').value = r ? r.text : '';
             $('exam-interim').textContent = '';
@@ -1121,6 +1144,29 @@ Reply with JSON only:
             if (r && r.feedback) renderExamFeedback(r.feedback, r.text);
             else if (t.note) { $('exam-feedback').innerHTML = errorBox(`Your question is saved. ${t.note} Without AI there are no talking points for it.`); $('exam-feedback').classList.remove('hidden'); }
             else $('exam-feedback').classList.add('hidden');
+        }
+        // Past-exam help beside the task: Tâche 2 → the picture scene of its exam theme; Tâche 3 → the 6-step structure,
+        // and, for the questions with a written model answer (content/tcf/s3-models.json), its words and the 📖 sample answer
+        const taskOf = (t) => t.task || (t.tcf && t.tcf.prompt.slice(0, 2)) || KIND_TASK[t.kind];
+        function renderGuide(t) {
+            const box = $('exam-guide'), tk = taskOf(t);
+            const key = t.examNo ? (((window.EXAM_THEME_OF || {})[tk] || {})[t.examNo] || '') : '';
+            const sum = 'cursor-pointer min-h-[44px] flex items-center gap-2 font-bold text-slate-900';
+            box.innerHTML = ''; box.classList.add('hidden');
+            if (tk === 'S2' && key && window.S2Scenes && S2Scenes.has(key)) {
+                box.innerHTML = `<details id="exam-scene"><summary class="${sum}">🖼️ Scene: words for this role-play</summary><div id="exam-scene-body" class="pt-2"></div></details>`;
+                box.classList.remove('hidden');
+                $('exam-scene').addEventListener('toggle', () => { if ($('exam-scene').open && !$('exam-scene-body').innerHTML) S2Scenes.render($('exam-scene-body'), key, (w) => speakFrench(w)); });
+            } else if (tk === 'S3' && t.examNo && window.S3Guide) {
+                box.innerHTML = `<details><summary class="${sum}">🧱 Structure: 6 steps, 3 ways to say each</summary><div class="pt-2 space-y-2">${S3Guide.structureHtml(key)}</div></details><div id="exam-words-slot"></div>`;
+                box.classList.remove('hidden');
+                S3Guide.models().then(M => {
+                    const m = M[t.examNo];
+                    if (exam !== t || !m) return;
+                    $('exam-words-slot').innerHTML = `<details class="border-t border-slate-100 pt-1"><summary class="${sum}">🔤 Words for this question</summary>${S3Guide.wordsHtml(m)}</details>`;
+                    $('exam-sample').textContent = '📖 Sample answer';
+                });
+            }
         }
         // Speaking 2: the exam gives 2 minutes to prepare before the role-play starts
         const PREP = 120;
@@ -1262,6 +1308,16 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
             const box = $('exam-sample-box');
             if (!fresh && !box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
             box.classList.remove('hidden');
+            if (exam.tcf && exam.examNo && taskOf(exam) === 'S3' && window.S3Guide) {   // a written model answer (content/tcf/s3-models.json)
+                const m = (await S3Guide.models())[exam.examNo];
+                if (m) {
+                    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">📖 Sample answer (B2–C1)</h2>
+                        <button type="button" id="sample-say" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">🔊 Listen</button></div>${S3Guide.modelHtml(m)}`;
+                    $('sample-say').onclick = () => speakFrench(m.a.join(' '));
+                    if (!box.dataset.notes) { S3Guide.wireNotes(box); box.dataset.notes = '1'; }
+                    return;
+                }
+            }
             if (exam.tcf) bankTheme = await TCF.theme(exam.tcf.theme);
             const stored = exam.tcf && bankTheme && bankTheme.prompts.find(x => x.id === exam.tcf.prompt);
             if (stored && stored.answer.length) {
@@ -1452,6 +1508,7 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
         route();
         // Your questions from the account (any device) and answers kept on this device go in, then the list is redrawn
         SpeakDB.loadMine().then(added => { if (added && mode === 'exam') refreshLists(); }).finally(() => SpeakDB.flush());
+        document.addEventListener('admin-change', () => { if (mode === 'exam' && bankList) refreshLists(); });
     </script>
 </body>
 </html>
