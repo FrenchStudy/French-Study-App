@@ -840,8 +840,9 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
         async function renderQuestions() {
             try { await loadBankList(); } catch (e) { $('q-list').innerHTML = errorBox(e.message); return; }
             $('q-controls').innerHTML = controlsHtml();
-            await renderThemePanel();
-            $('q-list').innerHTML = listHtml(null);
+            const showList = await renderThemePanel();
+            $('q-list').classList.toggle('hidden', !showList);
+            $('q-list').innerHTML = showList ? listHtml(null) : '';
             if (!$('exam-view').classList.contains('hidden')) renderSide();
         }
         // Beside an open question on a laptop: the same controls and list
@@ -852,49 +853,53 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             const cur = $('x-list').querySelector('[aria-current="true"]');
             if (cur) $('x-list').scrollTop = cur.offsetTop - $('x-list').offsetTop - 80;
         }
-        // ---------- Tâche 2 / 3: the exam themes as cards; a chosen theme shows its study panel above its questions ----------
-        // Tâche 2: the picture with numbered words (js/s2-scenes.js). Tâche 3: the answer plan with advanced grammar and the
-        // words of the theme's sample answers (js/s3-guide.js, content/tcf/s3-models.json). The list then shows the theme's questions.
-        let s3Models = null;
+        // ---------- Tâche 2 / 3: tabs instead of one long page ----------
+        // No theme chosen: [🗂️ Themes | 🎯 All questions]. A theme chosen: [🎯 Questions | 🖼️ Scene] (Tâche 2) or
+        // [🎯 Questions | 🧱 Structure | 🔤 Words] (Tâche 3); only the chosen tab shows. Scene: js/s2-scenes.js;
+        // structure and words: js/s3-guide.js and the theme's sample answers (content/tcf/s3-models.json).
+        let s3Models = null, qView = null;   // qView: 'themes' | 'q' | 'scene' | 'plan' | 'words' (null = the default)
         const hasModel = (q) => !!(s3Models && q.t === 'S3' && q.s === 'exam' && s3Models[q.n]);
         const sayBtn = (t) => `<button type="button" data-say="${escapeHtml(t)}" class="shrink-0 w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm" aria-label="Listen">🔊</button>`;
+        const tabBar = (tabs, on) => `<div class="sq-chips" role="tablist">${tabs.map(([k, label]) => `<button type="button" role="tab" class="sq-chip" data-sq-view="${k}" aria-pressed="${k === on}" aria-selected="${k === on}">${label}</button>`).join('')}</div>`;
+        // Draws the tabs; returns true when the question list should show
         async function renderThemePanel() {
             const box = $('q-theme'), xt = examThemes();
-            if (!xt || SQ.src === 'mine' || SQ.src === 'pack') { box.classList.add('hidden'); box.innerHTML = ''; return; }
+            if (!xt || SQ.src === 'mine' || SQ.src === 'pack') { box.classList.add('hidden'); box.innerHTML = ''; return true; }
             if (SQ.task === 'S3' && !s3Models && window.S3Guide) s3Models = await S3Guide.models();
             const of = (window.EXAM_THEME_OF || {})[SQ.task] || {};
             const exams = inTask().filter(q => q.s === 'exam');
             const count = (k) => exams.filter(q => examKey(q) === k).length;
             const models = (k) => SQ.task === 'S3' && s3Models ? Object.keys(s3Models).filter(n => of[n] === k).length : 0;
-            const sum = 'cursor-pointer min-h-[48px] flex items-center gap-2 text-lg font-black text-slate-900';
             box.classList.remove('hidden');
             if (!String(SQ.theme).startsWith('x:')) {
-                box.innerHTML = `<div class="space-y-2"><h2 class="text-lg font-black text-slate-900">1. Pick a theme</h2>
-                    <p class="text-sm text-slate-600">${SQ.task === 'S2' ? 'Each theme has a picture with the words you need for the role-play, then its past-exam questions.' : 'Each theme has an answer plan with advanced grammar, words and sample answers, then its past-exam questions.'}</p>
+                const view = qView === 'q' ? 'q' : 'themes';
+                box.innerHTML = `<div class="space-y-3">${tabBar([['themes', '🗂️ Themes'], ['q', `🎯 All questions (${filtered().length})`]], view)}
+                    ${view !== 'themes' ? '' : `<p class="text-sm text-slate-600">${SQ.task === 'S2' ? 'Pick a theme: its questions, and a picture with the words you need for the role-play.' : 'Pick a theme: its questions, an answer plan with advanced grammar, and its words.'}</p>
                     <div class="grid grid-cols-2 lg:grid-cols-3 gap-2">${xt.map(t => `<button type="button" data-sq-xtheme="${t.k}" class="text-left bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md rounded-2xl p-3">
                         <span class="block text-2xl">${t.e}</span><b class="block text-slate-900 leading-snug">${escapeHtml(t.name)}</b>
-                        <span class="block text-xs text-slate-500">${count(t.k)} questions${models(t.k) ? ` · 📖 ${models(t.k)} sample answers` : ''}</span></button>`).join('')}</div>
-                    <h2 class="text-lg font-black text-slate-900 pt-2">Or practise any question</h2></div>`;
-                return;
+                        <span class="block text-xs text-slate-500">${count(t.k)} questions${models(t.k) ? ` · 📖 ${models(t.k)} sample answers` : ''}</span></button>`).join('')}</div>`}</div>`;
+                return view === 'q';
             }
             const k = String(SQ.theme).slice(2), t = xt.find(x => x.k === k) || { e: '', name: k };
-            const head = `<div class="flex items-center justify-between gap-2"><h2 class="text-xl font-black text-slate-900">${t.e} ${escapeHtml(t.name)}</h2>
-                <button type="button" data-sq-xtheme="" class="min-h-[44px] px-3 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All themes</button></div>`;
-            if (SQ.task === 'S2') {
-                box.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">${head}
-                    <details open><summary class="${sum}">🖼️ 1. The scene: words for this role-play</summary><p class="text-sm text-slate-600 pb-2">Tap a number: you see the word, hear it and get a question you can ask with it.</p><div id="q-scene"></div></details>
-                    <h3 class="text-lg font-black text-slate-900">🎯 2. Questions: open one, prepare 2 minutes, then speak</h3></div>`;
-                if (window.S2Scenes && S2Scenes.has(k)) S2Scenes.render($('q-scene'), k, (w) => speakFrench(w));
-                return;
+            const tabs = SQ.task === 'S2' ? [['q', `🎯 Questions (${filtered().length})`], ['scene', '🖼️ Scene & words']]
+                : [['q', `🎯 Questions (${filtered().length})`], ['plan', '🧱 Answer structure'], ['words', '🔤 Words']];
+            const view = tabs.some(x => x[0] === qView) ? qView : 'q';
+            let body = '';
+            if (view === 'q') body = `<p class="text-sm text-slate-600">${SQ.task === 'S2' ? 'Open a question, prepare 2 minutes, then speak. The 🖼️ tab has the words.' : 'Open a question, speak (🎙️), then ✨ Get feedback. Questions with 📖 have a sample answer with its grammar explained; they come first.'}</p>`;
+            else if (view === 'scene') body = `<p class="text-sm text-slate-600">Tap a number: you see the word, hear it and get a question you can ask with it.</p><div id="q-scene"></div>`;
+            else if (view === 'plan') body = `<p class="text-sm text-slate-600">6 steps, 3 ways to say each. The red line names the grammar; use a different way each time to show variety. The grey box is an example for this theme.</p><div class="space-y-2">${window.S3Guide ? S3Guide.structureHtml(k) : ''}</div>`;
+            else {
+                const seen = new Set(), words = [];
+                Object.keys(s3Models || {}).filter(n => of[n] === k).forEach(n => (s3Models[n].w || []).forEach(w => { const key = w[0].toLowerCase(); if (!seen.has(key)) { seen.add(key); words.push(w); } }));
+                body = words.length ? `<p class="text-sm text-slate-600">${words.length} words from this theme's sample answers.</p><ul class="divide-y divide-slate-100">${words.map(w => `<li class="py-2 flex gap-2 items-center">${sayBtn(w[0])}<span><b lang="fr" class="text-slate-900">${escapeHtml(w[0])}</b> <span class="text-slate-500">· ${escapeHtml(w[1])}</span></span></li>`).join('')}</ul>`
+                    : '<p class="text-sm text-slate-500">No sample answers in this theme yet, so no word list.</p>';
             }
-            // Tâche 3: the words of the theme's sample answers (no repeats)
-            const seen = new Set(), words = [];
-            Object.keys(s3Models || {}).filter(n => of[n] === k).forEach(n => (s3Models[n].w || []).forEach(w => { const key = w[0].toLowerCase(); if (!seen.has(key)) { seen.add(key); words.push(w); } }));
-            box.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">${head}
-                <details open><summary class="${sum}">🧱 1. Answer structure: 6 steps, 3 ways to say each</summary><p class="text-sm text-slate-600 pb-2">The red line names the grammar. Use a different way each time to show variety; the grey box is an example for this theme.</p><div class="space-y-2">${window.S3Guide ? S3Guide.structureHtml(k) : ''}</div></details>
-                ${words.length ? `<details><summary class="${sum}">🔤 2. Words for this theme (${words.length})</summary><ul class="divide-y divide-slate-100">${words.map(w => `<li class="py-2 flex gap-2 items-center">${sayBtn(w[0])}<span><b lang="fr" class="text-slate-900">${escapeHtml(w[0])}</b> <span class="text-slate-500">· ${escapeHtml(w[1])}</span></span></li>`).join('')}</ul></details>` : ''}
-                <h3 class="text-lg font-black text-slate-900">🎯 3. Questions: the ones with 📖 a sample answer come first</h3>
-                <p class="text-sm text-slate-600">Open a question, speak (🎙️), then ✨ Get feedback: each mistake, the right French and why. 📖 shows the sample answer with its grammar explained.</p></div>`;
+            box.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2"><h2 class="text-xl font-black text-slate-900">${t.e} ${escapeHtml(t.name)}</h2>
+                <button type="button" data-sq-xtheme="" class="min-h-[44px] px-3 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All themes</button></div>
+                ${tabBar(tabs, view)}${body}</div>`;
+            if (view === 'scene' && window.S2Scenes && S2Scenes.has(k)) S2Scenes.render($('q-scene'), k, (w) => speakFrench(w));
+            return view === 'q';
         }
         function refreshLists() { listShown = 60; saveSQ(); if ($('home-view').classList.contains('hidden')) renderSide(); else renderQuestions(); }
         async function randomQuestion() {
@@ -1468,7 +1473,7 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
             const op = e.target.closest('[data-sq-open]');
             if (op && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openAnyTask(op.dataset.sqOpen, true).catch(() => { location.href = op.href; }); return; }
             const tk2 = e.target.closest('[data-sq-task]');
-            if (tk2) { if (SQ.task !== tk2.dataset.sqTask) { SQ.task = tk2.dataset.sqTask; SQ.theme = 'all'; } refreshLists(); return; }
+            if (tk2) { if (SQ.task !== tk2.dataset.sqTask) { SQ.task = tk2.dataset.sqTask; SQ.theme = 'all'; qView = null; } refreshLists(); return; }
             const sr = e.target.closest('[data-sq-src]');
             if (sr) { SQ.src = sr.dataset.sqSrc; refreshLists(); return; }
             if (e.target.closest('[data-sq-more]')) { listShown += 60; const box = e.target.closest('#x-list') ? $('x-list') : $('q-list'); box.innerHTML = listHtml(box.id === 'x-list' && exam ? exam.id : null); return; }
@@ -1506,8 +1511,9 @@ Only list real mistakes, at most 10, in order. "wrong" must be copied exactly fr
         $('sh-prev').addEventListener('click', () => { if (idx > 0) { idx--; renderPhrase(); } });
         $('sh-next').addEventListener('click', () => { if (idx < track.items.length - 1) { idx++; renderPhrase(); } });
         // Exam task
-        document.addEventListener('change', (e) => { if (e.target.matches('[data-sq-topic]')) { SQ.theme = e.target.value; refreshLists(); } });
-        document.addEventListener('click', (e) => { const b = e.target.closest('[data-sq-xtheme]'); if (!b) return; SQ.theme = b.dataset.sqXtheme ? 'x:' + b.dataset.sqXtheme : 'all'; refreshLists(); $('q-theme').scrollIntoView({ block: 'start' }); });
+        document.addEventListener('change', (e) => { if (e.target.matches('[data-sq-topic]')) { SQ.theme = e.target.value; qView = null; refreshLists(); } });
+        document.addEventListener('click', (e) => { const b = e.target.closest('[data-sq-xtheme]'); if (!b) return; SQ.theme = b.dataset.sqXtheme ? 'x:' + b.dataset.sqXtheme : 'all'; qView = null; refreshLists(); $('q-theme').scrollIntoView({ block: 'start' }); });
+        document.addEventListener('click', (e) => { const b = e.target.closest('[data-sq-view]'); if (!b) return; qView = b.dataset.sqView; renderQuestions(); });
         $('new-own').addEventListener('input', drawNewSheet);
         $('new-go').addEventListener('click', writeNewQuestion);
         document.addEventListener('keydown', (e) => {
