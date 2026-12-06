@@ -848,5 +848,160 @@ add(128, [
 ["En ville, tout est proche.","La campagne est plus calme.","L'isolement est dangereux avec l'âge.","Les activités aident à rester actif.","Chaque choix a ses avantages."],
 ["Mise en relief | C'est pour cette raison que mes grands-parents ont déménagé.","Relatif « ce qui » | …ce qui aide à rompre la solitude.","Bien que + subjonctif | Bien que la campagne soit agréable, l'isolement y devient un danger.","Conditionnel | L'idéal serait de vivre dans une petite ville."])
 
+# ---- Batch 7 (6 Dec 2026): questions 129–142 ----
+add(129, [
+"La question de savoir s'il faut obliger les enfants à faire du sport fait débat, surtout à une époque où beaucoup d'enfants passent des heures devant les écrans.",
+"Pour ma part, je pense qu'il faut encourager fortement les enfants à bouger, mais sans les forcer à pratiquer un sport qu'ils n'aiment pas.",
+"D'abord, l'activité physique est indispensable à leur santé. Elle aide à prévenir l'obésité, renforce les os et améliore le sommeil. C'est pourquoi l'éducation physique à l'école doit rester obligatoire.",
+"Ensuite, le sport apprend des valeurs importantes, comme l'effort, le respect des règles et l'esprit d'équipe. Un enfant qui s'entraîne régulièrement apprend aussi à persévérer, ce qui lui servira toute sa vie.",
+"Certes, si on oblige un enfant à faire un sport qu'il déteste, il risque de s'en dégoûter pour toujours. Il est donc préférable qu'il puisse essayer plusieurs activités — natation, danse, escalade — jusqu'à trouver celle qui lui plaît.",
+"En somme, il ne faut pas obliger les enfants à pratiquer un sport précis, mais il faudrait que chaque enfant ait une activité physique régulière qu'il a choisie lui-même."],
+["une activité sportive | sports activity","obliger | to force","bouger | to move","l'obésité | obesity","l'éducation physique | PE","persévérer | to persevere","l'esprit d'équipe | team spirit","se dégoûter de | to be put off","l'escalade | climbing","régulier / régulière | regular"],
+["Bouger est essentiel pour la santé.","Le sport apprend l'effort.","Il ne faut pas forcer un enfant.","Chaque enfant doit trouver son activité.","L'école a un rôle à jouer."],
+["Futur | …ce qui lui servira toute sa vie.","Si + présent | Si on oblige un enfant, il risque de s'en dégoûter.","Il est préférable que + subjonctif | Il est préférable qu'il puisse essayer plusieurs activités.","Il faudrait que + subjonctif | Il faudrait que chaque enfant ait une activité régulière."])
+
+add(130, [
+"La question de la contribution des immigrés à un pays est souvent débattue, surtout à une époque où l'immigration est au cœur des discussions politiques.",
+"Pour ma part, je suis convaincu(e) que les immigrés apportent une valeur importante, sur le plan économique comme culturel.",
+"D'abord, les immigrés comblent des besoins de main-d'œuvre. Au Canada, la population vieillit, si bien que de nombreux secteurs, comme la santé, la construction ou l'agriculture, manquent de travailleurs. Sans les immigrés, beaucoup d'entreprises ne pourraient pas fonctionner.",
+"Ensuite, ils enrichissent la culture du pays d'accueil. Leur cuisine, leur musique, leurs langues et leurs traditions rendent les villes plus vivantes et plus ouvertes. Montréal et Toronto, par exemple, doivent une grande partie de leur dynamisme à leur diversité.",
+"Certes, une immigration mal préparée peut créer des difficultés, comme la pression sur le logement ou les services publics. Il est vrai aussi que l'intégration demande des efforts de part et d'autre. Il n'en reste pas moins que ces défis peuvent être relevés par de bonnes politiques.",
+"En définitive, les immigrés sont une richesse pour un pays, à condition qu'on leur donne les moyens de s'intégrer et de mettre leurs compétences au service de tous."],
+["un immigré | immigrant","une contribution | contribution","la main-d'œuvre | labour force","vieillir | to age","un secteur | sector","le pays d'accueil | host country","la diversité | diversity","le dynamisme | dynamism","de part et d'autre | on both sides","relever un défi | to meet a challenge"],
+["Les immigrés comblent des pénuries de main-d'œuvre.","La diversité enrichit la culture.","L'intégration demande des efforts.","Il faut reconnaître leurs compétences.","Les immigrés sont une richesse."],
+["Si bien que | …si bien que de nombreux secteurs manquent de travailleurs.","Conditionnel | Sans les immigrés, beaucoup d'entreprises ne pourraient pas fonctionner.","Il n'en reste pas moins que | Il n'en reste pas moins que ces défis peuvent être relevés.","À condition que + subjonctif | …à condition qu'on leur donne les moyens de s'intégrer."])
+
+add(131, [
+"On oppose souvent croissance économique et protection de l'environnement. Pourtant, la question de savoir si l'on peut concilier les deux est essentielle pour notre avenir.",
+"Pour ma part, je suis convaincu(e) que c'est possible, même si cela demande de profonds changements.",
+"D'abord, l'économie verte crée déjà des millions d'emplois : dans les énergies renouvelables, la rénovation des bâtiments, le recyclage ou les transports en commun. Au Québec, l'hydroélectricité permet de produire une énergie propre tout en soutenant l'économie.",
+"Ensuite, protéger l'environnement est aussi un calcul économique. Les catastrophes climatiques, comme les incendies de forêt ou les inondations, coûtent des milliards. En investissant aujourd'hui dans la transition écologique, on évite des dépenses bien plus lourdes demain.",
+"Certes, certaines industries, comme le pétrole, perdront des emplois, et la transition coûte cher à court terme. Il est vrai aussi que les pays pauvres ont besoin de se développer rapidement. C'est pourquoi il faudrait que les pays riches les aident à adopter des technologies propres.",
+"En somme, économie et environnement ne sont pas forcément ennemis : l'enjeu est de construire une croissance durable, qui profite à tous sans détruire la planète."],
+["la croissance économique | economic growth","concilier | to reconcile","l'économie verte | green economy","les énergies renouvelables | renewables","l'hydroélectricité | hydroelectricity","la transition écologique | green transition","un incendie de forêt | wildfire","une inondation | flood","à court terme | in the short term","durable | sustainable"],
+["L'économie verte crée des emplois.","Les catastrophes climatiques coûtent cher.","La transition demande des investissements.","Les pays riches doivent aider les autres.","Une croissance durable est possible."],
+["Tout en + participe | …produire une énergie propre tout en soutenant l'économie.","Gérondif | En investissant aujourd'hui, on évite des dépenses demain.","Futur | Certaines industries perdront des emplois.","Il faudrait que + subjonctif | Il faudrait que les pays riches les aident."])
+
+add(132, [
+"On entend souvent dire qu'apprendre une langue étrangère est très difficile. En tant que personne qui apprend le français, je me suis souvent posé la question.",
+"Pour ma part, je suis plutôt d'accord : c'est un apprentissage exigeant, mais pas impossible, à condition d'avoir de la méthode et de la motivation.",
+"D'abord, une langue demande beaucoup de temps. Il faut apprendre des milliers de mots, une grammaire parfois compliquée — les accords du participe passé en français, par exemple — et une prononciation nouvelle. Cela ne se fait pas en quelques mois.",
+"Ensuite, ce qui rend l'apprentissage difficile, c'est la peur de se tromper. Beaucoup d'adultes n'osent pas parler, si bien qu'ils progressent lentement à l'oral, même s'ils comprennent bien.",
+"Certes, certaines conditions facilitent les choses : vivre dans le pays, avoir des amis qui parlent la langue ou commencer jeune. Les applications et les séries permettent aussi d'apprendre en s'amusant. Bien que ce soit difficile, des millions de personnes y arrivent chaque année.",
+"En définitive, apprendre une langue est difficile, mais la difficulté fait partie du plaisir : chaque conversation réussie est une petite victoire."],
+["une langue étrangère | foreign language","un apprentissage | learning process","exigeant(e) | demanding","la prononciation | pronunciation","l'accord du participe passé | past participle agreement","oser | to dare","se tromper | to make mistakes","à l'oral | in speaking","s'amuser | to have fun","une victoire | victory"],
+["Apprendre une langue prend du temps.","Il faut oser parler.","Les erreurs font partie de l'apprentissage.","Vivre dans le pays aide beaucoup.","Chaque progrès est une victoire."],
+["À condition de + infinitif | …à condition d'avoir de la méthode.","Mise en relief | Ce qui rend l'apprentissage difficile, c'est la peur de se tromper.","Si bien que | …si bien qu'ils progressent lentement à l'oral.","Bien que + subjonctif | Bien que ce soit difficile, des millions de personnes y arrivent."])
+
+add(133, [
+"Chaque année, des millions de personnes quittent leur pays pour s'installer ailleurs. La question de leurs motivations est essentielle pour comprendre ce phénomène.",
+"Selon moi, les principales motivations sont économiques, familiales et liées à la sécurité.",
+"D'abord, beaucoup de personnes émigrent pour trouver un meilleur emploi et un meilleur salaire. Dans certains pays, même les diplômés ne trouvent pas de travail, alors qu'au Canada, de nombreux secteurs recrutent. C'est souvent la raison principale des immigrants économiques.",
+"Ensuite, la famille joue un rôle important. Certains partent pour rejoindre un conjoint ou des enfants déjà installés à l'étranger. D'autres veulent offrir à leurs enfants une meilleure éducation et un avenir plus stable. C'est d'ailleurs ce qui m'a poussé(e) à venir ici.",
+"Certes, il existe aussi des départs forcés : la guerre, les persécutions ou les catastrophes naturelles obligent des familles à fuir. Pour elles, il ne s'agit pas d'un choix mais d'une question de survie.",
+"En somme, les motivations sont variées, mais elles ont toutes un point commun : l'espoir d'une vie meilleure, pour soi et pour ses proches."],
+["une motivation | motivation","émigrer | to emigrate","un immigrant économique | economic immigrant","recruter | to hire","rejoindre | to join","un conjoint | spouse","un avenir stable | stable future","un départ forcé | forced departure","la survie | survival","l'espoir | hope"],
+["Beaucoup partent pour trouver du travail.","La famille est une grande motivation.","Certains fuient la guerre.","Tous espèrent une vie meilleure.","Offrir un avenir à ses enfants compte beaucoup."],
+["Alors que (opposition) | …alors qu'au Canada, de nombreux secteurs recrutent.","Mise en relief | C'est ce qui m'a poussé(e) à venir ici.","Il ne s'agit pas de … mais de | Il ne s'agit pas d'un choix mais d'une question de survie.","Pronoms toniques | …pour soi et pour ses proches."])
+
+add(134, [
+"La question de savoir si les parents doivent éduquer leurs filles et leurs garçons de la même manière fait débat, surtout à une époque où l'égalité entre les sexes progresse.",
+"Pour ma part, je suis convaincu(e) qu'il faut leur offrir les mêmes chances et les mêmes valeurs, même si chaque enfant est unique.",
+"D'abord, une éducation différente renforce les stéréotypes. Si l'on demande aux filles d'aider à la maison et qu'on laisse les garçons jouer dehors, on leur apprend dès l'enfance que les rôles sont différents. Ces habitudes influencent ensuite leurs choix d'études et de métier.",
+"Ensuite, éduquer de la même manière permet à chacun de développer tous ses talents. Une fille peut aimer les mathématiques et le football, un garçon peut aimer la danse et la cuisine. En leur offrant les mêmes jouets et les mêmes activités, on leur laisse la liberté de choisir.",
+"Certes, chaque enfant a sa personnalité, et il est normal d'adapter l'éducation au caractère de chacun. Il ne s'agit pas de nier les différences, mais de ne pas les imposer selon le sexe.",
+"En définitive, il faudrait que les parents éduquent leurs enfants selon leur personnalité, et non selon leur sexe, pour construire une société plus juste."],
+["éduquer | to raise","l'égalité entre les sexes | gender equality","un stéréotype | stereotype","les tâches ménagères | household chores","un rôle | role","un talent | talent","un jouet | toy","la personnalité | personality","nier | to deny","imposer | to impose"],
+["Filles et garçons doivent avoir les mêmes chances.","Les stéréotypes commencent dans l'enfance.","Chaque enfant est unique.","Les tâches ménagères doivent être partagées.","L'éducation construit la société de demain."],
+["Si + présent | Si l'on demande aux filles d'aider, on leur apprend que les rôles sont différents.","Gérondif | En leur offrant les mêmes activités, on leur laisse le choix.","Il ne s'agit pas de … mais de | Il ne s'agit pas de nier les différences, mais de ne pas les imposer.","Il faudrait que + subjonctif | Il faudrait que les parents éduquent selon la personnalité."])
+
+add(135, [
+"La question du développement des énergies renouvelables est l'un des grands enjeux de notre époque, alors que le réchauffement climatique s'accélère.",
+"Pour ma part, je suis convaincu(e) qu'il est indispensable de les développer, et le plus rapidement possible.",
+"D'abord, les énergies fossiles, comme le pétrole, le charbon ou le gaz, sont les principales responsables des émissions de gaz à effet de serre. En les remplaçant par le solaire, l'éolien ou l'hydroélectricité, on peut réduire fortement la pollution.",
+"Ensuite, les énergies renouvelables rendent un pays plus indépendant. Un État qui produit sa propre énergie dépend moins des importations et des crises internationales, si bien que les prix sont plus stables pour les consommateurs.",
+"Certes, ces énergies ont aussi des limites : le soleil et le vent ne sont pas toujours disponibles, et les barrages ou les éoliennes peuvent transformer des paysages. Il est vrai également que la transition coûte cher. Néanmoins, bien que ces défis soient réels, les technologies progressent très vite et les coûts baissent chaque année.",
+"En somme, développer les énergies renouvelables n'est plus un choix, mais une nécessité, et il faudrait que les gouvernements accélèrent cette transition."],
+["les énergies renouvelables | renewable energy","les énergies fossiles | fossil fuels","le charbon | coal","les gaz à effet de serre | greenhouse gases","le solaire | solar power","l'éolien | wind power","une éolienne | wind turbine","un barrage | dam","indépendant(e) | independent","une nécessité | necessity"],
+["Les énergies fossiles polluent.","Le solaire et l'éolien sont de plus en plus abordables.","Produire son énergie rend plus indépendant.","La transition a un coût.","Il faut accélérer le changement."],
+["Gérondif | En les remplaçant par le solaire, on réduit la pollution.","Si bien que | …si bien que les prix sont plus stables.","Bien que + subjonctif | Bien que ces défis soient réels, les technologies progressent.","Ne plus … mais | Ce n'est plus un choix, mais une nécessité."])
+
+add(136, [
+"On entend parfois dire que seules les associations et les ONG peuvent vraiment aider les plus pauvres. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je ne pense pas qu'elles soient les seules, même si leur rôle est essentiel.",
+"D'abord, il est vrai que les associations agissent au plus près du terrain. Les banques alimentaires, les refuges ou les organismes d'aide aux sans-abri connaissent bien les besoins des personnes et réagissent rapidement, souvent plus vite que l'administration.",
+"Ensuite, l'État a des moyens bien plus importants. Les allocations, le logement social, l'assurance maladie ou l'éducation gratuite permettent de sortir des millions de personnes de la pauvreté. Aucune association, aussi généreuse soit-elle, ne peut remplacer ces politiques.",
+"Certes, les entreprises et les citoyens ont aussi un rôle à jouer : en créant des emplois, en payant des salaires justes ou en donnant de leur temps. C'est pourquoi la lutte contre la pauvreté doit être collective.",
+"En définitive, les associations sont indispensables, mais il faudrait que l'État, les entreprises et les citoyens travaillent ensemble pour s'attaquer aux causes de la pauvreté, et pas seulement à ses conséquences."],
+["une ONG | NGO","les plus pauvres | the poorest","sur le terrain | on the ground","un refuge | shelter","un sans-abri | homeless person","une allocation | benefit","le logement social | social housing","la pauvreté | poverty","collectif / collective | collective","s'attaquer à | to tackle"],
+["Les associations connaissent le terrain.","L'État a plus de moyens.","Tout le monde a un rôle à jouer.","Il faut agir sur les causes.","La lutte contre la pauvreté est collective."],
+["Je ne pense pas que + subjonctif | Je ne pense pas qu'elles soient les seules.","Aussi + adjectif + subjonctif (inversion) | Aucune association, aussi généreuse soit-elle, ne peut remplacer ces politiques.","Gérondif | En créant des emplois, les entreprises aident.","Il faudrait que + subjonctif | Il faudrait que l'État, les entreprises et les citoyens travaillent ensemble."])
+
+add(137, [
+"On dit souvent que la langue est la clé de l'intégration. La question est de savoir si elle suffit, surtout pour ceux qui s'installent au Québec ou ailleurs au Canada.",
+"Pour ma part, je pense que parler la langue est indispensable, mais que ce n'est pas suffisant pour bien s'intégrer.",
+"D'abord, sans la langue, il est presque impossible de trouver un emploi qualifié, de comprendre son médecin ou d'aider ses enfants à l'école. C'est pourquoi j'apprends le français : je veux pouvoir participer pleinement à la vie de la société.",
+"Ensuite, l'intégration demande aussi de comprendre la culture. On peut parler un français parfait et ne pas connaître les habitudes, l'humour ou les valeurs du pays. Ce qui fait vraiment la différence, ce sont les relations : avoir des amis, des voisins ou des collègues avec qui partager son quotidien.",
+"Certes, certaines personnes s'intègrent très bien malgré un niveau de langue moyen, grâce à leur ouverture d'esprit et à leur réseau. Il n'en reste pas moins que la langue facilite tout.",
+"En somme, la langue est la porte d'entrée de l'intégration, mais pour vraiment se sentir chez soi, il faut aussi un emploi, des liens sociaux et une compréhension de la culture."],
+["l'intégration | integration","s'intégrer | to integrate","le pays d'accueil | host country","un emploi qualifié | skilled job","participer pleinement | to fully take part","les valeurs | values","l'humour | humour","les liens sociaux | social ties","l'ouverture d'esprit | open-mindedness","se sentir chez soi | to feel at home"],
+["La langue est la clé de l'intégration.","Comprendre la culture est aussi important.","Les relations font la différence.","Un emploi aide à s'intégrer.","Il faut du temps pour se sentir chez soi."],
+["Mise en relief | Ce qui fait vraiment la différence, ce sont les relations.","Pronom relatif « avec qui » | …des collègues avec qui partager son quotidien.","Malgré + nom | …malgré un niveau de langue moyen.","Pour + infinitif | Pour vraiment se sentir chez soi, il faut aussi un emploi."])
+
+add(138, [
+"On entend souvent dire qu'il faut faire de longues études pour bien gagner sa vie. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je pense que les études aident à gagner plus, en moyenne, mais qu'elles ne sont ni nécessaires ni suffisantes pour devenir riche.",
+"D'abord, les statistiques montrent qu'en général, les diplômés universitaires ont des salaires plus élevés et sont moins touchés par le chômage. Certains métiers très bien payés, comme médecin ou ingénieur, exigent de longues études.",
+"Ensuite, de nombreuses personnes gagnent très bien leur vie sans diplôme universitaire. Les électriciens, les plombiers ou les techniciens spécialisés sont très demandés au Canada, si bien que leurs revenus dépassent parfois ceux de diplômés. Et certains entrepreneurs célèbres n'ont même pas fini leurs études.",
+"Certes, les longues études coûtent cher, et beaucoup d'étudiants commencent leur vie active avec des dettes. Il est vrai aussi que l'argent n'est pas le seul critère : un métier passionnant compte autant qu'un gros salaire.",
+"En définitive, il n'est pas indispensable de faire de longues études pour bien gagner sa vie ; ce qui compte, c'est de choisir un domaine où l'on a des compétences recherchées et de continuer à se former."],
+["gagner sa vie | to earn a living","un diplômé | graduate","le chômage | unemployment","un métier manuel | trade","très demandé(e) | in high demand","les revenus | income","un entrepreneur | entrepreneur","une dette | debt","un critère | criterion","se former | to keep learning"],
+["Les études aident, mais ne garantissent rien.","Les métiers manuels sont bien payés.","L'argent n'est pas tout.","Les études coûtent cher.","Il faut continuer à se former."],
+["Ni … ni | Elles ne sont ni nécessaires ni suffisantes.","Si bien que | …si bien que leurs revenus dépassent parfois ceux de diplômés.","Pronom démonstratif | …ceux de diplômés.","Mise en relief | Ce qui compte, c'est de choisir un domaine recherché."])
+
+add(139, [
+"La question de savoir si l'on peut être ami avec quelqu'un dont les convictions sont opposées aux nôtres est importante, surtout à une époque où les débats politiques divisent tant de familles.",
+"Pour ma part, je suis convaincu(e) que c'est possible, et même enrichissant, à condition qu'il y ait du respect de part et d'autre.",
+"D'abord, une amitié ne repose pas seulement sur les opinions. On peut partager des souvenirs, des passions ou un humour commun avec quelqu'un qui vote différemment. J'ai un ami très croyant alors que je ne le suis pas, et cela ne nous a jamais empêchés de nous entendre.",
+"Ensuite, discuter avec quelqu'un qui pense autrement nous oblige à réfléchir. En écoutant ses arguments, on comprend mieux le monde et on évite de s'enfermer dans ses certitudes.",
+"Certes, lorsque les convictions touchent à des valeurs fondamentales, comme le respect des droits humains, l'amitié peut devenir difficile. Il est vrai aussi que certains sujets provoquent des disputes ; il vaut parfois mieux les éviter.",
+"En somme, l'amitié est possible malgré des convictions opposées, pourvu que chacun accepte que l'autre ait le droit de penser différemment."],
+["nouer une amitié | to form a friendship","une conviction | belief","opposé(e) | opposite","enrichissant(e) | enriching","de part et d'autre | on both sides","croyant(e) | religious","s'entendre | to get along","une certitude | certainty","les valeurs fondamentales | core values","une dispute | argument"],
+["On peut être ami malgré les différences.","Le respect est indispensable.","Discuter fait réfléchir.","Certains sujets sont sensibles.","Chacun a le droit de penser différemment."],
+["Pronom relatif « dont » | …quelqu'un dont les convictions sont opposées aux nôtres.","À condition que + subjonctif | …à condition qu'il y ait du respect.","Gérondif | En écoutant ses arguments, on comprend mieux le monde.","Pourvu que + subjonctif | …pourvu que chacun accepte que l'autre ait le droit de penser différemment."])
+
+add(140, [
+"Les enfants grandissent aujourd'hui entourés d'écrans. La question de savoir s'il faut leur apprendre très tôt à utiliser Internet et les réseaux sociaux est donc essentielle.",
+"Pour ma part, je pense qu'il faut les initier tôt aux nouvelles technologies, mais de façon progressive et encadrée.",
+"D'abord, le numérique fait partie du monde dans lequel ils vivront. Savoir faire une recherche, utiliser un traitement de texte ou programmer sont des compétences indispensables pour leurs études et leur futur métier. Plus ils commencent tôt, plus ils seront à l'aise.",
+"Ensuite, les enfants utilisent déjà ces outils, souvent sans que personne ne leur explique les dangers. Il vaut donc mieux leur apprendre tôt à protéger leurs données, à reconnaître une fausse information ou à réagir en cas de cyberharcèlement.",
+"Certes, les réseaux sociaux ne sont pas adaptés aux jeunes enfants, et un usage excessif des écrans nuit au sommeil, à la concentration et aux relations. C'est pourquoi l'apprentissage doit être adapté à l'âge : d'abord des outils éducatifs, puis Internet, et les réseaux sociaux seulement à l'adolescence.",
+"En définitive, il faudrait que l'école et les parents apprennent aux enfants à utiliser la technologie de façon critique, plutôt que de les laisser la découvrir seuls."],
+["les nouvelles technologies | new technologies","initier à | to introduce to","le numérique | digital technology","un traitement de texte | word processor","programmer | to code","les données personnelles | personal data","le cyberharcèlement | cyberbullying","nuire à | to harm","progressif / progressive | gradual","encadré(e) | supervised"],
+["Le numérique fait partie de leur avenir.","Il faut leur apprendre les dangers.","Les réseaux sociaux ne sont pas pour les jeunes enfants.","Trop d'écrans nuit au sommeil.","L'apprentissage doit être adapté à l'âge."],
+["Plus … plus + futur | Plus ils commencent tôt, plus ils seront à l'aise.","Sans que + subjonctif | …sans que personne ne leur explique les dangers.","Il vaut mieux | Il vaut mieux leur apprendre tôt à protéger leurs données.","Il faudrait que + subjonctif | Il faudrait que l'école et les parents apprennent aux enfants."])
+
+add(141, [
+"On passe une grande partie de sa vie au travail. La question de savoir si le plus important est d'y être heureux mérite donc réflexion.",
+"Pour ma part, je pense que le bonheur au travail est très important, mais que ce n'est pas le plus important dans la vie.",
+"D'abord, il est vrai qu'un travail qui nous déplaît peut gâcher toute notre vie. Le stress, l'ennui ou un mauvais chef ont des conséquences sur notre santé, notre humeur et même nos relations familiales. Être heureux au travail permet donc d'être plus serein en général.",
+"Ensuite, un métier qui a du sens nous donne de la motivation et de la fierté. Quand on aime ce qu'on fait, on est plus efficace et on progresse plus vite.",
+"Certes, pour beaucoup de gens, le travail est surtout un moyen de gagner sa vie. Ce qui compte le plus pour eux, c'est la famille, la santé, les amis ou les loisirs. D'ailleurs, quelqu'un qui consacre toute son énergie à son travail risque de négliger ses proches.",
+"En somme, être heureux au travail est essentiel, mais le vrai bonheur vient de l'équilibre entre vie professionnelle et vie personnelle."],
+["être heureux au travail | to be happy at work","gâcher | to spoil","l'ennui | boredom","un chef | boss","serein(e) | calm","avoir du sens | to be meaningful","la fierté | pride","gagner sa vie | to earn a living","négliger | to neglect","l'équilibre | balance"],
+["Un mauvais travail peut gâcher la vie.","Un métier qui a du sens motive.","La famille compte aussi beaucoup.","Il faut trouver un équilibre.","Le travail n'est pas toute la vie."],
+["Relatif « qui » | Un métier qui a du sens nous donne de la motivation.","Quand + présent | Quand on aime ce qu'on fait, on est plus efficace.","Mise en relief | Ce qui compte le plus pour eux, c'est la famille.","Infinitif sujet | Être heureux au travail permet d'être plus serein."])
+
+add(142, [
+"De nombreux étudiants travaillent pendant leurs études pour payer leurs frais de scolarité, leur loyer ou leur nourriture. La question est de savoir si c'est normal.",
+"Pour ma part, je pense que travailler un peu pendant ses études peut être très formateur, mais que ce ne devrait pas être une obligation pour pouvoir étudier.",
+"D'abord, un emploi étudiant apporte de l'expérience et de l'autonomie. On apprend à gérer son temps, à respecter des horaires et à travailler en équipe. Au Canada, beaucoup d'employeurs apprécient les candidats qui ont déjà travaillé pendant leurs études.",
+"Ensuite, gagner son propre argent responsabilise. Un étudiant qui paie une partie de ses études comprend la valeur de l'argent et évite de trop s'endetter.",
+"Certes, lorsque l'étudiant travaille trop d'heures, ses études en souffrent. Il dort moins, a moins de temps pour réviser, si bien que ses résultats baissent. Il est injuste que certains doivent travailler trente heures par semaine alors que d'autres sont aidés par leurs parents.",
+"En définitive, un petit emploi est une bonne expérience, mais il faudrait que l'État offre plus de bourses pour que personne ne soit obligé de choisir entre travailler et réussir ses études."],
+["financer ses études | to fund one's studies","un emploi étudiant | student job","les frais de scolarité | tuition fees","formateur / formatrice | educational","l'autonomie | independence","responsabiliser | to make responsible","s'endetter | to get into debt","réviser | to study for exams","une bourse | grant / scholarship","injuste | unfair"],
+["Un petit boulot apporte de l'expérience.","On apprend à gérer son temps.","Trop travailler nuit aux études.","Tous les étudiants ne sont pas égaux.","L'État devrait offrir plus de bourses."],
+["Si bien que | …si bien que ses résultats baissent.","Il est injuste que + subjonctif | Il est injuste que certains doivent travailler trente heures.","Alors que (opposition) | …alors que d'autres sont aidés par leurs parents.","Pour que + subjonctif | …pour que personne ne soit obligé de choisir."])
+
 json.dump(M, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('Tâche 3 models:', len(M))
