@@ -272,5 +272,138 @@ add(76, [
 ["La publicité valorise la jeunesse.","Rester actif aide à bien vieillir.","Les filtres donnent une image fausse.","Chaque âge a ses avantages.","Il faut accepter de vieillir."],
 ["Mise en relief | Ce qui me dérange, c'est la pression sur l'apparence.","Si bien que | …si bien qu'ils finissent par avoir honte de leurs rides.","Bien que + subjonctif | Bien que la jeunesse ait ses avantages, la maturité apporte de l'expérience.","Tout en + participe | …accepter de vieillir tout en prenant soin de soi."])
 
+# ---- Batch 3 (6 Dec 2026): questions 77–88 ----
+add(77, [
+"On entend souvent dire que les voyages forment la jeunesse et nous rendent meilleurs. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je pense que le voyage peut faire de nous une meilleure personne, à condition qu'on voyage avec curiosité et respect.",
+"D'abord, voyager nous oblige à sortir de notre zone de confort. En découvrant d'autres façons de vivre, on comprend que nos habitudes ne sont pas les seules possibles, ce qui nous rend plus tolérants. Lors de mon séjour au Maroc, j'ai été touché(e) par l'hospitalité de familles qui avaient pourtant très peu.",
+"Ensuite, les voyages nous apprennent à nous adapter. Quand on se perd dans une ville inconnue ou qu'on ne parle pas la langue, on doit se débrouiller, si bien qu'on gagne en autonomie et en confiance.",
+"Certes, certains touristes voyagent sans jamais quitter leur hôtel ni parler aux habitants. Bien qu'ils aient changé de pays, ils ne changent pas d'état d'esprit. Le voyage ne transforme donc pas automatiquement les gens.",
+"En somme, ce n'est pas le voyage lui-même qui nous rend meilleurs, mais la manière dont on le vit : avec ouverture, humilité et envie d'apprendre."],
+["voyager | to travel","la zone de confort | comfort zone","tolérant(e) | tolerant","l'hospitalité | hospitality","s'adapter | to adapt","se débrouiller | to manage / cope","l'autonomie | independence","l'état d'esprit | mindset","l'ouverture d'esprit | open-mindedness","l'humilité | humility"],
+["Voyager ouvre l'esprit.","On apprend beaucoup des autres cultures.","Il faut respecter les habitants.","Le voyage développe l'autonomie.","Tout dépend de la façon de voyager."],
+["À condition que + subjonctif | …à condition qu'on voyage avec curiosité.","Gérondif | En découvrant d'autres façons de vivre, on devient plus tolérant.","Bien que + subjonctif passé | Bien qu'ils aient changé de pays, ils ne changent pas d'état d'esprit.","Mise en relief | Ce n'est pas le voyage qui nous rend meilleurs, mais la manière dont on le vit."])
+
+add(78, [
+"La question du rôle des animaux de compagnie auprès des personnes âgées est importante, surtout à une époque où la solitude des aînés devient un vrai problème de société.",
+"Pour ma part, je suis convaincu(e) qu'un animal peut beaucoup améliorer leur bien-être, même si je ne dirais pas qu'il est essentiel pour tout le monde.",
+"D'abord, un animal tient compagnie. Pour une personne âgée qui vit seule, avoir un chat ou un chien, c'est avoir quelqu'un dont on s'occupe et qui nous attend. Ma grand-mère, depuis qu'elle a adopté un chat, se sent beaucoup moins seule.",
+"Ensuite, un chien oblige à sortir tous les jours, ce qui permet de faire de l'exercice et de rencontrer des voisins. Plusieurs études montrent d'ailleurs que les animaux font baisser le stress et la tension artérielle.",
+"Certes, s'occuper d'un animal demande de l'énergie et de l'argent, et certaines personnes âgées n'en ont plus la force. Il est vrai aussi qu'on peut s'inquiéter de ce que deviendra l'animal si son maître tombe malade.",
+"Tout bien considéré, un animal peut être un merveilleux compagnon pour les aînés, à condition qu'il soit adapté à leur santé et à leur mode de vie."],
+["un animal de compagnie | pet","une personne âgée / un aîné | elderly person","le bien-être | well-being","la solitude | loneliness","tenir compagnie | to keep company","s'occuper de | to look after","la tension artérielle | blood pressure","le stress | stress","un maître | owner","le mode de vie | lifestyle"],
+["Un animal réduit la solitude.","Promener un chien oblige à bouger.","Les animaux apaisent le stress.","Il faut choisir un animal adapté.","S'occuper d'un animal donne un rythme à la journée."],
+["Pronom relatif « dont » | …quelqu'un dont on s'occupe et qui nous attend.","Relatif « ce qui » | …ce qui permet de faire de l'exercice.","Futur dans une relative | …ce que deviendra l'animal si son maître tombe malade.","À condition que + subjonctif | …à condition qu'il soit adapté à leur santé."])
+
+add(79, [
+"Au Canada comme ailleurs, de plus en plus de jeunes adultes restent chez leurs parents. Cette situation fait débat, surtout à une époque où le logement coûte si cher.",
+"Pour ma part, je comprends tout à fait ce choix, même si je pense qu'il ne doit pas durer trop longtemps.",
+"D'abord, la raison principale est financière. Avec des loyers très élevés dans les grandes villes, vivre chez ses parents permet d'économiser pour ses études ou pour acheter un logement plus tard. C'est donc souvent un choix raisonnable plutôt qu'un manque d'ambition.",
+"Ensuite, ce qui a changé, c'est la relation entre parents et enfants. Aujourd'hui, les familles sont plus ouvertes et plus détendues, si bien que les jeunes s'y sentent bien et n'ont pas forcément envie de partir.",
+"Certes, partir de chez ses parents est une étape importante pour devenir autonome : gérer un budget, faire ses courses, prendre des décisions seul. Si l'on reste trop longtemps, on risque de retarder cette indépendance.",
+"En somme, rester chez ses parents n'est pas un problème en soi, pourvu que le jeune adulte participe aux tâches et prépare activement son avenir."],
+["un jeune adulte | young adult","vivre chez ses parents | to live with one's parents","le loyer | rent","économiser | to save money","se sentir à l'aise | to feel comfortable","devenir autonome | to become independent","gérer un budget | to manage a budget","retarder | to delay","l'indépendance | independence","participer aux tâches | to help with chores"],
+["Le logement coûte de plus en plus cher.","Rester chez ses parents permet d'économiser.","Il faut apprendre à être autonome.","Les relations familiales ont changé.","Chaque situation est différente."],
+["Mise en relief | Ce qui a changé, c'est la relation entre parents et enfants.","Si bien que | …si bien que les jeunes s'y sentent bien.","Si + présent → futur proche | Si l'on reste trop longtemps, on risque de retarder son indépendance.","Pourvu que + subjonctif | …pourvu que le jeune adulte participe aux tâches."])
+
+add(80, [
+"La question de savoir si voyager est vraiment utile peut surprendre, surtout à une époque où l'on peut tout voir sur Internet sans quitter son salon.",
+"Pour ma part, je suis convaincu(e) que voyager reste très utile, même si ce n'est pas indispensable pour être heureux.",
+"D'abord, voyager nous apprend des choses qu'aucun écran ne peut nous transmettre. Goûter la cuisine locale, entendre une langue dans la rue ou discuter avec les habitants, c'est une expérience bien plus riche qu'une vidéo.",
+"Ensuite, le voyage permet de se reposer et de prendre du recul. En sortant de notre routine, on voit notre propre vie autrement. Après un voyage, beaucoup de gens reviennent avec de nouvelles idées ou de nouveaux projets.",
+"Certes, voyager coûte cher et pollue, surtout quand on prend l'avion. Il est vrai aussi qu'on peut découvrir beaucoup de choses près de chez soi. Néanmoins, bien que ces critiques soient justes, on peut voyager de façon plus responsable, par exemple en train ou moins souvent mais plus longtemps.",
+"En définitive, voyager est utile pour l'esprit, à condition de le faire de manière réfléchie et respectueuse de la planète."],
+["voyager | to travel","une expérience | an experience","la cuisine locale | local food","les habitants | locals","prendre du recul | to step back","la routine | routine","polluer | to pollute","responsable | responsible","réfléchi(e) | thoughtful","découvrir | to discover"],
+["Voyager enrichit l'esprit.","Rien ne remplace l'expérience réelle.","On peut voyager près de chez soi.","Il faut penser à l'impact sur l'environnement.","Un voyage permet de prendre du recul."],
+["Gérondif | En sortant de notre routine, on voit notre vie autrement.","Mise en relief (infinitifs) | Goûter la cuisine locale, c'est une expérience plus riche.","Bien que + subjonctif | Bien que ces critiques soient justes, on peut voyager autrement.","À condition de + infinitif | …à condition de le faire de manière réfléchie."])
+
+add(81, [
+"Chaque été, les magazines publient des conseils pour « retrouver la ligne avant la plage ». Cette habitude fait débat, surtout à une époque où l'on parle de plus en plus de santé mentale et d'image du corps.",
+"Pour ma part, je pense que ces conseils sont rarement sérieux, et qu'ils peuvent même être dangereux.",
+"D'abord, ces régimes promettent souvent des résultats rapides et spectaculaires. Or, les médecins expliquent que les régimes trop stricts provoquent fréquemment l'effet inverse : on reprend ce qu'on a perdu, parfois plus. Ce qui compte vraiment, c'est d'adopter des habitudes équilibrées sur le long terme.",
+"Ensuite, ces articles créent une pression sur l'apparence, surtout chez les adolescents. En répétant qu'il faut changer son corps pour l'été, ils peuvent faire naître de la culpabilité ou des troubles alimentaires.",
+"Certes, certains articles donnent de bons conseils, comme manger plus de légumes ou bouger davantage. Il n'en reste pas moins qu'un magazine ne connaît ni notre santé ni notre histoire, et ne remplace pas l'avis d'un professionnel.",
+"En somme, il vaudrait mieux que ces magazines parlent de bien-être et d'équilibre plutôt que de régimes miracles, et que chacun demande conseil à un médecin ou à un nutritionniste."],
+["un régime | a diet","un magazine | magazine","un résultat | result","strict(e) | strict","l'effet inverse | the opposite effect","des habitudes équilibrées | balanced habits","l'apparence | appearance","la culpabilité | guilt","un trouble alimentaire | eating disorder","un nutritionniste | nutritionist"],
+["Les régimes miracles n'existent pas.","Il vaut mieux changer ses habitudes sur le long terme.","Ces articles mettent la pression sur les jeunes.","Seul un professionnel peut donner des conseils adaptés.","Le bien-être compte plus que l'apparence."],
+["Mise en relief | Ce qui compte vraiment, c'est d'adopter des habitudes équilibrées.","Gérondif | En répétant qu'il faut changer son corps, ils créent de la culpabilité.","Ni … ni | Un magazine ne connaît ni notre santé ni notre histoire.","Il vaudrait mieux que + subjonctif | Il vaudrait mieux que ces magazines parlent de bien-être."])
+
+add(82, [
+"Immigrer au Québec est un grand projet qui change toute une vie. Avant de commencer les démarches, il me semble essentiel de se poser les bonnes questions.",
+"Pour ma part, je retiendrais trois questions : pourquoi est-ce que je veux partir, est-ce que je pourrai travailler dans mon domaine, et suis-je prêt(e) à vivre en français et en hiver ?",
+"D'abord, il faut savoir pourquoi on part. Fuit-on une situation difficile, ou cherche-t-on de nouvelles opportunités ? Ce qui donne de la force pendant les moments difficiles, c'est d'avoir un projet clair. Sans motivation solide, on risque de se décourager.",
+"Ensuite, il faut se demander si l'on pourra exercer son métier. Au Québec, certaines professions, comme infirmier ou ingénieur, exigent une reconnaissance des diplômes par un ordre professionnel, si bien qu'il faut parfois reprendre des études. Mieux vaut le savoir avant de partir.",
+"Enfin, il faut être prêt à s'adapter à la langue et au climat. Bien qu'on parle français, l'accent et les expressions québécoises demandent un temps d'adaptation, et l'hiver, avec ses températures très froides, surprend beaucoup de nouveaux arrivants.",
+"En somme, ces trois questions — la motivation, le travail et l'adaptation — permettent de préparer son projet de façon réaliste et d'éviter les mauvaises surprises."],
+["les démarches d'immigration | immigration process","un nouvel arrivant | newcomer","une opportunité | opportunity","se décourager | to lose heart","exercer son métier | to practise one's profession","la reconnaissance des diplômes | recognition of qualifications","un ordre professionnel | professional order","s'adapter | to adapt","le climat | climate","réaliste | realistic"],
+["Il faut avoir un projet clair.","Certains diplômes doivent être reconnus.","L'hiver québécois demande de l'adaptation.","Il vaut mieux se renseigner avant de partir.","La langue est la clé de l'intégration."],
+["Interrogation indirecte | Il faut se demander si l'on pourra exercer son métier.","Inversion dans la question | Fuit-on une situation difficile, ou cherche-t-on de nouvelles opportunités ?","Mise en relief | Ce qui donne de la force, c'est d'avoir un projet clair.","Bien que + subjonctif | Bien qu'on parle français, l'accent demande un temps d'adaptation."])
+
+add(83, [
+"On entend souvent dire que les réseaux sociaux facilitent les rencontres. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je pense qu'ils permettent effectivement de rencontrer de nouvelles personnes, mais qu'il est plus difficile d'en faire de vrais amis.",
+"D'abord, les réseaux sociaux rapprochent les gens qui partagent les mêmes passions. Grâce à un groupe en ligne, j'ai rencontré d'autres immigrants dans ma ville, avec qui je fais maintenant des sorties. Pour les personnes timides, c'est aussi plus facile de commencer une conversation derrière un écran.",
+"Ensuite, ces plateformes permettent de garder contact avec des gens rencontrés en voyage ou à un événement, ce qui aurait été bien plus difficile autrefois.",
+"Certes, une amitié virtuelle reste souvent superficielle. On peut avoir des centaines d'« amis » en ligne et se sentir seul le samedi soir. De plus, bien que la plupart des rencontres se passent bien, il faut rester prudent face aux faux profils.",
+"En définitive, les réseaux sociaux sont un bon point de départ, à condition que les rencontres virtuelles deviennent un jour de vraies rencontres."],
+["les réseaux sociaux | social media","rencontrer | to meet","une passion | a hobby / passion","un groupe en ligne | online group","garder contact | to keep in touch","virtuel(le) | virtual","superficiel(le) | superficial","un faux profil | fake profile","prudent(e) | careful","une amitié | friendship"],
+["Les réseaux sociaux rapprochent les gens.","Il est plus facile d'écrire que de parler.","Une vraie amitié demande du temps.","Il faut se méfier des faux profils.","Les rencontres réelles restent essentielles."],
+["Pronom relatif « avec qui » | …d'autres immigrants, avec qui je fais maintenant des sorties.","Conditionnel passé | …ce qui aurait été bien plus difficile autrefois.","Bien que + subjonctif | Bien que la plupart des rencontres se passent bien, il faut rester prudent.","À condition que + subjonctif | …à condition que les rencontres virtuelles deviennent réelles."])
+
+add(84, [
+"La place des animaux de compagnie dans notre société fait débat, surtout à une époque où l'on dépense parfois plus pour son chien que pour soi-même.",
+"Pour ma part, je ne pense pas que leur place soit trop importante, même si certains excès me paraissent étonnants.",
+"D'abord, les animaux apportent énormément aux humains : de la compagnie, de l'affection et parfois même une aide précieuse, comme les chiens guides pour les personnes aveugles. Il est donc normal qu'on prenne soin d'eux.",
+"Ensuite, reconnaître l'importance des animaux nous rend plus responsables. En les considérant comme des êtres sensibles, on lutte mieux contre les abandons et la maltraitance, qui restent nombreux chaque été.",
+"Certes, certaines pratiques sont exagérées : des vêtements de luxe pour chiens, des hôtels cinq étoiles pour chats, alors que tant de personnes vivent dans la pauvreté. Il est vrai qu'on peut se demander si ces dépenses ont du sens.",
+"En somme, la place des animaux n'est pas trop importante en soi ; l'essentiel est de les aimer sans oublier les priorités humaines."],
+["un animal de compagnie | pet","l'affection | affection","un chien guide | guide dog","prendre soin de | to take care of","un être sensible | sentient being","l'abandon | abandonment","la maltraitance | mistreatment","exagéré(e) | excessive","la pauvreté | poverty","une priorité | priority"],
+["Les animaux nous apportent beaucoup.","Il faut lutter contre l'abandon.","Certaines dépenses sont excessives.","Les animaux sont des êtres sensibles.","Il ne faut pas oublier les humains."],
+["Je ne pense pas que + subjonctif | Je ne pense pas que leur place soit trop importante.","Il est normal que + subjonctif | Il est normal qu'on prenne soin d'eux.","Gérondif | En les considérant comme des êtres sensibles, on lutte mieux contre l'abandon.","Alors que (opposition) | …alors que tant de personnes vivent dans la pauvreté."])
+
+add(85, [
+"La question de savoir s'il faut enseigner l'écologie dès le plus jeune âge est essentielle, surtout à une époque où le changement climatique menace l'avenir des enfants eux-mêmes.",
+"Pour ma part, je suis tout à fait d'accord : il faudrait que l'écologie fasse partie de l'éducation dès la maternelle.",
+"D'abord, les habitudes se prennent très tôt. Un enfant qui apprend à trier ses déchets, à éteindre la lumière ou à respecter la nature le fera naturellement toute sa vie. Il est beaucoup plus difficile de changer les habitudes d'un adulte.",
+"Ensuite, les enfants influencent leurs parents. En revenant de l'école avec ce qu'ils ont appris, ils rappellent à toute la famille de ne pas gaspiller l'eau ou de prendre le vélo. Dans ma famille, c'est ma fille qui nous a convaincus de faire un compost.",
+"Certes, certains craignent que cet enseignement fasse peur aux enfants en leur parlant de catastrophes. Il est vrai qu'il faut éviter de les angoisser. C'est pourquoi l'écologie devrait être enseignée de façon positive, par le jeu, les sorties en nature et les projets concrets.",
+"En définitive, apprendre l'écologie dès l'enfance, c'est préparer des citoyens responsables, qui sauront protéger la planète demain."],
+["l'écologie | ecology","enseigner | to teach","la maternelle | kindergarten","trier ses déchets | to sort waste","gaspiller | to waste","un compost | compost","influencer | to influence","angoisser | to make anxious","un projet concret | hands-on project","un citoyen responsable | responsible citizen"],
+["Les bonnes habitudes se prennent tôt.","Les enfants influencent leurs parents.","Il faut éviter de faire peur aux enfants.","L'apprentissage par le jeu est efficace.","Protéger la planète, ça s'apprend."],
+["Il faudrait que + subjonctif | Il faudrait que l'écologie fasse partie de l'éducation.","Gérondif | En revenant de l'école, ils rappellent à la famille de ne pas gaspiller.","Craindre que + subjonctif | Certains craignent que cet enseignement fasse peur aux enfants.","Mise en relief | C'est ma fille qui nous a convaincus de faire un compost."])
+
+add(86, [
+"On entend souvent dire qu'on vit mieux et en meilleure santé à la campagne qu'en ville. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je pense que la campagne offre de vrais avantages pour la santé, même si la ville a aussi les siens.",
+"D'abord, l'air est généralement plus pur à la campagne. En ville, la pollution due à la circulation provoque des maladies respiratoires, surtout chez les enfants et les personnes âgées. De plus, le calme et la nature réduisent le stress.",
+"Ensuite, la vie à la campagne encourage souvent l'activité physique : jardiner, marcher, faire du vélo sur des routes tranquilles. On mange aussi parfois des produits plus frais, achetés directement aux agriculteurs.",
+"Certes, en ville, les hôpitaux et les médecins sont beaucoup plus proches, ce qui est essentiel en cas d'urgence. À la campagne, on dépend souvent de la voiture, si bien qu'on marche parfois moins qu'en ville, où tout est accessible à pied.",
+"Tout bien considéré, la santé dépend surtout de notre mode de vie : on peut être en forme en ville comme on peut être sédentaire à la campagne."],
+["la campagne | countryside","la ville | city","l'air pur | clean air","la pollution | pollution","une maladie respiratoire | respiratory disease","le stress | stress","l'activité physique | physical activity","un produit frais | fresh produce","sédentaire | sedentary","le mode de vie | lifestyle"],
+["L'air est plus pur à la campagne.","La nature réduit le stress.","En ville, les soins sont plus proches.","On marche souvent plus en ville.","Tout dépend du mode de vie."],
+["Comparatif | L'air est généralement plus pur à la campagne.","Relatif « ce qui » | …ce qui est essentiel en cas d'urgence.","Si bien que | …si bien qu'on marche parfois moins qu'en ville.","Pronom relatif « où » | …en ville, où tout est accessible à pied."])
+
+add(87, [
+"L'idée d'autoriser la sieste au travail peut faire sourire, mais elle est sérieusement étudiée, surtout à une époque où le manque de sommeil touche beaucoup de travailleurs.",
+"Pour ma part, je trouve que c'est une bonne idée, à condition qu'elle soit bien organisée.",
+"D'abord, une courte sieste améliore la concentration et la productivité. Plusieurs études montrent qu'une pause de vingt minutes après le déjeuner réduit la fatigue et les erreurs. Dans certains métiers, comme la conduite ou la santé, cela peut même éviter des accidents.",
+"Ensuite, autoriser la sieste montre que l'entreprise se soucie du bien-être de ses employés. Certaines entreprises, comme Google, ont installé des espaces de repos, si bien que leurs employés se disent plus motivés.",
+"Certes, tout le monde n'a pas besoin de dormir, et certains collègues pourraient abuser de cette liberté. Il est vrai aussi que dans les petites entreprises, il n'y a pas toujours de place pour un espace de repos.",
+"En somme, la sieste au travail pourrait être bénéfique, pourvu qu'elle reste courte, volontaire et encadrée par des règles claires."],
+["la sieste | nap","autoriser | to allow","le manque de sommeil | lack of sleep","la concentration | concentration","la productivité | productivity","la fatigue | tiredness","un espace de repos | rest area","le bien-être | well-being","abuser de | to abuse","volontaire | voluntary"],
+["Une courte sieste améliore la concentration.","La fatigue cause des erreurs.","Les employés reposés sont plus efficaces.","Il faut fixer des règles claires.","Tout le monde n'en a pas besoin."],
+["À condition que + subjonctif | …à condition qu'elle soit bien organisée.","Si bien que | …si bien que leurs employés se disent plus motivés.","Conditionnel | Certains collègues pourraient abuser de cette liberté.","Pourvu que + subjonctif | …pourvu qu'elle reste courte et volontaire."])
+
+add(88, [
+"On associe souvent la lecture à la culture. Pourtant, la question de savoir s'il faut lire pour être cultivé mérite réflexion, surtout à une époque où l'on peut apprendre de mille autres façons.",
+"Pour ma part, je pense que la lecture est un moyen essentiel de se cultiver, même si ce n'est pas le seul.",
+"D'abord, les livres donnent accès à des connaissances profondes et variées : l'histoire, la philosophie, les sciences, mais aussi d'autres cultures à travers les romans. En lisant, on enrichit aussi son vocabulaire et sa façon de s'exprimer.",
+"Ensuite, la lecture développe l'esprit critique. Un livre nous oblige à suivre un raisonnement, à imaginer et à réfléchir, ce que les vidéos courtes sur Internet ne font pas toujours.",
+"Certes, on peut être cultivé sans lire beaucoup : les documentaires, les podcasts, les musées ou les voyages apportent aussi énormément de connaissances. Mon grand-père lisait très peu, et pourtant il connaissait l'histoire de son pays mieux que personne.",
+"En définitive, la lecture n'est pas la seule porte d'entrée vers la culture, mais il me semble difficile d'être vraiment cultivé sans jamais ouvrir un livre."],
+["la lecture | reading","être cultivé(e) | to be cultured","se cultiver | to educate oneself","les connaissances | knowledge","enrichir son vocabulaire | to expand one's vocabulary","l'esprit critique | critical thinking","un raisonnement | reasoning","un documentaire | documentary","un podcast | podcast","une porte d'entrée | a way in"],
+["Lire enrichit le vocabulaire.","Les livres développent l'esprit critique.","On peut se cultiver autrement.","Les musées et les voyages apportent aussi beaucoup.","La lecture reste essentielle."],
+["Gérondif | En lisant, on enrichit son vocabulaire.","Relatif « ce que » | …ce que les vidéos courtes ne font pas toujours.","Et pourtant | Mon grand-père lisait très peu, et pourtant il connaissait l'histoire.","Il me semble difficile de + infinitif | Il me semble difficile d'être cultivé sans jamais ouvrir un livre."])
+
 json.dump(M, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('Tâche 3 models:', len(M))
