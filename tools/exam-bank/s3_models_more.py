@@ -1631,7 +1631,7 @@ add(200, [
 "L'anglais est souvent présenté comme la langue internationale du voyage. Mais est-il vraiment indispensable de le parler pour voyager à l'étranger ?",
 "Pour ma part, je pense que l'anglais est très utile, mais pas indispensable.",
 "D'abord, il est vrai que l'anglais permet de se débrouiller dans la plupart des aéroports, des hôtels et des sites touristiques du monde. Pour réserver une chambre ou demander son chemin, c'est souvent la langue la plus pratique.",
-"Ensuite, cependant, dans de nombreux pays, les habitants parlent peu l'anglais, surtout en dehors des grandes villes. En Amérique latine ou dans certaines régions d'Asie, quelques mots d'espagnol ou de la langue locale sont bien plus utiles. Aujourd'hui, les applications de traduction aident aussi beaucoup.",
+"Ensuite, dans de nombreux pays, les habitants parlent peu l'anglais, surtout en dehors des grandes villes. En Amérique latine ou dans certaines régions d'Asie, quelques mots d'espagnol ou de la langue locale sont bien plus utiles. Aujourd'hui, les applications de traduction aident aussi beaucoup.",
 "Certes, ne pas parler anglais peut créer des situations stressantes, par exemple en cas de problème de santé. Il n'en reste pas moins que les gestes, le sourire et quelques mots appris dans la langue du pays ouvrent souvent plus de portes.",
 "En définitive, l'anglais est un atout pour voyager, mais il vaut mieux faire l'effort d'apprendre quelques mots de la langue locale, ce qui montre du respect envers les habitants."],
 ["l'anglais | English","une langue internationale | international language","se débrouiller | to get by","demander son chemin | to ask for directions","un habitant | local","une application de traduction | translation app","stressant(e) | stressful","un geste | gesture","un atout | asset","le respect | respect"],
@@ -1686,7 +1686,7 @@ add(205, [
 "« L'argent ne fait pas le bonheur », dit le proverbe. Pourtant, beaucoup de gens rêvent de gagner à la loterie. Qu'en est-il vraiment ?",
 "Pour ma part, je pense que l'argent contribue au bonheur jusqu'à un certain point, mais qu'il ne suffit pas.",
 "D'abord, l'argent permet de satisfaire les besoins essentiels : se loger, se nourrir, se soigner. Sans lui, on vit dans l'inquiétude permanente, ce qui rend le bonheur très difficile. Il apporte aussi une certaine liberté, comme celle de voyager ou de choisir son travail.",
-"Ensuite, cependant, au-delà d'un certain niveau de confort, l'argent n'apporte plus beaucoup plus de bonheur. Les gens les plus heureux sont souvent ceux qui ont de bonnes relations, une bonne santé et un sens à leur vie.",
+"Ensuite, au-delà d'un certain niveau de confort, l'argent n'apporte plus beaucoup plus de bonheur. Les gens les plus heureux sont souvent ceux qui ont de bonnes relations, une bonne santé et un sens à leur vie.",
 "Certes, il est facile de dire que l'argent ne fait pas le bonheur quand on n'en manque pas. Pour une famille qui vit dans la pauvreté, un peu plus d'argent change réellement la vie.",
 "En somme, l'argent ne fait pas le bonheur, mais il y contribue ; l'essentiel est d'en avoir assez pour vivre sereinement et de ne pas sacrifier l'essentiel pour en gagner toujours plus."],
 ["le bonheur | happiness","un proverbe | proverb","les besoins essentiels | basic needs","se soigner | to get medical care","l'inquiétude | worry","la liberté | freedom","au-delà de | beyond","le confort | comfort","la pauvreté | poverty","sacrifier | to sacrifice"],
@@ -1813,6 +1813,252 @@ add(218, [
 ["la lecture | reading","une perte de temps | waste of time","enrichissant(e) | enriching","le vocabulaire | vocabulary","l'imagination | imagination","la concentration | concentration","un personnage | character","l'empathie | empathy","superficiel(le) | shallow","un investissement | investment"],
 ["Lire enrichit le vocabulaire.","La lecture développe l'empathie.","On découvre d'autres cultures.","Tout le monde n'aime pas lire.","Il faut encourager les enfants à lire."],
 ["Superlatif + subjonctif | …l'une des activités les plus enrichissantes qui soient.","Conditionnel passé | …des mots que je n'aurais jamais entendus autrement.","Relatif « ce qui » | …ce qui développe l'empathie.","Il faudrait + infinitif | Il faudrait encourager les enfants à lire."])
+
+# ---- Batch 12 (6 Dec 2026): questions 219–242 ----
+M['228'] = M['134']   # same subject as #134 (same education for girls and boys)
+M['238'] = M['120']   # same subject as #120 (CCTV and safety)
+
+add(219, [
+"Vivre à l'étranger est le rêve de beaucoup de gens, mais aussi un défi. La question est de savoir si les avantages l'emportent sur les inconvénients.",
+"Pour ma part, d'après ma propre expérience, je pense que les bénéfices sont plus importants, même si les difficultés sont réelles.",
+"D'abord, vivre à l'étranger permet de grandir personnellement. On apprend une nouvelle langue, on découvre une autre culture et on devient plus autonome et plus ouvert. Depuis que je vis au Canada, j'ai l'impression d'avoir beaucoup changé.",
+"Ensuite, l'expatriation offre souvent de meilleures opportunités : un emploi plus intéressant, une meilleure qualité de vie ou un avenir plus sûr pour ses enfants.",
+"Certes, les inconvénients existent : l'éloignement de la famille, le mal du pays, les démarches administratives et parfois le déclassement professionnel au début. Il est vrai que certaines personnes ne s'habituent jamais et finissent par rentrer.",
+"En définitive, pour moi, les bénéfices surpassent les inconvénients, à condition de bien préparer son projet et d'être prêt à faire des efforts."],
+["vivre à l'étranger | to live abroad","un bénéfice | benefit","un inconvénient | drawback","l'emporter sur | to outweigh","grandir | to grow","autonome | independent","l'expatriation | living abroad","l'éloignement | distance","le mal du pays | homesickness","le déclassement | downward mobility"],
+["On apprend énormément à l'étranger.","On devient plus autonome.","L'éloignement de la famille est difficile.","Il faut bien se préparer.","Les opportunités sont souvent meilleures."],
+["Depuis que + indicatif | Depuis que je vis au Canada, j'ai beaucoup changé.","Infinitif passé | J'ai l'impression d'avoir beaucoup changé.","Il est vrai que | Il est vrai que certaines personnes ne s'habituent jamais.","À condition de + infinitif | …à condition de bien préparer son projet."])
+
+add(220, [
+"Quand on s'installe dans un autre pays, faut-il forcément adopter sa culture ? Cette question touche directement les immigrants comme moi.",
+"Pour ma part, je pense qu'il faut s'adapter à la nouvelle culture, mais pas forcément abandonner la sienne.",
+"D'abord, il est nécessaire de respecter les lois, les valeurs et les codes du pays d'accueil. Apprendre la langue, comprendre les habitudes et participer à la vie locale sont indispensables pour bien s'intégrer.",
+"Ensuite, garder sa culture d'origine est une richesse, pour soi comme pour le pays. Au Canada, la diversité culturelle est valorisée, si bien que beaucoup d'immigrants conservent leur langue, leur cuisine et leurs fêtes tout en se sentant canadiens.",
+"Certes, il peut être difficile de trouver un équilibre entre les deux cultures, surtout pour les enfants qui grandissent entre deux mondes. Il arrive aussi que certaines traditions entrent en conflit avec les valeurs du pays d'accueil.",
+"En somme, s'installer ailleurs ne signifie pas renoncer à soi-même : l'idéal est de construire une identité qui combine le meilleur des deux cultures."],
+["adopter | to adopt","une culture | culture","s'adapter | to adapt","abandonner | to give up","les codes | norms","le pays d'accueil | host country","la culture d'origine | home culture","la diversité culturelle | cultural diversity","entrer en conflit | to clash","une identité | identity"],
+["Il faut respecter le pays d'accueil.","Garder sa culture est une richesse.","Le Canada valorise la diversité.","Les enfants vivent entre deux mondes.","On peut combiner deux cultures."],
+["Pronom possessif | …pas forcément abandonner la sienne.","Si bien que | …si bien que beaucoup d'immigrants conservent leur langue.","Il arrive que + subjonctif | Il arrive que certaines traditions entrent en conflit.","Ne pas signifier | S'installer ailleurs ne signifie pas renoncer à soi-même."])
+
+add(221, [
+"Pour protéger l'environnement, on nous demande souvent de trier nos déchets, d'économiser l'énergie ou de moins utiliser la voiture. Ces actions individuelles sont-elles vraiment indispensables ?",
+"Pour ma part, je suis d'accord : elles sont indispensables, même si elles ne suffisent pas à elles seules.",
+"D'abord, additionnées, les actions individuelles ont un impact réel. Si des millions de personnes réduisent leur consommation d'énergie ou de viande, les émissions de gaz à effet de serre diminuent de façon significative.",
+"Ensuite, ces gestes changent les mentalités. Une personne qui trie ses déchets et prend le vélo devient plus sensible à l'environnement, et elle exigera davantage de ses dirigeants. Les petits gestes préparent donc les grands changements.",
+"Certes, les grandes entreprises et les gouvernements ont une responsabilité bien plus importante que les citoyens. Il serait injuste que les efforts reposent uniquement sur les individus.",
+"En définitive, les actions de chacun sont indispensables, mais il faudrait qu'elles s'accompagnent de décisions politiques fortes."],
+["trier ses déchets | to sort waste","économiser l'énergie | to save energy","une action individuelle | individual action","les émissions | emissions","les gaz à effet de serre | greenhouse gases","significatif / significative | significant","un geste | action","les mentalités | attitudes","un dirigeant | leader","une décision politique | political decision"],
+["Chaque geste compte.","Les petits gestes changent les mentalités.","Les entreprises ont une grande responsabilité.","Il faut des décisions politiques.","Agir ensemble est plus efficace."],
+["Participe passé | Additionnées, les actions individuelles ont un impact réel.","Si + présent | Si des millions de personnes réduisent leur consommation, les émissions diminuent.","Il serait injuste que + subjonctif | Il serait injuste que les efforts reposent sur les individus.","Il faudrait que + subjonctif | Il faudrait qu'elles s'accompagnent de décisions politiques."])
+
+add(222, [
+"Des millions de personnes publient chaque jour des photos de leurs vacances, de leurs repas ou de leurs enfants sur les réseaux sociaux. Pourquoi acceptons-nous de montrer ainsi notre vie privée ?",
+"Selon moi, cette habitude s'explique surtout par le besoin de reconnaissance, le désir de garder le lien et l'effet de mode.",
+"D'abord, chaque « j'aime » ou commentaire procure un petit plaisir. Les réseaux sociaux sont conçus pour satisfaire notre besoin d'être vus et appréciés, si bien que certaines personnes publient de plus en plus.",
+"Ensuite, partager sa vie en ligne permet de rester en contact avec ses proches. Pour un immigrant, publier des photos de sa nouvelle vie est une façon simple de rassurer sa famille restée au pays.",
+"Certes, beaucoup de gens publient sans réfléchir aux conséquences. Les informations personnelles peuvent être utilisées par des entreprises ou des personnes mal intentionnées, et une photo publiée reste parfois en ligne pour toujours.",
+"En somme, nous montrons notre vie privée pour être vus et pour garder le lien, mais il faudrait que chacun réfléchisse avant de publier, surtout quand il s'agit de ses enfants."],
+["la vie privée | private life","publier | to post","les réseaux sociaux | social media","la reconnaissance | recognition","un commentaire | comment","procurer | to give","rassurer | to reassure","les informations personnelles | personal data","mal intentionné(e) | ill-intentioned","les conséquences | consequences"],
+["Nous aimons être vus.","Publier garde le lien avec nos proches.","Les données personnelles peuvent être utilisées.","Une photo peut rester en ligne pour toujours.","Il faut réfléchir avant de publier."],
+["Si bien que | …si bien que certaines personnes publient de plus en plus.","Participe passé | …sa famille restée au pays.","Sans + infinitif | Beaucoup publient sans réfléchir.","Il faudrait que + subjonctif | Il faudrait que chacun réfléchisse avant de publier."])
+
+add(223, [
+"Internet a transformé notre quotidien. Mais vit-on vraiment mieux grâce à lui ?",
+"Pour ma part, je pense qu'Internet a amélioré notre vie sur de nombreux points, même s'il a aussi créé de nouveaux problèmes.",
+"D'abord, Internet simplifie énormément la vie : on peut faire ses démarches, ses achats ou ses réservations en quelques minutes, sans se déplacer. Pour une personne âgée ou handicapée, c'est un gain d'autonomie considérable.",
+"Ensuite, il nous permet de rester en contact avec nos proches, partout dans le monde, et d'apprendre gratuitement presque tout ce qu'on veut. Grâce à Internet, je peux suivre des cours de français, parler à ma famille et trouver un emploi.",
+"Certes, Internet a aussi ses côtés sombres : la dépendance aux écrans, le cyberharcèlement, les fausses informations ou l'isolement de certaines personnes qui passent plus de temps en ligne qu'avec leurs proches.",
+"En définitive, Internet nous permet de mieux vivre, à condition que nous l'utilisions comme un outil et non comme une échappatoire."],
+["le quotidien | daily life","simplifier | to simplify","les démarches | formalities","se déplacer | to travel","l'autonomie | independence","handicapé(e) | disabled","gratuitement | for free","un côté sombre | dark side","l'isolement | isolation","une échappatoire | escape"],
+["Internet simplifie la vie.","Il aide les personnes âgées.","On apprend gratuitement.","Il peut isoler.","Il faut l'utiliser comme un outil."],
+["Sans + infinitif | …sans se déplacer.","Relatif « ce que » | …presque tout ce qu'on veut.","Relatif « qui » | …certaines personnes qui passent plus de temps en ligne.","À condition que + subjonctif | …à condition que nous l'utilisions comme un outil."])
+
+add(224, [
+"Depuis la pandémie, les consultations médicales à distance, par téléphone ou par vidéo, se sont beaucoup développées. Peut-on leur faire confiance ?",
+"Pour ma part, je pense qu'elles sont utiles et fiables dans certains cas, mais qu'elles ne remplacent pas toujours une consultation en personne.",
+"D'abord, la téléconsultation est très pratique pour des problèmes simples : renouveler une ordonnance, poser une question ou obtenir un avis rapide. Elle évite de longues attentes et des déplacements, surtout pour les personnes qui vivent loin d'un médecin.",
+"Ensuite, au Canada, où beaucoup de gens n'ont pas de médecin de famille, elle permet d'accéder plus facilement aux soins. J'ai moi-même consulté un médecin en ligne pour une infection, et j'ai reçu mon traitement le jour même.",
+"Certes, un médecin ne peut pas examiner physiquement un patient par écran. Pour certains symptômes, comme une douleur au ventre ou un problème cardiaque, un examen en personne reste indispensable. Il existe aussi des risques liés à la confidentialité des données.",
+"En somme, on peut faire confiance aux consultations à distance pour des problèmes simples, à condition de consulter en personne dès que la situation est plus sérieuse."],
+["une consultation à distance | remote consultation","la téléconsultation | telehealth","fiable | reliable","renouveler une ordonnance | to renew a prescription","un avis | opinion","un médecin de famille | family doctor","les soins | care","examiner | to examine","un symptôme | symptom","la confidentialité | confidentiality"],
+["La téléconsultation est pratique.","Elle évite les déplacements.","Elle facilite l'accès aux soins.","Un examen physique est parfois indispensable.","Il faut protéger les données."],
+["Relatif « qui » | …les personnes qui vivent loin d'un médecin.","Pronom relatif « où » | …au Canada, où beaucoup de gens n'ont pas de médecin.","Il existe | Il existe aussi des risques liés à la confidentialité.","À condition de + infinitif | …à condition de consulter en personne."])
+
+add(225, [
+"On entend parfois dire que certains métiers sont plus utiles que d'autres. La pandémie a d'ailleurs relancé ce débat.",
+"Pour ma part, je pense que tous les métiers ont une utilité, mais que certains sont essentiels à notre survie et mériteraient d'être mieux reconnus.",
+"D'abord, la pandémie a montré à quel point certains métiers sont indispensables : les infirmiers, les caissiers, les éboueurs, les agriculteurs. Sans eux, la société s'arrêterait en quelques jours.",
+"Ensuite, ces métiers essentiels sont souvent mal payés et peu valorisés, alors que d'autres, moins indispensables, sont très bien rémunérés. Cette injustice pose question.",
+"Certes, il est difficile de classer les métiers : un artiste, un chercheur ou un enseignant ne sauvent pas des vies directement, mais ils apportent beaucoup à la société sur le long terme. Ce qui paraît inutile aujourd'hui peut se révéler précieux demain.",
+"En définitive, tous les métiers sont utiles à leur façon, mais il faudrait que les métiers essentiels soient mieux payés et plus respectés."],
+["un métier | job","utile | useful","essentiel(le) | essential","la survie | survival","un infirmier | nurse","un éboueur | garbage collector","un agriculteur | farmer","valorisé(e) | valued","rémunéré(e) | paid","se révéler | to turn out"],
+["Certains métiers sont essentiels.","La pandémie l'a montré.","Ces métiers sont souvent mal payés.","Tous les métiers ont une utilité.","Il faut mieux reconnaître les métiers essentiels."],
+["À quel point | La pandémie a montré à quel point certains métiers sont indispensables.","Conditionnel | Sans eux, la société s'arrêterait.","Alors que (opposition) | …alors que d'autres sont très bien rémunérés.","Il faudrait que + subjonctif | Il faudrait que les métiers essentiels soient mieux payés."])
+
+add(226, [
+"Dans nos sociétés, on change souvent de vêtements, de téléphone ou d'appareils électroniques. Consommons-nous trop d'objets ?",
+"Pour ma part, je suis convaincu(e) que oui, et que cette surconsommation a un coût élevé pour la planète.",
+"D'abord, la mode éphémère pousse à acheter des vêtements bon marché qu'on porte quelques fois avant de les jeter. Des tonnes de textiles finissent chaque année dans les décharges, si bien que l'industrie de la mode est l'une des plus polluantes.",
+"Ensuite, les fabricants de téléphones sortent un nouveau modèle chaque année et rendent les réparations difficiles. On remplace donc des appareils qui fonctionnent encore, ce qui gaspille des métaux rares.",
+"Certes, consommer fait vivre l'économie et crée des emplois. De plus, de plus en plus de gens changent leurs habitudes en achetant d'occasion, en réparant ou en louant des objets.",
+"En somme, nous consommons trop, mais des solutions existent ; il faudrait que chacun se pose une question simple avant d'acheter : en ai-je vraiment besoin ?"],
+["consommer | to consume","la surconsommation | overconsumption","la mode éphémère | fast fashion","bon marché | cheap","une décharge | landfill","polluant(e) | polluting","un fabricant | manufacturer","gaspiller | to waste","d'occasion | second-hand","louer | to rent"],
+["Nous achetons trop de vêtements.","La mode éphémère pollue.","Les téléphones sont remplacés trop vite.","Réparer est une bonne solution.","Il faut se demander si on a besoin."],
+["Si bien que | …si bien que l'industrie de la mode est l'une des plus polluantes.","Relatif « ce qui » | …ce qui gaspille des métaux rares.","Gérondif | …en achetant d'occasion, en réparant ou en louant.","Inversion interrogative | En ai-je vraiment besoin ?"])
+
+add(227, [
+"Depuis la pandémie, le télétravail s'est généralisé. Certains employeurs souhaitent maintenant le limiter. Faut-il que tous le fassent ?",
+"Pour ma part, je ne pense pas que tous les employeurs doivent limiter le télétravail ; tout dépend du métier et de l'organisation.",
+"D'abord, le télétravail a de nombreux avantages : moins de trajets, plus de flexibilité et souvent une meilleure productivité. Limiter ces possibilités pourrait démotiver les employés, qui risqueraient de chercher un emploi ailleurs.",
+"Ensuite, certaines tâches se font très bien à distance, comme la rédaction, l'analyse ou la programmation. Obliger tout le monde à revenir au bureau cinq jours par semaine n'aurait pas toujours de sens.",
+"Certes, le travail en présence reste important pour créer un esprit d'équipe, former les nouveaux employés et favoriser la créativité. Il est vrai aussi que certains employés se sentent isolés chez eux. Un équilibre est donc nécessaire.",
+"En définitive, plutôt que de limiter le télétravail partout, il vaudrait mieux que chaque entreprise trouve, avec ses employés, la formule hybride qui lui convient."],
+["le télétravail | remote work","limiter | to limit","un employeur | employer","la productivité | productivity","démotiver | to demotivate","à distance | remotely","la rédaction | writing","en présence | in person","l'esprit d'équipe | team spirit","une formule hybride | hybrid model"],
+["Le télétravail offre de la flexibilité.","Certaines tâches se font bien à distance.","Le bureau aide l'esprit d'équipe.","Il faut un équilibre.","Chaque entreprise doit trouver sa formule."],
+["Je ne pense pas que + subjonctif | Je ne pense pas que tous les employeurs doivent le limiter.","Conditionnel | Limiter ces possibilités pourrait démotiver les employés.","Conditionnel | Obliger tout le monde à revenir n'aurait pas toujours de sens.","Il vaudrait mieux que + subjonctif | Il vaudrait mieux que chaque entreprise trouve sa formule."])
+
+add(229, [
+"Dans le monde du travail, on se demande souvent s'il faut toujours obéir aux consignes de son supérieur. La question touche à la fois au respect et à la responsabilité.",
+"Pour ma part, je pense qu'il faut généralement suivre les consignes, mais pas aveuglément.",
+"D'abord, le respect de la hiérarchie permet à une entreprise de bien fonctionner. Le supérieur a une vision d'ensemble et prend des décisions en fonction d'objectifs que les employés ne connaissent pas toujours. Si chacun faisait ce qu'il voulait, ce serait le chaos.",
+"Ensuite, un employé a aussi le droit et parfois le devoir de dire non. Si une consigne est illégale, dangereuse ou contraire à l'éthique, il faut refuser de l'appliquer. De plus, proposer une meilleure idée de façon respectueuse peut faire progresser l'équipe.",
+"Certes, dans certaines entreprises, contredire son supérieur peut avoir des conséquences, si bien que beaucoup d'employés n'osent pas parler. C'est pourquoi il est important que les managers encouragent le dialogue.",
+"En somme, suivre les consignes est la règle, mais il faut savoir exprimer son désaccord avec respect quand cela est justifié."],
+["une consigne | instruction","un supérieur | boss","obéir | to obey","aveuglément | blindly","la hiérarchie | hierarchy","une vision d'ensemble | big picture","illégal(e) | illegal","contraire à l'éthique | unethical","contredire | to contradict","le désaccord | disagreement"],
+["La hiérarchie permet de bien fonctionner.","On peut refuser une consigne dangereuse.","Proposer une idée peut aider l'équipe.","Les managers doivent encourager le dialogue.","Il faut exprimer son désaccord avec respect."],
+["Si + imparfait → conditionnel | Si chacun faisait ce qu'il voulait, ce serait le chaos.","Si + présent | Si une consigne est dangereuse, il faut refuser.","Si bien que | …si bien que beaucoup d'employés n'osent pas parler.","Il est important que + subjonctif | Il est important que les managers encouragent le dialogue."])
+
+add(230, [
+"Les réseaux sociaux et les applications occupent une grande place dans notre temps libre. On peut se demander s'ils nous rendent moins actifs.",
+"Pour ma part, je pense qu'ils favorisent souvent la sédentarité, mais qu'ils peuvent aussi nous motiver à bouger.",
+"D'abord, il est vrai qu'on passe beaucoup de temps assis devant un écran. Les heures passées à faire défiler des vidéos remplacent souvent la marche, le sport ou les sorties. Chez les enfants, ce manque d'activité physique inquiète beaucoup les médecins.",
+"Ensuite, certaines applications encouragent l'activité : les applications de course, de yoga ou de comptage des pas nous fixent des objectifs. Les réseaux sociaux permettent aussi d'organiser des sorties sportives en groupe.",
+"Certes, ces outils motivants ne sont utilisés que par une partie de la population. Pour beaucoup, le téléphone reste surtout un divertissement passif.",
+"En définitive, les outils numériques ne nous rendent pas forcément moins actifs ; tout dépend de l'usage que nous en faisons, et il faudrait que chacun fixe des limites à son temps d'écran."],
+["un outil numérique | digital tool","actif / active | active","la sédentarité | sedentary lifestyle","bouger | to move","faire défiler | to scroll","l'activité physique | physical activity","compter les pas | to count steps","un objectif | goal","passif / passive | passive","le temps d'écran | screen time"],
+["On passe trop de temps assis.","Certaines applications motivent à bouger.","Les enfants bougent moins.","Tout dépend de l'usage.","Il faut limiter son temps d'écran."],
+["Participe passé | Les heures passées à faire défiler des vidéos remplacent la marche.","Ne … que | Ces outils ne sont utilisés que par une partie de la population.","Relatif « que » + en | …l'usage que nous en faisons.","Il faudrait que + subjonctif | Il faudrait que chacun fixe des limites."])
+
+add(231, [
+"La place des personnes en situation de handicap dans la société s'est améliorée ces dernières années. Mais est-elle suffisante ?",
+"Pour ma part, je pense que des progrès ont été faits, mais qu'il reste encore beaucoup à faire.",
+"D'abord, on observe des avancées réelles : des bâtiments plus accessibles, des lois contre la discrimination et une meilleure représentation dans les médias. De plus en plus d'enfants handicapés sont accueillis dans les écoles ordinaires.",
+"Ensuite, de nombreux obstacles subsistent. Beaucoup de stations de métro, de commerces ou de logements ne sont pas encore accessibles en fauteuil roulant. Les personnes handicapées ont aussi plus de difficultés à trouver un emploi, si bien qu'elles vivent plus souvent dans la pauvreté.",
+"Certes, adapter tous les lieux coûte cher et prend du temps. Il n'en reste pas moins que l'accessibilité profite à tout le monde : un ascenseur aide aussi les parents avec une poussette et les personnes âgées.",
+"En définitive, la place réservée aux personnes handicapées n'est pas encore suffisante, et il faudrait que la société les considère comme des citoyens à part entière."],
+["une personne en situation de handicap | person with a disability","accessible | accessible","la discrimination | discrimination","la représentation | representation","une école ordinaire | mainstream school","subsister | to remain","un fauteuil roulant | wheelchair","l'accessibilité | accessibility","une poussette | stroller","à part entière | full"],
+["Des progrès ont été faits.","Beaucoup de lieux restent inaccessibles.","Trouver un emploi est difficile.","L'accessibilité profite à tous.","Il faut une vraie inclusion."],
+["Passif | Des progrès ont été faits.","Si bien que | …si bien qu'elles vivent plus souvent dans la pauvreté.","Il n'en reste pas moins que | Il n'en reste pas moins que l'accessibilité profite à tous.","Il faudrait que + subjonctif | Il faudrait que la société les considère comme des citoyens à part entière."])
+
+add(232, [
+"Quand on visite un pays, on pense souvent aux monuments et aux paysages. Pourtant, découvrir ses artistes est peut-être l'une des meilleures façons de le comprendre.",
+"Pour ma part, je partage tout à fait cette opinion.",
+"D'abord, les artistes expriment l'âme d'un pays : son histoire, ses joies et ses blessures. En écoutant des chansons de Félix Leclerc ou de Céline Dion, j'ai mieux compris l'attachement des Québécois à leur langue et à leur identité.",
+"Ensuite, l'art est souvent la porte d'entrée la plus accessible vers une culture. Visiter un musée, assister à un concert ou à une pièce de théâtre permet de rencontrer les habitants et de partager leurs émotions.",
+"Certes, tout le monde ne s'intéresse pas à l'art, et certains voyageurs préfèrent la nature ou la gastronomie. Il est vrai aussi que l'art contemporain peut être difficile à comprendre sans explication.",
+"En somme, découvrir les artistes d'un pays enrichit énormément un voyage ; c'est une façon de connaître un peuple de l'intérieur."],
+["explorer | to explore","un artiste | artist","l'âme | soul","une blessure | wound","l'attachement | attachment","l'identité | identity","une porte d'entrée | way in","accessible | accessible","l'art contemporain | contemporary art","un peuple | people"],
+["Les artistes expriment l'âme d'un pays.","La musique fait comprendre une culture.","L'art permet de rencontrer les habitants.","Tout le monde n'aime pas l'art.","L'art enrichit un voyage."],
+["Gérondif | En écoutant des chansons, j'ai mieux compris l'attachement des Québécois.","Superlatif | …la porte d'entrée la plus accessible.","Infinitifs sujets | Visiter un musée permet de rencontrer les habitants.","Mise en relief | C'est une façon de connaître un peuple de l'intérieur."])
+
+add(233, [
+"Beaucoup de gens pensent qu'il est trop tard pour commencer un sport après cinquante ans. Pourtant, de plus en plus de personnes se lancent à cet âge.",
+"Pour ma part, je suis convaincu(e) que c'est une excellente idée, à condition de choisir une activité adaptée.",
+"D'abord, le sport apporte de nombreux bienfaits à tout âge : il renforce le cœur, les muscles et les os, et il aide à garder un bon moral. Après cinquante ans, il permet aussi de prévenir certaines maladies et de rester autonome plus longtemps.",
+"Ensuite, commencer un sport est une belle occasion de rencontrer des gens et de se fixer de nouveaux objectifs. Mon père a commencé la natation à cinquante-cinq ans, et il dit qu'il ne s'est jamais senti aussi bien.",
+"Certes, il faut être prudent : consulter un médecin avant de commencer, choisir un sport doux comme la marche, le vélo ou le yoga, et progresser lentement pour éviter les blessures.",
+"En définitive, il n'est jamais trop tard pour faire du sport ; l'essentiel est d'écouter son corps et de prendre du plaisir."],
+["débuter | to start","un bienfait | benefit","renforcer | to strengthen","le moral | morale","prévenir | to prevent","autonome | independent","se fixer un objectif | to set a goal","un sport doux | gentle sport","une blessure | injury","écouter son corps | to listen to one's body"],
+["Le sport fait du bien à tout âge.","Il aide à rester autonome.","Il permet de rencontrer des gens.","Il faut consulter un médecin.","Il n'est jamais trop tard."],
+["À condition de + infinitif | …à condition de choisir une activité adaptée.","Ne … jamais aussi | Il ne s'est jamais senti aussi bien.","Pour + infinitif | …pour éviter les blessures.","Il n'est jamais trop tard pour | Il n'est jamais trop tard pour faire du sport."])
+
+add(234, [
+"L'école est censée offrir les mêmes chances à tous les enfants. Mais garantit-elle vraiment l'égalité des opportunités ?",
+"Pour ma part, je pense qu'elle y contribue beaucoup, mais qu'elle ne réussit pas complètement à effacer les inégalités.",
+"D'abord, l'école publique et gratuite permet à tous les enfants d'apprendre à lire, à écrire et à compter, quel que soit le revenu de leurs parents. Sans elle, les inégalités seraient bien plus grandes.",
+"Ensuite, les élèves ne partent pas tous avec les mêmes chances. Un enfant dont les parents peuvent l'aider à faire ses devoirs, lui offrir des livres ou des cours particuliers a un avantage important. Les écoles des quartiers favorisés ont aussi souvent plus de moyens.",
+"Certes, de nombreux enseignants font un travail remarquable pour aider les élèves en difficulté, et certains programmes d'aide donnent de bons résultats. Il n'en reste pas moins que l'origine sociale influence encore beaucoup la réussite scolaire.",
+"En définitive, l'école ne garantit pas encore les mêmes opportunités à tous, et il faudrait que l'État donne plus de moyens aux écoles des quartiers défavorisés."],
+["l'égalité des chances | equal opportunity","garantir | to guarantee","effacer | to erase","une inégalité | inequality","le revenu | income","un cours particulier | private lesson","un quartier favorisé | affluent area","un élève en difficulté | struggling pupil","l'origine sociale | social background","défavorisé(e) | disadvantaged"],
+["L'école publique est gratuite pour tous.","Les élèves ne partent pas avec les mêmes chances.","Les parents peuvent aider ou non.","Les enseignants font un travail remarquable.","Il faut aider les quartiers défavorisés."],
+["Quel que soit | …quel que soit le revenu de leurs parents.","Conditionnel | Sans elle, les inégalités seraient plus grandes.","Pronom relatif « dont » | Un enfant dont les parents peuvent l'aider a un avantage.","Il faudrait que + subjonctif | Il faudrait que l'État donne plus de moyens."])
+
+add(235, [
+"La télévision propose une très grande variété d'émissions : informations, documentaires, séries, jeux, téléréalité. Que penser de leur qualité ?",
+"Pour ma part, je pense que la télévision offre le meilleur comme le pire, et que tout dépend de ce qu'on choisit.",
+"D'abord, certaines émissions sont de grande qualité. Les documentaires, les journaux d'information et les débats permettent d'apprendre et de mieux comprendre le monde. Au Québec, plusieurs émissions culturelles m'ont aidé(e) à découvrir la société d'ici.",
+"Ensuite, beaucoup d'émissions visent surtout à divertir et à faire de l'audience. La téléréalité, par exemple, met souvent en scène des conflits et des comportements exagérés, si bien qu'elle donne parfois une image négative des relations humaines.",
+"Certes, le divertissement a aussi sa place : après une longue journée, regarder une émission légère permet de se détendre. Il n'y a rien de mal à cela, tant qu'on n'y passe pas toutes ses soirées.",
+"En somme, la télévision n'est ni bonne ni mauvaise en soi ; l'essentiel est d'être un spectateur actif et de choisir ses programmes."],
+["une émission | programme","un documentaire | documentary","un journal d'information | newscast","un débat | debate","la téléréalité | reality TV","divertir | to entertain","l'audience | ratings","mettre en scène | to stage","se détendre | to relax","un spectateur | viewer"],
+["La télé offre le meilleur et le pire.","Les documentaires sont instructifs.","La téléréalité exagère les conflits.","Le divertissement a sa place.","Il faut choisir ses programmes."],
+["Si bien que | …si bien qu'elle donne une image négative.","Tant que | …tant qu'on n'y passe pas toutes ses soirées.","Ni … ni | La télévision n'est ni bonne ni mauvaise en soi.","L'essentiel est de + infinitif | L'essentiel est d'être un spectateur actif."])
+
+add(236, [
+"On entend souvent dire que voyager est réservé aux gens riches. Avec le prix des billets d'avion et des hôtels, cette idée peut sembler juste.",
+"Pour ma part, je ne suis pas d'accord : on peut voyager avec un petit budget, même si les plus riches ont évidemment plus de possibilités.",
+"D'abord, il existe de nombreuses façons de voyager sans dépenser beaucoup : les auberges de jeunesse, le camping, l'échange de maisons ou le covoiturage. Beaucoup d'étudiants font le tour d'un pays avec très peu d'argent.",
+"Ensuite, voyager ne veut pas forcément dire partir loin. Découvrir une région voisine, un parc national ou une ville proche peut être aussi enrichissant qu'un voyage à l'autre bout du monde.",
+"Certes, pour les familles modestes, partir en vacances reste difficile, surtout avec des enfants. Les billets d'avion et les vacances organisées restent chers, si bien que de nombreuses personnes ne partent jamais.",
+"En définitive, voyager n'est pas réservé aux riches, mais il faudrait que les sorties et les séjours restent accessibles à tous, par exemple grâce à des aides pour les familles."],
+["voyager | to travel","réservé(e) à | only for","un petit budget | small budget","une auberge de jeunesse | youth hostel","le camping | camping","l'échange de maisons | home exchange","le covoiturage | carpooling","une région voisine | nearby region","une famille modeste | low-income family","accessible | affordable"],
+["On peut voyager avec peu d'argent.","Voyager près de chez soi est enrichissant.","Les familles modestes partent peu.","Les billets d'avion sont chers.","Il faudrait aider les familles."],
+["Ne … pas forcément | Voyager ne veut pas forcément dire partir loin.","Comparatif d'égalité | …aussi enrichissant qu'un voyage lointain.","Si bien que | …si bien que de nombreuses personnes ne partent jamais.","Il faudrait que + subjonctif | Il faudrait que les séjours restent accessibles."])
+
+add(237, [
+"Vaut-il mieux vivre en ville ou à la campagne ? Cette question divise beaucoup de gens, car chaque mode de vie a ses charmes.",
+"Pour ma part, je pense que les deux sont agréables, mais à des moments différents de la vie.",
+"D'abord, la ville offre de nombreux avantages : les services, les transports, l'emploi, la vie culturelle. Pour un jeune ou un nouvel arrivant comme moi, c'est idéal pour rencontrer des gens et trouver du travail.",
+"Ensuite, la campagne offre un cadre de vie plus calme et plus sain : de l'air pur, de l'espace, la nature et souvent des voisins solidaires. Pour une famille avec des enfants ou pour des retraités, c'est souvent un choix très agréable.",
+"Certes, chaque endroit a ses inconvénients : le bruit et le coût de la vie en ville, l'isolement et la dépendance à la voiture à la campagne. Avec le télétravail, certaines personnes arrivent toutefois à profiter des deux.",
+"En somme, il n'y a pas de bonne réponse : le lieu idéal dépend de l'âge, de la situation familiale et des goûts de chacun."],
+["la ville | city","la campagne | countryside","les services | services","la vie culturelle | cultural life","un cadre de vie | living environment","l'air pur | clean air","solidaire | supportive","le coût de la vie | cost of living","l'isolement | isolation","la dépendance à la voiture | car dependence"],
+["La ville offre plus de services.","La campagne est plus calme.","Chaque lieu a ses inconvénients.","Le télétravail permet de profiter des deux.","Tout dépend de la situation."],
+["Car (cause) | …car chaque mode de vie a ses charmes.","Pour un jeune comme moi | Pour un nouvel arrivant comme moi, c'est idéal.","Toutefois | Certaines personnes arrivent toutefois à profiter des deux.","Il n'y a pas de | Il n'y a pas de bonne réponse."])
+
+add(239, [
+"Certaines villes, comme Venise, Barcelone ou même le Vieux-Québec, accueillent chaque année des millions de touristes. Ce tourisme de masse est-il un problème pour les habitants ?",
+"Pour ma part, je pense que oui, quand le nombre de visiteurs devient trop important.",
+"D'abord, le surtourisme fait augmenter le prix des logements. De nombreux appartements sont transformés en locations touristiques, si bien que les habitants n'arrivent plus à se loger dans leur propre quartier.",
+"Ensuite, la vie quotidienne devient difficile : rues bondées, bruit, déchets et commerces qui ne vendent plus que des souvenirs. Certains habitants ont l'impression de vivre dans un parc d'attractions plutôt que dans une ville.",
+"Certes, le tourisme apporte beaucoup d'argent et crée de nombreux emplois. Sans les touristes, beaucoup de restaurants et de musées fermeraient. Il ne s'agit donc pas de les empêcher de venir.",
+"En définitive, le tourisme devient un problème quand il est mal géré ; il faudrait que les villes limitent les locations touristiques et répartissent mieux les visiteurs."],
+["le tourisme de masse | mass tourism","le surtourisme | overtourism","une location touristique | holiday rental","se loger | to find housing","bondé(e) | packed","les déchets | litter","un parc d'attractions | theme park","créer des emplois | to create jobs","gérer | to manage","répartir | to spread out"],
+["Le surtourisme fait monter les loyers.","Les habitants ne peuvent plus se loger.","Les rues sont bondées.","Le tourisme crée des emplois.","Il faut mieux gérer les visiteurs."],
+["Si bien que | …si bien que les habitants n'arrivent plus à se loger.","Ne … plus que | …des commerces qui ne vendent plus que des souvenirs.","Il ne s'agit pas de | Il ne s'agit pas de les empêcher de venir.","Il faudrait que + subjonctif | Il faudrait que les villes limitent les locations touristiques."])
+
+add(240, [
+"Pour trouver un emploi, vaut-il mieux avoir de l'expérience ou des diplômes ? Cette question est particulièrement importante pour les immigrants dont les diplômes ne sont pas toujours reconnus.",
+"Pour ma part, je pense que l'expérience est souvent plus importante, mais que les diplômes restent indispensables dans certains métiers.",
+"D'abord, l'expérience prouve qu'on sait vraiment faire le travail. Un employeur préfère souvent un candidat qui a déjà occupé un poste similaire, car il sera opérationnel plus rapidement. Au Canada, on demande d'ailleurs souvent une « expérience canadienne ».",
+"Ensuite, l'expérience développe des compétences qu'aucun diplôme ne peut enseigner : gérer des conflits, travailler sous pression, s'adapter aux imprévus.",
+"Certes, pour devenir médecin, avocat ou ingénieur, le diplôme est obligatoire. Il est vrai aussi qu'un jeune diplômé n'a pas encore pu acquérir d'expérience, si bien que le diplôme est son principal atout.",
+"En définitive, l'idéal est de combiner les deux ; il faudrait que les entreprises donnent leur chance aux débutants et reconnaissent davantage l'expérience acquise à l'étranger."],
+["l'expérience | experience","un diplôme | degree","reconnu(e) | recognised","prouver | to prove","un candidat | applicant","opérationnel(le) | up and running","l'expérience canadienne | Canadian experience","travailler sous pression | to work under pressure","un imprévu | unexpected event","un débutant | beginner"],
+["L'expérience prouve qu'on sait faire.","Certains métiers exigent un diplôme.","Les jeunes diplômés manquent d'expérience.","L'expérience étrangère devrait être reconnue.","Il faut combiner les deux."],
+["Pronom relatif « dont » | …les immigrants dont les diplômes ne sont pas reconnus.","Futur | …car il sera opérationnel plus rapidement.","Relatif « qu' » + aucun | …des compétences qu'aucun diplôme ne peut enseigner.","Il faudrait que + subjonctif | Il faudrait que les entreprises donnent leur chance aux débutants."])
+
+add(241, [
+"Les tâches ménagères — faire le ménage, la cuisine, la lessive — occupent une partie importante de notre temps. Mais ont-elles vraiment de l'importance dans notre quotidien ?",
+"Pour ma part, je pense qu'elles sont essentielles, même si on les considère souvent comme une corvée.",
+"D'abord, un logement propre et rangé contribue à notre bien-être. Il est plus agréable de se reposer, de travailler ou de recevoir des amis dans un espace bien entretenu. Le désordre, au contraire, peut augmenter le stress.",
+"Ensuite, les tâches ménagères apprennent l'autonomie et la responsabilité. Un enfant qui aide à mettre la table ou à ranger sa chambre apprend à participer à la vie de famille.",
+"Certes, ces tâches prennent beaucoup de temps et sont encore trop souvent assumées par les femmes, ce qui crée des inégalités. Il est donc important qu'elles soient partagées équitablement entre tous les membres du foyer.",
+"En somme, les tâches ménagères ont une vraie importance ; l'essentiel est de les répartir de façon juste pour qu'elles ne deviennent pas un fardeau pour une seule personne."],
+["les tâches ménagères | household chores","le ménage | cleaning","la lessive | laundry","une corvée | chore","rangé(e) | tidy","le bien-être | well-being","le désordre | mess","mettre la table | to set the table","partager équitablement | to share fairly","un fardeau | burden"],
+["Un logement propre aide au bien-être.","Les enfants apprennent la responsabilité.","Les femmes en font encore trop.","Il faut partager les tâches.","Le désordre crée du stress."],
+["Infinitif après « il est plus agréable de » | Il est plus agréable de se reposer dans un espace bien entretenu.","Relatif « qui » | Un enfant qui aide à mettre la table apprend à participer.","Il est important que + subjonctif | Il est important qu'elles soient partagées équitablement.","Pour que + subjonctif | …pour qu'elles ne deviennent pas un fardeau."])
+
+add(242, [
+"Il existe de nombreuses formes de solidarité : aider les sans-abri, donner son sang, soutenir des enfants en difficulté ou protéger l'environnement. Si je devais choisir une action solidaire, laquelle serait-ce ?",
+"Pour ma part, j'aimerais aider les nouveaux arrivants à s'intégrer, par exemple en les accompagnant dans leurs démarches ou en les aidant à apprendre le français.",
+"D'abord, je connais bien les difficultés des premiers mois dans un nouveau pays : comprendre les démarches, trouver un logement, se faire des amis. Mon expérience pourrait être utile à ceux qui arrivent aujourd'hui.",
+"Ensuite, ce type d'action a un impact direct et concret. Une heure de conversation par semaine peut aider quelqu'un à gagner en confiance et à trouver un emploi plus rapidement.",
+"Certes, d'autres causes sont tout aussi importantes, comme l'aide alimentaire ou la protection de l'environnement. Il est vrai aussi que mon emploi du temps est chargé. Néanmoins, même quelques heures par mois peuvent faire une différence.",
+"En somme, aider les nouveaux arrivants serait pour moi une façon de rendre ce qu'on m'a donné, et de contribuer à une société plus accueillante."],
+["une action solidaire | volunteer action","les sans-abri | homeless people","donner son sang | to give blood","un nouvel arrivant | newcomer","accompagner | to support","les démarches | formalities","un impact | impact","gagner en confiance | to gain confidence","un emploi du temps | schedule","accueillant(e) | welcoming"],
+["Je connais les difficultés des nouveaux arrivants.","Une conversation peut changer beaucoup.","Toutes les causes sont importantes.","Quelques heures font une différence.","Rendre ce qu'on a reçu."],
+["Si + imparfait → conditionnel + lequel | Si je devais choisir une action, laquelle serait-ce ?","Gérondif | …en les accompagnant dans leurs démarches.","Pronom démonstratif « ceux qui » | …ceux qui arrivent aujourd'hui.","Conditionnel | Aider les nouveaux arrivants serait une façon de rendre ce qu'on m'a donné."])
 
 json.dump(M, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('Tâche 3 models:', len(M))
