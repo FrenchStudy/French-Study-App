@@ -693,5 +693,160 @@ add(114, [
 ["Un animal apporte de l'affection.","Promener un chien fait faire de l'exercice.","Les enfants apprennent la responsabilité.","Il faut penser aux contraintes.","Un animal n'est pas un jouet."],
 ["Pronom relatif « que » | …pour l'affection qu'il apporte.","Infinitif sujet | Promener son chien oblige à marcher tous les jours.","Mise en relief | Ce sont souvent ces animaux qui sont abandonnés.","Il faudrait que + subjonctif | Il faudrait que chacun réfléchisse bien avant de s'engager."])
 
+# ---- Batch 6 (6 Dec 2026): questions 115–128 ----
+add(115, [
+"La question de savoir s'il faut faire de longues études pour réussir sa vie se pose à beaucoup de jeunes, surtout à une époque où les études coûtent de plus en plus cher.",
+"Pour ma part, je ne pense pas que de longues études soient indispensables, même si elles aident beaucoup dans certains domaines.",
+"D'abord, tout dépend de ce qu'on entend par « réussir sa vie ». Pour certains, c'est gagner beaucoup d'argent ; pour d'autres, c'est avoir une famille heureuse ou faire un métier qu'on aime. Un artisan passionné peut être bien plus épanoui qu'un avocat surmené.",
+"Ensuite, il existe de nombreux métiers bien payés qui ne demandent pas de longues études : électricien, plombier ou technicien, par exemple. Au Canada, ces métiers manquent de travailleurs, si bien que les formations courtes offrent d'excellentes perspectives.",
+"Certes, pour devenir médecin, ingénieur ou chercheur, de longues études restent obligatoires. Il est vrai aussi qu'en moyenne, les diplômés universitaires gagnent plus. Néanmoins, bien qu'un diplôme ouvre des portes, il ne garantit ni le bonheur ni le succès.",
+"En somme, ce qui compte vraiment, c'est de choisir une voie qui nous correspond et de continuer à apprendre toute sa vie, quelle que soit la durée de nos études."],
+["réussir sa vie | to succeed in life","de longues études | long studies","un artisan | craftsperson","épanoui(e) | fulfilled","surmené(e) | overworked","un métier manuel | trade","une formation courte | short training","les perspectives | prospects","un diplômé | graduate","une voie | path"],
+["Réussir sa vie, c'est différent pour chacun.","Les métiers manuels offrent de bonnes perspectives.","Certaines professions exigent de longues études.","Un diplôme ne garantit pas le bonheur.","Il faut continuer à apprendre toute sa vie."],
+["Je ne pense pas que + subjonctif | Je ne pense pas que de longues études soient indispensables.","Si bien que | …si bien que les formations courtes offrent d'excellentes perspectives.","Ni … ni | Il ne garantit ni le bonheur ni le succès.","Quel que soit | …quelle que soit la durée de nos études."])
+
+add(116, [
+"On entend parfois dire que tout le monde peut devenir responsable d'une équipe ou d'un service. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je ne crois pas que tout le monde soit capable d'occuper ces fonctions, même si beaucoup de gens peuvent apprendre à le faire.",
+"D'abord, être responsable demande des qualités particulières : savoir prendre des décisions, gérer les conflits, motiver les autres et accepter la pression. Certaines personnes très compétentes dans leur travail n'aiment pas du tout diriger, et elles sont plus heureuses sans cette responsabilité.",
+"Ensuite, le rôle de responsable exige souvent de faire des choix difficiles, comme refuser une demande ou annoncer une mauvaise nouvelle. Quelqu'un qui veut plaire à tout le monde risque d'être malheureux dans ce poste.",
+"Certes, beaucoup de compétences de leadership s'apprennent, grâce à la formation et à l'expérience. Il arrive aussi que des personnes timides deviennent d'excellents responsables, justement parce qu'elles savent écouter.",
+"En définitive, ce n'est pas une question de capacité seulement, mais aussi d'envie : il faudrait que chacun puisse essayer, sans qu'on oblige ceux qui préfèrent rester experts dans leur domaine."],
+["un(e) responsable | manager","diriger | to lead","prendre des décisions | to make decisions","gérer un conflit | to manage a conflict","motiver | to motivate","la pression | pressure","le leadership | leadership","plaire | to please","un expert | expert","une fonction | role"],
+["Diriger demande des qualités particulières.","Le leadership peut s'apprendre.","Tout le monde n'a pas envie de diriger.","Savoir écouter est essentiel.","On peut réussir sans être responsable."],
+["Je ne crois pas que + subjonctif | Je ne crois pas que tout le monde soit capable de diriger.","Il arrive que + subjonctif | Il arrive que des personnes timides deviennent d'excellents responsables.","Il faudrait que + subjonctif | Il faudrait que chacun puisse essayer.","Sans que + subjonctif | …sans qu'on oblige ceux qui préfèrent rester experts."])
+
+add(117, [
+"On entend souvent dire que, grâce à Internet, nous n'avons jamais été aussi bien informés. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je pense qu'Internet nous donne accès à plus d'informations, mais pas forcément à une meilleure information.",
+"D'abord, il est indéniable qu'Internet a démocratisé l'accès au savoir. En quelques secondes, on peut lire des journaux du monde entier, consulter des études scientifiques ou suivre l'actualité en direct. Autrefois, il fallait acheter un journal ou aller à la bibliothèque.",
+"Ensuite, Internet permet d'entendre des voix différentes. Des citoyens peuvent témoigner d'événements que les grands médias ignorent, ce qui enrichit notre vision du monde.",
+"Certes, Internet est aussi plein de fausses informations, de rumeurs et de théories du complot. Les algorithmes nous montrent surtout ce qui confirme nos opinions, si bien qu'on peut s'enfermer dans une bulle. Bien que l'information soit partout, encore faut-il savoir la trier.",
+"En somme, Internet peut nous rendre mieux informés, à condition qu'on apprenne à vérifier les sources et à développer son esprit critique."],
+["être informé(e) | to be informed","l'accès au savoir | access to knowledge","l'actualité | current events","témoigner | to bear witness","les grands médias | mainstream media","une fausse information | fake news","une théorie du complot | conspiracy theory","un algorithme | algorithm","une bulle | bubble","vérifier les sources | to check sources"],
+["Internet donne accès à beaucoup d'informations.","Il faut vérifier les sources.","Les fausses nouvelles circulent vite.","Les algorithmes renforcent nos opinions.","L'esprit critique est essentiel."],
+["Il est indéniable que | Il est indéniable qu'Internet a démocratisé l'accès au savoir.","Si bien que | …si bien qu'on peut s'enfermer dans une bulle.","Encore faut-il (inversion) | Encore faut-il savoir la trier.","À condition que + subjonctif | …à condition qu'on apprenne à vérifier les sources."])
+
+add(118, [
+"L'avion est l'un des moyens de transport les plus polluants. La question de savoir si les gouvernements devraient limiter nos trajets aériens fait donc débat, surtout à une époque où le climat se réchauffe.",
+"Pour ma part, je pense qu'il faudrait réduire les vols, mais je ne suis pas favorable à une limitation imposée à chaque citoyen.",
+"D'abord, il est urgent d'agir. Un seul aller-retour transatlantique émet autant de CO2 que des mois de chauffage. Si personne ne change ses habitudes, les objectifs climatiques ne seront jamais atteints.",
+"Ensuite, il existe des solutions moins autoritaires qu'un quota par personne. L'État pourrait taxer davantage les billets d'avion, développer les trains rapides pour les courtes distances ou interdire les vols quand un train fait le même trajet en moins de trois heures, comme c'est le cas en France.",
+"Certes, limiter les vols poserait des problèmes, notamment pour les immigrants qui veulent revoir leur famille ou pour les régions qui vivent du tourisme. Il serait injuste que seuls les riches puissent encore voyager.",
+"En définitive, je pense qu'il faut réduire les vols de manière juste : encourager les alternatives et taxer surtout ceux qui prennent l'avion très souvent, plutôt que d'interdire."],
+["un trajet en avion | flight","polluant(e) | polluting","émettre | to emit","un aller-retour | round trip","un objectif climatique | climate target","un quota | quota","taxer | to tax","un train rapide | high-speed train","une alternative | alternative","autoritaire | authoritarian"],
+["L'avion pollue énormément.","Le train peut remplacer l'avion sur les courtes distances.","Il faut éviter les mesures injustes.","Les grands voyageurs devraient payer plus.","Chacun peut voyager moins souvent."],
+["Si + présent → futur | Si personne ne change ses habitudes, les objectifs ne seront jamais atteints.","Conditionnel | L'État pourrait taxer davantage les billets.","Il serait injuste que + subjonctif | Il serait injuste que seuls les riches puissent voyager.","Plutôt que de + infinitif | …plutôt que d'interdire."])
+
+add(119, [
+"L'idée d'un monde sans frontières, sans passeports ni visas fait rêver beaucoup de gens, surtout à une époque où tant de personnes voudraient pouvoir circuler librement.",
+"Pour ma part, je trouve cette idée très belle, mais je ne pense pas qu'elle soit réalisable aujourd'hui.",
+"D'abord, il existe déjà des exemples encourageants. Dans l'espace Schengen, en Europe, on peut voyager d'un pays à l'autre sans contrôle. Cela montre que des pays qui se font confiance peuvent ouvrir leurs frontières.",
+"Ensuite, un monde sans frontières permettrait à chacun de travailler et d'étudier où il veut. Les talents circuleraient librement, et les familles séparées pourraient se retrouver plus facilement.",
+"Certes, les différences entre les pays sont encore énormes : de salaires, de sécurité, de systèmes de santé. Si toutes les frontières disparaissaient du jour au lendemain, certains pays seraient débordés, si bien que les services publics ne pourraient plus fonctionner. De plus, les États veulent garder le contrôle pour des raisons de sécurité.",
+"En somme, un monde sans frontières reste un idéal ; pour qu'il devienne possible un jour, il faudrait d'abord réduire les inégalités entre les pays."],
+["une frontière | border","un passeport | passport","un visa | visa","circuler librement | to move freely","l'espace Schengen | Schengen area","se faire confiance | to trust each other","les talents | talented people","débordé(e) | overwhelmed","les inégalités | inequalities","un idéal | ideal"],
+["L'espace Schengen montre que c'est possible à petite échelle.","Les inégalités entre pays sont trop grandes.","La sécurité reste une priorité pour les États.","Circuler librement est un beau rêve.","Il faut réduire les inégalités d'abord."],
+["Je ne pense pas que + subjonctif | Je ne pense pas qu'elle soit réalisable.","Conditionnel | Les talents circuleraient librement.","Si + imparfait → conditionnel | Si toutes les frontières disparaissaient, certains pays seraient débordés.","Pour que + subjonctif | Pour qu'il devienne possible un jour, il faudrait réduire les inégalités."])
+
+add(120, [
+"Les caméras de surveillance se multiplient dans les rues, les gares et les magasins. La question de savoir si elles améliorent vraiment la sécurité fait débat, surtout à une époque où l'on parle beaucoup de vie privée.",
+"Pour ma part, je pense qu'elles peuvent être utiles, mais qu'elles ne suffisent pas à garantir la sécurité.",
+"D'abord, les caméras aident la police à résoudre des crimes. Grâce aux images, on peut identifier un voleur ou reconstituer un accident. Dans le métro de Montréal, par exemple, elles ont permis de retrouver rapidement des enfants perdus.",
+"Ensuite, elles peuvent avoir un effet dissuasif. Une personne qui sait qu'elle est filmée hésitera davantage avant de commettre un délit, ce qui rassure aussi les passants.",
+"Certes, plusieurs études montrent que les caméras déplacent souvent la délinquance vers d'autres quartiers plutôt que de la faire disparaître. De plus, bien qu'elles protègent, elles menacent notre vie privée si les images sont mal utilisées.",
+"En définitive, les caméras sont un outil parmi d'autres ; il faudrait qu'elles soient strictement encadrées par la loi et accompagnées de prévention et de présence humaine."],
+["une caméra de surveillance | CCTV camera","un lieu public | public place","la sécurité | safety","résoudre un crime | to solve a crime","identifier | to identify","un effet dissuasif | deterrent effect","commettre un délit | to commit an offence","la délinquance | crime","la vie privée | privacy","encadrer | to regulate"],
+["Les caméras aident la police.","Elles ont un effet dissuasif.","Elles ne remplacent pas la présence humaine.","La vie privée doit être protégée.","Il faut des règles claires."],
+["Futur | Une personne qui sait qu'elle est filmée hésitera davantage.","Plutôt que de + infinitif | …plutôt que de la faire disparaître.","Bien que + subjonctif | Bien qu'elles protègent, elles menacent notre vie privée.","Il faudrait que + subjonctif | Il faudrait qu'elles soient strictement encadrées."])
+
+add(121, [
+"La question de savoir s'il est essentiel d'apprendre des langues étrangères est importante, surtout à une époque où les traducteurs automatiques deviennent de plus en plus performants.",
+"Pour ma part, je suis convaincu(e) qu'apprendre des langues reste essentiel, même avec ces outils.",
+"D'abord, parler plusieurs langues ouvre des portes professionnelles. Au Canada, être bilingue français-anglais est un énorme atout sur le marché du travail, surtout dans la fonction publique. C'est d'ailleurs pour cette raison que j'apprends le français.",
+"Ensuite, une langue n'est pas seulement un outil : c'est une porte d'entrée vers une culture. En apprenant le français, on découvre l'humour, les chansons et la façon de penser des francophones, ce qu'aucune application de traduction ne peut nous transmettre.",
+"Certes, apprendre une langue demande beaucoup de temps et d'efforts, et l'anglais permet déjà de communiquer presque partout. Il est vrai aussi que les traducteurs rendent de grands services en voyage. Néanmoins, bien qu'ils soient pratiques, ils ne remplacent pas une vraie conversation.",
+"En somme, apprendre des langues étrangères enrichit à la fois notre carrière et notre esprit, et il faudrait que l'école commence le plus tôt possible."],
+["une langue étrangère | foreign language","un traducteur automatique | machine translator","bilingue | bilingual","un atout | asset","la fonction publique | public service","une porte d'entrée | gateway","transmettre | to convey","l'humour | humour","communiquer | to communicate","enrichir | to enrich"],
+["Le bilinguisme est un atout au Canada.","Une langue ouvre sur une culture.","Les traducteurs ne remplacent pas la conversation.","Apprendre une langue demande des efforts.","Il faut commencer tôt."],
+["Mise en relief | C'est pour cette raison que j'apprends le français.","Gérondif | En apprenant le français, on découvre l'humour des francophones.","Bien que + subjonctif | Bien qu'ils soient pratiques, ils ne remplacent pas une conversation.","Il faudrait que + subjonctif | Il faudrait que l'école commence le plus tôt possible."])
+
+add(122, [
+"La question du financement des universités est importante, surtout à une époque où les frais de scolarité augmentent et où la recherche devient un enjeu économique majeur.",
+"Pour ma part, je suis convaincu(e) que les universités devraient recevoir davantage de financements publics.",
+"D'abord, un meilleur financement permettrait de réduire les frais de scolarité. Aujourd'hui, beaucoup d'étudiants terminent leurs études avec des dettes énormes, si bien que certains jeunes talentueux renoncent tout simplement à l'université.",
+"Ensuite, la recherche universitaire profite à toute la société. Les vaccins, les nouvelles technologies ou les solutions contre le changement climatique naissent souvent dans les laboratoires des universités. En investissant dans la recherche, un pays prépare son avenir.",
+"Certes, l'argent public n'est pas illimité, et les hôpitaux ou les écoles primaires en ont aussi besoin. Il est vrai également que certaines universités pourraient mieux gérer leur budget. Toutefois, bien que les besoins soient nombreux, l'éducation supérieure reste un investissement rentable à long terme.",
+"En définitive, il faudrait que l'État augmente le financement des universités, tout en exigeant une gestion transparente et un accès plus égal pour tous les étudiants."],
+["le financement | funding","une université | university","les frais de scolarité | tuition fees","une dette | debt","renoncer à | to give up on","la recherche | research","un laboratoire | laboratory","investir | to invest","rentable | profitable","transparent(e) | transparent"],
+["Les étudiants s'endettent trop.","La recherche profite à toute la société.","L'argent public est limité.","L'éducation est un investissement.","L'accès doit être égal pour tous."],
+["Conditionnel | Un meilleur financement permettrait de réduire les frais de scolarité.","Si bien que | …si bien que certains jeunes renoncent à l'université.","Gérondif | En investissant dans la recherche, un pays prépare son avenir.","Il faudrait que + subjonctif | Il faudrait que l'État augmente le financement."])
+
+add(123, [
+"Faire découvrir son pays à un touriste étranger est un vrai plaisir. Puisque je vis maintenant au Canada, je vais parler de ce que je proposerais à quelqu'un qui découvre ce pays pour la première fois.",
+"Pour ma part, je lui proposerais trois expériences : une ville historique, la nature sauvage et une activité typique de l'hiver.",
+"D'abord, je l'emmènerais à Québec. Le Vieux-Québec, avec ses rues pavées et ses fortifications, est le seul ensemble fortifié d'Amérique du Nord au nord du Mexique. On y comprend l'histoire francophone du pays, et la cuisine y est délicieuse.",
+"Ensuite, je lui ferais découvrir la nature, qui est la plus grande richesse du Canada. Une randonnée dans un parc national, une excursion pour observer les baleines à Tadoussac ou une nuit au bord d'un lac lui montreraient des paysages qu'on ne trouve nulle part ailleurs.",
+"Certes, s'il venait en été, il ne pourrait pas vivre l'hiver canadien. Pourtant, c'est ce qui rend le pays unique : si possible, je lui conseillerais de revenir en février pour faire du patin sur un lac gelé ou participer au Carnaval de Québec.",
+"En somme, ces activités permettraient au touriste de découvrir à la fois l'histoire, la nature et le mode de vie des Canadiens, ce qui est la meilleure façon de comprendre un pays."],
+["faire découvrir | to show around","un touriste | tourist","une ville historique | historic city","les fortifications | fortifications","une rue pavée | cobbled street","la nature sauvage | wilderness","un parc national | national park","observer les baleines | to watch whales","un lac gelé | frozen lake","le Carnaval de Québec | Québec Winter Carnival"],
+["Le Vieux-Québec raconte l'histoire du pays.","La nature est la grande richesse du Canada.","L'hiver rend le pays unique.","On découvre un pays par ses habitants.","Il faut goûter la cuisine locale."],
+["Conditionnel | Je l'emmènerais à Québec.","Superlatif | …la plus grande richesse du Canada.","Si + imparfait → conditionnel | S'il venait en été, il ne pourrait pas vivre l'hiver.","Mise en relief | C'est ce qui rend le pays unique."])
+
+add(124, [
+"Le manque d'activité physique est devenu un vrai problème de santé publique, surtout à une époque où l'on passe des heures assis devant des écrans.",
+"Selon moi, on pourrait encourager les gens à faire plus de sport en agissant sur trois choses : le prix, la facilité d'accès et le plaisir.",
+"D'abord, il faudrait que le sport soit moins cher. Beaucoup de familles renoncent aux activités sportives parce que les abonnements et l'équipement coûtent trop cher. Des installations municipales gratuites ou à bas prix permettraient à tout le monde d'en profiter.",
+"Ensuite, il faut intégrer le sport dans la vie quotidienne. Si les villes construisaient plus de pistes cyclables et de parcs, les gens iraient au travail à vélo ou marcheraient davantage, sans même y penser. Les entreprises pourraient aussi offrir des pauses actives ou des salles de sport.",
+"Certes, certaines personnes n'aiment tout simplement pas le sport, et on ne peut pas les forcer. C'est pourquoi il faut surtout insister sur le plaisir : la danse, la randonnée ou le jardinage sont aussi des activités physiques. En trouvant une activité qu'on aime, on la pratique plus longtemps.",
+"En somme, pour encourager le sport, il ne suffit pas de répéter que c'est bon pour la santé : il faut le rendre accessible, pratique et amusant."],
+["l'activité physique | physical activity","la santé publique | public health","sédentaire | sedentary","un abonnement | membership","une installation sportive | sports facility","une piste cyclable | bike lane","une pause active | active break","le jardinage | gardening","accessible | accessible","amusant(e) | fun"],
+["Le sport doit être abordable.","Les villes doivent favoriser la marche et le vélo.","Le plaisir est la meilleure motivation.","Les entreprises peuvent aider.","Toute activité physique compte."],
+["Il faudrait que + subjonctif | Il faudrait que le sport soit moins cher.","Si + imparfait → conditionnel | Si les villes construisaient plus de pistes cyclables, les gens marcheraient davantage.","Gérondif | En trouvant une activité qu'on aime, on la pratique plus longtemps.","Il ne suffit pas de | Il ne suffit pas de répéter que c'est bon pour la santé."])
+
+add(125, [
+"Dans un monde du travail qui change très vite, la formation continue devient essentielle. La question est de savoir si les employeurs doivent l'offrir à tous, et si elle est utile pour chacun.",
+"Pour ma part, je suis convaincu(e) que la formation tout au long de la vie est utile à tous, et que les employeurs ont intérêt à l'offrir.",
+"D'abord, les métiers évoluent constamment. Avec l'intelligence artificielle et les nouvelles technologies, des compétences qui étaient indispensables il y a dix ans deviennent dépassées. Sans formation, un employé risque de perdre son emploi.",
+"Ensuite, la formation profite aussi à l'entreprise. Un employé qui apprend de nouvelles choses est plus motivé, plus efficace et reste plus longtemps. En investissant dans ses équipes, l'entreprise évite de devoir recruter sans cesse.",
+"Certes, toutes les formations ne sont pas utiles : certaines sont trop théoriques ou ne correspondent pas aux besoins réels. Il est vrai aussi que certains employés n'ont pas envie de se former. Néanmoins, bien que l'envie varie, l'occasion doit être offerte à chacun.",
+"En définitive, il faudrait que la formation continue devienne un droit pour tous les travailleurs, adapté à leurs besoins et à leur rythme."],
+["la formation continue | continuing education","tout au long de la vie | lifelong","un employeur | employer","évoluer | to evolve","une compétence | skill","dépassé(e) | outdated","l'intelligence artificielle | AI","investir | to invest","recruter | to hire","un droit | right"],
+["Les métiers changent vite.","Se former permet de garder son emploi.","La formation motive les employés.","Toutes les formations ne se valent pas.","Chacun devrait y avoir droit."],
+["Relatif « qui » + imparfait | Des compétences qui étaient indispensables deviennent dépassées.","Gérondif | En investissant dans ses équipes, l'entreprise évite de recruter sans cesse.","Bien que + subjonctif | Bien que l'envie varie, l'occasion doit être offerte.","Il faudrait que + subjonctif | Il faudrait que la formation continue devienne un droit."])
+
+add(126, [
+"On entend souvent dire que, pour évoluer dans son entreprise, il suffit d'être compétent. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je pense que la compétence est indispensable, mais qu'elle ne suffit pas toujours pour obtenir une promotion.",
+"D'abord, il est évident qu'un employé qui fait bien son travail a plus de chances d'être remarqué. Un employeur fait confiance à quelqu'un de fiable, et c'est la compétence qui permet de gagner le respect de ses collègues.",
+"Ensuite, les relations humaines jouent un rôle très important. Savoir communiquer, travailler en équipe et se faire connaître de ses supérieurs compte autant que les compétences techniques. Ma collègue, par exemple, a obtenu une promotion surtout parce qu'elle savait présenter ses idées en réunion.",
+"Certes, dans certaines entreprises, le réseau ou les relations personnelles comptent malheureusement plus que le mérite, ce qui crée de l'injustice. Il est vrai que des personnes très compétentes restent parfois au même poste parce qu'elles sont trop discrètes.",
+"En somme, être compétent est la base, mais il faudrait aussi que chacun apprenne à valoriser son travail et à développer ses compétences relationnelles."],
+["évoluer | to progress","une promotion | promotion","compétent(e) | competent","fiable | reliable","un supérieur | superior","les compétences techniques | hard skills","les compétences relationnelles | soft skills","le mérite | merit","discret / discrète | discreet","valoriser | to showcase"],
+["La compétence est la base.","Savoir communiquer est essentiel.","Le réseau compte parfois trop.","Il faut valoriser son travail.","Les personnes discrètes sont parfois oubliées."],
+["Mise en relief | C'est la compétence qui permet de gagner le respect.","Infinitifs sujets | Savoir communiquer compte autant que les compétences techniques.","Relatif « ce qui » | …ce qui crée de l'injustice.","Il faudrait que + subjonctif | Il faudrait que chacun apprenne à valoriser son travail."])
+
+add(127, [
+"Le commerce en ligne s'est énormément développé, surtout depuis la pandémie. La question de savoir si l'on peut tout acheter sur Internet se pose donc sérieusement.",
+"Pour ma part, je pense qu'on peut acheter presque tout en ligne, mais que ce n'est pas toujours souhaitable.",
+"D'abord, Internet offre un choix immense et des prix souvent plus bas. On peut comparer les produits, lire les avis des clients et recevoir sa commande à la maison en quelques jours. Pour les personnes âgées ou celles qui vivent loin des magasins, c'est un service très précieux.",
+"Ensuite, certains achats sont même plus pratiques en ligne : les billets de train, les livres ou les produits introuvables dans sa ville. En commandant sur Internet, on gagne aussi beaucoup de temps.",
+"Certes, il y a des produits qu'on préfère voir ou essayer avant d'acheter : les vêtements, les chaussures ou les fruits et légumes frais. De plus, si tout le monde achetait en ligne, les petits commerces de quartier disparaîtraient, et les livraisons augmentent la pollution.",
+"En définitive, Internet est un outil pratique, mais il me semble important de continuer à soutenir les commerces locaux, qui font vivre nos quartiers."],
+["le commerce en ligne | e-commerce","une commande | order","un avis client | customer review","comparer | to compare","la livraison | delivery","introuvable | impossible to find","essayer | to try on","un commerce de quartier | local shop","soutenir | to support","faire vivre | to keep alive"],
+["Internet offre un grand choix.","On gagne du temps en achetant en ligne.","Certains produits doivent être essayés.","Les petits commerces sont menacés.","Les livraisons polluent."],
+["Gérondif | En commandant sur Internet, on gagne du temps.","Pronom relatif « qu' » | Il y a des produits qu'on préfère voir avant d'acheter.","Si + imparfait → conditionnel | Si tout le monde achetait en ligne, les petits commerces disparaîtraient.","Il me semble important de | Il me semble important de soutenir les commerces locaux."])
+
+add(128, [
+"La question de savoir si la vie en ville est plus facile pour les personnes âgées qu'à la campagne est importante, surtout à une époque où la population vieillit rapidement.",
+"Pour ma part, je pense que la ville offre plus de facilités pratiques, mais que la campagne peut offrir une meilleure qualité de vie.",
+"D'abord, en ville, tout est proche : les hôpitaux, les pharmacies, les commerces et les transports en commun. Une personne âgée qui ne conduit plus peut rester autonome beaucoup plus longtemps. C'est d'ailleurs pour cette raison que mes grands-parents ont déménagé en ville à soixante-quinze ans.",
+"Ensuite, la ville propose de nombreuses activités : des clubs, des cours, des spectacles, ce qui aide à rompre la solitude et à garder l'esprit actif.",
+"Certes, la campagne a aussi des avantages : le calme, l'air pur, un jardin et souvent des voisins qui se connaissent et s'entraident. Il est vrai que la ville peut être stressante et bruyante. Toutefois, bien que la campagne soit agréable, l'isolement y devient un vrai danger quand la santé se dégrade.",
+"En somme, la ville est plus pratique pour les personnes âgées, mais l'idéal serait de vivre dans une petite ville ou un village bien desservi, qui combine services et tranquillité."],
+["une personne âgée | elderly person","la qualité de vie | quality of life","autonome | independent","les transports en commun | public transport","rompre la solitude | to break isolation","garder l'esprit actif | to stay mentally active","s'entraider | to help each other","bruyant(e) | noisy","l'isolement | isolation","bien desservi(e) | well served"],
+["En ville, tout est proche.","La campagne est plus calme.","L'isolement est dangereux avec l'âge.","Les activités aident à rester actif.","Chaque choix a ses avantages."],
+["Mise en relief | C'est pour cette raison que mes grands-parents ont déménagé.","Relatif « ce qui » | …ce qui aide à rompre la solitude.","Bien que + subjonctif | Bien que la campagne soit agréable, l'isolement y devient un danger.","Conditionnel | L'idéal serait de vivre dans une petite ville."])
+
 json.dump(M, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('Tâche 3 models:', len(M))
