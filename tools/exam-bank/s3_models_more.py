@@ -2316,5 +2316,196 @@ add(266, [
 ["Nos vies sont trop rapides.","Les familles sont dispersées.","Les personnes âgées sont souvent seules.","Les réseaux sociaux ne remplacent pas les rencontres.","Il faut créer des liens."],
 ["Paradoxalement | Paradoxalement, beaucoup de gens souffrent de solitude.","Mise en relief (pronom tonique) | Les personnes âgées, elles, se retrouvent seules.","Si bien que | …si bien qu'on peut avoir des centaines d'amis en ligne et se sentir seul.","Il faudrait que + subjonctif | Il faudrait que chacun fasse l'effort de créer des liens."])
 
+# ---- Batch 14 (6 Dec 2026): questions 267–290 ----
+for a, b in [('269', '76'), ('277', '149'), ('285', '143'), ('286', '145'), ('288', '166'), ('289', '78'), ('290', '161')]:
+    M[a] = M[b]   # same subject as an earlier question
+
+add(267, [
+"Les voyages, surtout en avion, ont un impact important sur le climat. Faut-il pour autant arrêter de voyager pour protéger la planète ?",
+"Pour ma part, je ne pense pas qu'il faille arrêter de voyager, mais il faudrait voyager autrement.",
+"D'abord, il est vrai que l'avion est très polluant. Un seul vol long-courrier peut émettre autant de CO2 qu'une année de chauffage. Multiplier les week-ends en avion n'est donc pas raisonnable.",
+"Ensuite, les voyages ont une grande valeur : ils permettent de découvrir d'autres cultures, de rencontrer des gens et de faire vivre des millions de travailleurs du tourisme. Pour les immigrants, voyager permet aussi de revoir sa famille.",
+"Certes, si tout le monde continue à voyager comme aujourd'hui, les objectifs climatiques ne seront pas atteints. C'est pourquoi il faut changer nos habitudes : partir moins souvent mais plus longtemps, privilégier le train et découvrir des destinations proches.",
+"En définitive, plutôt que d'arrêter de voyager, il vaudrait mieux voyager de manière plus responsable et plus réfléchie."],
+["voyager | to travel","polluant(e) | polluting","un vol long-courrier | long-haul flight","émettre | to emit","le chauffage | heating","découvrir | to discover","le tourisme | tourism","un objectif climatique | climate target","privilégier | to favour","responsable | responsible"],
+["L'avion pollue beaucoup.","Les voyages ont une grande valeur.","Il faut voyager moins souvent.","Le train est une bonne alternative.","Voyager de façon responsable."],
+["Je ne pense pas qu'il faille | Je ne pense pas qu'il faille arrêter de voyager.","Comparatif d'égalité | …autant de CO2 qu'une année de chauffage.","Si + présent → futur | Si tout le monde continue, les objectifs ne seront pas atteints.","Il vaudrait mieux + infinitif | Il vaudrait mieux voyager de manière responsable."])
+
+add(268, [
+"Beaucoup de parents pensent que de bons résultats scolaires sont la clé de la réussite. Mais garantissent-ils vraiment une vie réussie ?",
+"Pour ma part, je pense qu'ils aident beaucoup, mais qu'ils ne garantissent rien.",
+"D'abord, de bonnes notes ouvrent des portes : elles permettent d'entrer dans de bonnes universités et d'accéder à des métiers bien payés. Elles montrent aussi qu'un élève est capable de travailler et de persévérer.",
+"Ensuite, la réussite dans la vie dépend de nombreux autres facteurs : la motivation, la créativité, les relations humaines, la capacité à s'adapter. Certains excellents élèves ont du mal dans le monde du travail, tandis que d'autres, moins brillants à l'école, réussissent très bien.",
+"Certes, dans certaines professions, les diplômes et les résultats restent indispensables. Il est vrai aussi que les bonnes notes donnent confiance. Néanmoins, réussir sa vie ne se résume pas à réussir ses examens.",
+"En définitive, les résultats scolaires sont un bon point de départ, mais la réussite dépend surtout de ce qu'on fait ensuite et de ce qu'on considère comme une vie réussie."],
+["les résultats scolaires | school results","garantir | to guarantee","la réussite | success","ouvrir des portes | to open doors","persévérer | to persevere","la créativité | creativity","s'adapter | to adapt","brillant(e) | bright","se résumer à | to come down to","un point de départ | starting point"],
+["Les bonnes notes ouvrent des portes.","Elles ne garantissent rien.","La motivation compte beaucoup.","Certains réussissent sans être brillants à l'école.","Réussir sa vie, c'est différent pour chacun."],
+["Tandis que (opposition) | …tandis que d'autres réussissent très bien.","Néanmoins | Néanmoins, réussir sa vie ne se résume pas à réussir ses examens.","Relatif « ce que » | …ce qu'on fait ensuite.","Considérer comme | …ce qu'on considère comme une vie réussie."])
+
+add(270, [
+"Économiser l'eau et l'électricité à la maison est un enjeu important, à la fois pour la planète et pour le budget des familles.",
+"Selon moi, il existe de nombreuses stratégies simples, et leurs bénéfices sont à la fois environnementaux et économiques.",
+"D'abord, quelques gestes quotidiens permettent de réduire la consommation d'eau : prendre des douches courtes, fermer le robinet en se brossant les dents, réparer les fuites et utiliser le lave-vaisselle seulement quand il est plein.",
+"Ensuite, pour l'électricité, on peut éteindre les lumières en quittant une pièce, débrancher les appareils en veille, baisser un peu le chauffage la nuit et choisir des ampoules et des appareils économes. Au Canada, l'isolation des fenêtres fait aussi une grande différence en hiver.",
+"Certes, certains investissements, comme une meilleure isolation ou des appareils neufs, coûtent cher au départ. Il n'en reste pas moins qu'ils sont vite rentabilisés grâce à des factures plus basses, et que l'État offre souvent des subventions.",
+"En somme, économiser l'eau et l'électricité est à la portée de tous ; ces petits gestes protègent l'environnement tout en allégeant les factures."],
+["économiser | to save","la consommation | consumption","un robinet | tap","une fuite | leak","le lave-vaisselle | dishwasher","débrancher | to unplug","en veille | on standby","une ampoule | light bulb","l'isolation | insulation","une facture | bill"],
+["Les douches courtes économisent l'eau.","Il faut éteindre les lumières.","Débrancher les appareils en veille.","L'isolation est rentable.","Les petits gestes allègent les factures."],
+["Gérondif | …fermer le robinet en se brossant les dents.","Quand + présent | …seulement quand il est plein.","Il n'en reste pas moins que | Il n'en reste pas moins qu'ils sont vite rentabilisés.","Tout en + participe | …tout en allégeant les factures."])
+
+add(271, [
+"Dans le monde professionnel, la tenue vestimentaire a longtemps été très importante. Avec le télétravail, cette question se pose différemment.",
+"Pour ma part, je pense que le choix des vêtements reste important, même à distance, mais d'une façon plus souple.",
+"D'abord, au bureau, les vêtements donnent une première impression. Une tenue soignée montre du respect envers les clients et les collègues, et elle peut renforcer la crédibilité, surtout lors d'un entretien ou d'une réunion importante.",
+"Ensuite, même en télétravail, s'habiller correctement aide à se mettre dans un état d'esprit professionnel. Beaucoup de gens disent qu'ils sont plus concentrés quand ils ne restent pas en pyjama toute la journée. Et lors des visioconférences, l'image compte toujours.",
+"Certes, le télétravail a rendu les codes vestimentaires plus décontractés, et c'est une bonne chose : être à l'aise permet aussi de mieux travailler. Il n'est pas nécessaire de porter un costume pour répondre à des courriels.",
+"En définitive, le choix des vêtements reste important dans un cadre professionnel, mais l'essentiel est d'adapter sa tenue au contexte."],
+["une tenue vestimentaire | outfit","le télétravail | remote work","souple | flexible","la première impression | first impression","soigné(e) | neat","la crédibilité | credibility","un état d'esprit | mindset","une visioconférence | video call","un code vestimentaire | dress code","décontracté(e) | casual"],
+["Les vêtements donnent une première impression.","S'habiller aide à se concentrer.","L'image compte en visioconférence.","Le télétravail rend les codes plus souples.","Il faut s'adapter au contexte."],
+["Infinitif sujet | S'habiller correctement aide à se mettre dans un état d'esprit professionnel.","Quand + présent | …quand ils ne restent pas en pyjama.","Il n'est pas nécessaire de | Il n'est pas nécessaire de porter un costume.","L'essentiel est de + infinitif | L'essentiel est d'adapter sa tenue au contexte."])
+
+add(272, [
+"Lors d'une catastrophe naturelle ou d'un événement dramatique, Internet joue un rôle de plus en plus important. Peut-on dire qu'il favorise la solidarité ?",
+"Pour ma part, je suis convaincu(e) qu'Internet est devenu un outil essentiel de solidarité.",
+"D'abord, il permet de diffuser rapidement des informations vitales : zones dangereuses, centres d'hébergement, besoins des secours. Pendant les feux de forêt au Canada, les réseaux sociaux ont aidé des milliers de personnes à évacuer.",
+"Ensuite, Internet facilite les dons. En quelques clics, on peut aider des victimes à l'autre bout du monde grâce aux plateformes de financement participatif. Des citoyens organisent aussi des collectes ou proposent un hébergement en ligne.",
+"Certes, Internet diffuse aussi de fausses informations et des arnaques, par exemple de fausses collectes de dons. Il faut donc rester prudent et vérifier les organismes avant de donner.",
+"En définitive, Internet joue un rôle très positif dans la solidarité, à condition que chacun vérifie les informations et soutienne des organismes fiables."],
+["la solidarité | solidarity","une catastrophe naturelle | natural disaster","diffuser | to spread","vital(e) | vital","un centre d'hébergement | shelter","les secours | emergency services","un feu de forêt | wildfire","évacuer | to evacuate","le financement participatif | crowdfunding","une arnaque | scam"],
+["Internet diffuse vite les informations.","Il facilite les dons.","Des citoyens s'organisent en ligne.","Il faut se méfier des arnaques.","Il faut vérifier les organismes."],
+["Mise en relief | …les réseaux sociaux ont aidé des milliers de personnes à évacuer.","En + nombre | En quelques clics, on peut aider des victimes.","Avant de + infinitif | …vérifier les organismes avant de donner.","À condition que + subjonctif | …à condition que chacun vérifie les informations."])
+
+add(273, [
+"Les réseaux sociaux sont présents dans la vie de milliards de personnes. Mais sont-ils vraiment utiles aujourd'hui ?",
+"Pour ma part, je pense qu'ils sont utiles, à condition de les utiliser avec modération et esprit critique.",
+"D'abord, ils permettent de rester en contact avec ses proches, même à des milliers de kilomètres. Pour moi qui vis loin de ma famille, c'est un moyen précieux de partager mon quotidien.",
+"Ensuite, les réseaux sociaux sont devenus des outils professionnels et informatifs : on peut y trouver un emploi, promouvoir son entreprise, suivre l'actualité ou rejoindre des groupes d'entraide, par exemple pour les nouveaux arrivants.",
+"Certes, ils présentent aussi des inconvénients : la dépendance, la comparaison permanente avec les autres, les fausses informations ou le cyberharcèlement. Utilisés sans limites, ils peuvent nuire à la santé mentale.",
+"En somme, les réseaux sociaux sont utiles, mais il faudrait que chacun apprenne à en faire un outil, plutôt qu'à se laisser dominer par eux."],
+["les réseaux sociaux | social media","utile | useful","la modération | moderation","rester en contact | to stay in touch","un outil professionnel | professional tool","promouvoir | to promote","un groupe d'entraide | support group","la dépendance | addiction","la comparaison | comparison","la santé mentale | mental health"],
+["Les réseaux gardent le contact.","Ils aident à trouver un emploi.","Ils peuvent créer une dépendance.","La comparaison nuit au moral.","Il faut les utiliser avec modération."],
+["À condition de + infinitif | …à condition de les utiliser avec modération.","Pour moi qui + présent | Pour moi qui vis loin de ma famille, c'est précieux.","Participe passé | Utilisés sans limites, ils peuvent nuire.","Plutôt que de + infinitif | …plutôt qu'à se laisser dominer."])
+
+add(274, [
+"Beaucoup de personnes vivent loin de leur famille, pour leurs études, leur travail ou après avoir immigré. Est-ce facile ?",
+"Pour ma part, je pense que ce n'est pas facile, même si l'on peut s'y habituer avec le temps.",
+"D'abord, la famille nous manque surtout dans les moments importants : les anniversaires, les fêtes, les naissances, mais aussi les moments difficiles comme une maladie. Depuis que je vis au Canada, Noël est toujours un moment un peu triste.",
+"Ensuite, vivre loin de sa famille signifie perdre un soutien quotidien. Personne pour garder les enfants, pour aider lors d'un déménagement ou simplement pour partager un repas le dimanche.",
+"Certes, aujourd'hui, la technologie aide beaucoup : grâce aux appels vidéo, on peut se voir tous les jours. Il est vrai aussi que vivre loin rend plus autonome, et qu'on crée souvent une « deuxième famille » avec ses amis.",
+"En définitive, vivre loin de sa famille n'est pas facile, mais on peut le vivre mieux en gardant le contact et en construisant de nouveaux liens."],
+["vivre loin de | to live far from","s'habituer | to get used to","manquer à | to be missed by","une naissance | birth","un soutien | support","un déménagement | move","un appel vidéo | video call","autonome | independent","une deuxième famille | second family","garder le contact | to keep in touch"],
+["La famille manque dans les moments importants.","On perd un soutien quotidien.","La technologie aide beaucoup.","On devient plus autonome.","Les amis deviennent une famille."],
+["Pronom « y » | On peut s'y habituer avec le temps.","Depuis que + indicatif | Depuis que je vis au Canada, Noël est un peu triste.","Il est vrai aussi que | Il est vrai aussi que vivre loin rend plus autonome.","Gérondif | …en gardant le contact et en construisant de nouveaux liens."])
+
+add(275, [
+"Avec les téléphones portables, nous avons accès à l'information en permanence. Mais nous permettent-ils vraiment d'avoir la bonne information ?",
+"Pour ma part, je pense qu'ils donnent accès à beaucoup d'informations, mais pas toujours à la bonne.",
+"D'abord, le téléphone permet de suivre l'actualité en temps réel, de vérifier un fait ou de consulter un site officiel en quelques secondes. En cas d'urgence, comme une tempête, recevoir une alerte sur son téléphone peut sauver des vies.",
+"Ensuite, les informations qui circulent sur les téléphones viennent souvent des réseaux sociaux, où les rumeurs et les fausses nouvelles se propagent très vite. Les titres courts et les notifications favorisent aussi une lecture superficielle.",
+"Certes, le problème ne vient pas du téléphone lui-même, mais de la façon dont on l'utilise. Avec de bonnes applications et des sources fiables, il peut être un excellent outil d'information.",
+"En définitive, le téléphone ne garantit pas la bonne information ; il faudrait que chacun apprenne à vérifier les sources et à prendre le temps de lire des articles complets."],
+["un téléphone portable | mobile phone","l'information | information","en temps réel | in real time","un site officiel | official site","une alerte | alert","circuler | to circulate","une rumeur | rumour","se propager | to spread","superficiel(le) | shallow","une source fiable | reliable source"],
+["Le téléphone donne accès à l'actualité.","Les alertes peuvent sauver des vies.","Les rumeurs circulent vite.","Tout dépend de l'usage.","Il faut vérifier les sources."],
+["Infinitif sujet | Recevoir une alerte peut sauver des vies.","Pronom relatif « où » | …les réseaux sociaux, où les rumeurs se propagent.","Pronom relatif « dont » | …la façon dont on l'utilise.","Il faudrait que + subjonctif | Il faudrait que chacun apprenne à vérifier les sources."])
+
+add(276, [
+"Le travail occupe une grande partie de notre vie. Mais quelle importance doit-il vraiment avoir ?",
+"Pour ma part, je pense que le travail est très important, mais qu'il ne doit pas occuper toute la place.",
+"D'abord, le travail permet de gagner sa vie et d'être autonome. Il donne aussi un sentiment d'utilité et de fierté. Pour un immigrant, trouver un emploi est souvent la première étape d'une intégration réussie.",
+"Ensuite, le travail est un lieu de relations sociales. On y rencontre des collègues, on apprend et on progresse. Beaucoup de gens trouvent dans leur métier une véritable passion.",
+"Certes, quand le travail prend trop de place, il peut nuire à la santé et à la vie familiale. Le stress, l'épuisement professionnel et le manque de temps libre sont des problèmes fréquents dans nos sociétés.",
+"En somme, le travail est essentiel, mais il faudrait trouver un équilibre entre vie professionnelle et vie personnelle pour être vraiment heureux."],
+["le travail | work","gagner sa vie | to earn a living","autonome | independent","un sentiment d'utilité | sense of purpose","la fierté | pride","l'intégration | integration","les relations sociales | social ties","une passion | passion","l'épuisement professionnel | burnout","l'équilibre | balance"],
+["Le travail donne de l'autonomie.","Il apporte de la fierté.","On y crée des relations.","Trop de travail nuit à la santé.","Il faut un équilibre."],
+["Pronom « y » | On y rencontre des collègues.","Quand + présent | Quand le travail prend trop de place, il peut nuire à la santé.","Mise en relief | …la première étape d'une intégration réussie.","Il faudrait + infinitif | Il faudrait trouver un équilibre."])
+
+add(278, [
+"De plus en plus de gens achètent des vêtements, des meubles ou des voitures d'occasion. Est-ce une bonne idée ?",
+"Pour ma part, je suis convaincu(e) que c'est une excellente idée, à condition de faire attention à la qualité.",
+"D'abord, acheter d'occasion permet de faire de grosses économies. Pour un étudiant ou un nouvel arrivant qui doit meubler un appartement, c'est souvent la meilleure solution. J'ai moi-même meublé tout mon logement grâce à des sites de petites annonces.",
+"Ensuite, c'est un geste écologique. En donnant une seconde vie aux objets, on réduit les déchets et la fabrication de nouveaux produits, qui consomme beaucoup de ressources.",
+"Certes, un objet d'occasion peut avoir des défauts cachés, surtout une voiture, et il n'est pas toujours garanti. Il est donc important de bien vérifier l'état avant d'acheter, et parfois de se faire accompagner par un connaisseur.",
+"En définitive, acheter d'occasion est bon pour le porte-monnaie et pour la planète, et c'est une habitude qu'il faudrait encourager."],
+["d'occasion | second-hand","faire des économies | to save money","meubler | to furnish","une petite annonce | classified ad","un geste écologique | green action","une seconde vie | second life","les déchets | waste","un défaut caché | hidden flaw","garanti(e) | under warranty","un connaisseur | expert"],
+["On fait de grosses économies.","C'est un geste écologique.","On réduit les déchets.","Il faut vérifier l'état.","C'est une bonne habitude."],
+["À condition de + infinitif | …à condition de faire attention à la qualité.","Gérondif | En donnant une seconde vie aux objets, on réduit les déchets.","Relatif « qui » | …la fabrication de nouveaux produits, qui consomme beaucoup.","Relatif « qu' » + falloir | …une habitude qu'il faudrait encourager."])
+
+add(279, [
+"De nombreux habitants des grandes villes décident de s'installer à la campagne pour vivre plus calmement. Ce phénomène s'est accéléré avec le télétravail.",
+"Pour ma part, je comprends tout à fait ce choix, même s'il ne convient pas à tout le monde.",
+"D'abord, la campagne offre un cadre de vie plus paisible : moins de bruit, moins de pollution, plus d'espace et de nature. Pour une famille avec des enfants, c'est souvent un vrai soulagement.",
+"Ensuite, le coût du logement y est généralement plus bas, ce qui permet d'avoir une maison avec un jardin au lieu d'un petit appartement. Grâce au télétravail, beaucoup peuvent garder leur emploi en ville.",
+"Certes, la vie à la campagne a aussi ses contraintes : l'éloignement des services, la dépendance à la voiture, parfois l'isolement. Certaines personnes s'ennuient ou regrettent la vie culturelle de la ville, si bien qu'elles finissent par revenir.",
+"En définitive, s'installer à la campagne peut réduire le stress, à condition de bien réfléchir à ses besoins avant de quitter la ville."],
+["s'installer | to settle","la campagne | countryside","paisible | peaceful","le bruit | noise","un soulagement | relief","le coût du logement | housing cost","le télétravail | remote work","l'éloignement | distance","la dépendance à la voiture | car dependence","la vie culturelle | cultural life"],
+["La campagne est plus calme.","Le logement est moins cher.","Le télétravail rend ce choix possible.","On dépend de la voiture.","Il faut bien réfléchir avant de partir."],
+["Pronom « y » | Le coût du logement y est plus bas.","Au lieu de | …au lieu d'un petit appartement.","Si bien que | …si bien qu'elles finissent par revenir.","À condition de + infinitif | …à condition de bien réfléchir à ses besoins."])
+
+add(280, [
+"L'adolescence est une période où les jeunes cherchent à devenir indépendants. Faut-il leur laisser beaucoup de liberté ou leur imposer de nombreuses limites ?",
+"Pour ma part, je pense qu'il faut trouver un équilibre : donner de la liberté progressivement, tout en gardant des règles claires.",
+"D'abord, les adolescents ont besoin de liberté pour apprendre à prendre des décisions et à assumer leurs responsabilités. Un jeune à qui l'on interdit tout risque de se rebeller ou de mentir.",
+"Ensuite, ils ont aussi besoin de limites pour se sentir en sécurité. Des règles sur les heures de retour, les études ou l'usage des écrans les protègent de certains dangers, même s'ils protestent.",
+"Certes, il est difficile de savoir jusqu'où aller, car chaque adolescent est différent. Le plus important est sans doute le dialogue : expliquer les règles plutôt que les imposer, et accorder plus de liberté quand la confiance est là.",
+"En somme, il ne faut ni tout permettre ni tout interdire ; il faudrait que les parents accompagnent leurs adolescents vers l'autonomie avec confiance et fermeté."],
+["l'adolescence | adolescence","la liberté | freedom","imposer | to impose","une limite | limit","assumer | to take on","se rebeller | to rebel","l'heure de retour | curfew","protester | to protest","le dialogue | dialogue","la fermeté | firmness"],
+["Les adolescents ont besoin de liberté.","Les limites les protègent.","Il faut expliquer les règles.","La confiance se construit.","Il faut un équilibre."],
+["Pronom relatif « à qui » | Un jeune à qui l'on interdit tout risque de se rebeller.","Même si + indicatif | …même s'ils protestent.","Plutôt que + infinitif | …expliquer les règles plutôt que les imposer.","Ni … ni | Il ne faut ni tout permettre ni tout interdire."])
+
+add(281, [
+"On dit souvent que grandir avec des frères et sœurs apporte beaucoup. Est-ce vraiment le cas ?",
+"Pour ma part, je suis d'accord : avoir des frères et sœurs comporte de nombreux avantages, même s'il y a aussi des inconvénients.",
+"D'abord, les frères et sœurs apprennent à partager, à négocier et à résoudre des conflits. Ces compétences sociales sont très utiles plus tard, à l'école comme au travail.",
+"Ensuite, ils offrent une présence et un soutien tout au long de la vie. Mon frère est aujourd'hui l'une des personnes dont je suis le plus proche, même si nous vivons dans deux pays différents.",
+"Certes, grandir avec des frères et sœurs peut aussi créer de la jalousie et des disputes, surtout quand les parents semblent préférer l'un d'eux. Il est vrai aussi que les enfants uniques reçoivent souvent plus d'attention et ne sont pas forcément moins heureux.",
+"En définitive, avoir des frères et sœurs est une grande richesse, mais chaque famille est différente et le bonheur d'un enfant dépend surtout de l'amour qu'il reçoit."],
+["grandir | to grow up","des frères et sœurs | siblings","partager | to share","négocier | to negotiate","résoudre un conflit | to resolve a conflict","les compétences sociales | social skills","le soutien | support","la jalousie | jealousy","une dispute | argument","un enfant unique | only child"],
+["On apprend à partager.","Les frères et sœurs se soutiennent.","Il y a parfois de la jalousie.","Les enfants uniques peuvent être heureux.","L'amour compte le plus."],
+["Superlatif + dont | …l'une des personnes dont je suis le plus proche.","Même si + indicatif | …même si nous vivons dans deux pays différents.","Quand + présent | …quand les parents semblent préférer l'un d'eux.","Relatif « qu' » | …l'amour qu'il reçoit."])
+
+add(282, [
+"La publicité est partout : à la télévision, sur Internet, dans les rues. On peut se demander si elle est vraiment utile.",
+"Pour ma part, je pense qu'elle a une certaine utilité, mais qu'elle est souvent excessive.",
+"D'abord, la publicité informe les consommateurs sur les nouveaux produits, les promotions ou les services disponibles. Elle permet aussi aux petites entreprises de se faire connaître et finance de nombreux médias gratuits.",
+"Ensuite, certaines campagnes publicitaires ont une utilité sociale : elles sensibilisent à la sécurité routière, à la santé ou à l'environnement.",
+"Certes, la publicité crée souvent de faux besoins et pousse à la surconsommation. Elle peut aussi transmettre des images irréalistes du corps ou de la réussite, surtout auprès des jeunes. Il serait donc nécessaire de mieux l'encadrer, notamment celle qui vise les enfants.",
+"En définitive, la publicité est utile lorsqu'elle informe, mais elle devient nuisible lorsqu'elle manipule ; il faudrait que chacun garde un regard critique."],
+["la publicité | advertising","un consommateur | consumer","une promotion | special offer","se faire connaître | to make oneself known","financer | to fund","une campagne | campaign","sensibiliser | to raise awareness","un faux besoin | false need","la surconsommation | overconsumption","manipuler | to manipulate"],
+["La publicité informe.","Elle aide les petites entreprises.","Elle crée de faux besoins.","Elle vise parfois les enfants.","Il faut garder un regard critique."],
+["Pronom démonstratif « celle qui » | …notamment celle qui vise les enfants.","Il serait nécessaire de | Il serait nécessaire de mieux l'encadrer.","Lorsque + présent | …lorsqu'elle informe / lorsqu'elle manipule.","Il faudrait que + subjonctif | Il faudrait que chacun garde un regard critique."])
+
+add(283, [
+"On entend souvent dire qu'Internet rend les gens solitaires. Pourtant, il n'a jamais été aussi facile de communiquer. Qu'en est-il vraiment ?",
+"Pour ma part, je pense qu'Internet peut isoler certaines personnes, mais qu'il peut aussi rompre la solitude.",
+"D'abord, il est vrai que passer des heures devant un écran peut remplacer les vraies rencontres. Certaines personnes préfèrent rester chez elles à discuter en ligne plutôt que de sortir, si bien qu'elles finissent par se sentir isolées.",
+"Ensuite, Internet aide beaucoup de gens à sortir de la solitude. Pour une personne âgée, un malade ou un immigrant loin de sa famille, les appels vidéo et les groupes en ligne sont un lien précieux avec les autres.",
+"Certes, les relations virtuelles ne remplacent pas complètement le contact humain : un câlin ou un repas partagé apportent quelque chose qu'aucun écran ne peut offrir.",
+"En définitive, Internet ne rend pas solitaire en soi ; tout dépend de l'usage qu'on en fait, et il faudrait qu'il serve à créer des liens réels plutôt qu'à les remplacer."],
+["solitaire | lonely","communiquer | to communicate","isoler | to isolate","rompre la solitude | to break loneliness","une rencontre | meeting","en ligne | online","un groupe en ligne | online group","un lien | connection","virtuel(le) | virtual","un câlin | hug"],
+["Internet peut isoler.","Il peut aussi rompre la solitude.","Les personnes âgées en profitent.","Rien ne remplace le contact humain.","Tout dépend de l'usage."],
+["Ne … jamais aussi | Il n'a jamais été aussi facile de communiquer.","Si bien que | …si bien qu'elles finissent par se sentir isolées.","Relatif « qu' » + aucun | …quelque chose qu'aucun écran ne peut offrir.","Il faudrait que + subjonctif | Il faudrait qu'il serve à créer des liens réels."])
+
+add(284, [
+"Grâce à Internet, on peut parler chaque jour avec des amis ou des proches qui vivent loin. Mais ces relations à distance peuvent-elles être aussi fortes que les relations en personne ?",
+"Pour ma part, je pense qu'elles peuvent rester fortes, mais qu'elles ne remplacent pas totalement la présence physique.",
+"D'abord, Internet permet de garder un lien quotidien. Je parle à ma mère tous les jours en vidéo, je vois mes neveux grandir et je participe, à distance, aux fêtes de famille. Sans Internet, notre relation serait beaucoup plus distante.",
+"Ensuite, une relation forte repose surtout sur la confiance, l'écoute et la sincérité, qui peuvent exister même à distance. Certaines amitiés restent solides pendant des années malgré l'éloignement.",
+"Certes, rien ne remplace un câlin, un repas partagé ou la présence d'un ami dans un moment difficile. Avec le temps, il arrive aussi que les relations à distance s'affaiblissent si l'on ne fait pas d'efforts.",
+"En définitive, Internet permet de maintenir des relations fortes, mais il faudrait, quand c'est possible, les nourrir aussi par de vraies rencontres."],
+["une relation à distance | long-distance relationship","un proche | loved one","garder un lien | to keep in touch","la présence physique | physical presence","la confiance | trust","l'écoute | listening","la sincérité | sincerity","l'éloignement | distance","s'affaiblir | to weaken","nourrir | to nurture"],
+["Internet garde le lien au quotidien.","La confiance existe à distance.","Rien ne remplace la présence.","Les relations demandent des efforts.","Il faut se revoir quand c'est possible."],
+["Conditionnel | Sans Internet, notre relation serait plus distante.","Relatif « qui » | …la sincérité, qui peuvent exister même à distance.","Il arrive que + subjonctif | Il arrive que les relations s'affaiblissent.","Il faudrait + infinitif | Il faudrait les nourrir par de vraies rencontres."])
+
+add(287, [
+"Certaines personnes refusent aujourd'hui d'avoir un téléphone portable. Ce choix peut paraître étonnant à une époque où presque tout le monde en possède un.",
+"Pour ma part, je respecte ce choix, même s'il me semble difficile à vivre au quotidien.",
+"D'abord, ne pas avoir de téléphone portable permet d'échapper à la dépendance et aux sollicitations permanentes. Ces personnes ont plus de temps pour elles, dorment mieux et profitent davantage du moment présent.",
+"Ensuite, c'est aussi une façon de protéger sa vie privée. Sans smartphone, on est moins exposé à la publicité ciblée et à la collecte de données personnelles.",
+"Certes, ne pas avoir de téléphone complique beaucoup la vie : il devient difficile de recevoir des codes de sécurité, de payer, de prendre un rendez-vous ou d'être joint en cas d'urgence. Ces personnes peuvent aussi se sentir exclues de certaines conversations.",
+"En définitive, refuser le téléphone portable est un choix courageux et respectable ; sans aller aussi loin, nous pourrions tous essayer de moins dépendre de notre téléphone."],
+["un téléphone portable | mobile phone","posséder | to own","échapper à | to escape from","la dépendance | addiction","une sollicitation | interruption","le moment présent | present moment","la vie privée | privacy","la publicité ciblée | targeted ads","un code de sécurité | security code","être joint(e) | to be reachable"],
+["Sans téléphone, on a plus de temps.","On protège sa vie privée.","La vie quotidienne devient compliquée.","On peut se sentir exclu.","On peut tous réduire notre dépendance."],
+["Pronom « en » | …presque tout le monde en possède un.","Infinitif sujet | Ne pas avoir de téléphone permet d'échapper à la dépendance.","Sans + nom | Sans smartphone, on est moins exposé.","Conditionnel | Nous pourrions tous essayer de moins dépendre de notre téléphone."])
+
 json.dump(M, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('Tâche 3 models:', len(M))
