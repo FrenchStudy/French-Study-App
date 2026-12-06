@@ -952,12 +952,12 @@ add(138, [
 "On entend souvent dire qu'il faut faire de longues études pour bien gagner sa vie. Pourtant, la réalité est plus nuancée.",
 "Pour ma part, je pense que les études aident à gagner plus, en moyenne, mais qu'elles ne sont ni nécessaires ni suffisantes pour devenir riche.",
 "D'abord, les statistiques montrent qu'en général, les diplômés universitaires ont des salaires plus élevés et sont moins touchés par le chômage. Certains métiers très bien payés, comme médecin ou ingénieur, exigent de longues études.",
-"Ensuite, de nombreuses personnes gagnent très bien leur vie sans diplôme universitaire. Les électriciens, les plombiers ou les techniciens spécialisés sont très demandés au Canada, si bien que leurs revenus dépassent parfois ceux de diplômés. Et certains entrepreneurs célèbres n'ont même pas fini leurs études.",
+"Ensuite, de nombreuses personnes gagnent très bien leur vie sans diplôme universitaire. Les électriciens, les plombiers ou les techniciens spécialisés sont très demandés au Canada, si bien que leurs revenus dépassent parfois ceux de nombreux diplômés. Et certains entrepreneurs célèbres n'ont même pas fini leurs études.",
 "Certes, les longues études coûtent cher, et beaucoup d'étudiants commencent leur vie active avec des dettes. Il est vrai aussi que l'argent n'est pas le seul critère : un métier passionnant compte autant qu'un gros salaire.",
 "En définitive, il n'est pas indispensable de faire de longues études pour bien gagner sa vie ; ce qui compte, c'est de choisir un domaine où l'on a des compétences recherchées et de continuer à se former."],
 ["gagner sa vie | to earn a living","un diplômé | graduate","le chômage | unemployment","un métier manuel | trade","très demandé(e) | in high demand","les revenus | income","un entrepreneur | entrepreneur","une dette | debt","un critère | criterion","se former | to keep learning"],
 ["Les études aident, mais ne garantissent rien.","Les métiers manuels sont bien payés.","L'argent n'est pas tout.","Les études coûtent cher.","Il faut continuer à se former."],
-["Ni … ni | Elles ne sont ni nécessaires ni suffisantes.","Si bien que | …si bien que leurs revenus dépassent parfois ceux de diplômés.","Pronom démonstratif | …ceux de diplômés.","Mise en relief | Ce qui compte, c'est de choisir un domaine recherché."])
+["Ni … ni | Elles ne sont ni nécessaires ni suffisantes.","Si bien que | …si bien que leurs revenus dépassent parfois ceux de nombreux diplômés.","Pronom démonstratif « ceux de » | …ceux de nombreux diplômés.","Mise en relief | Ce qui compte, c'est de choisir un domaine recherché."])
 
 add(139, [
 "La question de savoir si l'on peut être ami avec quelqu'un dont les convictions sont opposées aux nôtres est importante, surtout à une époque où les débats politiques divisent tant de familles.",
