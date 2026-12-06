@@ -2060,5 +2060,261 @@ add(242, [
 ["Je connais les difficultés des nouveaux arrivants.","Une conversation peut changer beaucoup.","Toutes les causes sont importantes.","Quelques heures font une différence.","Rendre ce qu'on a reçu."],
 ["Si + imparfait → conditionnel + lequel | Si je devais choisir une action, laquelle serait-ce ?","Gérondif | …en les accompagnant dans leurs démarches.","Pronom démonstratif « ceux qui » | …ceux qui arrivent aujourd'hui.","Conditionnel | Aider les nouveaux arrivants serait une façon de rendre ce qu'on m'a donné."])
 
+# ---- Batch 13 (6 Dec 2026): questions 243–266 ----
+M['249'] = M['129']   # same subject as #129 (making children do sport)
+
+add(243, [
+"De plus en plus de personnes deviennent végétariennes, surtout parmi les jeunes. Ce choix alimentaire suscite beaucoup de discussions.",
+"Pour ma part, je respecte tout à fait ce choix, et je pense qu'il a de nombreux avantages, même s'il ne convient pas à tout le monde.",
+"D'abord, réduire sa consommation de viande est bon pour la planète. L'élevage produit une grande partie des gaz à effet de serre et utilise énormément d'eau et de terres. Manger moins de viande est donc un geste écologique important.",
+"Ensuite, beaucoup de végétariens font ce choix pour des raisons éthiques, parce qu'ils refusent la souffrance animale dans l'élevage industriel. Cette conviction mérite le respect.",
+"Certes, devenir végétarien demande de bien s'informer pour avoir une alimentation équilibrée. Il est vrai aussi que, dans certaines cultures ou familles, ce choix peut être difficile à faire accepter, notamment lors des repas de fête.",
+"En somme, le végétarisme est un choix respectable et bénéfique pour l'environnement ; sans devenir tous végétariens, nous pourrions tous manger un peu moins de viande."],
+["végétarien(ne) | vegetarian","un choix alimentaire | dietary choice","la viande | meat","l'élevage | livestock farming","les gaz à effet de serre | greenhouse gases","un geste écologique | green action","éthique | ethical","la souffrance animale | animal suffering","l'élevage industriel | factory farming","équilibré(e) | balanced"],
+["Manger moins de viande aide la planète.","Beaucoup refusent la souffrance animale.","Il faut une alimentation équilibrée.","Ce choix est parfois mal accepté.","On peut tous réduire la viande."],
+["Infinitif sujet | Réduire sa consommation de viande est bon pour la planète.","Parce que | …parce qu'ils refusent la souffrance animale.","Il est vrai aussi que | Il est vrai aussi que ce choix peut être difficile à faire accepter.","Sans + infinitif + conditionnel | Sans devenir tous végétariens, nous pourrions manger moins de viande."])
+
+add(244, [
+"Quand on cherche un emploi, le salaire est souvent le premier critère. Mais est-il vraiment l'élément le plus important ?",
+"Pour ma part, je pense que le salaire est important, mais qu'il n'est pas le plus important.",
+"D'abord, il est vrai qu'un bon salaire permet de vivre dignement, de payer son loyer et de faire des projets. Pour une famille ou un nouvel arrivant, c'est une nécessité, et il serait naïf de dire le contraire.",
+"Ensuite, d'autres éléments comptent tout autant : l'ambiance au travail, l'intérêt des tâches, les horaires, la possibilité de progresser. Un salaire élevé ne compense pas un environnement stressant ou un travail qui n'a aucun sens.",
+"Certes, certaines personnes acceptent un travail difficile parce qu'il est bien payé, et c'est un choix compréhensible pendant une période de leur vie. Il n'en reste pas moins que, sur le long terme, le bien-être compte davantage.",
+"En somme, le salaire est un élément essentiel, mais ce qui rend vraiment heureux au travail, c'est un équilibre entre rémunération, sens et qualité de vie."],
+["le salaire | salary","un critère | criterion","vivre dignement | to live decently","faire des projets | to make plans","naïf / naïve | naive","l'ambiance | atmosphere","progresser | to advance","compenser | to make up for","la rémunération | pay","le bien-être | well-being"],
+["Un bon salaire est nécessaire.","L'ambiance compte aussi.","Un travail doit avoir du sens.","Le bien-être compte sur le long terme.","Il faut un équilibre."],
+["Il serait naïf de + infinitif | Il serait naïf de dire le contraire.","Relatif « qui » | …un travail qui n'a aucun sens.","Il n'en reste pas moins que | Il n'en reste pas moins que le bien-être compte davantage.","Mise en relief | Ce qui rend heureux au travail, c'est un équilibre."])
+
+add(245, [
+"On dit souvent qu'on ne choisit pas sa famille, mais qu'on choisit ses amis. Pourtant, les membres de la famille peuvent-ils aussi être nos meilleurs amis ?",
+"Pour ma part, je pense que oui, c'est possible, même si ce n'est pas toujours le cas.",
+"D'abord, la famille nous connaît depuis toujours. Un frère, une sœur ou un cousin partage nos souvenirs d'enfance et comprend nos réactions mieux que personne. Ma sœur, par exemple, est ma confidente depuis toujours.",
+"Ensuite, les liens familiaux sont souvent plus solides que les amitiés. Dans les moments difficiles, c'est souvent la famille qui est présente, sans conditions.",
+"Certes, il est parfois plus difficile de parler librement à un parent qu'à un ami, par peur d'être jugé. De plus, les différences d'âge ou de mode de vie peuvent créer une distance. Certaines familles connaissent aussi des conflits qui empêchent toute amitié.",
+"En définitive, un membre de la famille peut devenir un vrai ami, à condition que la relation repose sur la confiance et le respect, et non seulement sur les liens du sang."],
+["un membre de la famille | relative","un(e) confident(e) | confidant","les souvenirs d'enfance | childhood memories","les liens familiaux | family ties","solide | strong","sans conditions | unconditionally","être jugé(e) | to be judged","le mode de vie | lifestyle","un conflit | conflict","les liens du sang | blood ties"],
+["La famille nous connaît depuis toujours.","Les liens familiaux sont solides.","On a parfois peur d'être jugé.","Certaines familles ont des conflits.","La confiance est essentielle."],
+["Comparatif | …comprend nos réactions mieux que personne.","Mise en relief | C'est souvent la famille qui est présente.","Par peur de + infinitif passif | …par peur d'être jugé.","À condition que + subjonctif | …à condition que la relation repose sur la confiance."])
+
+add(246, [
+"Chaque année, de nombreuses personnes décident d'aller travailler à l'étranger. Quelles sont les raisons qui les poussent à faire ce choix ?",
+"Selon moi, les raisons principales sont économiques, professionnelles et personnelles.",
+"D'abord, beaucoup partent pour gagner un meilleur salaire ou trouver un emploi qui n'existe pas dans leur pays. Dans certains pays, même avec un diplôme, il est très difficile de trouver du travail, alors que d'autres pays, comme le Canada, manquent de main-d'œuvre.",
+"Ensuite, travailler à l'étranger permet de progresser professionnellement : acquérir une expérience internationale, apprendre une langue et développer de nouvelles compétences, ce qui est très apprécié par les employeurs.",
+"Certes, il y a aussi des raisons personnelles : vivre une aventure, suivre un conjoint ou offrir un meilleur avenir à ses enfants. Il est vrai que certaines personnes partent aussi pour fuir une situation politique difficile.",
+"En somme, les raisons de travailler à l'étranger sont variées, mais elles reflètent presque toujours le désir d'améliorer sa vie et celle de sa famille."],
+["travailler à l'étranger | to work abroad","pousser | to drive","un meilleur salaire | better pay","la main-d'œuvre | workforce","progresser | to advance","une expérience internationale | international experience","une compétence | skill","un conjoint | spouse","fuir | to flee","refléter | to reflect"],
+["Beaucoup partent pour un meilleur salaire.","Certains pays manquent de travailleurs.","L'expérience internationale est appréciée.","Certains suivent leur conjoint.","Tous veulent améliorer leur vie."],
+["Alors que (opposition) | …alors que d'autres pays manquent de main-d'œuvre.","Relatif « ce qui » | …ce qui est très apprécié par les employeurs.","Il est vrai que | Il est vrai que certaines personnes partent pour fuir une situation difficile.","Pronom démonstratif « celle de » | …améliorer sa vie et celle de sa famille."])
+
+add(247, [
+"De plus en plus d'étudiants choisissent de faire une partie de leurs études à l'étranger. Pour quelles raisons ?",
+"Selon moi, ils le font surtout pour la qualité de la formation, l'ouverture culturelle et les opportunités professionnelles.",
+"D'abord, certaines universités étrangères offrent des programmes de grande qualité ou des spécialités qui n'existent pas dans le pays d'origine. Étudier au Canada, par exemple, donne accès à des formations reconnues dans le monde entier.",
+"Ensuite, vivre à l'étranger pendant ses études permet de découvrir une autre culture, d'apprendre une langue et de devenir plus autonome. Ces expériences transforment souvent la personnalité des étudiants.",
+"Certes, étudier à l'étranger coûte cher, et l'éloignement de la famille peut être difficile. Il est vrai aussi que certains étudiants ont du mal à s'adapter à un nouveau système d'enseignement. Néanmoins, les bourses et les programmes d'échange rendent cette expérience plus accessible.",
+"En définitive, étudier à l'étranger est un investissement pour l'avenir, qui enrichit à la fois la carrière et la personnalité."],
+["étudier à l'étranger | to study abroad","une formation | programme","une spécialité | specialisation","reconnu(e) | recognised","l'ouverture culturelle | cultural openness","autonome | independent","l'éloignement | distance","un système d'enseignement | education system","une bourse | scholarship","un programme d'échange | exchange programme"],
+["Certaines universités sont réputées.","On découvre une autre culture.","On devient plus autonome.","C'est coûteux.","Les bourses aident."],
+["Relatif « qui » | …des spécialités qui n'existent pas dans le pays d'origine.","Infinitif sujet | Étudier au Canada donne accès à des formations reconnues.","Bien que / néanmoins | Néanmoins, les bourses rendent cette expérience plus accessible.","Relatif « qui » | …un investissement pour l'avenir, qui enrichit la carrière."])
+
+add(248, [
+"Certaines personnes choisissent de vivre sans Internet, sans ordinateur ou presque sans téléphone. Ce choix peut sembler étrange, mais il mérite réflexion.",
+"Pour ma part, je respecte ce choix et je pense qu'il a des avantages, même s'il me semble difficile à vivre aujourd'hui.",
+"D'abord, vivre sans technologie permet de se libérer de la dépendance aux écrans. Ces personnes ont plus de temps pour lire, se promener, voir leurs amis ou simplement se reposer, et elles disent souvent se sentir moins stressées.",
+"Ensuite, ce mode de vie protège la vie privée et réduit l'exposition aux fausses informations et aux publicités.",
+"Certes, aujourd'hui, de nombreux services, comme les banques, les administrations ou la recherche d'emploi, passent presque uniquement par Internet. Vivre sans technologie peut donc conduire à l'isolement et compliquer beaucoup la vie quotidienne.",
+"En somme, renoncer complètement à la technologie est difficile, mais nous pourrions tous nous inspirer de ce choix en nous accordant régulièrement des moments de déconnexion."],
+["vivre sans technologie | to live tech-free","la dépendance aux écrans | screen addiction","se libérer de | to free oneself from","se reposer | to rest","la vie privée | privacy","l'exposition | exposure","l'isolement | isolation","renoncer à | to give up","s'inspirer de | to take inspiration from","la déconnexion | unplugging"],
+["Vivre sans écrans libère du temps.","On se sent moins stressé.","Beaucoup de services sont en ligne.","On risque l'isolement.","Se déconnecter de temps en temps fait du bien."],
+["Infinitif sujet | Vivre sans technologie permet de se libérer.","Ne … presque uniquement | …passent presque uniquement par Internet.","Conditionnel | Nous pourrions tous nous inspirer de ce choix.","Gérondif | …en nous accordant des moments de déconnexion."])
+
+add(250, [
+"Dans un monde de plus en plus globalisé, on se demande souvent s'il est nécessaire d'avoir une expérience à l'étranger au cours de sa carrière.",
+"Pour ma part, je pense que c'est un véritable atout, mais pas une obligation.",
+"D'abord, travailler à l'étranger développe des compétences très recherchées : parler plusieurs langues, s'adapter à une autre culture, travailler avec des personnes d'origines différentes. Ces qualités sont précieuses dans les entreprises internationales.",
+"Ensuite, une expérience à l'étranger change la façon de voir les choses. On découvre d'autres méthodes de travail et on revient souvent avec de nouvelles idées.",
+"Certes, de nombreuses personnes réussissent très bien leur carrière sans jamais quitter leur pays, notamment dans les métiers locaux comme l'enseignement ou la santé. De plus, partir à l'étranger n'est pas toujours possible pour des raisons familiales ou financières.",
+"En définitive, une expérience à l'étranger enrichit une carrière, mais il ne faudrait pas qu'elle devienne une condition pour réussir."],
+["une carrière | career","une expérience à l'étranger | international experience","globalisé(e) | globalised","un atout | asset","recherché(e) | sought-after","une méthode de travail | way of working","une entreprise internationale | international company","l'enseignement | teaching","une raison familiale | family reason","une condition | requirement"],
+["L'expérience à l'étranger est un atout.","On développe des compétences rares.","On revient avec de nouvelles idées.","On peut réussir sans partir.","Ce ne doit pas être une obligation."],
+["De plus en plus + adjectif | …dans un monde de plus en plus globalisé.","Sans + infinitif | …sans jamais quitter leur pays.","Ne pas toujours | Partir n'est pas toujours possible.","Il ne faudrait pas que + subjonctif | Il ne faudrait pas qu'elle devienne une condition."])
+
+add(251, [
+"Dans de nombreux pays, de plus en plus de personnes âgées continuent à travailler après l'âge de la retraite. Est-ce une bonne chose pour la société ?",
+"Pour ma part, je pense que c'est positif, à condition que ce soit un choix et non une obligation.",
+"D'abord, les travailleurs âgés possèdent une expérience et des savoir-faire précieux. Ils peuvent former les plus jeunes et transmettre leurs connaissances, ce qui profite à toute l'entreprise.",
+"Ensuite, dans des pays comme le Canada, où la population vieillit, le travail des seniors aide à compenser le manque de main-d'œuvre et à financer les retraites.",
+"Certes, si les personnes âgées travaillent parce que leur pension est trop faible, c'est plutôt le signe d'un problème social. Il est vrai aussi que certains métiers sont trop pénibles pour être exercés tard.",
+"En somme, le travail des personnes âgées est une bonne chose quand il est choisi ; il faudrait donc garantir des retraites suffisantes pour que personne ne soit obligé de travailler."],
+["une personne âgée | senior","l'âge de la retraite | retirement age","le savoir-faire | know-how","former | to train","transmettre | to pass on","vieillir | to age","la main-d'œuvre | workforce","une pension | pension","pénible | strenuous","garantir | to guarantee"],
+["Les seniors ont de l'expérience.","Ils peuvent former les jeunes.","Ils aident à combler le manque de travailleurs.","Certains travaillent par obligation.","Il faut des retraites suffisantes."],
+["À condition que + subjonctif | …à condition que ce soit un choix.","Pronom relatif « où » | …des pays où la population vieillit.","Si + présent | Si les personnes âgées travaillent parce que leur pension est faible, c'est un problème.","Pour que + subjonctif | …pour que personne ne soit obligé de travailler."])
+
+add(252, [
+"Le métier d'enseignant est essentiel, mais il attire de moins en moins de candidats. Pourquoi peut-il faire peur ?",
+"Selon moi, cette peur s'explique par la charge de travail, les conditions difficiles et le manque de reconnaissance.",
+"D'abord, enseigner demande énormément de travail en dehors de la classe : préparer les cours, corriger les copies, rencontrer les parents. Beaucoup d'enseignants travaillent le soir et le week-end, si bien que leur vie personnelle en souffre.",
+"Ensuite, les classes sont souvent nombreuses et les élèves très différents. Gérer la discipline, aider les élèves en difficulté et répondre aux attentes des parents peut être épuisant. Certains enseignants se sentent même parfois peu respectés.",
+"Certes, c'est aussi un métier passionnant, qui permet de transmettre des connaissances et de voir les élèves progresser. Beaucoup d'enseignants disent qu'ils ne changeraient de métier pour rien au monde.",
+"En définitive, le métier d'enseignant peut faire peur, mais il faudrait que la société le valorise davantage, avec de meilleurs salaires et plus de soutien."],
+["un enseignant | teacher","la charge de travail | workload","corriger des copies | to mark papers","la discipline | discipline","un élève en difficulté | struggling student","les attentes | expectations","épuisant(e) | exhausting","la reconnaissance | recognition","passionnant(e) | fascinating","valoriser | to value"],
+["Enseigner demande beaucoup de travail.","Les classes sont nombreuses.","Les enseignants manquent de reconnaissance.","C'est un métier passionnant.","Il faut mieux valoriser les enseignants."],
+["Si bien que | …si bien que leur vie personnelle en souffre.","Infinitifs sujets | Gérer la discipline peut être épuisant.","Conditionnel | Ils ne changeraient de métier pour rien au monde.","Il faudrait que + subjonctif | Il faudrait que la société le valorise davantage."])
+
+add(253, [
+"Beaucoup de gens disent que leur animal de compagnie les rend heureux. Les animaux peuvent-ils vraiment contribuer à notre bonheur ?",
+"Pour ma part, je suis convaincu(e) que oui.",
+"D'abord, les animaux offrent un amour inconditionnel. Un chien qui nous accueille avec joie chaque soir ou un chat qui vient se blottir contre nous apporte beaucoup de réconfort, surtout dans les moments difficiles.",
+"Ensuite, plusieurs études montrent que la présence d'un animal réduit le stress, la tension et le sentiment de solitude. Certains hôpitaux et maisons de retraite utilisent même des animaux pour aider les patients.",
+"Certes, s'occuper d'un animal demande du temps, de l'argent et des responsabilités, ce qui peut devenir une source de stress. Il est vrai aussi que le bonheur humain dépend surtout des relations avec les autres.",
+"En définitive, les animaux peuvent rendre l'être humain plus heureux, à condition qu'on les traite avec respect et qu'on soit prêt à s'en occuper."],
+["un animal de compagnie | pet","le bonheur | happiness","un amour inconditionnel | unconditional love","se blottir | to snuggle","le réconfort | comfort","la tension | blood pressure","la solitude | loneliness","une maison de retraite | care home","une responsabilité | responsibility","traiter | to treat"],
+["Les animaux donnent de l'amour.","Ils réduisent le stress.","Ils aident les malades.","Ils demandent du temps.","Il faut les respecter."],
+["Relatif « qui » | Un chien qui nous accueille apporte du réconfort.","Même | Certains hôpitaux utilisent même des animaux.","Relatif « ce qui » | …ce qui peut devenir une source de stress.","À condition que + subjonctif | …à condition qu'on les traite avec respect."])
+
+add(254, [
+"Trouver un premier emploi est souvent difficile pour les jeunes. Comment peuvent-ils s'y prendre pour réussir ?",
+"Selon moi, ils doivent surtout gagner de l'expérience, développer leur réseau et bien présenter leurs compétences.",
+"D'abord, il est important d'accumuler de l'expérience dès les études : stages, emplois d'été ou bénévolat. Même un petit emploi montre aux employeurs qu'on est responsable et motivé.",
+"Ensuite, le réseau est essentiel, surtout au Canada, où beaucoup de postes ne sont jamais publiés. En participant à des événements professionnels, en utilisant LinkedIn ou en parlant avec d'anciens camarades, un jeune peut découvrir des opportunités cachées.",
+"Certes, même avec ces efforts, il faut parfois être patient et accepter un premier poste moins intéressant. Il est vrai aussi que certains employeurs ne font pas assez confiance aux débutants.",
+"En somme, pour trouver du travail, un jeune doit être actif, persévérant et ouvert ; il faudrait aussi que les entreprises acceptent davantage de former des débutants."],
+["un premier emploi | first job","s'y prendre | to go about it","un stage | internship","un emploi d'été | summer job","le bénévolat | volunteering","le réseau | network","un poste | job","un événement professionnel | networking event","une opportunité cachée | hidden opportunity","persévérant(e) | persistent"],
+["Il faut gagner de l'expérience tôt.","Le réseau est essentiel.","Il faut savoir se présenter.","Il faut être patient.","Les entreprises doivent former les jeunes."],
+["Pronom relatif « où » | …au Canada, où beaucoup de postes ne sont jamais publiés.","Gérondif | En participant à des événements, un jeune découvre des opportunités.","Il est vrai aussi que | Il est vrai aussi que certains employeurs ne font pas confiance aux débutants.","Il faudrait que + subjonctif | Il faudrait que les entreprises acceptent de former des débutants."])
+
+add(255, [
+"Dans de nombreuses villes, la circulation automobile pose des problèmes de pollution, de bruit et d'embouteillages. Faut-il la limiter ?",
+"Pour ma part, je suis d'accord, à condition de proposer de bonnes alternatives.",
+"D'abord, moins de voitures signifie un air plus pur et moins de bruit, ce qui améliore la santé et la qualité de vie des habitants. Les villes qui ont limité la circulation, comme certaines rues piétonnes à Montréal, sont devenues beaucoup plus agréables.",
+"Ensuite, la place libérée peut servir à créer des pistes cyclables, des parcs ou des terrasses. La ville devient alors un espace de rencontre plutôt qu'un lieu de passage.",
+"Certes, pour beaucoup de gens, la voiture reste indispensable, surtout pour ceux qui habitent loin, qui ont des enfants ou des problèmes de mobilité. Limiter la circulation sans développer les transports en commun serait injuste.",
+"En définitive, il est nécessaire de limiter la circulation en ville, mais il faudrait d'abord améliorer les transports collectifs pour que chacun puisse se déplacer facilement."],
+["la circulation | traffic","un embouteillage | traffic jam","la pollution | pollution","le bruit | noise","une rue piétonne | pedestrian street","une piste cyclable | bike lane","un lieu de passage | thoroughfare","la mobilité | mobility","les transports collectifs | public transit","se déplacer | to get around"],
+["Moins de voitures, c'est moins de pollution.","Les rues piétonnes sont agréables.","La voiture reste indispensable pour certains.","Il faut développer les transports en commun.","La ville devient plus vivable."],
+["À condition de + infinitif | …à condition de proposer de bonnes alternatives.","Plutôt que | …un espace de rencontre plutôt qu'un lieu de passage.","Conditionnel | Limiter la circulation sans transports serait injuste.","Pour que + subjonctif | …pour que chacun puisse se déplacer."])
+
+add(256, [
+"Internet fait aujourd'hui partie de notre quotidien. Que peut-on en penser, de manière générale ?",
+"Pour ma part, je pense qu'Internet est l'une des plus grandes inventions de notre époque, mais qu'il faut l'utiliser avec prudence.",
+"D'abord, Internet a démocratisé l'accès au savoir et à l'information. N'importe qui peut apprendre une langue, suivre un cours universitaire ou consulter des milliers de livres gratuitement. Pour moi, il a été essentiel dans mon apprentissage du français.",
+"Ensuite, il a transformé notre façon de communiquer, de travailler et de consommer. On peut parler à sa famille à l'autre bout du monde, travailler à distance ou faire ses courses en quelques clics.",
+"Certes, Internet comporte aussi des dangers : la dépendance, les fausses informations, le cyberharcèlement ou la surveillance de nos données personnelles. Il peut aussi isoler certaines personnes.",
+"En somme, Internet est un formidable outil, mais il faudrait que chacun apprenne à l'utiliser de manière critique et équilibrée."],
+["Internet | the Internet","une invention | invention","démocratiser | to democratise","l'accès au savoir | access to knowledge","gratuitement | for free","communiquer | to communicate","consommer | to consume","la dépendance | addiction","les données personnelles | personal data","critique | critical"],
+["Internet donne accès au savoir.","Il change notre façon de vivre.","Il comporte des dangers.","Il peut isoler.","Il faut l'utiliser avec équilibre."],
+["Superlatif | …l'une des plus grandes inventions de notre époque.","Pronom « en » | Que peut-on en penser ?","N'importe qui | N'importe qui peut apprendre une langue.","Il faudrait que + subjonctif | Il faudrait que chacun apprenne à l'utiliser."])
+
+add(257, [
+"On dit souvent que le temps passé devant la télévision est du temps perdu. Cette affirmation me paraît trop catégorique.",
+"Pour ma part, je pense que cela dépend de ce qu'on regarde et du temps qu'on y passe.",
+"D'abord, la télévision peut être instructive. Les documentaires, les reportages et les émissions culturelles permettent d'apprendre beaucoup. Regarder les nouvelles en français m'aide aussi à améliorer ma compréhension.",
+"Ensuite, la télévision a une fonction de détente. Après une journée fatigante, regarder un bon film ou une série permet de se reposer, ce qui n'est pas du temps perdu.",
+"Certes, passer des heures à zapper sans but ou à regarder des émissions sans intérêt est une vraie perte de temps. Si l'on regarde la télévision tous les soirs pendant des heures, on a moins de temps pour lire, faire du sport ou voir ses proches.",
+"En définitive, le temps passé devant la télévision n'est pas forcément perdu, à condition de choisir ses programmes et de limiter sa durée."],
+["la télévision | TV","du temps perdu | wasted time","catégorique | absolute","instructif / instructive | educational","un reportage | report","la détente | relaxation","se reposer | to rest","zapper | to channel-surf","sans but | aimlessly","limiter | to limit"],
+["La télé peut être instructive.","Elle permet de se détendre.","Zapper sans but est une perte de temps.","Il faut choisir ses programmes.","Il faut limiter son temps d'écran."],
+["Relatif « ce que » | Cela dépend de ce qu'on regarde.","Infinitif sujet | Regarder les nouvelles m'aide à améliorer ma compréhension.","Si + présent | Si l'on regarde la télé tous les soirs, on a moins de temps.","À condition de + infinitif | …à condition de choisir ses programmes."])
+
+add(258, [
+"Les enfants utilisent Internet et les réseaux sociaux de plus en plus tôt. Faut-il pour autant enseigner ces technologies à l'école ?",
+"Pour ma part, je suis convaincu(e) que oui : l'école doit apprendre aux enfants à les utiliser de façon responsable.",
+"D'abord, les enfants utilisent déjà ces outils, souvent sans en connaître les dangers. À l'école, ils peuvent apprendre à protéger leurs données personnelles, à reconnaître une fausse information et à réagir face au cyberharcèlement.",
+"Ensuite, la maîtrise du numérique est indispensable pour les études et le travail. Savoir faire des recherches efficaces, utiliser un logiciel ou programmer donne un avantage important dans le monde professionnel.",
+"Certes, certains parents craignent que l'école encourage encore plus l'usage des écrans. Il est vrai aussi que les enseignants ne sont pas toujours formés pour enseigner ces compétences.",
+"En définitive, il faut enseigner les nouvelles technologies à l'école, mais il faudrait que cet enseignement mette l'accent sur l'esprit critique plutôt que sur le simple usage des outils."],
+["enseigner | to teach","les nouvelles technologies | new technologies","les réseaux sociaux | social media","les données personnelles | personal data","une fausse information | fake news","le cyberharcèlement | cyberbullying","la maîtrise du numérique | digital literacy","un logiciel | software","programmer | to code","mettre l'accent sur | to emphasise"],
+["Les enfants utilisent déjà ces outils.","Ils doivent connaître les dangers.","Le numérique est indispensable au travail.","Les enseignants doivent être formés.","L'esprit critique est essentiel."],
+["Sans + infinitif + en | …sans en connaître les dangers.","Infinitifs sujets | Savoir faire des recherches donne un avantage.","Craindre que + subjonctif | Certains parents craignent que l'école encourage l'usage des écrans.","Il faudrait que + subjonctif | Il faudrait que cet enseignement mette l'accent sur l'esprit critique."])
+
+add(259, [
+"Beaucoup d'enfants et d'adolescents veulent être sur les réseaux sociaux comme leurs amis. Les parents doivent-ils les laisser faire ?",
+"Pour ma part, je pense qu'il faut le permettre progressivement, selon l'âge, et toujours avec un accompagnement.",
+"D'abord, les réseaux sociaux présentent de vrais risques pour les jeunes : cyberharcèlement, contenus inappropriés, pression sur l'apparence et dépendance. Les enfants de moins de treize ans ne sont généralement pas assez matures pour y faire face.",
+"Ensuite, interdire complètement les réseaux sociaux aux adolescents peut les isoler de leurs amis ou les pousser à les utiliser en cachette. Il vaut mieux leur apprendre à s'en servir prudemment.",
+"Certes, il est difficile pour les parents de tout contrôler, surtout s'ils connaissent mal ces plateformes. C'est pourquoi le dialogue est essentiel : parler avec son enfant de ce qu'il voit en ligne protège souvent mieux qu'une interdiction.",
+"En définitive, les parents peuvent laisser leurs enfants utiliser les réseaux sociaux à partir d'un certain âge, à condition de fixer des règles et de rester attentifs."],
+["les réseaux sociaux | social media","un adolescent | teenager","le cyberharcèlement | cyberbullying","un contenu inapproprié | inappropriate content","la pression | pressure","mature | mature","en cachette | secretly","prudemment | carefully","le dialogue | dialogue","attentif / attentive | attentive"],
+["Les réseaux sociaux ont des risques.","Les jeunes enfants ne sont pas prêts.","Interdire peut isoler.","Le dialogue protège.","Il faut fixer des règles."],
+["Faire face à + y | …pour y faire face.","Il vaut mieux | Il vaut mieux leur apprendre à s'en servir prudemment.","Infinitif sujet | Parler avec son enfant protège mieux qu'une interdiction.","À condition de + infinitif | …à condition de fixer des règles."])
+
+add(260, [
+"Depuis la pandémie, le télétravail s'est beaucoup développé. Certains pensent que tout le monde devrait avoir la possibilité de travailler à distance.",
+"Pour ma part, je trouve cette idée séduisante, mais elle n'est pas réaliste pour tous les métiers.",
+"D'abord, le télétravail apporte de nombreux avantages : moins de temps dans les transports, plus de flexibilité et un meilleur équilibre entre vie professionnelle et vie familiale. Il serait juste que tous ceux dont le travail le permet puissent en profiter.",
+"Ensuite, le télétravail permet de vivre plus loin des grandes villes, où les logements sont souvent trop chers, et réduit la pollution liée aux trajets.",
+"Certes, de nombreux métiers ne peuvent pas se faire à distance : un infirmier, un cuisinier ou un chauffeur doivent être présents. Cela crée d'ailleurs une certaine inégalité entre les travailleurs.",
+"En définitive, tout le monde ne peut pas travailler à distance, mais il faudrait que chaque personne dont le poste le permet ait au moins le choix de télétravailler quelques jours par semaine."],
+["travailler à distance | to work remotely","le télétravail | remote work","séduisant(e) | appealing","réaliste | realistic","la flexibilité | flexibility","l'équilibre | balance","un trajet | commute","présent(e) | on site","une inégalité | inequality","un poste | job"],
+["Le télétravail donne de la flexibilité.","Il réduit les trajets.","Tous les métiers ne le permettent pas.","Cela crée des inégalités.","Il faudrait au moins avoir le choix."],
+["Il serait juste que + subjonctif | Il serait juste que tous ceux dont le travail le permet puissent en profiter.","Pronom relatif « dont » | …ceux dont le travail le permet.","Pronom relatif « où » | …des grandes villes, où les logements sont trop chers.","Il faudrait que + subjonctif | Il faudrait que chaque personne ait le choix."])
+
+add(261, [
+"On dit souvent que pour comprendre vraiment la culture d'un pays, il faut parler sa langue. Je me pose souvent cette question en apprenant le français.",
+"Pour ma part, je suis plutôt d'accord : la langue est une clé essentielle pour comprendre une culture en profondeur.",
+"D'abord, la langue contient la façon de penser d'un peuple. Certaines expressions québécoises, comme « avoir de la misère » ou « tiguidou », ne se traduisent pas facilement et révèlent un humour et une manière de voir le monde.",
+"Ensuite, parler la langue permet d'accéder directement à la littérature, aux chansons, aux films et surtout aux conversations avec les habitants. Sans elle, on dépend des traductions, qui perdent souvent une partie du sens.",
+"Certes, on peut découvrir une culture sans parler la langue, grâce à la cuisine, à l'art ou aux traditions. Beaucoup de touristes apprécient un pays sans en connaître la langue. Il n'en reste pas moins que leur compréhension reste superficielle.",
+"En définitive, parler la langue n'est pas obligatoire pour aimer un pays, mais c'est indispensable pour le comprendre vraiment."],
+["la culture | culture","en profondeur | in depth","une expression | expression","se traduire | to be translated","révéler | to reveal","accéder à | to access","la littérature | literature","une traduction | translation","le sens | meaning","superficiel(le) | superficial"],
+["La langue révèle une façon de penser.","Certaines expressions ne se traduisent pas.","La langue donne accès à la littérature.","On peut aimer un pays sans parler sa langue.","Pour comprendre vraiment, il faut la langue."],
+["Pronominal passif | Certaines expressions ne se traduisent pas facilement.","Relatif « qui » | …des traductions, qui perdent une partie du sens.","Sans + infinitif + en | …sans en connaître la langue.","Mise en relief | C'est indispensable pour le comprendre vraiment."])
+
+add(262, [
+"Vivre à l'étranger change profondément la vie des immigrés. Mais qu'est-ce que cette expérience leur apporte vraiment ?",
+"Selon moi, elle apporte surtout de nouvelles opportunités, une ouverture d'esprit et une meilleure connaissance de soi.",
+"D'abord, la vie à l'étranger offre souvent de meilleures conditions : un emploi plus stable, un salaire plus élevé, une meilleure éducation pour les enfants ou plus de sécurité. Pour beaucoup, c'est l'occasion de construire un avenir meilleur.",
+"Ensuite, elle ouvre l'esprit. En découvrant une nouvelle langue et d'autres façons de vivre, on devient plus tolérant et plus curieux. On apprend aussi à relativiser ses propres habitudes.",
+"Certes, vivre loin de chez soi n'est pas toujours facile : cela oblige à affronter des difficultés : la solitude, les démarches, parfois le racisme. Mais en les surmontant, on découvre en soi une force qu'on ne soupçonnait pas.",
+"En somme, la vie à l'étranger apporte beaucoup aux immigrés, à condition d'accepter les défis qu'elle impose."],
+["un immigré | immigrant","une opportunité | opportunity","l'ouverture d'esprit | open-mindedness","la connaissance de soi | self-knowledge","stable | stable","la sécurité | safety","tolérant(e) | tolerant","relativiser | to put into perspective","surmonter | to overcome","soupçonner | to suspect"],
+["La vie à l'étranger offre des opportunités.","Elle ouvre l'esprit.","On apprend à relativiser.","On découvre sa propre force.","Il faut accepter les défis."],
+["Gérondif | En découvrant une nouvelle langue, on devient plus tolérant.","Gérondif + pronom | En les surmontant, on découvre une force.","Relatif « qu' » + imparfait | …une force qu'on ne soupçonnait pas.","À condition de + infinitif | …à condition d'accepter les défis."])
+
+add(263, [
+"Après des années à l'étranger, certaines personnes décident de revenir vivre dans leur pays d'origine. Pour quelles raisons font-elles ce choix ?",
+"Selon moi, les raisons principales sont familiales, affectives et parfois professionnelles.",
+"D'abord, beaucoup reviennent pour se rapprocher de leur famille, par exemple pour s'occuper de parents âgés ou pour que leurs enfants grandissent près de leurs grands-parents. L'éloignement devient parfois trop difficile avec le temps.",
+"Ensuite, le mal du pays peut être très fort. Même après des années, certaines personnes ne se sentent jamais complètement chez elles à l'étranger, et elles ont envie de retrouver leur langue, leur cuisine et leurs amis d'enfance.",
+"Certes, il y a aussi des raisons pratiques : une offre d'emploi intéressante dans leur pays, la retraite, ou des difficultés d'intégration à l'étranger. Il est vrai que le retour n'est pas toujours facile, car le pays a changé pendant leur absence.",
+"En définitive, revenir dans son pays est souvent un choix du cœur, motivé par le besoin de retrouver ses racines et ses proches."],
+["revenir | to return","le pays d'origine | home country","se rapprocher de | to be closer to","des parents âgés | elderly parents","l'éloignement | distance","le mal du pays | homesickness","se sentir chez soi | to feel at home","une offre d'emploi | job offer","l'absence | absence","les racines | roots"],
+["Beaucoup reviennent pour leur famille.","Le mal du pays peut être fort.","Certains reviennent pour la retraite.","Le retour n'est pas toujours facile.","On retrouve ses racines."],
+["Pour que + subjonctif | …pour que leurs enfants grandissent près de leurs grands-parents.","Ne … jamais complètement | …ne se sentent jamais complètement chez elles.","Car (cause) | …car le pays a changé pendant leur absence.","Participe passé | …un choix du cœur, motivé par le besoin de retrouver ses racines."])
+
+add(264, [
+"On accuse souvent les jeux vidéo de rendre les jeunes violents. Cette idée revient après chaque fait divers, mais est-elle fondée ?",
+"Pour ma part, je ne pense pas que les jeux vidéo provoquent directement des comportements violents, même si certains jeux posent question.",
+"D'abord, la plupart des études scientifiques ne montrent pas de lien clair entre les jeux vidéo et la violence réelle. Des millions de personnes jouent à des jeux d'action sans jamais devenir violentes.",
+"Ensuite, la violence s'explique surtout par d'autres facteurs : l'environnement familial, la pauvreté, les problèmes psychologiques. Accuser les jeux vidéo, c'est parfois éviter de s'intéresser aux vraies causes.",
+"Certes, certains jeux très violents ne sont pas adaptés aux enfants, et jouer trop longtemps peut rendre irritable ou isoler. C'est pourquoi il existe des classifications par âge, que les parents devraient respecter.",
+"En définitive, les jeux vidéo ne rendent pas violents en eux-mêmes, mais il faudrait que les parents contrôlent le type de jeux et le temps que leurs enfants y consacrent."],
+["un jeu vidéo | video game","un comportement violent | violent behaviour","un fait divers | news story","fondé(e) | well-founded","une étude scientifique | scientific study","un lien | link","un facteur | factor","l'environnement familial | family environment","irritable | irritable","une classification par âge | age rating"],
+["Aucune étude ne prouve un lien clair.","La violence a d'autres causes.","Certains jeux ne sont pas pour les enfants.","Il faut respecter les classifications.","Les parents doivent contrôler le temps de jeu."],
+["Je ne pense pas que + subjonctif | Je ne pense pas que les jeux vidéo provoquent des comportements violents.","Mise en relief (infinitif) | Accuser les jeux vidéo, c'est éviter les vraies causes.","Relatif « que » + conditionnel | …des classifications, que les parents devraient respecter.","Il faudrait que + subjonctif | Il faudrait que les parents contrôlent le type de jeux."])
+
+add(265, [
+"On se demande parfois s'il est plus agréable de travailler dans une équipe composée surtout de femmes ou surtout d'hommes. Cette question repose sur certains stéréotypes.",
+"Pour ma part, je n'ai pas de préférence : je pense que les meilleures équipes sont mixtes.",
+"D'abord, la mixité apporte une diversité de points de vue. Les hommes et les femmes n'ont pas toujours les mêmes expériences de vie, et cette différence enrichit les discussions et la prise de décision.",
+"Ensuite, plusieurs études montrent que les équipes mixtes sont souvent plus créatives et plus performantes. Dans mon ancienne équipe, qui comptait autant d'hommes que de femmes, l'ambiance était équilibrée et respectueuse.",
+"Certes, certaines personnes se sentent plus à l'aise avec des collègues du même sexe. Il est vrai aussi que la qualité d'une équipe dépend surtout de la personnalité de chacun, et non du sexe.",
+"En définitive, plutôt que de choisir entre une équipe féminine ou masculine, il vaudrait mieux favoriser la mixité et le respect mutuel."],
+["une équipe | team","féminin(e) | female","masculin(e) | male","un stéréotype | stereotype","mixte | mixed","un point de vue | viewpoint","la prise de décision | decision-making","performant(e) | high-performing","à l'aise | comfortable","le respect mutuel | mutual respect"],
+["Les équipes mixtes sont plus créatives.","La diversité enrichit les discussions.","La personnalité compte plus que le sexe.","Il faut éviter les stéréotypes.","Le respect est essentiel."],
+["Superlatif | Les meilleures équipes sont mixtes.","Relatif « qui » | Mon ancienne équipe, qui comptait autant d'hommes que de femmes.","Comparatif d'égalité | …autant d'hommes que de femmes.","Il vaudrait mieux + infinitif | Il vaudrait mieux favoriser la mixité."])
+
+add(266, [
+"Paradoxalement, à une époque où nous sommes tous connectés, beaucoup de gens souffrent de solitude. Comment l'expliquer ?",
+"Selon moi, cette solitude s'explique par nos modes de vie modernes, l'éloignement des familles et l'usage excessif des écrans.",
+"D'abord, nos vies sont de plus en plus rapides et individualistes. On travaille beaucoup, on déménage souvent, et on a moins de temps pour entretenir des relations. Dans les grandes villes, on peut vivre des années sans connaître ses voisins.",
+"Ensuite, les familles sont souvent dispersées, surtout chez les immigrants comme moi, qui vivent loin de leurs proches. Les personnes âgées, elles, se retrouvent parfois seules après le départ de leurs enfants ou la perte de leur conjoint.",
+"Certes, les réseaux sociaux nous permettent de rester en contact. Toutefois, ces relations virtuelles remplacent parfois les vraies rencontres, si bien qu'on peut avoir des centaines d'amis en ligne et se sentir seul.",
+"En définitive, la solitude est un vrai problème de société ; il faudrait que chacun fasse l'effort de créer des liens, et que les villes favorisent les lieux de rencontre."],
+["la solitude | loneliness","connecté(e) | connected","un mode de vie | lifestyle","individualiste | individualistic","entretenir des relations | to maintain relationships","dispersé(e) | scattered","la perte | loss","un conjoint | spouse","virtuel(le) | virtual","un lieu de rencontre | meeting place"],
+["Nos vies sont trop rapides.","Les familles sont dispersées.","Les personnes âgées sont souvent seules.","Les réseaux sociaux ne remplacent pas les rencontres.","Il faut créer des liens."],
+["Paradoxalement | Paradoxalement, beaucoup de gens souffrent de solitude.","Mise en relief (pronom tonique) | Les personnes âgées, elles, se retrouvent seules.","Si bien que | …si bien qu'on peut avoir des centaines d'amis en ligne et se sentir seul.","Il faudrait que + subjonctif | Il faudrait que chacun fasse l'effort de créer des liens."])
+
 json.dump(M, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('Tâche 3 models:', len(M))
