@@ -592,7 +592,7 @@ add(105, [
 "En somme, il n'y a pas d'âge idéal pour tout le monde, mais plus on part tôt, plus on a de temps pour s'intégrer et réaliser ses projets."],
 ["émigrer | to emigrate","s'adapter | to adapt","recommencer à zéro | to start from scratch","une obligation familiale | family obligation","un programme d'immigration | immigration programme","un candidat | applicant","faire reconnaître | to have recognised","un poste équivalent | equivalent job","les économies | savings","la maturité | maturity"],
 ["Les jeunes s'adaptent plus vite.","L'âge compte dans les programmes d'immigration.","L'expérience est aussi un atout.","On peut réussir à tout âge.","Plus on part tôt, plus on a de temps."],
-["Si + présent | Si l'on arrive à cinquante ans, il est plus difficile de retrouver un poste.","Bien que + subjonctif | Bien qu'on puisse réussir à tout âge, la jeunesse reste un avantage.","Plus … plus | Plus on part tôt, plus on a de temps pour s'intégrer.","Futur | …une vie que la plupart ne vivront jamais."])
+["Si + présent | Si l'on arrive à cinquante ans, il est plus difficile de retrouver un poste.","Bien que + subjonctif | Bien qu'on puisse réussir à tout âge, la jeunesse reste un avantage.","Plus … plus | Plus on part tôt, plus on a de temps pour s'intégrer.","Comparatif | À cet âge, on apprend une langue plus vite et on s'adapte plus facilement."])
 
 add(106, [
 "La question de savoir si les parents doivent contrôler les fréquentations de leurs enfants inquiète beaucoup de familles, surtout à une époque où les jeunes rencontrent aussi des gens en ligne.",
@@ -620,7 +620,7 @@ add(108, [
 "Quand on s'installe à l'étranger, la question se pose souvent : faut-il rester proche de la communauté de son pays d'origine ? Ce sujet est important, surtout pour les nouveaux arrivants.",
 "Pour ma part, je ne pense pas que ce soit indispensable, même si ces liens peuvent être très précieux au début.",
 "D'abord, la communauté d'origine apporte un soutien rassurant. Dans les premiers mois, elle aide à trouver un logement, un emploi ou un médecin, et elle permet de parler sa langue et de partager ses traditions. Quand je suis arrivé(e), des compatriotes m'ont beaucoup aidé(e).",
-"Ensuite, cependant, rester uniquement dans sa communauté peut freiner l'intégration. Si l'on ne parle que sa langue maternelle et qu'on ne fréquente que des compatriotes, on apprend moins vite la langue du pays et on comprend mal sa culture.",
+"Ensuite, rester uniquement dans sa communauté peut freiner l'intégration. Si l'on ne parle que sa langue maternelle et qu'on ne fréquente que des compatriotes, on apprend moins vite la langue du pays et on comprend mal sa culture.",
 "Certes, certaines personnes ont besoin de ce lien pour ne pas souffrir du mal du pays, et c'est tout à fait compréhensible. Il n'en reste pas moins que l'équilibre est essentiel.",
 "En définitive, l'idéal est de garder des liens avec sa communauté tout en s'ouvrant à la société d'accueil, pour profiter du meilleur des deux mondes."],
 ["la communauté | community","le pays d'origine | home country","un compatriote | fellow countryman","le soutien | support","freiner | to slow down","l'intégration | integration","la langue maternelle | mother tongue","fréquenter | to spend time with","le mal du pays | homesickness","la société d'accueil | host society"],
