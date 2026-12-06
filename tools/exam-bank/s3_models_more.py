@@ -405,5 +405,138 @@ add(88, [
 ["Lire enrichit le vocabulaire.","Les livres développent l'esprit critique.","On peut se cultiver autrement.","Les musées et les voyages apportent aussi beaucoup.","La lecture reste essentielle."],
 ["Gérondif | En lisant, on enrichit son vocabulaire.","Relatif « ce que » | …ce que les vidéos courtes ne font pas toujours.","Et pourtant | Mon grand-père lisait très peu, et pourtant il connaissait l'histoire.","Il me semble difficile de + infinitif | Il me semble difficile d'être cultivé sans jamais ouvrir un livre."])
 
+# ---- Batch 4 (6 Dec 2026): questions 89–100 ----
+add(89, [
+"La question de savoir si quitter son pays est souvent une décision imposée est importante, surtout à une époque où les migrations n'ont jamais été aussi nombreuses.",
+"Pour ma part, je pense que c'est vrai pour une partie des migrants, mais que beaucoup d'autres font un choix libre et réfléchi.",
+"D'abord, il est indéniable que de nombreuses personnes partent parce qu'elles n'ont pas le choix. La guerre, la persécution, la pauvreté ou les catastrophes climatiques forcent des familles entières à tout quitter. Pour elles, l'exil est une question de survie.",
+"Ensuite, il existe aussi des contraintes moins visibles : le chômage, le manque de perspectives pour les jeunes ou l'impossibilité de faire soigner un enfant. Même si personne ne les oblige à partir, ces personnes se sentent poussées vers l'étranger.",
+"Certes, beaucoup d'immigrants, comme moi, choisissent de partir pour découvrir une autre culture, faire des études ou offrir une meilleure qualité de vie à leurs enfants. Bien que ce départ soit difficile, il est voulu et préparé.",
+"En somme, la migration est rarement un choix totalement libre ni totalement imposé : c'est souvent un mélange de rêves personnels et de difficultés qu'on cherche à fuir."],
+["quitter son pays | to leave one's country","une décision imposée | a forced decision","un migrant | a migrant","la persécution | persecution","l'exil | exile","la survie | survival","le chômage | unemployment","le manque de perspectives | lack of prospects","fuir | to flee","réfléchi(e) | well-considered"],
+["Beaucoup de personnes fuient la guerre.","Le chômage pousse les jeunes à partir.","Certains partent par choix.","Partir n'est jamais facile.","Chaque histoire est différente."],
+["Il est indéniable que + indicatif | Il est indéniable que de nombreuses personnes partent par obligation.","Même si + indicatif | Même si personne ne les oblige, elles se sentent poussées.","Bien que + subjonctif | Bien que ce départ soit difficile, il est voulu.","Ni … ni | La migration n'est ni totalement libre ni totalement imposée."])
+
+add(90, [
+"La liberté d'expression est l'un des piliers de la démocratie. Pourtant, la question de ses limites fait débat, surtout à une époque où chacun peut publier ce qu'il veut sur Internet.",
+"Pour ma part, je suis convaincu(e) que la liberté d'expression doit avoir quelques limites, à condition qu'elles soient très claires et décidées par la loi.",
+"D'abord, la liberté de chacun s'arrête là où commence celle des autres. On ne peut pas accepter des propos qui appellent à la violence, qui harcèlent une personne ou qui diffusent la haine contre un groupe. Ces paroles peuvent avoir des conséquences dramatiques.",
+"Ensuite, la diffusion de fausses informations peut mettre des vies en danger, par exemple pendant une crise sanitaire. Il est donc normal que la loi sanctionne la diffamation ou les mensonges graves.",
+"Certes, si les limites sont trop nombreuses ou mal définies, un gouvernement pourrait s'en servir pour faire taire ses opposants ou les journalistes. Il n'en reste pas moins que l'absence totale de règles profite souvent aux plus violents.",
+"En définitive, la liberté d'expression doit rester la règle, et les limites l'exception : l'essentiel est qu'on puisse critiquer, débattre et se moquer, sans jamais appeler à la haine."],
+["la liberté d'expression | freedom of expression","un pilier | a pillar","la démocratie | democracy","des propos | remarks","harceler | to harass","la haine | hatred","une fausse information | fake news","la diffamation | defamation","faire taire | to silence","débattre | to debate"],
+["La liberté d'expression est essentielle en démocratie.","On ne peut pas tout dire.","Les discours de haine doivent être sanctionnés.","Les limites doivent être fixées par la loi.","Il faut protéger les journalistes."],
+["À condition que + subjonctif | …à condition qu'elles soient très claires.","Là où | La liberté de chacun s'arrête là où commence celle des autres.","Si + présent → conditionnel | Si les limites sont trop nombreuses, un gouvernement pourrait s'en servir.","L'essentiel est que + subjonctif | L'essentiel est qu'on puisse critiquer et débattre."])
+
+add(91, [
+"La chirurgie esthétique est de plus en plus courante, surtout à une époque où l'image et l'apparence prennent une place énorme dans nos vies.",
+"Pour ma part, je comprends que certaines personnes y aient recours, mais je pense que vouloir paraître toujours plus jeune est souvent le signe d'une pression sociale excessive.",
+"D'abord, chacun est libre de disposer de son corps. Si une opération permet à quelqu'un de se sentir mieux dans sa peau et de retrouver confiance en lui, je ne vois pas pourquoi on le lui reprocherait.",
+"Ensuite, ce qui m'inquiète, c'est l'origine de ce désir. Les réseaux sociaux, la publicité et les filtres nous montrent des visages parfaits, si bien que beaucoup de gens finissent par rejeter leurs rides, qui sont pourtant naturelles.",
+"Certes, la chirurgie esthétique peut aussi réparer : après un accident ou une maladie, elle rend un grand service. Toutefois, bien que les techniques soient sûres, aucune opération n'est sans risque, et certaines personnes en deviennent presque dépendantes.",
+"En somme, la chirurgie esthétique n'est pas mauvaise en soi, mais il faudrait que la société apprenne à accepter le vieillissement plutôt qu'à le cacher."],
+["la chirurgie esthétique | cosmetic surgery","avoir recours à | to resort to","paraître jeune | to look young","l'apparence | appearance","se sentir bien dans sa peau | to feel good about oneself","une ride | wrinkle","un filtre | filter","un risque | risk","dépendant(e) | addicted / dependent","le vieillissement | ageing"],
+["Chacun est libre de son corps.","Les réseaux sociaux imposent des modèles irréalistes.","Vieillir est naturel.","Toute opération comporte des risques.","La chirurgie peut aussi réparer."],
+["Comprendre que + subjonctif | Je comprends que certaines personnes y aient recours.","Si + présent → conditionnel | Si une opération aide quelqu'un, pourquoi le lui reprocherait-on ?","Mise en relief | Ce qui m'inquiète, c'est l'origine de ce désir.","Il faudrait que + subjonctif | Il faudrait que la société apprenne à accepter le vieillissement."])
+
+add(92, [
+"La question de savoir s'il est plus difficile de trouver un emploi quand on est jeune revient souvent, surtout à une époque où beaucoup de diplômés cherchent longtemps leur premier poste.",
+"Pour ma part, je suis plutôt d'accord : les jeunes rencontrent des obstacles particuliers, même s'ils ont aussi de vrais atouts.",
+"D'abord, le principal problème, c'est le manque d'expérience. Beaucoup d'offres demandent deux ou trois ans d'expérience, si bien qu'on se retrouve dans un cercle vicieux : sans expérience, pas d'emploi, et sans emploi, pas d'expérience.",
+"Ensuite, les jeunes n'ont souvent pas encore de réseau professionnel. Or, au Canada, une grande partie des postes sont pourvus grâce aux contacts et aux recommandations.",
+"Certes, les jeunes ont des qualités que les employeurs recherchent : ils maîtrisent les outils numériques, sont souvent flexibles et apprennent vite. Il est vrai aussi que les stages et les emplois étudiants permettent de gagner de l'expérience tôt.",
+"En définitive, entrer sur le marché du travail est plus difficile quand on est jeune, mais il faudrait que les entreprises fassent davantage confiance aux débutants, car ce sont eux qui formeront les équipes de demain."],
+["trouver un emploi | to find a job","un diplômé | a graduate","le manque d'expérience | lack of experience","un cercle vicieux | vicious circle","un réseau professionnel | professional network","une recommandation | referral","un stage | internship","un emploi étudiant | student job","flexible | flexible","un débutant | beginner"],
+["Le manque d'expérience est un obstacle.","Les stages aident à entrer sur le marché du travail.","Le réseau est très important au Canada.","Les jeunes apprennent vite.","Il faut donner leur chance aux débutants."],
+["Mise en relief | Le principal problème, c'est le manque d'expérience.","Si bien que | …si bien qu'on se retrouve dans un cercle vicieux.","Passif | Une grande partie des postes sont pourvus grâce aux contacts.","Il faudrait que + subjonctif | Il faudrait que les entreprises fassent davantage confiance aux débutants."])
+
+add(93, [
+"De nombreuses personnes donnent de leur temps pour aider les autres. Parmi toutes ces actions citoyennes, certaines me semblent particulièrement admirables.",
+"Pour ma part, j'admire surtout trois types d'engagement : l'aide alimentaire, les visites aux personnes malades ou âgées et les projets écologiques de quartier.",
+"D'abord, l'aide alimentaire répond à un besoin vital. Les bénévoles des banques alimentaires permettent à des milliers de familles de manger à leur faim, surtout depuis que le coût de la vie a augmenté. Ce qui me touche, c'est qu'ils agissent sans rien attendre en retour.",
+"Ensuite, rendre visite à des malades ou à des personnes âgées isolées demande beaucoup de patience et de cœur. Une simple conversation peut illuminer la journée de quelqu'un qui ne voit personne. Ma voisine fait cela chaque semaine dans un CHSLD, et elle dit qu'elle reçoit autant qu'elle donne.",
+"Enfin, les projets écologiques, comme les jardins communautaires ou le nettoyage des parcs, améliorent la vie de tout le quartier. En y participant, on crée aussi des liens entre voisins. Bien que ces actions paraissent modestes, elles changent concrètement les choses.",
+"En somme, toutes ces actions sont admirables parce qu'elles montrent que chacun, à son échelle, peut rendre la société plus solidaire."],
+["une action citoyenne | civic action","l'aide alimentaire | food aid","une banque alimentaire | food bank","un bénévole | volunteer","isolé(e) | isolated","un CHSLD | long-term care home (Québec)","un jardin communautaire | community garden","s'engager | to get involved","solidaire | caring / supportive","à son échelle | in one's own way"],
+["Les bénévoles font un travail remarquable.","La solitude des personnes âgées est un vrai problème.","Un petit geste peut changer une journée.","Les projets de quartier créent des liens.","Chacun peut aider à son échelle."],
+["Depuis que + indicatif | …surtout depuis que le coût de la vie a augmenté.","Mise en relief | Ce qui me touche, c'est qu'ils agissent sans rien attendre.","Gérondif + y | En y participant, on crée des liens entre voisins.","Bien que + subjonctif | Bien que ces actions paraissent modestes, elles changent les choses."])
+
+add(94, [
+"La question de savoir si tout le monde peut s'adapter à un pays étranger touche beaucoup de gens, surtout à une époque où l'immigration est si fréquente.",
+"Pour ma part, je pense que la plupart des personnes peuvent s'adapter, mais pas toutes de la même façon ni au même rythme.",
+"D'abord, l'adaptation dépend beaucoup de la personnalité. Quelqu'un de curieux et d'ouvert s'intègre souvent plus vite qu'une personne timide ou très attachée à ses habitudes. L'âge joue aussi un rôle : les enfants apprennent une langue beaucoup plus facilement que les adultes.",
+"Ensuite, les conditions d'arrivée comptent énormément. Une personne qui parle déjà la langue, qui a un emploi et un réseau s'adaptera plus facilement qu'un réfugié qui a tout perdu. Ce qui aide vraiment, c'est d'être bien accueilli.",
+"Certes, certaines personnes ne s'adaptent jamais complètement et souffrent du mal du pays toute leur vie. Il n'en reste pas moins qu'avec du temps, du soutien et de la volonté, la grande majorité finit par trouver sa place.",
+"En définitive, tout le monde peut s'adapter, à condition d'être patient avec soi-même et de recevoir l'aide nécessaire."],
+["s'adapter | to adapt","un pays étranger | foreign country","la personnalité | personality","s'intégrer | to integrate","attaché(e) à | attached to","un réfugié | refugee","être bien accueilli(e) | to be well received","le mal du pays | homesickness","le soutien | support","trouver sa place | to find one's place"],
+["L'adaptation prend du temps.","La langue est essentielle.","Les enfants s'adaptent plus vite.","Un bon accueil change tout.","Il faut être patient avec soi-même."],
+["Comparatif | Quelqu'un de curieux s'intègre plus vite qu'une personne timide.","Futur | Une personne qui parle la langue s'adaptera plus facilement.","Mise en relief | Ce qui aide vraiment, c'est d'être bien accueilli.","À condition de + infinitif | …à condition d'être patient avec soi-même."])
+
+add(95, [
+"Beaucoup de personnes changent de téléphone portable tous les ans ou tous les deux ans. Cette habitude fait débat, surtout à une époque où l'on parle de plus en plus d'écologie.",
+"Pour ma part, je pense que c'est souvent un gaspillage, même si je comprends qu'on ait parfois besoin d'un nouvel appareil.",
+"D'abord, fabriquer un téléphone a un coût environnemental énorme. Il faut extraire des métaux rares, souvent dans des conditions difficiles pour les travailleurs, et les vieux téléphones finissent souvent dans des décharges. Si l'on gardait son téléphone plus longtemps, on réduirait considérablement ces déchets.",
+"Ensuite, ce désir de nouveauté est largement créé par la publicité. Les marques présentent chaque année un modèle « révolutionnaire », alors que les différences sont souvent minimes. Beaucoup de gens changent de téléphone pour suivre la mode plutôt que par besoin.",
+"Certes, certains téléphones deviennent lents ou ne reçoivent plus les mises à jour de sécurité, ce qui oblige à les remplacer. Il est vrai aussi que les fabricants rendent parfois les réparations difficiles. C'est pourquoi il faudrait que les lois imposent des appareils plus faciles à réparer.",
+"En somme, changer de téléphone n'est pas un problème quand c'est nécessaire, mais il me semble important de résister à la mode et de privilégier la réparation ou le reconditionné."],
+["un téléphone portable | mobile phone","le gaspillage | waste","un métal rare | rare metal","une décharge | landfill","les déchets électroniques | e-waste","la publicité | advertising","une mise à jour | update","réparer | to repair","un appareil reconditionné | refurbished device","l'obsolescence programmée | planned obsolescence"],
+["Fabriquer un téléphone pollue beaucoup.","La publicité crée de faux besoins.","Il faut garder son téléphone plus longtemps.","La réparation devrait être plus facile.","Le reconditionné est une bonne solution."],
+["Si + imparfait → conditionnel | Si l'on gardait son téléphone plus longtemps, on réduirait les déchets.","Alors que (opposition) | …alors que les différences sont souvent minimes.","Plutôt que | …pour suivre la mode plutôt que par besoin.","Il faudrait que + subjonctif | Il faudrait que les lois imposent des appareils réparables."])
+
+add(96, [
+"On entend souvent dire que l'école doit d'abord enseigner le programme : lire, écrire, compter. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je pense que le programme est essentiel, mais que l'école a aussi le devoir de former des citoyens.",
+"D'abord, il est vrai que les connaissances de base sont indispensables. Sans savoir bien lire ou calculer, un enfant aura beaucoup de difficultés dans sa vie professionnelle et personnelle. L'école est souvent le seul lieu où tous les enfants y ont accès de façon égale.",
+"Ensuite, l'école apprend aussi à vivre ensemble. C'est en classe que les enfants apprennent à respecter les autres, à travailler en équipe et à résoudre des conflits. Ces compétences sont aussi importantes que les mathématiques pour réussir sa vie.",
+"Certes, certains parents estiment que l'éducation aux valeurs relève de la famille, et que les enseignants ont déjà trop de choses à faire. Bien que cette critique soit compréhensible, beaucoup d'enfants ne reçoivent pas ce soutien à la maison.",
+"En définitive, l'école doit transmettre le programme, mais elle ne peut pas se limiter à cela : son rôle est aussi de préparer les élèves à devenir des adultes responsables."],
+["le programme scolaire | curriculum","les connaissances de base | basic knowledge","calculer | to calculate","former | to educate / train","un citoyen | citizen","vivre ensemble | to live together","résoudre un conflit | to resolve a conflict","les valeurs | values","relever de | to be the responsibility of","un enseignant | teacher"],
+["Lire et compter restent essentiels.","L'école apprend aussi à vivre ensemble.","Les compétences sociales sont importantes.","La famille a aussi un rôle à jouer.","L'école prépare à la vie d'adulte."],
+["Mise en relief | C'est en classe que les enfants apprennent à respecter les autres.","Pronom « y » | …le seul lieu où tous les enfants y ont accès.","Bien que + subjonctif | Bien que cette critique soit compréhensible, beaucoup d'enfants manquent de soutien.","Futur | Un enfant aura beaucoup de difficultés dans sa vie."])
+
+add(97, [
+"Certains pensent qu'il est facile de quitter son pays, surtout aujourd'hui où les voyages et la communication sont si simples. Je ne partage pas du tout cet avis.",
+"Pour ma part, je suis convaincu(e) que quitter son pays est l'une des décisions les plus difficiles qu'on puisse prendre.",
+"D'abord, partir signifie laisser derrière soi sa famille, ses amis et tous ses repères. Même avec les appels vidéo, on ne peut pas prendre ses parents dans ses bras ou fêter les anniversaires ensemble. Quand j'ai quitté mon pays, la séparation avec ma mère a été le moment le plus dur.",
+"Ensuite, il faut recommencer presque de zéro : trouver un logement, un travail, parfois reprendre des études, et souvent apprendre une nouvelle langue. Beaucoup d'immigrants qualifiés acceptent au début des emplois moins bien payés, si bien que le départ est aussi un sacrifice professionnel.",
+"Certes, pour certaines personnes jeunes et sans attaches, partir peut sembler une aventure excitante. Il est vrai que la décision est plus simple quand on n'a pas encore de famille. Néanmoins, même dans ce cas, on mesure souvent la difficulté seulement une fois arrivé.",
+"En somme, quitter son pays n'est jamais facile ; c'est un choix courageux qui demande de la préparation, de la patience et beaucoup de force intérieure."],
+["quitter son pays | to leave one's country","les repères | points of reference","la séparation | separation","recommencer de zéro | to start from scratch","un immigrant qualifié | skilled immigrant","un sacrifice | sacrifice","sans attaches | with no ties","courageux / courageuse | brave","la force intérieure | inner strength","mesurer | to realise / gauge"],
+["Quitter sa famille est très douloureux.","Il faut tout reconstruire.","Les premières années sont les plus difficiles.","Il faut beaucoup de courage.","On découvre la difficulté une fois arrivé."],
+["Superlatif + subjonctif | …l'une des décisions les plus difficiles qu'on puisse prendre.","Si bien que | …si bien que le départ est aussi un sacrifice professionnel.","Plus-que-parfait / passé | Quand j'ai quitté mon pays, la séparation a été le moment le plus dur.","Une fois + participe | On mesure la difficulté une fois arrivé."])
+
+add(98, [
+"L'intégration des étrangers est un enjeu majeur pour de nombreux pays, surtout à une époque où l'immigration est nécessaire pour l'économie et le renouvellement de la population.",
+"Selon moi, l'État a un rôle essentiel à jouer, et il peut agir dans trois domaines : la langue, l'emploi et les liens avec la population locale.",
+"D'abord, il faudrait que l'État offre des cours de langue gratuits et accessibles à tous, y compris le soir pour ceux qui travaillent. Au Québec, les cours de francisation sont un bon exemple : en apprenant le français, les nouveaux arrivants peuvent trouver plus facilement un emploi et participer à la vie sociale.",
+"Ensuite, l'État doit faciliter la reconnaissance des diplômes et de l'expérience acquis à l'étranger. Il est absurde qu'un médecin immigrant travaille comme chauffeur de taxi pendant des années parce que ses qualifications ne sont pas reconnues.",
+"Enfin, l'intégration passe aussi par les rencontres. En finançant des associations, des activités culturelles ou des programmes de jumelage entre nouveaux arrivants et résidents, l'État aide à créer des liens. Bien que l'intégration soit aussi la responsabilité de chacun, ces mesures font une vraie différence.",
+"En somme, un État qui investit dans l'intégration en tire des bénéfices pour toute la société : des travailleurs qualifiés, une économie plus dynamique et une population plus unie."],
+["l'intégration | integration","un enjeu | an issue / stake","un étranger | foreigner","la francisation | French-language training","un nouvel arrivant | newcomer","la reconnaissance des diplômes | credential recognition","une qualification | qualification","financer | to fund","un programme de jumelage | buddy programme","uni(e) | united"],
+["Apprendre la langue est la première étape.","Les diplômes étrangers devraient être reconnus plus vite.","Les associations jouent un grand rôle.","L'intégration profite à toute la société.","Chacun a sa part de responsabilité."],
+["Il faudrait que + subjonctif | Il faudrait que l'État offre des cours de langue gratuits.","Il est absurde que + subjonctif | Il est absurde qu'un médecin immigrant travaille comme chauffeur.","Gérondif | En finançant des associations, l'État aide à créer des liens.","Bien que + subjonctif | Bien que l'intégration soit la responsabilité de chacun, ces mesures aident."])
+
+add(99, [
+"Certains pensent que l'école devrait se concentrer sur les matières « sérieuses » et abandonner la musique, le dessin ou le théâtre. Je ne partage pas du tout cet avis.",
+"Pour ma part, je suis convaincu(e) que les matières culturelles ont toute leur place à l'école.",
+"D'abord, ces matières développent des qualités essentielles : la créativité, l'imagination et la confiance en soi. Un enfant timide qui monte sur scène pour une pièce de théâtre apprend à s'exprimer devant les autres, ce qui l'aidera toute sa vie.",
+"Ensuite, l'école est souvent le seul endroit où tous les enfants ont accès à l'art. Si les cours de musique ou de dessin disparaissaient, seuls les enfants de familles aisées pourraient en profiter, grâce à des cours privés. Ce serait une injustice.",
+"Certes, les mathématiques, les sciences et la langue restent prioritaires, et le temps scolaire est limité. Il n'en reste pas moins que les élèves qui pratiquent des activités artistiques réussissent souvent mieux dans les autres matières, car ils sont plus motivés.",
+"En définitive, supprimer les matières culturelles serait une grave erreur : l'école doit former des esprits complets, et non seulement des têtes bien remplies."],
+["une matière | school subject","la créativité | creativity","l'imagination | imagination","la confiance en soi | self-confidence","monter sur scène | to go on stage","s'exprimer | to express oneself","l'accès à l'art | access to art","aisé(e) | well-off","une injustice | injustice","prioritaire | top priority"],
+["L'art développe la créativité.","Le théâtre donne confiance en soi.","Tous les enfants doivent avoir accès à la culture.","Les élèves motivés réussissent mieux.","Les matières de base restent importantes."],
+["Futur | …ce qui l'aidera toute sa vie.","Si + imparfait → conditionnel | Si les cours de musique disparaissaient, seuls les enfants aisés pourraient en profiter.","Il n'en reste pas moins que | Il n'en reste pas moins que ces élèves réussissent mieux.","Conditionnel | Supprimer les matières culturelles serait une grave erreur."])
+
+add(100, [
+"La lutte contre la pollution est l'un des grands défis de notre époque. Au Canada, où je vis maintenant, plusieurs mesures ont été prises, et elles méritent qu'on les examine.",
+"Pour ma part, je pense que ces mesures vont dans la bonne direction, même si elles ne sont pas encore suffisantes.",
+"D'abord, certaines décisions ont déjà des effets concrets. L'interdiction de nombreux plastiques à usage unique, comme les sacs ou les pailles, a réduit les déchets. Au Québec, les subventions pour l'achat de voitures électriques ont aussi encouragé beaucoup de familles à changer de véhicule.",
+"Ensuite, la tarification du carbone pousse les entreprises à polluer moins. En faisant payer ceux qui émettent le plus, l'État les incite à investir dans des technologies plus propres.",
+"Certes, ces mesures restent insuffisantes face à l'ampleur du problème. Le pays dépend encore beaucoup du pétrole, et les transports en commun sont peu développés en dehors des grandes villes, si bien que beaucoup de gens n'ont pas d'autre choix que la voiture.",
+"En somme, les efforts sont réels, mais il faudrait que le gouvernement aille plus loin, notamment en développant les transports collectifs et les énergies renouvelables."],
+["la pollution | pollution","une mesure | measure","le plastique à usage unique | single-use plastic","une subvention | subsidy","une voiture électrique | electric car","la tarification du carbone | carbon pricing","émettre | to emit","une technologie propre | clean technology","le pétrole | oil","les énergies renouvelables | renewable energy"],
+["Les plastiques à usage unique sont interdits.","Les voitures électriques sont encouragées.","Faire payer les pollueurs est efficace.","Les transports en commun doivent être développés.","Les efforts restent insuffisants."],
+["Passif | Plusieurs mesures ont été prises.","Gérondif | En faisant payer ceux qui émettent le plus, l'État les incite à investir.","Si bien que | …si bien que beaucoup de gens n'ont pas d'autre choix que la voiture.","Il faudrait que + subjonctif | Il faudrait que le gouvernement aille plus loin."])
+
 json.dump(M, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('Tâche 3 models:', len(M))
