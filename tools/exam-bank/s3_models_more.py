@@ -538,5 +538,160 @@ add(100, [
 ["Les plastiques à usage unique sont interdits.","Les voitures électriques sont encouragées.","Faire payer les pollueurs est efficace.","Les transports en commun doivent être développés.","Les efforts restent insuffisants."],
 ["Passif | Plusieurs mesures ont été prises.","Gérondif | En faisant payer ceux qui émettent le plus, l'État les incite à investir.","Si bien que | …si bien que beaucoup de gens n'ont pas d'autre choix que la voiture.","Il faudrait que + subjonctif | Il faudrait que le gouvernement aille plus loin."])
 
+# ---- Batch 5 (6 Dec 2026): questions 101–114 ----
+add(101, [
+"La question de la gratuité des soins de santé fait débat dans de nombreux pays, surtout à une époque où les dépenses médicales ne cessent d'augmenter.",
+"Pour ma part, je suis convaincu(e) que les soins essentiels doivent être gratuits pour tous, même si cela pose des défis financiers.",
+"D'abord, la santé est un droit fondamental. Personne ne devrait renoncer à se soigner parce qu'il n'a pas assez d'argent. Au Canada, grâce à l'assurance maladie publique, une famille modeste peut être opérée sans s'endetter, ce qui n'est pas le cas partout.",
+"Ensuite, un système gratuit est aussi plus efficace pour la société. En se faisant soigner tôt, les gens évitent que de petits problèmes deviennent graves et coûteux. Une population en bonne santé travaille mieux et coûte moins cher à long terme.",
+"Certes, la gratuité a un prix : il faut des impôts élevés, et les délais d'attente peuvent être longs, comme on le voit dans les urgences canadiennes. Il n'en reste pas moins qu'un système imparfait mais accessible vaut mieux qu'un système excellent réservé aux riches.",
+"En définitive, il faudrait que les soins restent gratuits, tout en améliorant l'organisation pour réduire l'attente et en encourageant la prévention."],
+["les soins de santé | health care","la gratuité | free access","un droit fondamental | fundamental right","l'assurance maladie | health insurance","s'endetter | to go into debt","se faire soigner | to get treatment","les impôts | taxes","un délai d'attente | waiting time","les urgences | emergency room","la prévention | prevention"],
+["La santé ne devrait pas dépendre de l'argent.","Un système public protège les plus pauvres.","Les délais d'attente sont un vrai problème.","La prévention coûte moins cher que les soins.","Il faut améliorer l'organisation du système."],
+["Conditionnel | Personne ne devrait renoncer à se soigner.","Éviter que + subjonctif | Les gens évitent que de petits problèmes deviennent graves.","Il n'en reste pas moins que | Il n'en reste pas moins qu'un système accessible vaut mieux.","Tout en + participe | …tout en améliorant l'organisation."])
+
+add(102, [
+"La vie des célébrités fascine le public : leurs mariages, leurs vacances ou leurs disputes font la une des magazines et des réseaux sociaux.",
+"Selon moi, cet intérêt s'explique surtout par le rêve, la curiosité et le besoin de se comparer aux autres.",
+"D'abord, les célébrités incarnent une vie que la plupart des gens ne vivront jamais : le luxe, les voyages, la beauté. En suivant leur quotidien, on s'évade un peu de sa propre routine, un peu comme en regardant un film.",
+"Ensuite, ce qui attire, c'est de découvrir que ces stars ont aussi des problèmes. Quand une actrice divorce ou qu'un chanteur traverse une dépression, le public se sent plus proche d'eux, si bien qu'on a l'impression de les connaître personnellement.",
+"Certes, cet intérêt peut devenir excessif. Les paparazzis ne respectent pas toujours la vie privée, et certaines personnes passent plus de temps à suivre les stars qu'à vivre leur propre vie. Bien que ce soit un divertissement, il faut savoir garder une distance.",
+"En somme, la vie des célébrités nous attire parce qu'elle mélange le rêve et la réalité ; l'essentiel est de ne pas oublier que ce qu'on voit est souvent une image soigneusement construite."],
+["une célébrité | celebrity","faire la une | to make the headlines","incarner | to embody","s'évader | to escape","le luxe | luxury","la vie privée | private life","un paparazzi | paparazzo","un divertissement | entertainment","garder une distance | to keep a distance","une image construite | carefully built image"],
+["Les célébrités font rêver.","On aime savoir qu'elles ont des problèmes aussi.","La vie privée doit être respectée.","Les réseaux sociaux amplifient ce phénomène.","Ce qu'on voit n'est pas toujours la réalité."],
+["Gérondif | En suivant leur quotidien, on s'évade de sa routine.","Mise en relief | Ce qui attire, c'est de découvrir que ces stars ont des problèmes.","Si bien que | …si bien qu'on a l'impression de les connaître.","Bien que + subjonctif | Bien que ce soit un divertissement, il faut garder une distance."])
+
+add(103, [
+"On dit souvent que la gentillesse est une qualité, mais certains pensent qu'elle peut aussi être prise pour de la faiblesse. La question est donc de savoir si elle aide vraiment à se faire respecter.",
+"Pour ma part, je pense que la gentillesse aide beaucoup, à condition qu'elle s'accompagne de fermeté.",
+"D'abord, une personne aimable crée un climat de confiance. Au travail, un responsable qui écoute et remercie son équipe obtient souvent plus d'efforts qu'un chef autoritaire. Les gens ont envie d'aider ceux qui les traitent bien.",
+"Ensuite, la gentillesse permet de mieux résoudre les conflits. En restant calme et respectueux, on évite que la discussion devienne une dispute, et l'autre est plus disposé à écouter nos arguments.",
+"Certes, il arrive que les personnes trop gentilles soient exploitées : on leur demande toujours plus parce qu'on sait qu'elles ne diront jamais non. Il est vrai que la gentillesse seule ne suffit pas toujours.",
+"En définitive, la gentillesse aide à se faire écouter, mais elle doit aller de pair avec la capacité de dire non et de défendre ses limites."],
+["la gentillesse | kindness","se faire respecter | to earn respect","la faiblesse | weakness","la fermeté | firmness","aimable | kind","un climat de confiance | atmosphere of trust","autoritaire | authoritarian","résoudre un conflit | to resolve a conflict","exploiter | to take advantage of","aller de pair avec | to go hand in hand with"],
+["La gentillesse crée la confiance.","On peut être gentil et ferme.","Il faut savoir dire non.","Le respect se gagne avec le temps.","Un bon chef écoute son équipe."],
+["À condition que + subjonctif | …à condition qu'elle s'accompagne de fermeté.","Éviter que + subjonctif | On évite que la discussion devienne une dispute.","Il arrive que + subjonctif | Il arrive que les personnes trop gentilles soient exploitées.","Futur dans une relative | …parce qu'on sait qu'elles ne diront jamais non."])
+
+add(104, [
+"De plus en plus de personnes consacrent leur temps libre à des associations pour aider les autres. Ce choix mérite qu'on s'y intéresse, surtout à une époque où l'individualisme semble progresser.",
+"Pour ma part, je trouve cet engagement admirable et très utile, à la fois pour la société et pour les bénévoles eux-mêmes.",
+"D'abord, sans les bénévoles, beaucoup de services n'existeraient pas. Les banques alimentaires, l'aide aux devoirs ou les visites aux personnes âgées reposent en grande partie sur des gens qui donnent leur temps gratuitement.",
+"Ensuite, le bénévolat apporte beaucoup à ceux qui le pratiquent. On se sent utile, on rencontre des gens et on développe des compétences. Pour un nouvel arrivant, c'est même un excellent moyen de pratiquer la langue et d'obtenir une première expérience canadienne.",
+"Certes, tout le monde n'a pas le temps de s'engager, surtout les parents qui travaillent ou ceux qui ont deux emplois. Il est vrai aussi que l'État ne devrait pas compter uniquement sur les bénévoles pour des services essentiels.",
+"En somme, s'engager dans une association est une belle façon de rendre la société plus solidaire, et il faudrait que les entreprises encouragent davantage leurs employés à le faire."],
+["le temps libre | free time","s'engager | to get involved","une association | non-profit","un bénévole | volunteer","le bénévolat | volunteering","l'individualisme | individualism","l'aide aux devoirs | homework help","se sentir utile | to feel useful","une expérience canadienne | Canadian experience","solidaire | caring"],
+["Les bénévoles rendent des services essentiels.","Le bénévolat permet de rencontrer du monde.","On se sent utile en aidant les autres.","Tout le monde n'a pas le temps.","Les entreprises devraient encourager le bénévolat."],
+["Conditionnel | Sans les bénévoles, beaucoup de services n'existeraient pas.","À la fois … et | …à la fois pour la société et pour les bénévoles.","Il est vrai que | Il est vrai que l'État ne devrait pas compter uniquement sur eux.","Il faudrait que + subjonctif | Il faudrait que les entreprises encouragent leurs employés."])
+
+add(105, [
+"La question de savoir à quel âge il vaut mieux émigrer touche beaucoup de familles, surtout à une époque où tant de personnes envisagent de s'installer à l'étranger.",
+"Pour ma part, je pense qu'il est préférable d'émigrer jeune, entre vingt et trente-cinq ans environ, même si chaque âge présente des avantages.",
+"D'abord, à cet âge, on s'adapte plus facilement. On apprend une langue plus vite, on accepte mieux de recommencer à zéro et on a souvent moins d'obligations familiales. De plus, les programmes d'immigration du Canada donnent plus de points aux candidats jeunes.",
+"Ensuite, émigrer jeune laisse le temps de construire une carrière dans le nouveau pays. Si l'on arrive à cinquante ans, il est plus difficile de faire reconnaître son expérience et de retrouver un poste équivalent.",
+"Certes, les personnes plus âgées ont des atouts : de l'expérience, des économies et une plus grande maturité. Il est vrai aussi que les enfants s'adaptent encore plus vite que les jeunes adultes. Néanmoins, bien qu'on puisse réussir à tout âge, la jeunesse reste un avantage.",
+"En somme, il n'y a pas d'âge idéal pour tout le monde, mais plus on part tôt, plus on a de temps pour s'intégrer et réaliser ses projets."],
+["émigrer | to emigrate","s'adapter | to adapt","recommencer à zéro | to start from scratch","une obligation familiale | family obligation","un programme d'immigration | immigration programme","un candidat | applicant","faire reconnaître | to have recognised","un poste équivalent | equivalent job","les économies | savings","la maturité | maturity"],
+["Les jeunes s'adaptent plus vite.","L'âge compte dans les programmes d'immigration.","L'expérience est aussi un atout.","On peut réussir à tout âge.","Plus on part tôt, plus on a de temps."],
+["Si + présent | Si l'on arrive à cinquante ans, il est plus difficile de retrouver un poste.","Bien que + subjonctif | Bien qu'on puisse réussir à tout âge, la jeunesse reste un avantage.","Plus … plus | Plus on part tôt, plus on a de temps pour s'intégrer.","Futur | …une vie que la plupart ne vivront jamais."])
+
+add(106, [
+"La question de savoir si les parents doivent contrôler les fréquentations de leurs enfants inquiète beaucoup de familles, surtout à une époque où les jeunes rencontrent aussi des gens en ligne.",
+"Pour ma part, je pense que les parents doivent rester attentifs, mais que le contrôle doit diminuer avec l'âge.",
+"D'abord, les jeunes enfants ne savent pas toujours reconnaître une mauvaise influence. Il est donc normal que les parents sachent avec qui ils jouent, chez qui ils vont et à qui ils parlent sur Internet. C'est une question de sécurité.",
+"Ensuite, à l'adolescence, il faut surtout dialoguer. Un adolescent à qui l'on interdit tout risque de mentir ou de se rebeller. En discutant avec lui et en invitant ses amis à la maison, les parents peuvent mieux connaître son entourage sans l'espionner.",
+"Certes, certains parents trop protecteurs empêchent leurs enfants de faire leurs propres expériences. Il est vrai que se tromper d'ami fait aussi partie de l'apprentissage. Toutefois, bien que l'autonomie soit importante, les parents ne doivent jamais fermer les yeux sur un danger réel.",
+"En définitive, plutôt que de contrôler, il faudrait que les parents accompagnent leurs enfants, en leur apprenant à choisir eux-mêmes des amis qui leur font du bien."],
+["les fréquentations | the people one spends time with","contrôler | to control","une mauvaise influence | bad influence","l'adolescence | adolescence","dialoguer | to talk things through","se rebeller | to rebel","l'entourage | circle of friends","espionner | to spy on","surprotecteur / surprotectrice | overprotective","accompagner | to guide"],
+["Les parents doivent rester attentifs.","Le dialogue vaut mieux que l'interdiction.","L'autonomie s'apprend.","Il faut connaître les amis de ses enfants.","Internet pose de nouveaux risques."],
+["Il est normal que + subjonctif | Il est normal que les parents sachent avec qui ils jouent.","Pronom relatif « à qui » | Un adolescent à qui l'on interdit tout risque de mentir.","Gérondif | En discutant avec lui, les parents connaissent mieux son entourage.","Il faudrait que + subjonctif | Il faudrait que les parents accompagnent leurs enfants."])
+
+add(107, [
+"On entend souvent dire que les jeunes sont de moins en moins polis. Pourtant, cette critique existe depuis des siècles, ce qui invite à la prudence.",
+"Pour ma part, je ne suis pas vraiment d'accord : je pense que les jeunes ne sont pas moins polis, mais que les codes de politesse ont changé.",
+"D'abord, la communication est devenue plus directe et plus informelle. Les jeunes tutoient plus facilement, écrivent des messages courts et utilisent moins de formules comme « je vous prie d'agréer ». Ce qui peut sembler impoli aux adultes est souvent simplement une autre façon de parler.",
+"Ensuite, beaucoup de jeunes font preuve d'un grand respect sur des sujets que leurs parents négligeaient : le respect des différences, de l'environnement ou des personnes vulnérables. Ma nièce de seize ans, par exemple, cède toujours sa place dans le bus aux personnes âgées.",
+"Certes, il est vrai que le téléphone peut rendre certains jeunes moins attentifs aux autres, par exemple quand ils ne disent pas bonjour parce qu'ils ont les yeux sur leur écran. Bien que ce comportement existe, il touche aussi beaucoup d'adultes.",
+"En somme, plutôt que de critiquer, il faudrait que chaque génération fasse un effort pour comprendre les codes de l'autre, car la politesse reste une valeur partagée."],
+["poli(e) | polite","la politesse | politeness","les codes | conventions","informel(le) | informal","tutoyer | to use 'tu'","une formule de politesse | polite phrase","le respect | respect","céder sa place | to give up one's seat","attentif / attentive | attentive","une génération | generation"],
+["Les codes de politesse changent.","Chaque génération critique la suivante.","Les jeunes respectent les différences.","Le téléphone rend parfois moins attentif.","La politesse reste importante pour tous."],
+["Mise en relief | Ce qui peut sembler impoli est souvent une autre façon de parler.","Relatif « que » | …des sujets que leurs parents négligeaient.","Bien que + subjonctif | Bien que ce comportement existe, il touche aussi les adultes.","Il faudrait que + subjonctif | Il faudrait que chaque génération fasse un effort."])
+
+add(108, [
+"Quand on s'installe à l'étranger, la question se pose souvent : faut-il rester proche de la communauté de son pays d'origine ? Ce sujet est important, surtout pour les nouveaux arrivants.",
+"Pour ma part, je ne pense pas que ce soit indispensable, même si ces liens peuvent être très précieux au début.",
+"D'abord, la communauté d'origine apporte un soutien rassurant. Dans les premiers mois, elle aide à trouver un logement, un emploi ou un médecin, et elle permet de parler sa langue et de partager ses traditions. Quand je suis arrivé(e), des compatriotes m'ont beaucoup aidé(e).",
+"Ensuite, cependant, rester uniquement dans sa communauté peut freiner l'intégration. Si l'on ne parle que sa langue maternelle et qu'on ne fréquente que des compatriotes, on apprend moins vite la langue du pays et on comprend mal sa culture.",
+"Certes, certaines personnes ont besoin de ce lien pour ne pas souffrir du mal du pays, et c'est tout à fait compréhensible. Il n'en reste pas moins que l'équilibre est essentiel.",
+"En définitive, l'idéal est de garder des liens avec sa communauté tout en s'ouvrant à la société d'accueil, pour profiter du meilleur des deux mondes."],
+["la communauté | community","le pays d'origine | home country","un compatriote | fellow countryman","le soutien | support","freiner | to slow down","l'intégration | integration","la langue maternelle | mother tongue","fréquenter | to spend time with","le mal du pays | homesickness","la société d'accueil | host society"],
+["La communauté d'origine aide au début.","Il faut aussi s'ouvrir à la société d'accueil.","Parler seulement sa langue freine l'intégration.","Garder ses traditions est important.","L'équilibre est la clé."],
+["Je ne pense pas que + subjonctif | Je ne pense pas que ce soit indispensable.","Si + présent | Si l'on ne parle que sa langue, on apprend moins vite.","Ne … que | On ne fréquente que des compatriotes.","Tout en + participe | …tout en s'ouvrant à la société d'accueil."])
+
+add(109, [
+"On dit souvent que la cuisine est l'âme d'un pays. La question de savoir si elle permet de faire connaître sa culture est intéressante, surtout à une époque où l'on trouve des restaurants du monde entier dans chaque ville.",
+"Pour ma part, je suis tout à fait d'accord : la cuisine est l'un des meilleurs ambassadeurs d'un pays.",
+"D'abord, la nourriture est accessible à tous. On n'a pas besoin de parler la langue pour apprécier un plat. Beaucoup de Canadiens ont découvert le Liban, le Vietnam ou l'Éthiopie grâce aux restaurants tenus par des immigrants.",
+"Ensuite, un plat raconte une histoire. En expliquant pourquoi on mange tel plat pendant une fête ou d'où viennent ses ingrédients, on transmet des traditions, une géographie et même une mémoire familiale. Quand j'invite mes collègues à goûter la cuisine de mon pays, la conversation dure toute la soirée.",
+"Certes, la cuisine ne montre qu'une partie de la culture : la littérature, la musique ou l'histoire sont aussi importantes. De plus, dans les restaurants, les recettes sont souvent adaptées aux goûts locaux, si bien qu'elles perdent parfois leur authenticité.",
+"En somme, la cuisine est une porte d'entrée idéale vers une culture, à condition qu'elle donne envie d'aller plus loin et de découvrir le reste."],
+["la cuisine | cooking / cuisine","l'âme | soul","un ambassadeur | ambassador","un plat | dish","un ingrédient | ingredient","une tradition | tradition","transmettre | to pass on","une recette | recipe","l'authenticité | authenticity","une porte d'entrée | a way in"],
+["La cuisine rapproche les cultures.","On découvre un pays en goûtant ses plats.","Chaque plat a une histoire.","Les recettes sont parfois adaptées.","La culture, c'est aussi la musique et l'histoire."],
+["Superlatif | La cuisine est l'un des meilleurs ambassadeurs d'un pays.","Gérondif | En expliquant d'où viennent les ingrédients, on transmet des traditions.","Si bien que | …si bien qu'elles perdent parfois leur authenticité.","À condition que + subjonctif | …à condition qu'elle donne envie d'aller plus loin."])
+
+add(110, [
+"La question de savoir s'il faut encourager les enfants à participer aux compétitions sportives fait débat, surtout à une époque où la pression de la performance touche même les plus jeunes.",
+"Pour ma part, je suis plutôt d'accord, à condition que la compétition reste un plaisir et non une obligation.",
+"D'abord, la compétition apprend des valeurs importantes : l'effort, la discipline et l'esprit d'équipe. En se préparant pour un match, un enfant comprend que les progrès demandent du travail régulier.",
+"Ensuite, elle apprend à gérer la victoire et la défaite. Perdre un match permet de comprendre qu'un échec n'est pas une catastrophe et qu'on peut se relever. Ce sont des leçons utiles pour toute la vie, à l'école comme au travail.",
+"Certes, certains parents ou entraîneurs mettent trop de pression sur les enfants, si bien que le sport devient une source de stress. Il arrive aussi que des enfants moins doués se sentent exclus. Il est donc essentiel que chacun puisse jouer, quel que soit son niveau.",
+"En définitive, la compétition est bénéfique si elle est vécue comme un jeu ; l'important n'est pas de gagner, mais de progresser et de s'amuser ensemble."],
+["une compétition | competition","encourager | to encourage","l'effort | effort","la discipline | discipline","l'esprit d'équipe | team spirit","la victoire / la défaite | win / loss","un échec | failure","se relever | to bounce back","un entraîneur | coach","doué(e) | talented"],
+["La compétition apprend l'effort.","Perdre fait partie de l'apprentissage.","Il ne faut pas trop de pression.","Chaque enfant doit pouvoir jouer.","L'important, c'est de s'amuser."],
+["À condition que + subjonctif | …à condition que la compétition reste un plaisir.","Gérondif | En se préparant pour un match, un enfant comprend l'effort.","Il est essentiel que + subjonctif | Il est essentiel que chacun puisse jouer.","Quel que soit | …quel que soit son niveau."])
+
+add(111, [
+"Internet occupe une place croissante dans la vie des enfants, y compris à l'école. La question de son impact sur leur éducation est donc essentielle.",
+"Pour ma part, je pense qu'Internet a un impact globalement positif, à condition qu'il soit bien encadré par les parents et les enseignants.",
+"D'abord, Internet donne accès à une quantité extraordinaire de connaissances. Un enfant curieux peut regarder une vidéo sur les volcans, visiter un musée en ligne ou apprendre une langue avec une application. Pendant la pandémie, c'est grâce à Internet que les élèves ont pu continuer à apprendre.",
+"Ensuite, Internet prépare les enfants au monde de demain. En apprenant tôt à faire des recherches, à utiliser des outils numériques et à vérifier les sources, ils développent des compétences dont ils auront besoin dans leur future vie professionnelle.",
+"Certes, Internet comporte aussi des dangers : les fausses informations, les contenus inappropriés, le cyberharcèlement ou la dépendance aux écrans. Bien que ces risques soient réels, interdire Internet ne serait pas une solution.",
+"En somme, Internet peut être un formidable outil éducatif, mais il faudrait que les adultes apprennent aux enfants à l'utiliser de façon critique et raisonnable."],
+["un impact | impact","l'éducation | education","les connaissances | knowledge","une application | app","les outils numériques | digital tools","vérifier les sources | to check sources","un contenu inapproprié | inappropriate content","le cyberharcèlement | cyberbullying","la dépendance aux écrans | screen addiction","encadrer | to supervise"],
+["Internet ouvre l'accès au savoir.","Les enfants doivent apprendre à vérifier les sources.","Il faut limiter le temps d'écran.","Les dangers sont réels.","Les adultes doivent accompagner les enfants."],
+["Mise en relief | C'est grâce à Internet que les élèves ont pu continuer à apprendre.","Pronom relatif « dont » | …des compétences dont ils auront besoin.","Bien que + subjonctif | Bien que ces risques soient réels, interdire Internet ne serait pas une solution.","Il faudrait que + subjonctif | Il faudrait que les adultes apprennent aux enfants à l'utiliser."])
+
+add(112, [
+"De plus en plus de jeunes adultes vivent encore chez leurs parents après vingt-cinq ans. Cette situation, autrefois mal vue, est aujourd'hui assez fréquente.",
+"Pour ma part, je pense que cela peut être très pratique, à condition que ce soit une étape et non une solution définitive.",
+"D'abord, l'avantage financier est évident. Avec le prix des loyers, vivre chez ses parents permet d'économiser pour acheter un logement, rembourser ses études ou lancer un projet. Un de mes amis a pu acheter un condo à trente ans grâce à ces années d'économie.",
+"Ensuite, la vie en famille peut être agréable et solidaire. Les jeunes aident leurs parents à la maison, et les parents profitent de la compagnie de leurs enfants. Dans beaucoup de cultures, c'est d'ailleurs tout à fait normal.",
+"Certes, rester trop longtemps peut retarder l'autonomie. Il est plus difficile de devenir adulte quand on n'a jamais géré un budget ou payé de factures. De plus, la cohabitation peut créer des tensions si chacun n'a pas son espace.",
+"En définitive, vivre chez ses parents après vingt-cinq ans peut être un choix intelligent, pourvu que le jeune adulte participe aux dépenses et prépare son indépendance."],
+["vivre chez ses parents | to live with one's parents","pratique | practical","économiser | to save","un loyer | rent","rembourser | to pay back","un condo | condominium","solidaire | supportive","l'autonomie | independence","la cohabitation | living together","les dépenses | expenses"],
+["Rester chez ses parents permet d'économiser.","Dans certaines cultures, c'est normal.","Il faut participer aux tâches et aux dépenses.","L'autonomie s'apprend.","Chacun a besoin de son espace."],
+["À condition que + subjonctif | …à condition que ce soit une étape.","Quand + présent | Il est difficile de devenir adulte quand on n'a jamais géré un budget.","Si + présent | La cohabitation peut créer des tensions si chacun n'a pas son espace.","Pourvu que + subjonctif | …pourvu que le jeune adulte participe aux dépenses."])
+
+add(113, [
+"Le théâtre et le cinéma racontent tous les deux des histoires, mais ils nous font vivre des expériences très différentes.",
+"Pour ma part, j'ai une préférence pour le théâtre, même si j'aime aussi beaucoup le cinéma.",
+"D'abord, ce qui me touche au théâtre, c'est la présence réelle des acteurs. Chaque représentation est unique : les comédiens entendent les rires et réagissent au public. Il se crée une émotion partagée qu'on ne ressent pas devant un écran.",
+"Ensuite, le théâtre demande plus d'imagination. Avec un décor simple, le spectateur doit imaginer les lieux, ce qui le rend plus actif. Après une pièce, j'ai souvent envie d'en discuter pendant des heures.",
+"Certes, le cinéma a de grands avantages : il est moins cher, plus accessible, et ses effets spéciaux nous transportent dans des mondes impossibles à recréer sur scène. Il est vrai aussi qu'au cinéma, on peut voir des films du monde entier, ce qui est plus rare au théâtre.",
+"En somme, je préfère le théâtre pour l'émotion et la proximité, mais les deux arts se complètent : l'idéal serait de profiter des deux."],
+["une pièce de théâtre | play","un film | film","un comédien / une comédienne | actor","une représentation | performance","le public | audience","une émotion partagée | shared emotion","un décor | set","un spectateur | spectator","les effets spéciaux | special effects","se compléter | to complement each other"],
+["Chaque représentation est unique.","Le théâtre demande plus d'imagination.","Le cinéma est plus accessible.","Les effets spéciaux nous font rêver.","Les deux arts se complètent."],
+["Mise en relief | Ce qui me touche au théâtre, c'est la présence des acteurs.","Il se crée … que | Il se crée une émotion partagée qu'on ne ressent pas devant un écran.","Relatif « ce qui » | …ce qui le rend plus actif.","Conditionnel | L'idéal serait de profiter des deux."])
+
+add(114, [
+"Beaucoup de foyers ont un chat, un chien ou un autre animal. La question de savoir pourquoi on veut un animal de compagnie est intéressante, car les raisons sont très variées.",
+"Selon moi, on adopte un animal surtout pour l'affection qu'il apporte, mais aussi pour des raisons de santé et d'éducation.",
+"D'abord, un animal offre une compagnie fidèle et un amour sans conditions. Pour une personne seule ou âgée, c'est une présence rassurante. Quand on rentre du travail, être accueilli par un chien heureux rend la journée plus belle.",
+"Ensuite, un animal a des effets positifs sur la santé. Promener son chien oblige à marcher tous les jours, et caresser un chat réduit le stress. Pour les enfants, s'occuper d'un animal apprend aussi la responsabilité et le respect des êtres vivants.",
+"Certes, certaines personnes adoptent un animal sur un coup de tête, parce qu'il est mignon, sans penser aux contraintes : les frais de vétérinaire, les vacances ou le temps nécessaire. Ce sont souvent ces animaux qui sont abandonnés plus tard.",
+"En somme, les raisons d'avoir un animal sont nombreuses et belles, mais il faudrait que chacun réfléchisse bien avant de s'engager, car un animal n'est pas un jouet."],
+["un animal de compagnie | pet","un foyer | household","l'affection | affection","fidèle | loyal","un amour sans conditions | unconditional love","caresser | to stroke","la responsabilité | responsibility","sur un coup de tête | on a whim","les frais de vétérinaire | vet bills","abandonner | to abandon"],
+["Un animal apporte de l'affection.","Promener un chien fait faire de l'exercice.","Les enfants apprennent la responsabilité.","Il faut penser aux contraintes.","Un animal n'est pas un jouet."],
+["Pronom relatif « que » | …pour l'affection qu'il apporte.","Infinitif sujet | Promener son chien oblige à marcher tous les jours.","Mise en relief | Ce sont souvent ces animaux qui sont abandonnés.","Il faudrait que + subjonctif | Il faudrait que chacun réfléchisse bien avant de s'engager."])
+
 json.dump(M, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('Tâche 3 models:', len(M))
