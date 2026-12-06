@@ -1003,5 +1003,160 @@ add(142, [
 ["Un petit boulot apporte de l'expérience.","On apprend à gérer son temps.","Trop travailler nuit aux études.","Tous les étudiants ne sont pas égaux.","L'État devrait offrir plus de bourses."],
 ["Si bien que | …si bien que ses résultats baissent.","Il est injuste que + subjonctif | Il est injuste que certains doivent travailler trente heures.","Alors que (opposition) | …alors que d'autres sont aidés par leurs parents.","Pour que + subjonctif | …pour que personne ne soit obligé de choisir."])
 
+# ---- Batch 8 (6 Dec 2026): questions 143–156 ----
+add(143, [
+"On entend souvent dire que les jeunes apprennent les langues plus facilement que les adultes. Comme j'apprends moi-même le français à l'âge adulte, cette question m'intéresse beaucoup.",
+"Pour ma part, je suis plutôt d'accord : les jeunes ont de vrais avantages, même si l'apprentissage reste un effort à tout âge.",
+"D'abord, les enfants imitent naturellement les sons, si bien qu'ils acquièrent souvent un accent presque parfait. Ils ont aussi moins peur de se tromper : ils parlent, font des erreurs et recommencent sans se sentir ridicules.",
+"Ensuite, les jeunes vivent souvent dans un environnement favorable. À l'école, ils entendent la langue tous les jours, jouent avec d'autres enfants et ont plus de temps libre pour regarder des séries ou écouter de la musique dans cette langue.",
+"Certes, les adultes ont aussi des atouts : ils comprennent mieux la grammaire, savent s'organiser et sont souvent très motivés, par exemple pour trouver un emploi ou réussir un examen comme le TCF. Bien qu'ils apprennent autrement, ils peuvent atteindre un excellent niveau.",
+"En somme, les jeunes apprennent souvent plus facilement, surtout pour la prononciation, mais il n'est jamais trop tard pour apprendre une langue."],
+["apprendre une langue | to learn a language","imiter | to imitate","acquérir | to acquire","un accent | accent","se tromper | to make mistakes","ridicule | silly","un environnement favorable | supportive environment","la grammaire | grammar","atteindre un niveau | to reach a level","il n'est jamais trop tard | it's never too late"],
+["Les enfants imitent facilement les sons.","Les adultes comprennent mieux la grammaire.","La motivation compte beaucoup.","Il ne faut pas avoir peur des erreurs.","On peut apprendre à tout âge."],
+["Si bien que | …si bien qu'ils acquièrent un accent presque parfait.","Sans + infinitif | …sans se sentir ridicules.","Bien que + subjonctif | Bien qu'ils apprennent autrement, ils peuvent atteindre un excellent niveau.","Il n'est jamais trop tard pour | Il n'est jamais trop tard pour apprendre une langue."])
+
+add(144, [
+"On entend souvent dire que la vie en ville est plus stressante qu'à la campagne. Pourtant, la réalité est plus nuancée.",
+"Pour ma part, je pense que la ville crée plus de stress au quotidien, même si la campagne a aussi ses sources d'inquiétude.",
+"D'abord, la ville impose un rythme rapide. Les embouteillages, le bruit, la foule dans les transports et le manque d'espaces verts fatiguent beaucoup. Quand je prends le métro à l'heure de pointe, j'arrive souvent au travail déjà épuisé(e).",
+"Ensuite, la vie en ville coûte plus cher, notamment le logement, si bien que beaucoup de familles vivent sous pression financière. À la campagne, on profite souvent de plus d'espace et d'un environnement plus calme.",
+"Certes, la campagne peut aussi être stressante : l'isolement, les longues distances pour aller travailler ou voir un médecin, et le manque de services. Il est vrai également que certaines personnes s'ennuient loin de l'animation des villes.",
+"En définitive, la ville est souvent plus stressante, mais tout dépend de la personnalité de chacun et de la façon dont on organise sa vie."],
+["stressant(e) | stressful","un rythme | pace","un embouteillage | traffic jam","l'heure de pointe | rush hour","la foule | crowd","un espace vert | green space","épuisé(e) | exhausted","l'isolement | isolation","s'ennuyer | to be bored","l'animation | buzz"],
+["La ville va trop vite.","Le bruit fatigue.","La campagne offre plus de calme.","L'isolement peut aussi être stressant.","Tout dépend de la personnalité."],
+["Quand + présent | Quand je prends le métro à l'heure de pointe, j'arrive épuisé(e).","Si bien que | …si bien que beaucoup de familles vivent sous pression.","Il est vrai également que | Il est vrai également que certaines personnes s'ennuient.","Pronom relatif « dont » | …la façon dont on organise sa vie."])
+
+add(145, [
+"Beaucoup de personnes disent qu'elles ne s'intéressent pas à la politique et ne suivent pas l'actualité. Ce choix fait débat, surtout à une époque où la confiance envers les politiciens diminue.",
+"Pour ma part, je comprends ce désintérêt, mais je pense qu'il est risqué de se détourner complètement de la politique.",
+"D'abord, je comprends que certains en aient assez. Les débats sont souvent agressifs, les promesses ne sont pas toujours tenues, et l'actualité politique peut être décourageante. Certaines personnes préfèrent donc se concentrer sur leur vie quotidienne.",
+"Cependant, la politique a un impact direct sur notre vie : le prix du logement, les impôts, l'école de nos enfants ou l'immigration. Ce qui m'inquiète, c'est que si les citoyens ne s'informent plus, les décisions seront prises sans eux.",
+"Certes, on peut s'engager autrement, par exemple dans une association ou dans son quartier. Il n'en reste pas moins que voter et comprendre les grands enjeux restent essentiels en démocratie.",
+"En somme, on n'est pas obligé de suivre la politique tous les jours, mais il faudrait que chacun s'informe suffisamment pour faire des choix éclairés."],
+["la politique | politics","l'actualité | news","le désintérêt | lack of interest","se détourner de | to turn away from","une promesse | promise","décourageant(e) | discouraging","les impôts | taxes","s'informer | to keep informed","voter | to vote","un choix éclairé | informed choice"],
+["La politique nous concerne tous.","Les débats sont parfois décourageants.","Voter est un droit et un devoir.","On peut s'engager autrement.","Il faut s'informer pour bien choisir."],
+["Comprendre que + subjonctif | Je comprends que certains en aient assez.","Mise en relief | Ce qui m'inquiète, c'est que les décisions seront prises sans eux.","Si + présent → futur | Si les citoyens ne s'informent plus, les décisions seront prises sans eux.","Il faudrait que + subjonctif | Il faudrait que chacun s'informe suffisamment."])
+
+add(146, [
+"La question de savoir si la famille est ce qu'il y a de plus important dans la vie touche chacun d'entre nous, surtout quand on vit loin des siens, comme beaucoup d'immigrants.",
+"Pour ma part, je pense que la famille est l'une des choses les plus importantes, mais pas forcément la seule.",
+"D'abord, la famille nous apporte un amour et un soutien inconditionnels. Quand on traverse une période difficile — une maladie, la perte d'un emploi — ce sont souvent nos proches qui nous aident. Depuis que je vis au Canada, je mesure à quel point ma famille me manque.",
+"Ensuite, la famille transmet des valeurs, une langue et des traditions. C'est elle qui nous construit pendant l'enfance et qui nous donne nos racines.",
+"Certes, toutes les familles ne sont pas harmonieuses : certaines personnes ont grandi dans des familles difficiles et trouvent ailleurs leur équilibre. Pour elles, les amis, la passion ou le travail peuvent compter davantage. On parle d'ailleurs de « famille choisie ».",
+"En définitive, la famille est essentielle pour la plupart d'entre nous, mais ce qui compte vraiment, ce sont les relations sincères, qu'elles soient familiales ou amicales."],
+["la famille | family","les siens / les proches | one's loved ones","un soutien | support","inconditionnel(le) | unconditional","manquer à | to be missed by","transmettre | to pass on","les racines | roots","harmonieux / harmonieuse | harmonious","la famille choisie | chosen family","sincère | sincere"],
+["La famille nous soutient dans les moments difficiles.","Elle transmet des valeurs.","Toutes les familles ne sont pas harmonieuses.","Les amis peuvent devenir une famille.","Les relations sincères comptent le plus."],
+["Mise en relief | Ce sont souvent nos proches qui nous aident.","Depuis que + indicatif | Depuis que je vis au Canada, ma famille me manque.","À quel point | Je mesure à quel point ma famille me manque.","Qu'elles soient … ou … (subjonctif) | …qu'elles soient familiales ou amicales."])
+
+add(147, [
+"Pour rester en bonne santé, on entend souvent dire qu'il suffit de bien manger. Pourtant, la santé dépend de nombreux facteurs.",
+"Pour ma part, je pense qu'une alimentation équilibrée est très importante, mais qu'elle n'est pas le seul élément essentiel.",
+"D'abord, ce que nous mangeons influence directement notre énergie et notre santé à long terme. Une alimentation variée, avec des fruits, des légumes et des produits peu transformés, aide à prévenir de nombreuses maladies.",
+"Ensuite, d'autres habitudes sont tout aussi importantes. L'activité physique renforce le cœur et le moral, le sommeil permet au corps de récupérer, et la gestion du stress joue un grand rôle. Quelqu'un qui mange sainement mais qui dort mal et ne bouge jamais ne sera pas forcément en forme.",
+"Certes, il est plus facile de changer son alimentation que d'autres choses, comme son travail ou son environnement. Il est vrai aussi que la génétique et l'accès aux soins comptent énormément, si bien que la santé n'est pas uniquement une question de volonté.",
+"En somme, bien manger est un pilier de la santé, mais il faut l'associer à l'exercice, au repos et à un bon équilibre de vie."],
+["une alimentation équilibrée | balanced diet","un produit transformé | processed food","prévenir | to prevent","l'activité physique | physical activity","le moral | mood","le sommeil | sleep","récupérer | to recover","la gestion du stress | stress management","la génétique | genetics","un pilier | pillar"],
+["Bien manger est important, mais pas suffisant.","Le sommeil est essentiel.","Il faut bouger régulièrement.","Le stress a un impact sur la santé.","La santé dépend de plusieurs facteurs."],
+["Relatif « ce que » | Ce que nous mangeons influence notre énergie.","Futur | Quelqu'un qui dort mal ne sera pas forcément en forme.","Si bien que | …si bien que la santé n'est pas uniquement une question de volonté.","Tout aussi + adjectif | D'autres habitudes sont tout aussi importantes."])
+
+add(148, [
+"Le tourisme est une source importante de revenus pour de nombreux pays. La question de savoir s'il faudrait le développer davantage au Canada, où je vis maintenant, mérite réflexion.",
+"Pour ma part, je pense qu'il faudrait le développer, mais de façon responsable et en dehors des lieux déjà très fréquentés.",
+"D'abord, le Canada a un potentiel énorme : des paysages spectaculaires, des villes accueillantes et une culture riche, notamment autochtone et francophone. Pourtant, beaucoup de touristes ne connaissent que Niagara, Montréal ou Vancouver.",
+"Ensuite, le tourisme pourrait dynamiser les régions éloignées. En faisant connaître la Gaspésie, le Yukon ou les Maritimes, on créerait des emplois là où les jeunes partent faute de travail.",
+"Certes, le tourisme de masse peut abîmer la nature et faire augmenter les prix du logement, comme on le voit dans certaines villes. Il est vrai aussi que certaines communautés autochtones souhaitent garder le contrôle de leurs territoires. Bien que ces risques soient réels, ils peuvent être limités par un tourisme durable.",
+"En définitive, développer le tourisme serait une bonne chose pour le pays, à condition de respecter l'environnement et les populations locales."],
+["le tourisme | tourism","un potentiel | potential","un paysage | landscape","la culture autochtone | Indigenous culture","dynamiser | to boost","une région éloignée | remote region","faute de | for lack of","le tourisme de masse | mass tourism","un territoire | territory","durable | sustainable"],
+["Le Canada a un grand potentiel touristique.","Le tourisme crée des emplois en région.","Il faut protéger la nature.","Le tourisme durable est la solution.","Il faut respecter les communautés locales."],
+["Conditionnel | Le tourisme pourrait dynamiser les régions éloignées.","Gérondif + conditionnel | En faisant connaître la Gaspésie, on créerait des emplois.","Bien que + subjonctif | Bien que ces risques soient réels, ils peuvent être limités.","À condition de + infinitif | …à condition de respecter l'environnement."])
+
+add(149, [
+"La question de savoir s'il est plus simple de s'expatrier en famille ou seul(e) se pose à beaucoup de futurs immigrants, et je me la suis moi-même posée.",
+"Pour ma part, je pense que partir en famille est plus rassurant sur le plan affectif, mais plus compliqué sur le plan pratique.",
+"D'abord, partir en famille permet de ne pas affronter seul(e) les difficultés. Quand on se sent perdu(e) ou qu'on a le mal du pays, on peut compter sur son conjoint et ses enfants. Les enfants, en allant à l'école, aident aussi à créer des liens avec d'autres familles.",
+"Ensuite, l'organisation est beaucoup plus lourde. Il faut trouver un logement plus grand, inscrire les enfants à l'école, et parfois que les deux parents trouvent un emploi. Le budget nécessaire est donc bien plus élevé.",
+"Certes, partir seul(e) donne plus de liberté : on peut changer de ville, accepter un emploi n'importe où ou partager un appartement. Il n'en reste pas moins que la solitude peut devenir très pesante les premiers mois.",
+"En somme, aucune option n'est vraiment plus simple : partir en famille apporte du soutien, partir seul(e) apporte de la flexibilité. L'essentiel est de bien se préparer."],
+["s'expatrier | to move abroad","sur le plan affectif | emotionally","sur le plan pratique | practically","affronter | to face","le mal du pays | homesickness","un conjoint | spouse","créer des liens | to build ties","lourd(e) | heavy / demanding","la flexibilité | flexibility","pesant(e) | burdensome"],
+["Partir en famille rassure.","L'organisation est plus complexe en famille.","Partir seul donne plus de liberté.","La solitude peut être difficile.","Il faut bien se préparer."],
+["Gérondif | Les enfants, en allant à l'école, aident à créer des liens.","Il faut que + subjonctif | Il faut parfois que les deux parents trouvent un emploi.","Il n'en reste pas moins que | Il n'en reste pas moins que la solitude peut devenir pesante.","Aucun(e) … ne | Aucune option n'est vraiment plus simple."])
+
+add(150, [
+"Les réseaux sociaux nous permettent aujourd'hui de nous faire des amis partout dans le monde. La question est de savoir si ces amitiés sont aussi solides que les liens familiaux.",
+"Pour ma part, je ne pense pas qu'elles le soient en général, même si certaines amitiés en ligne deviennent très profondes.",
+"D'abord, les relations familiales reposent sur une histoire commune et un engagement durable. Une famille se soutient dans les moments difficiles, souvent sans conditions. Il est rare qu'un ami rencontré en ligne soit prêt à traverser le pays pour nous aider.",
+"Ensuite, les amitiés virtuelles restent souvent superficielles. On partage des passions ou des opinions, mais on ne se voit pas, on ne connaît pas vraiment le quotidien de l'autre, et il est facile de disparaître du jour au lendemain.",
+"Certes, certaines amitiés nées sur Internet deviennent très solides, surtout quand elles se transforment en rencontres réelles. Il est vrai aussi que toutes les familles ne sont pas unies. Pour une personne isolée ou immigrée, un ami en ligne peut être un soutien précieux.",
+"En définitive, les amitiés sur Internet peuvent être sincères, mais elles ont rarement la solidité des liens familiaux, à moins qu'elles ne deviennent aussi des amitiés dans la vraie vie."],
+["une amitié en ligne | online friendship","un lien familial | family bond","une histoire commune | shared history","un engagement | commitment","se soutenir | to support each other","virtuel(le) | virtual","superficiel(le) | superficial","disparaître | to disappear","uni(e) | close-knit","solide | strong"],
+["Les liens familiaux reposent sur l'histoire.","Les amitiés en ligne sont souvent fragiles.","Certaines amitiés virtuelles deviennent réelles.","Toutes les familles ne sont pas unies.","Un ami en ligne peut aider une personne isolée."],
+["Je ne pense pas que + subjonctif | Je ne pense pas qu'elles le soient en général.","Il est rare que + subjonctif | Il est rare qu'un ami rencontré en ligne soit prêt à nous aider.","Quand + présent | …surtout quand elles se transforment en rencontres réelles.","À moins que + subjonctif | …à moins qu'elles ne deviennent des amitiés réelles."])
+
+add(151, [
+"Certains parents récompensent les bonnes notes de leurs enfants avec de l'argent. Cette pratique fait débat, surtout à une époque où la réussite scolaire est très valorisée.",
+"Pour ma part, je ne pense pas que ce soit une bonne idée, même si je comprends l'intention des parents.",
+"D'abord, payer un enfant pour ses résultats risque de changer sa motivation. Il travaille pour l'argent, et non pour le plaisir d'apprendre. Le jour où la récompense disparaît, il risque de ne plus faire d'efforts.",
+"Ensuite, cette pratique peut créer de l'injustice et de la pression. Un enfant qui fait de son mieux mais qui a des difficultés ne recevra rien, si bien qu'il se sentira puni. Ce qui devrait compter, c'est l'effort, pas seulement la note.",
+"Certes, une petite récompense peut parfois encourager un enfant découragé, et elle lui apprend aussi à gérer de l'argent. Il est vrai que certains enfants ont besoin d'un objectif concret. Toutefois, d'autres récompenses existent : une sortie, du temps ensemble ou des félicitations sincères.",
+"En somme, il vaudrait mieux que les parents valorisent les efforts et la curiosité de leurs enfants plutôt que de transformer l'école en travail rémunéré."],
+["récompenser | to reward","une note | grade","les résultats scolaires | school results","la motivation | motivation","le plaisir d'apprendre | love of learning","une récompense | reward","l'injustice | unfairness","l'effort | effort","découragé(e) | discouraged","rémunéré(e) | paid"],
+["L'argent change la motivation.","L'effort compte plus que la note.","Il existe d'autres récompenses.","Il faut encourager la curiosité.","Les félicitations sincères motivent aussi."],
+["Je ne pense pas que + subjonctif | Je ne pense pas que ce soit une bonne idée.","Futur + si bien que | …ne recevra rien, si bien qu'il se sentira puni.","Mise en relief | Ce qui devrait compter, c'est l'effort.","Il vaudrait mieux que + subjonctif | Il vaudrait mieux que les parents valorisent les efforts."])
+
+add(152, [
+"On dit souvent que les livres font voyager. Mais peut-on vraiment connaître un pays seulement en lisant ? La question est intéressante, surtout pour quelqu'un qui, comme moi, a découvert le Canada d'abord à travers des livres.",
+"Pour ma part, je pense que les livres permettent de bien comprendre un pays, mais qu'ils ne remplacent pas l'expérience réelle.",
+"D'abord, les livres offrent une connaissance profonde. Les romans nous font entrer dans la vie quotidienne des habitants, et les livres d'histoire expliquent les événements qui ont façonné le pays. Avant de venir, j'avais lu des romans québécois qui m'ont beaucoup appris sur la culture d'ici.",
+"Ensuite, les livres permettent de découvrir des pays où l'on ne pourra peut-être jamais aller, par manque d'argent ou à cause de la guerre. C'est déjà une façon de s'ouvrir aux autres.",
+"Certes, aucun livre ne peut transmettre l'odeur d'un marché, l'accent des gens ou le froid de janvier. Ce n'est qu'en vivant dans un pays qu'on comprend vraiment ses habitudes et ses codes. De plus, un livre reflète toujours le regard d'un seul auteur.",
+"En somme, les livres sont une excellente préparation pour connaître un pays, mais il faudrait, si possible, compléter cette lecture par un voyage et des rencontres."],
+["connaître un pays | to know a country","à travers | through","un roman | novel","la vie quotidienne | daily life","façonner | to shape","s'ouvrir aux autres | to open up to others","une odeur | smell","les codes | social norms","refléter | to reflect","le regard | point of view"],
+["Les livres font voyager.","Ils permettent de comprendre l'histoire d'un pays.","Rien ne remplace l'expérience réelle.","Un livre reflète un seul point de vue.","Lire prépare bien au voyage."],
+["Plus-que-parfait | Avant de venir, j'avais lu des romans québécois.","Pronom relatif « où » | …des pays où l'on ne pourra peut-être jamais aller.","Ne … que + gérondif | Ce n'est qu'en vivant dans un pays qu'on comprend vraiment ses habitudes.","Il faudrait + infinitif | Il faudrait compléter cette lecture par un voyage."])
+
+add(153, [
+"La question de savoir si une entreprise doit faire du bien-être de ses employés une priorité est de plus en plus discutée, surtout depuis la pandémie et la montée du télétravail.",
+"Pour ma part, je suis convaincu(e) que le bien-être des employés est une condition essentielle du bon fonctionnement d'une entreprise.",
+"D'abord, des employés heureux sont plus productifs. Quand on se sent respecté, écouté et en bonne santé, on est plus motivé et plus créatif. À l'inverse, le stress et l'épuisement professionnel provoquent des absences et des erreurs.",
+"Ensuite, le bien-être permet de garder les bons employés. Dans un marché du travail où les entreprises ont du mal à recruter, celles qui offrent des horaires flexibles, du télétravail ou une bonne ambiance attirent et fidélisent les meilleurs talents.",
+"Certes, une entreprise doit aussi être rentable, et elle ne peut pas tout accepter. Il est vrai que certaines mesures, comme une salle de sport ou des fruits gratuits, ne changent rien si la charge de travail est trop lourde. Le bien-être réel passe surtout par une bonne organisation et un management respectueux.",
+"En définitive, investir dans le bien-être des employés n'est pas un luxe : c'est un choix intelligent, qui profite à la fois aux salariés et à l'entreprise."],
+["le bien-être | well-being","une priorité | priority","productif / productive | productive","l'épuisement professionnel | burnout","une absence | absence","fidéliser | to retain","un talent | talent","rentable | profitable","la charge de travail | workload","le management | management"],
+["Des employés heureux sont plus productifs.","Le stress coûte cher aux entreprises.","Les bonnes conditions attirent les talents.","Une entreprise doit aussi être rentable.","Le respect est la base du bien-être."],
+["Quand + présent | Quand on se sent respecté, on est plus motivé.","Pronom démonstratif « celles qui » | …celles qui offrent des horaires flexibles attirent les meilleurs talents.","Il est vrai que | Il est vrai que certaines mesures ne changent rien.","À la fois … et | …qui profite à la fois aux salariés et à l'entreprise."])
+
+add(154, [
+"La question de savoir s'il faut toujours dire la vérité aux enfants préoccupe beaucoup de parents, surtout face à des sujets difficiles comme la maladie, le divorce ou la mort.",
+"Pour ma part, je pense qu'il ne faut pas mentir aux enfants, mais qu'il faut adapter la vérité à leur âge.",
+"D'abord, mentir à un enfant risque de détruire sa confiance. S'il découvre plus tard qu'on lui a caché quelque chose d'important, il pourrait ne plus croire ses parents. De plus, les enfants sentent très bien quand quelque chose ne va pas.",
+"Ensuite, dire la vérité aide l'enfant à comprendre et à exprimer ses émotions. Quand ses parents divorcent, par exemple, il vaut mieux lui expliquer simplement la situation et le rassurer, plutôt que de le laisser imaginer le pire.",
+"Certes, certaines vérités sont trop lourdes pour un jeune enfant, et il n'est pas nécessaire de tout dire dans les détails. Il est vrai aussi que certains petits mensonges, comme le père Noël, font partie de la magie de l'enfance.",
+"En somme, il faudrait que les parents disent la vérité avec des mots adaptés, sans tout cacher ni tout dévoiler, pour que l'enfant se sente à la fois protégé et respecté."],
+["dire la vérité | to tell the truth","mentir | to lie","un mensonge | lie","la confiance | trust","cacher | to hide","exprimer ses émotions | to express emotions","rassurer | to reassure","le divorce | divorce","adapter | to adapt","dévoiler | to reveal"],
+["Mentir détruit la confiance.","Il faut adapter la vérité à l'âge.","Les enfants sentent quand ça ne va pas.","Certains petits mensonges sont innocents.","Un enfant doit se sentir protégé."],
+["Si + passé composé → conditionnel | S'il découvre qu'on lui a caché quelque chose, il pourrait ne plus croire ses parents.","Il vaut mieux … plutôt que de | Il vaut mieux expliquer simplement plutôt que de le laisser imaginer le pire.","Ni … ni | …sans tout cacher ni tout dévoiler.","Pour que + subjonctif | …pour que l'enfant se sente protégé et respecté."])
+
+add(155, [
+"On entend souvent dire que manger bio est un luxe réservé aux riches. Cette idée mérite d'être discutée, surtout à une époque où le prix de l'épicerie a beaucoup augmenté.",
+"Pour ma part, je pense que c'est en partie vrai, mais qu'il existe des moyens de consommer bio avec un budget modeste.",
+"D'abord, il est indéniable que les produits bio coûtent souvent plus cher. Leur production demande plus de travail et donne parfois de plus petites récoltes. Pour une famille qui a du mal à payer son loyer, acheter tout en bio est presque impossible.",
+"Ensuite, certaines stratégies réduisent la différence de prix. En achetant des produits de saison, en allant directement chez les producteurs ou en participant à un jardin communautaire, on peut manger bio sans dépenser une fortune. Certaines personnes choisissent aussi de mettre le bio en priorité sur quelques aliments seulement.",
+"Certes, ces solutions demandent du temps et de l'organisation, ce que beaucoup de familles n'ont pas. C'est pourquoi il faudrait que l'État soutienne l'agriculture biologique pour faire baisser les prix.",
+"En définitive, le bio est encore plus accessible aux personnes aisées, mais avec de bonnes politiques et quelques astuces, il pourrait devenir accessible à tous."],
+["les produits bio | organic products","consommer | to consume","un luxe | luxury","l'épicerie | groceries","une récolte | harvest","de saison | seasonal","un producteur | grower","un jardin communautaire | community garden","aisé(e) | well-off","une astuce | tip"],
+["Le bio coûte souvent plus cher.","Acheter de saison réduit les prix.","Les jardins communautaires aident.","L'État devrait soutenir le bio.","Manger sainement devrait être accessible à tous."],
+["Il est indéniable que | Il est indéniable que les produits bio coûtent plus cher.","Gérondif | En achetant des produits de saison, on peut manger bio.","Relatif « ce que » | …ce que beaucoup de familles n'ont pas.","Il faudrait que + subjonctif | Il faudrait que l'État soutienne l'agriculture biologique."])
+
+add(156, [
+"Les jeux vidéo occupent une place importante dans la vie de nombreux enfants. Leurs effets inquiètent souvent les parents, surtout à une époque où les écrans sont partout.",
+"Pour ma part, je pense que les jeux vidéo peuvent avoir des effets positifs comme négatifs, selon le type de jeu et le temps qu'on y passe.",
+"D'abord, certains jeux développent des compétences utiles : la réflexion, la logique, la coordination ou la capacité à résoudre des problèmes. Les jeux en équipe apprennent aussi à coopérer. Mon neveu, par exemple, a amélioré son anglais en jouant en ligne.",
+"Ensuite, un usage excessif peut nuire à l'enfant. Lorsqu'il joue des heures chaque jour, il dort moins, bouge moins et peut devenir irritable. Certains jeux violents ou conçus pour rendre dépendant posent aussi problème.",
+"Certes, on accuse souvent les jeux vidéo de tous les maux, alors que la télévision ou les réseaux sociaux ont parfois des effets plus graves. Il est vrai aussi que l'accompagnement des parents change tout.",
+"En somme, les jeux vidéo ne sont ni bons ni mauvais en soi : il faudrait que les parents choisissent des jeux adaptés à l'âge de leurs enfants et fixent des limites claires."],
+["un jeu vidéo | video game","un écran | screen","la logique | logic","la coordination | coordination","coopérer | to cooperate","un usage excessif | excessive use","irritable | irritable","dépendant(e) | addicted","accuser de tous les maux | to blame for everything","fixer des limites | to set limits"],
+["Certains jeux développent la logique.","Trop d'écran nuit au sommeil.","Il faut choisir des jeux adaptés.","Les parents doivent fixer des limites.","Les jeux en équipe apprennent à coopérer."],
+["Gérondif | Mon neveu a amélioré son anglais en jouant en ligne.","Lorsque + présent | Lorsqu'il joue des heures chaque jour, il dort moins.","Ni … ni | Les jeux vidéo ne sont ni bons ni mauvais en soi.","Il faudrait que + subjonctif | Il faudrait que les parents choisissent des jeux adaptés."])
+
 json.dump(M, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('Tâche 3 models:', len(M))
