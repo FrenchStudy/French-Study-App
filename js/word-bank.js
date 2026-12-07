@@ -47,5 +47,7 @@
         write(words, (k, w, P, C) => { if (!(P[k] && P[k].box >= 4)) P[k] = { box: 5, due: Date.now() + INTERVAL_DAYS[5] * DAY }; cache(k, w, C); });
         set(flag, true);
     }
-    window.WordBank = { key, reader, setKnown, review, migrate };
+    // Keep the word's card (for Review and ⭐ My exam words) without changing its progress
+    function cacheOnly(w) { write([w], (k, w, P, C) => cache(k, w, C)); }
+    window.WordBank = { key, reader, setKnown, review, migrate, cacheOnly };
 })();

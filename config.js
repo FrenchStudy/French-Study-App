@@ -410,6 +410,7 @@ const ProgressSync = (function () {
         lessons_done: perKey((x, y) => x || y),
         vocab_progress: perKey((x, y) => ((x.box || 0) > (y.box || 0) || ((x.box || 0) === (y.box || 0) && (x.due || 0) >= (y.due || 0))) ? x : y),
         vocab_words: perKey((x) => x),
+        star_words: perKey((x, y) => ((x && x.at) || 0) >= ((y && y.at) || 0) ? x : y),
         vocab_hooks: perKey((x) => x),
         vocab_topic_stats: perKey((x, y) => ((x.known || 0) >= (y.known || 0) ? x : y)),
         fs_activity: perKey((x, y) => Math.max(Number(x) || 0, Number(y) || 0)),
