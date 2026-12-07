@@ -90,6 +90,12 @@
                         </details>
                     </div>
                 </div>
+                <!-- ⭐ My exam words: shown once a word has been starred in Speaking or Writing -->
+                <a id="mine-card" href="vocab.html?topic=mine&amp;step=practise" data-topic="mine" class="hidden flex items-center gap-3 p-4 bg-amber-50 border border-amber-200 hover:border-amber-400 rounded-2xl">
+                    <span class="text-2xl" aria-hidden="true">⭐</span>
+                    <span class="flex-1 min-w-0"><b class="block text-slate-900">My exam words</b><span id="mine-sub" class="text-sm text-slate-600"></span></span>
+                    <span class="text-sm font-bold text-amber-700 whitespace-nowrap">Practise →</span>
+                </a>
                 <div id="topic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 <!-- Words by ear: 3,000 words A1–C2 (content/by-ear/words.json; the 1,066 Mon lexique TCF words in amber), shown by js/word-list.js -->
                 <div id="ear-words" class="hidden"></div>
@@ -449,6 +455,9 @@
             if (changed) store.set('vocab_words', wordCache);
         }
         const dueWords = () => Object.values(wordCache).filter(isDue);
+        // ⭐ My exam words: the words starred in Speaking/Writing (js/star-words.js keeps the list in star_words)
+        const starredKeys = () => Object.entries(store.get('star_words', {})).filter(([, v]) => v && v.on).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).map(([k]) => k);
+        const mineWords = () => starredKeys().map(k => wordCache[k]).filter(Boolean);
 
         // ---------- Decks ----------
         function themeWords(id) {
@@ -629,6 +638,8 @@
                     if (topic && topic.tcf === raw) { topic.title = `${th.en}: theme words`; $('deck-title').textContent = `${th.emoji} ${topic.title}`; document.title = `${topic.title} - Vocabulary`; }
                 } else if (type === 'review') {
                     next = { id: 'review', title: 'Review', words: dueWords() };
+                } else if (type === 'mine') {
+                    next = { id: 'mine', title: '⭐ My exam words', words: mineWords() };
                 } else if (type === 'lesson') {
                     next = { id: value, title: '', words: [] };
                 } else {
@@ -1599,7 +1610,7 @@
         }
         function stepsFor(tp) {
             if (!tp) return STEPS.filter(x => x !== 'palace');
-            if (tp.id === 'review') return ['practise'];
+            if (tp.id === 'review' || tp.id === 'mine') return ['practise'];
             if (!tp.n && tp.lesson) return ['learn'];
             return STEPS.filter(x => (x !== 'palace' || hasPalace(tp)) && (x !== 'learn' || !wordsIn(tp)));
         }
@@ -1699,6 +1710,7 @@
         }
         function resolveTopic(id) {
             if (id === 'review') return { id: 'review', title: 'Review', level: '' };
+            if (id === 'mine') return { id: 'mine', title: '⭐ My exam words', level: '' };
             if (!adm() && (String(id).startsWith('freq:') || (topicById(id) || {}).exam)) return null;   // admin-only lists
             if (String(id).startsWith('tcf:')) return { id, tcf: String(id).slice(4), title: 'Exam theme words', level: '' };
             return topicById(id) || (String(id).startsWith('freq:') ? freqTopic(id) : null);
@@ -1708,7 +1720,7 @@
             if (!tp) { showTopics(false); return; }
             topic = tp;
             if (tp.level) store.set('vocab_level', tp.level);
-            if (tp.id !== 'review') store.set('vocab_last_topic', tp.id);
+            if (tp.id !== 'review' && tp.id !== 'mine') store.set('vocab_last_topic', tp.id);
             // remember it for Reading's « My lessons »: the topic and some of its words
             if (tp.n && typeof RecentLessons !== 'undefined') {
                 const b = CS && CS.blocks && CS.blocks[tp.n];
@@ -1722,7 +1734,7 @@
             const st = lvStyle(tp.level);
             $('topic-crumb').className = `md:hidden text-xs font-bold px-2 py-1 rounded-full ${tp.level ? st[1] + ' ' + st[0] : 'bg-slate-100 text-slate-600'}`;
             $('topic-back').textContent = tp.tcf ? '← Back to the questions' : '← All topics';
-            $('topic-crumb').textContent = tp.tcf ? 'Exam-style questions · theme words' : tp.id === 'review' ? 'Words due today' : tp.freq ? `Most common words · Set ${tp.set || ''}` : tp.lex ? '📋 Mon lexique TCF' : tp.exam ? `📋 Exam subject · Topic ${tp.no}` : `Vocab · ${tp.level}${tp.no ? ' · Topic ' + tp.no : ''}`;
+            $('topic-crumb').textContent = tp.tcf ? 'Exam-style questions · theme words' : tp.id === 'review' ? 'Words due today' : tp.id === 'mine' ? 'Starred in Speaking and Writing' : tp.freq ? `Most common words · Set ${tp.set || ''}` : tp.lex ? '📋 Mon lexique TCF' : tp.exam ? `📋 Exam subject · Topic ${tp.no}` : `Vocab · ${tp.level}${tp.no ? ' · Topic ' + tp.no : ''}`;
             $('topic-crumb-md').className = $('topic-crumb').className.replace('md:hidden ', '') + ' hidden md:inline'; $('topic-crumb-md').textContent = $('topic-crumb').textContent;
             $('deck-title').textContent = tp.lesson && !tp.n ? `${tp.emoji || ''} ${tp.title}`.trim() : tp.title;
             document.title = `${tp.title} - Vocabulary`;
@@ -1739,7 +1751,12 @@
             step = s || stepsFor(tp)[0];
             $('learn-words').classList.add('hidden');
             $('topic-progress').classList.add('hidden');
-            loadDeck(tp.id === 'review' ? 'review' : tp.lex ? tp.id : tp.n ? `theme:${tp.n}` : tp.freq || tp.tcf ? tp.id : `lesson:${l.id}`);
+            loadDeck(tp.id === 'review' || tp.id === 'mine' ? tp.id : tp.lex ? tp.id : tp.n ? `theme:${tp.n}` : tp.freq || tp.tcf ? tp.id : `lesson:${l.id}`);
+        }
+        function renderMineCard() {
+            const ws = mineWords(), due = ws.filter(isDue).length, known = ws.filter(w => (progress[w.key] || {}).box >= 4).length;
+            $('mine-card').classList.toggle('hidden', !ws.length);
+            $('mine-sub').textContent = `${ws.length} starred in Speaking and Writing · ${due ? due + ' due now' : 'nothing due now'} · ${known} known`;
         }
         function showTopics(push) {
             topic = null;
@@ -1748,6 +1765,7 @@
             $('topics-view').classList.remove('hidden');
             document.title = 'Vocabulary - Apprendre le Français';
             renderTopics();
+            renderMineCard();
             $('scroller').scrollTop = 0;
         }
 
@@ -1959,7 +1977,7 @@
         });
         document.addEventListener('click', (e) => {
             const a = e.target.closest('[data-topic]');
-            if (a) { e.preventDefault(); openTopic(a.dataset.topic, a.dataset.topic === 'review' ? 'practise' : null, true); return; }
+            if (a) { e.preventDefault(); openTopic(a.dataset.topic, a.dataset.topic === 'review' || a.dataset.topic === 'mine' ? 'practise' : null, true); return; }
             const g = e.target.closest('[data-goto-step]');
             if (g) { setStep(g.dataset.gotoStep, true); return; }
         });
