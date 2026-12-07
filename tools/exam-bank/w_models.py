@@ -85,7 +85,7 @@ M['W1.10'] = {'a': [
 
 # ---------------- Tâche 2 ----------------
 M['W2.1'] = {'t': "Apprendre une langue : mon aventure avec le français", 'a': [
-    "Il y a trois ans, j'ai décidé d'apprendre le français pour m'installer au Canada. Je ne savais dire que « bonjour » et « merci » ! Aujourd'hui, je voudrais partager mon expérience avec vous.",
+    "Il y a trois ans, j'ai décidé d'apprendre le français pour m'installer au Canada. Je ne savais dire que « bonjour » et « merci » ! Aujourd'hui, je partage mon expérience avec vous.",
     "Au début, c'était vraiment difficile. La grammaire me semblait compliquée et je ne comprenais rien quand les gens parlaient vite. Alors, j'ai changé de méthode : en plus de mes cours du soir, j'ai commencé à regarder des séries en français et à écouter des podcasts dans le bus. J'ai aussi trouvé une partenaire d'échange avec qui je parlais une heure par semaine.",
     "Selon moi, le plus important, c'est la régularité. Il vaut mieux étudier vingt minutes chaque jour que trois heures le dimanche. Et il ne faut pas avoir peur de faire des erreurs : c'est en se trompant qu'on apprend.",
     "Bref, apprendre une langue demande de la patience, mais quelle fierté quand on réussit enfin à rire d'une blague en français !"],

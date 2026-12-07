@@ -45,7 +45,7 @@ M['W1.36'] = {'a': [
 M['W1.37'] = {'a': [
     "Salut Thomas,",
     "Merci pour ta question ! Je vais te parler de la fête la plus importante de mon pays, le Maroc : l'Aïd el-Fitr.",
-    "Cette fête marque la fin du ramadan, le mois de jeûne. Le matin, toute la famille se lève tôt, on met des vêtements neufs ou traditionnels et on va à la mosquée. Ensuite, on rend visite aux grands-parents, aux oncles et aux voisins. Les enfants reçoivent de l'argent et des cadeaux. Sur la table, il y a toujours des gâteaux au miel et aux amandes, et beaucoup de thé à la menthe. C'est surtout un moment de partage et de pardon.",
+    "Cette fête marque la fin du ramadan, le mois de jeûne. Le matin, toute la famille se lève tôt, on met des vêtements neufs ou traditionnels et on va à la mosquée. Ensuite, on rend visite aux grands-parents, aux oncles et aux voisins. Les enfants reçoivent de l'argent et des cadeaux. Sur la table, il y a toujours des gâteaux au miel et du thé à la menthe. C'est surtout un moment de partage et de pardon.",
     "Si un jour tu viens au Maroc à cette période, tu seras le bienvenu chez nous !",
     "À bientôt,\nSara"],
     'w': [["une fête", "a celebration, holiday"], ["marquer la fin de", "to mark the end of"], ["le jeûne", "fasting"], ["traditionnel", "traditional"], ["rendre visite à", "to visit (someone)"], ["recevoir", "to receive"], ["le thé à la menthe", "mint tea"], ["un moment de partage", "a time of sharing"], ["le pardon", "forgiveness"], ["être le bienvenu", "to be welcome"]]}
