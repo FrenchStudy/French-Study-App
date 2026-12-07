@@ -52,10 +52,10 @@ voyage:["La question de savoir si voyager rend meilleur fait débat, surtout à 
     }
     function wordsHtml(m) {
         const sents = m.a.flatMap(p => p.split(/(?<=[.!?])\s+/)).concat(m.s);
-        return `<ul class="divide-y divide-slate-100">${m.w.map(w => {
+        return `${window.StarWords ? StarWords.helpHtml() : ''}<ul class="divide-y divide-slate-100">${m.w.map(w => {
             let ex = '';
             for (const st of stems(w[0])) { const hit = sents.filter(x => norm(x).includes(st)).sort((a, b) => a.length - b.length)[0]; if (hit) { ex = hit; break; } }
-            return `<li class="py-2 flex gap-2 items-start">${say(w[0] + (ex ? '. ' + ex : ''), 'Listen to ' + w[0])}<div class="min-w-0"><span lang="fr" class="font-bold text-slate-900">${esc(w[0])}</span> <span class="text-slate-500">· ${esc(w[1])}</span>${ex ? `<span lang="fr" class="block text-sm text-slate-700">${esc(ex)}</span>` : ''}</div></li>`;
+            return `<li class="py-2 flex gap-2 items-start">${say(w[0] + (ex ? '. ' + ex : ''), 'Listen to ' + w[0])}<div class="min-w-0 flex-1"><span lang="fr" class="font-bold text-slate-900">${esc(w[0])}</span> <span class="text-slate-500">· ${esc(w[1])}</span>${ex ? `<span lang="fr" class="block text-sm text-slate-700">${esc(ex)}</span>` : ''}</div>${(window.StarWords ? StarWords.btn(w[0], w[1], ex) : '')}</li>`;
         }).join('')}</ul>`;
     }
     function highlight(p, pi) {

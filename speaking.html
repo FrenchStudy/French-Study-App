@@ -26,6 +26,8 @@
     <script src="js/s2-scenes.js"></script>
     <script src="js/s3-guide.js"></script>
     <script src="js/s2-models.js"></script>
+    <script src="js/word-bank.js"></script>
+    <script src="js/star-words.js"></script>
     <script src="js/nclc.js"></script>
     <script src="js/ai-maker.js"></script>
     <style>
@@ -920,7 +922,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             else {
                 const seen = new Set(), words = [];
                 Object.keys(s3Models || {}).filter(n => of[n] === k).forEach(n => (s3Models[n].w || []).forEach(w => { const key = w[0].toLowerCase(); if (!seen.has(key)) { seen.add(key); words.push(w); } }));
-                body = words.length ? `<p class="text-sm text-slate-600">${words.length} words from this theme's sample answers.</p><ul class="divide-y divide-slate-100">${words.map(w => `<li class="py-2 flex gap-2 items-center">${sayBtn(w[0])}<span><b lang="fr" class="text-slate-900">${escapeHtml(w[0])}</b> <span class="text-slate-500">· ${escapeHtml(w[1])}</span></span></li>`).join('')}</ul>`
+                body = words.length ? `<p class="text-sm text-slate-600">${words.length} words from this theme's sample answers.</p>${window.StarWords ? StarWords.helpHtml() : ''}<ul class="divide-y divide-slate-100">${words.map(w => `<li class="py-2 flex gap-2 items-center">${sayBtn(w[0])}<span class="flex-1 min-w-0"><b lang="fr" class="text-slate-900">${escapeHtml(w[0])}</b> <span class="text-slate-500">· ${escapeHtml(w[1])}</span></span>${window.StarWords ? StarWords.btn(w[0], w[1]) : ''}</li>`).join('')}</ul>`
                     : '<p class="text-sm text-slate-500">No sample answers in this theme yet, so no word list.</p>';
             }
             box.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">

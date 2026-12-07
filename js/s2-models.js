@@ -17,7 +17,7 @@
     }
     const text = (m) => [m.o, ...m.q.map(q => q[0]), m.c].join(' ');
     function wordsHtml(m) {
-        return `<ul class="divide-y divide-slate-100">${m.w.map(w => `<li class="py-2 flex gap-2 items-center">${say(w[0], 'Listen to ' + w[0])}<span><b lang="fr" class="text-slate-900">${esc(w[0])}</b> <span class="text-slate-500">· ${esc(w[1])}</span></span></li>`).join('')}</ul>`;
+        return `${window.StarWords ? StarWords.helpHtml() : ''}<ul class="divide-y divide-slate-100">${m.w.map(w => `<li class="py-2 flex gap-2 items-center">${say(w[0], 'Listen to ' + w[0])}<span class="flex-1 min-w-0"><b lang="fr" class="text-slate-900">${esc(w[0])}</b> <span class="text-slate-500">· ${esc(w[1])}</span></span>${(window.StarWords ? StarWords.btn(w[0], w[1], '') : '')}</li>`).join('')}</ul>`;
     }
     let p = null;
     const models = () => p || (p = fetch('content/tcf/s2-models.json').then(r => r.ok ? r.json() : {}).catch(() => { p = null; return {}; }));
