@@ -462,8 +462,7 @@
         const mineWords = () => starredKeys().map(k => wordCache[k]).filter(Boolean);
         // ⭐ My words tab: every word of the written sample answers (content/tcf/sample-words.json, made by
         // tools/exam-bank/sample_words.py), filtered by theme or ⭐ starred; your starred words from elsewhere are added
-        let sampleWords = null, sampleLoading = null, mineShown = 100;
-        let mineFilter = store.get('mine_filter', { th: 'all', star: false });
+        let sampleWords = null, sampleLoading = null;
         function loadSampleWords() {
             if (sampleWords) return Promise.resolve(sampleWords);
             return sampleLoading || (sampleLoading = fetch('content/tcf/sample-words.json').then(r => r.ok ? r.json() : { w: [] }).catch(() => ({ w: [] }))
@@ -475,13 +474,8 @@
             mineWords().forEach(w => { if (!have.has(w.key)) list.unshift({ key: w.key, fr: w.fr, en: w.en, th: [], src: '', exFr: w.exFr || '' }); });
             return list;
         }
-        function mineFiltered() {
-            const S = store.get('star_words', {});
-            return allMine().filter(w => (mineFilter.th === 'all' || w.th.includes(Number(mineFilter.th))) && (!mineFilter.star || isStarred(w.key, S)));
-        }
         const deckWord = (w) => ({ key: w.key, fr: w.fr, en: w.en, pron: '', note: '', ipa: '', gender: '', pos: '', register: '', exFr: w.exFr || '', exEn: '' });
-        // ⭐ tapped on the My words tab: update the ⭐ Starred count (the word stays in the list, so a mis-tap can be undone)
-        window.addEventListener('starwords', () => { const c = document.querySelector('[data-mine-star="1"] span'); if (c) { const S = store.get('star_words', {}); c.textContent = allMine().filter(w => (mineFilter.th === 'all' || w.th.includes(Number(mineFilter.th))) && isStarred(w.key, S)).length; } });
+        window.addEventListener('starwords', () => { if (typeof mineStars === 'function') mineStars(); });
         loadSampleWords().then(() => { const b = document.querySelector('#topic-levels [data-level="MINE"] span'); if (b) b.textContent = allMine().length.toLocaleString('en'); });
 
         // ---------- Decks ----------
@@ -665,8 +659,9 @@
                     next = { id: 'review', title: 'Review', words: dueWords() };
                 } else if (type === 'mine') {
                     await loadSampleWords();
-                    const th = mineFilter.th !== 'all' && window.themeById ? themeById(Number(mineFilter.th)) : null;
-                    next = { id: 'mine', title: `⭐ My words${mineFilter.star ? ' · starred' : ''}${th ? ' · ' + th.name : ''}`, words: mineFiltered().map(deckWord) };
+                    const byKey = new Map(allMine().map(w => [w.key, w]));
+                    const picked = minePractise ? minePractise.map(k => byKey.get(k)).filter(Boolean) : allMine().filter(w => isStarred(w.key));
+                    next = { id: 'mine', title: minePractise ? `⭐ My words · ${picked.length.toLocaleString('en')} words` : '⭐ My words · starred', words: picked.map(deckWord) };
                     if (topic && topic.id === 'mine') { $('deck-title').textContent = next.title; document.title = `${next.title} - Vocabulary`; }
                 } else if (type === 'lesson') {
                     next = { id: value, title: '', words: [] };
@@ -1781,47 +1776,49 @@
             $('topic-progress').classList.add('hidden');
             loadDeck(tp.id === 'review' || tp.id === 'mine' ? tp.id : tp.lex ? tp.id : tp.n ? `theme:${tp.n}` : tp.freq || tp.tcf ? tp.id : `lesson:${l.id}`);
         }
-        async function renderMine() {
-            const box = $('mine-view');
-            if (!sampleWords) { box.innerHTML = '<p class="text-sm text-slate-500 animate-pulse">Loading your words…</p>'; await loadSampleWords(); if (box.classList.contains('hidden')) return; }
-            const S = store.get('star_words', {}), all = allMine();
-            const inTh = mineFilter.th === 'all' ? all : all.filter(w => w.th.includes(Number(mineFilter.th)));
-            const ws = mineFiltered(), starredN = inTh.filter(w => isStarred(w.key, S)).length;
-            const due = ws.filter(isDue).length, known = ws.filter(w => (progress[w.key] || {}).box >= 4).length, learning = ws.filter(w => statusOf(w) === 'learning').length;
-            const byTh = {};
-            all.forEach(w => w.th.forEach(t => { byTh[t] = (byTh[t] || 0) + 1; }));
-            const themes = Object.keys(byTh).map(Number).sort((a, b) => a - b);
-            const thName = (id) => { const t = window.themeById && themeById(id); return t ? `${t.emoji || t.e || ''} ${t.name}`.trim() : `Theme ${id}`; };
-            const chip = (on, attr, label) => `<button type="button" ${attr} aria-pressed="${on}" class="min-h-[40px] px-3 rounded-full border text-sm font-bold ${on ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-300 text-slate-700'}">${label}</button>`;
-            box.innerHTML = `<p class="text-sm text-slate-600">All the words of the sample answers (Speaking Tâche 2–3 and Writing Tâche 1–3). Choose a theme, practise them with flashcards, and tap ☆ on the ones you want to keep in view.</p>
-                <div class="flex flex-wrap items-center gap-2">
-                    <select data-mine-th aria-label="Theme" class="min-h-[44px] px-3 text-base sm:text-sm bg-white border border-slate-200 rounded-xl" style="max-width:100%">
-                        <option value="all">All themes (${all.length.toLocaleString('en')})</option>
-                        ${themes.map(id => `<option value="${id}" ${String(id) === String(mineFilter.th) ? 'selected' : ''}>${escapeHtml(thName(id))} (${byTh[id]})</option>`).join('')}
-                    </select>
-                    ${chip(!mineFilter.star, 'data-mine-star="0"', `All <span class="font-semibold opacity-80">${inTh.length.toLocaleString('en')}</span>`)}
-                    ${chip(mineFilter.star, 'data-mine-star="1"', `⭐ Starred <span class="font-semibold opacity-80">${starredN}</span>`)}
-                </div>
-                ${ws.length ? `<div class="flex flex-wrap items-center gap-3 bg-amber-50 border border-amber-200 rounded-2xl p-4">
-                    <span class="flex-1 min-w-0"><b class="block text-slate-900">${ws.length.toLocaleString('en')} words</b><span class="text-sm text-slate-600">${known} known · ${learning} learning · ${due} due now</span></span>
-                    <a href="vocab.html?topic=mine&amp;step=practise" data-topic="mine" class="min-h-[44px] inline-flex items-center px-4 bg-slate-900 hover:bg-slate-700 text-white font-bold rounded-xl">🃏 Practise${due ? ` (${due} due)` : ''}</a>
-                </div>
-                <ul class="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 px-4">${ws.slice(0, mineShown).map(w => { const st = statusOf(w);
-                    return `<li class="py-2.5 flex items-center gap-3"><span class="flex-1 min-w-0"><b lang="fr" class="text-slate-900">${escapeHtml(w.fr)}</b> <span class="text-slate-500">· ${escapeHtml(w.en)}</span>${w.exFr ? `<span lang="fr" class="block text-sm text-slate-600">${escapeHtml(w.exFr)}</span>` : ''}</span>
-                        ${st !== 'new' ? `<span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_STYLE[st][1]}">${STATUS_STYLE[st][0]}</span>` : ''}${window.StarWords ? StarWords.btn(w.fr, w.en, w.exFr) : ''}</li>`; }).join('')}</ul>
-                ${ws.length > mineShown ? `<button type="button" data-mine-more class="w-full min-h-[48px] bg-white border border-slate-200 hover:border-indigo-300 rounded-xl font-semibold">Show more (${(ws.length - mineShown).toLocaleString('en')} left)</button>` : ''}`
-                : `<div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2"><p class="font-bold text-slate-900">No starred words${mineFilter.th !== 'all' ? ' in this theme' : ''} yet</p>
-                    <p class="text-sm text-slate-600">Tap ☆ on a word (here, or in the 🔤 Words tab of Speaking and Writing) to keep it in this list.</p></div>`}`;
+        // ⭐ My words tab: the same list as Words by ear (js/word-list.js): search, theme menu, filters (how often the word
+        // comes up in the sample answers, starred, Speaking/Writing), Play list, Copy, ✓ learned, Review, ☆ and 🃏 Practise
+        let mineList = null, minePractise = null;
+        const FREQ = (n) => n >= 5 ? 'core' : n >= 3 ? 'freq' : n === 2 ? 'two' : 'one';
+        function mountMine() {
+            if (mineList) { mineStars(); return; }
+            $('mine-view').innerHTML = `<p class="text-sm text-slate-600">Every word of the sample answers (Speaking Tâche 2–3, Writing Tâche 1–3), the most useful first. Start with <b>🔥 Core</b> (in 5+ answers), then <b>Frequent</b>: the words in one answer only can wait. Tap ☆ to keep a word, ✓ when you know it.</p><div id="mine-list"></div>`;
+            const S = store.get('star_words', {});
+            mineList = WordList.mount($('mine-list'), {
+                url: 'content/tcf/sample-words.json', key: 'vocab_mine', noun: 'words', hookLang: 'fr', hookName: 'the example sentence',
+                placeholder: 'Search French or English, e.g. loyer, rent',
+                groups: [
+                    { key: 'f', label: 'How often in the answers', items: [['core', '🔥 Core (5+ answers)'], ['freq', 'Frequent (3–4)'], ['two', 'In 2 answers'], ['one', 'In 1 answer']] },
+                    { key: 'st', label: 'Starred', items: [['yes', '⭐ Starred'], ['no', 'Not starred']] },
+                    { key: 'k', label: 'Used in', items: [['s', 'Speaking'], ['w', 'Writing'], ['b', 'Speaking and Writing']] }
+                ],
+                prep: (j) => {
+                    const ths = [...new Set(j.w.flatMap(r => r[2]))].sort((a, b) => a - b);
+                    const thName = (id) => { const t = window.themeById && themeById(id); return t ? `${t.e || ''} ${t.name}`.trim() : `Theme ${id}`; };
+                    return {
+                        topics: ths.map(id => ({ id: String(id), name: thName(id) })),
+                        items: j.w.map(([fr, en, th, src, ex, n], i) => {
+                            n = n || 1;
+                            const f = FREQ(n), sp = /S/.test(src), wr = /W/.test(src), k = WordBank.key(fr);
+                            return { id: k, n: i + 1, fr, say: fr, en, hooks: ex ? [ex] : [], ex: '', exe: '',
+                                tags: [...(f === 'core' ? [['xb', '🔥 Core']] : f === 'freq' ? [['', 'Frequent']] : []), ['', `${n} answer${n === 1 ? '' : 's'}`], ['lvl', sp && wr ? 'Speaking · Writing' : sp ? 'Speaking' : 'Writing']],
+                                g: { f, st: isStarred(k, S) ? 'yes' : 'no', k: sp && wr ? 'b' : sp ? 's' : 'w' }, topics: th.map(String),
+                                key: ByEar.norm(fr + ' ' + en + ' ' + (ex || '')),
+                                detail: `<div class="m">${th.map(t => escapeHtml(thName(t))).join(' · ')}</div><div class="m">In ${n} sample answer${n === 1 ? '' : 's'}: ${escapeHtml(src.replace(/S(\d)/g, 'Speaking T$1').replace(/W(\d)/g, 'Writing T$1').split(' ').join(', '))}</div>` };
+                        })
+                    };
+                },
+                practise: (list) => { minePractise = list.map(it => it.id); openTopic('mine', 'practise', true); },
+                rowExtra: (it) => window.StarWords ? StarWords.btn(it.fr, it.en, it.hooks[0] || '') : ''
+            });
         }
-        document.addEventListener('change', (e) => {
-            const sel = e.target.closest('[data-mine-th]');
-            if (sel) { mineFilter.th = sel.value; mineShown = 100; store.set('mine_filter', mineFilter); renderMine(); }
-        });
-        document.addEventListener('click', (e) => {
-            const st = e.target.closest('[data-mine-star]');
-            if (st) { mineFilter.star = st.dataset.mineStar === '1'; mineShown = 100; store.set('mine_filter', mineFilter); renderMine(); return; }
-            if (e.target.closest('[data-mine-more]')) { mineShown += 200; renderMine(); }
-        });
+        // ☆ tapped (here or elsewhere): update the "Starred" filter values
+        function mineStars() {
+            if (!mineList) return;
+            const S = store.get('star_words', {});
+            mineList.items().forEach(it => { it.g.st = isStarred(it.id, S) ? 'yes' : 'no'; });
+            if (!$('mine-view').classList.contains('hidden')) mineList.redraw();
+        }
         function showTopics(push) {
             topic = null;
             if (push) history.pushState({}, '', 'vocab.html');
@@ -1936,7 +1933,7 @@
             const ear = level === 'EAR' && !words.length, mine = level === 'MINE' && !words.length;
             $('ear-words').classList.toggle('hidden', !ear); $('mine-view').classList.toggle('hidden', !mine); $('topic-grid').classList.toggle('hidden', ear || mine); $('topic-tools').classList.toggle('hidden', ear || mine);
             if (ear) { mountEarWords(); return; }
-            if (mine) { renderMine(); return; }
+            if (mine) { mountMine(); return; }
             if (window.ByEar && ByEar.Player.current) ByEar.Player.current.stop();
             // search: topic titles, and the words inside each topic (French and English); a search word must start a word
             const titleHit = (x) => words.every(w => startsWord(plain(x.title + ' ' + (x.lesson ? x.lesson.title : '')), w));

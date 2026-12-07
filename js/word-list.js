@@ -7,6 +7,9 @@
 //           groups: [{ key, label, items: [[value, label]] }], example (true: the Play list can read the example) }
 //   item = { id, n (number shown), fr, say, en, tags: [[class, text]], hooks: [text], pic, g: { groupKey: value },
 //            topics: [id], detail (HTML shown when the row is opened), ex, exe, key (search text) }
+//   optional: hookLang ('fr' when the "hook" column holds French), hookName (its name in the Play list options),
+//             practise(list) (adds 🃏 Practise for the words shown), rowExtra(it) (HTML after the row's buttons)
+//   returns { stop(), redraw(), items() } (redraw after changing items' g values from outside)
 (function () {
 'use strict';
 const esc = ByEar.esc, norm = ByEar.norm;
@@ -59,7 +62,8 @@ function mount(el, cfg) {
             <input type="search" class="wl-search" data-r="q" placeholder="${esc(cfg.placeholder || 'Search French or English')}" aria-label="Search the ${esc(noun)}">
             <select class="wl-sel" data-r="topic" aria-label="Topic"><option value="">All topics</option></select>
             <button type="button" class="wl-btn" data-r="fbtn" aria-expanded="false">Filters <span class="wl-badge" data-r="badge" hidden></span></button>
-            <button type="button" class="wl-btn pri" data-r="play">${MEDIA_ICON.play(16)} Play list</button>
+            ${cfg.practise ? '<button type="button" class="wl-btn pri" data-r="practise">🃏 Practise</button>' : ''}
+            <button type="button" class="wl-btn${cfg.practise ? '' : ' pri'}" data-r="play">${MEDIA_ICON.play(16)} Play list</button>
             <button type="button" class="wl-btn" data-r="copy" title="Copy the ${esc(noun)} shown, to paste into Excel or Sheets">Copy</button>
         </div>
         <div class="wl-panel" data-r="panel" hidden>
@@ -67,7 +71,7 @@ function mount(el, cfg) {
             <div class="wl-opts">
                 <span class="font-bold text-slate-700">Play list reads the French, then</span>
                 <label><input type="checkbox" data-o="mean"> the meaning</label>
-                <label><input type="checkbox" data-o="hook"> the memory hook</label>
+                <label><input type="checkbox" data-o="hook"> ${esc(cfg.hookName || 'the memory hook')}</label>
                 ${cfg.example ? '<label><input type="checkbox" data-o="ex"> the example</label>' : ''}
                 <label>Speed <select data-r="rate"><option value="1">Normal</option><option value="0.85">A little slower</option><option value="0.7">Slow</option></select></label>
                 <label><input type="checkbox" data-o="hideLearned"> Hide ${esc(noun)} I've ticked as learned</label>
@@ -100,9 +104,9 @@ function mount(el, cfg) {
                 <span class="be-num">${it.n}</span>
                 <div class="be-w"><div class="be-word"><button type="button" class="be-spk main" data-act="say" aria-label="Hear ${esc(it.fr)}">${ByEar.icons.SPK}</button><span lang="fr">${esc(it.fr)}</span></div><span class="be-mean">${esc(it.en)}</span></div>
                 <div class="be-tags">${it.tags.map(([c, t]) => c === 'lvl' ? `<span class="be-lvl">${esc(t)}</span>` : c === 'xb' ? `<span class="be-tag" style="background:#fef3c7;color:#92400e">${esc(t)}</span>` : `<span class="be-tag ${c}">${esc(t)}</span>`).join('')}</div>
-                <div class="be-hook">${it.pic ? `<span class="be-pic" role="img" aria-label="Picture for ${esc(it.fr)}">${it.pic}</span>` : ''}${it.hooks.length ? `<button type="button" class="be-spk" data-act="hook" aria-label="Hear the memory hook">${ByEar.icons.SPK}</button><span class="wl-hooks">${it.hooks.map(h => `<span>${esc(h)}</span>`).join('')}</span>` : '<span class="be-empty">No hook needed</span>'}</div>
+                <div class="be-hook">${it.pic ? `<span class="be-pic" role="img" aria-label="Picture for ${esc(it.fr)}">${it.pic}</span>` : ''}${it.hooks.length ? `<button type="button" class="be-spk" data-act="hook" aria-label="Hear ${esc(cfg.hookName || 'the memory hook')}">${ByEar.icons.SPK}</button><span class="wl-hooks"${cfg.hookLang ? ` lang="${cfg.hookLang}"` : ''}>${it.hooks.map(h => `<span>${esc(h)}</span>`).join('')}</span>` : `<span class="be-empty">${cfg.hookLang ? '' : 'No hook needed'}</span>`}</div>
                 <span class="wl-acts"><button type="button" class="wl-rev" data-act="review" aria-label="Add ${esc(it.fr)} to Review" title="Add to Review"${inReview(it) ? ' disabled' : ''}>${inReview(it) ? 'In Review' : 'Review'}</button>
-                <button type="button" class="be-learn" data-act="learn" aria-pressed="${known(it)}" aria-label="I know ${esc(it.fr)}" title="I know it">${ByEar.icons.TICK}</button></span>
+                <button type="button" class="be-learn" data-act="learn" aria-pressed="${known(it)}" aria-label="I know ${esc(it.fr)}" title="I know it">${ByEar.icons.TICK}</button>${cfg.rowExtra ? cfg.rowExtra(it) : ''}</span>
             </div>
             <div class="be-detail"${open ? '' : ' hidden'}>${open ? `<div class="wl-detail">${it.detail}</div>` : ''}</div>
         </div>`;
@@ -127,7 +131,7 @@ function mount(el, cfg) {
         const r = a.closest('.be-item'), it = r && ITEMS.find(x => x.id === r.dataset.id); if (!it) return;
         if (a.dataset.act === 'open') toggle(it.id);
         else if (a.dataset.act === 'say') ByEar.say(it.say, 'fr');
-        else if (a.dataset.act === 'hook') ByEar.say(it.hooks.join(' '), 'en');
+        else if (a.dataset.act === 'hook') ByEar.say(it.hooks.join(' '), cfg.hookLang || 'en');
         else if (a.dataset.act === 'ex') ByEar.say(it.ex, 'fr');
         else if (a.dataset.act === 'learn') {
             const on = !known(it);
@@ -159,7 +163,7 @@ function mount(el, cfg) {
     R('rate').addEventListener('change', (e) => ByEar.setRate(+e.target.value));
 
     const player = new ByEar.Player({
-        steps: (it) => [[it.say, 'fr']].concat(opts.mean ? [[it.en, 'en']] : [], opts.hook && it.hooks.length ? [[it.hooks.join(' '), 'en']] : [], opts.ex && it.ex ? [[it.ex, 'fr']] : []),
+        steps: (it) => [[it.say, 'fr']].concat(opts.mean ? [[it.en, 'en']] : [], opts.hook && it.hooks.length ? [[it.hooks.join(' '), cfg.hookLang || 'en']] : [], opts.ex && it.ex ? [[it.ex, 'fr']] : []),
         label: (it) => it.fr,
         onItem: (it, i) => {
             if (i >= shownN) { shownN = Math.ceil((i + 1) / 60) * 60; draw(); }
@@ -175,6 +179,7 @@ function mount(el, cfg) {
         const at = fromId != null ? Math.max(0, list.findIndex(x => x.id === fromId)) : 0;
         player.start(list, at); R('play').innerHTML = `${MEDIA_ICON.stop(16)} Stop`;
     });
+    if (cfg.practise) R('practise').addEventListener('click', () => { if (list.length) cfg.practise(list); });
     R('copy').addEventListener('click', async () => {
         const q = ByEar.cell;
         const head = ['No.', 'French', 'Meaning', 'Tags', 'Memory hook'].concat(cfg.example ? ['Example', 'Example in English'] : []);
@@ -198,7 +203,7 @@ function mount(el, cfg) {
         chipsUi = ByEar.chips(R('chips'), cfg.groups, F, (g, v) => ITEMS.filter(it => passes(it, g) && it.g[g] === v).length, () => { save(); shownN = 60; draw(); });
         draw();
     }).catch(err => { R('count').textContent = err.message + ' Reload the page to try again.'; });
-    return { stop: () => player.stop() };
+    return { stop: () => player.stop(), redraw: () => { if (ITEMS.length) { if (chipsUi) chipsUi.redraw(); draw(); } }, items: () => ITEMS };
 }
 window.WordList = { mount };
 })();
