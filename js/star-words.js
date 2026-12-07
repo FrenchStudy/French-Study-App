@@ -51,6 +51,7 @@
         else if (!on) WordBank.cacheOnly(w);                  // already in Review: just make sure it has a card
         else if (box === 1) WordBank.setKnown(w, false);      // unstarred before any practice: out of Review too
         refresh();
+        try { window.dispatchEvent(new CustomEvent('starwords')); } catch (e) {}
     });
     window.addEventListener('wordbank', () => refresh());
     // Buttons drawn later (tabs, panels) get their state when they appear
@@ -59,7 +60,7 @@
     // A short line above a word list: what ☆ does, and a link to Review with today's count
     function helpHtml() {
         const c = counts();
-        return `<p class="text-sm text-slate-600 pb-1">Tap <b>☆</b> on the words you want to use yourself: they go to <b>Vocab → ⭐ My exam words</b>, which shows each word again just before you forget it. ${c.mine ? `<a href="vocab.html?topic=mine&amp;step=practise" class="font-semibold text-indigo-700 hover:underline whitespace-nowrap">⭐ Practise my exam words${c.mine ? ` (${c.mine})` : ''}</a>` : ''}</p>`;
+        return `<p class="text-sm text-slate-600 pb-1">Tap <b>☆</b> on the words you want to use yourself: they go to <b>Vocab → ⭐ My words</b>, which shows each word again just before you forget it. ${c.mine ? `<a href="vocab.html?topic=mine&amp;step=practise" class="font-semibold text-indigo-700 hover:underline whitespace-nowrap">⭐ Practise my words${c.mine ? ` (${c.mine})` : ''}</a>` : ''}</p>`;
     }
     window.StarWords = { btn, refresh, counts, helpHtml };
 })();
