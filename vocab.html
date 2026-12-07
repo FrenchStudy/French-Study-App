@@ -55,6 +55,7 @@
     <script src="js/lesson-kit.js"></script>
     <script src="js/opposites-page.js"></script>
     <script src="js/word-bank.js"></script>
+    <script src="js/star-words.js"></script>
     <script src="js/by-ear-kit.js"></script>
     <script src="js/word-list.js"></script>
 </head>
@@ -90,12 +91,8 @@
                         </details>
                     </div>
                 </div>
-                <!-- ⭐ My exam words: shown once a word has been starred in Speaking or Writing -->
-                <a id="mine-card" href="vocab.html?topic=mine&amp;step=practise" data-topic="mine" class="hidden flex items-center gap-3 p-4 bg-amber-50 border border-amber-200 hover:border-amber-400 rounded-2xl">
-                    <span class="text-2xl" aria-hidden="true">⭐</span>
-                    <span class="flex-1 min-w-0"><b class="block text-slate-900">My exam words</b><span id="mine-sub" class="text-sm text-slate-600"></span></span>
-                    <span class="text-sm font-bold text-amber-700 whitespace-nowrap">Practise →</span>
-                </a>
+                <!-- ⭐ My words tab: the words starred in Speaking and Writing (js/star-words.js) -->
+                <div id="mine-view" class="hidden space-y-3"></div>
                 <div id="topic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 <!-- Words by ear: 3,000 words A1–C2 (content/by-ear/words.json; the 1,066 Mon lexique TCF words in amber), shown by js/word-list.js -->
                 <div id="ear-words" class="hidden"></div>
@@ -338,6 +335,8 @@
         const saveProgress = () => store.set('vocab_progress', progress);
         // Words by ear and the other lists write the same store (js/word-bank.js): reload it so this page never saves an old copy over them
         window.addEventListener('wordbank', () => { progress = store.get('vocab_progress', {}); wordCache = store.get('vocab_words', {}); });
+        // ⭐ un-starred on the My words tab: redraw the tab (a word stays on the list until the page is redrawn, so a mis-tap can be undone)
+        window.addEventListener('starwords', () => { const b = document.querySelector('#topic-levels [data-level="MINE"] span'); if (b) b.textContent = mineWords().length; });
 
         // ---------- Word helpers ----------
         const ARTICLE = /^(le |la |les |l['’]|un |une )/i;
@@ -639,7 +638,7 @@
                 } else if (type === 'review') {
                     next = { id: 'review', title: 'Review', words: dueWords() };
                 } else if (type === 'mine') {
-                    next = { id: 'mine', title: '⭐ My exam words', words: mineWords() };
+                    next = { id: 'mine', title: '⭐ My words', words: mineWords() };
                 } else if (type === 'lesson') {
                     next = { id: value, title: '', words: [] };
                 } else {
@@ -1710,7 +1709,7 @@
         }
         function resolveTopic(id) {
             if (id === 'review') return { id: 'review', title: 'Review', level: '' };
-            if (id === 'mine') return { id: 'mine', title: '⭐ My exam words', level: '' };
+            if (id === 'mine') return { id: 'mine', title: '⭐ My words', level: '' };
             if (!adm() && (String(id).startsWith('freq:') || (topicById(id) || {}).exam)) return null;   // admin-only lists
             if (String(id).startsWith('tcf:')) return { id, tcf: String(id).slice(4), title: 'Exam theme words', level: '' };
             return topicById(id) || (String(id).startsWith('freq:') ? freqTopic(id) : null);
@@ -1753,16 +1752,19 @@
             $('topic-progress').classList.add('hidden');
             loadDeck(tp.id === 'review' || tp.id === 'mine' ? tp.id : tp.lex ? tp.id : tp.n ? `theme:${tp.n}` : tp.freq || tp.tcf ? tp.id : `lesson:${l.id}`);
         }
-        function renderMineCard() {
+        function renderMine() {
             const ws = mineWords(), due = ws.filter(isDue).length, known = ws.filter(w => (progress[w.key] || {}).box >= 4).length;
-            // Always shown, so it can be found; with no starred word yet it explains how to add some and opens Speaking
-            const card = $('mine-card');
-            card.classList.remove('hidden');
-            if (ws.length) { card.href = 'vocab.html?topic=mine&step=practise'; card.dataset.topic = 'mine'; }
-            else { card.href = 'speaking.html'; delete card.dataset.topic; }
-            card.lastElementChild.textContent = ws.length ? 'Practise →' : 'Go to Speaking →';
-            $('mine-sub').textContent = ws.length ? `${ws.length} starred in Speaking and Writing · ${due ? due + ' due now' : 'nothing due now'} · ${known} known`
-                : 'No words yet. In Speaking, open a Tâche 2 or 3 question, go to the 🔤 Words tab and tap ☆ on the words you want to learn.';
+            $('mine-view').innerHTML = !ws.length ? `<div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+                    <p class="font-bold text-slate-900">No words yet</p>
+                    <p class="text-sm text-slate-600">In Speaking or Writing, open a question, go to the 🔤 Words tab and tap ☆ on the words you want to learn. They appear here, and Vocab shows each one again just before you forget it.</p>
+                    <a href="speaking.html" class="inline-block font-semibold text-indigo-700 hover:underline">Go to Speaking →</a> · <a href="writing.html" class="inline-block font-semibold text-indigo-700 hover:underline">Go to Writing →</a>
+                </div>` : `<div class="flex flex-wrap items-center gap-3 bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                    <span class="flex-1 min-w-0"><b class="block text-slate-900">⭐ My words: ${ws.length}</b><span class="text-sm text-slate-600">Starred in Speaking and Writing · ${due ? due + ' due now' : 'nothing due now'} · ${known} known</span></span>
+                    <a href="vocab.html?topic=mine&amp;step=practise" data-topic="mine" class="min-h-[44px] inline-flex items-center px-4 bg-slate-900 hover:bg-slate-700 text-white font-bold rounded-xl">🃏 Practise${due ? ` (${due} due)` : ''}</a>
+                </div>
+                <ul class="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 px-4">${ws.map(w => { const st = statusOf(w);
+                    return `<li class="py-2.5 flex items-center gap-3"><span class="flex-1 min-w-0"><b lang="fr" class="text-slate-900">${escapeHtml(w.fr)}</b> <span class="text-slate-500">· ${escapeHtml(w.en)}</span>${w.exFr ? `<span lang="fr" class="block text-sm text-slate-600">${escapeHtml(w.exFr)}</span>` : ''}</span>
+                        <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_STYLE[st][1]}">${STATUS_STYLE[st][0]}</span>${window.StarWords ? StarWords.btn(w.fr, w.en, w.exFr) : ''}</li>`; }).join('')}</ul>`;
         }
         function showTopics(push) {
             topic = null;
@@ -1771,7 +1773,6 @@
             $('topics-view').classList.remove('hidden');
             document.title = 'Vocabulary - Apprendre le Français';
             renderTopics();
-            renderMineCard();
             $('scroller').scrollTop = 0;
         }
 
@@ -1800,7 +1801,7 @@
         function currentLevel() {
             const levels = [...new Set(shownTopics().map(x => x.level))];
             const saved = store.get('vocab_level', null);
-            if (levels.includes(saved) || (saved === 'EAR' && adm())) return saved;
+            if (levels.includes(saved) || (saved === 'EAR' && adm()) || saved === 'MINE') return saved;
             const profileLevel = (LocalStore.get('fs_profile', {}) || {}).level;
             return levels.includes(profileLevel) ? profileLevel : levels[0];
         }
@@ -1873,12 +1874,13 @@
                 const on = lv === level && !words.length;
                 return `<button type="button" role="tab" aria-selected="${on}" data-level="${lv}" style="white-space:nowrap" class="shrink-0 px-2.5 py-1.5 rounded-lg text-sm font-bold transition ${on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">
                     ${levelLabel(lv)}<span class="ml-1.5 text-xs font-semibold ${on ? lvStyle(lv)[0] : 'text-slate-400'}">${n}/${list.length}${lv === 'TOP' ? ' sets' : ''}</span></button>`;
-            }).join('') + (!adm() ? '' : `<button type="button" role="tab" aria-selected="${level === 'EAR' && !words.length}" data-level="EAR" style="white-space:nowrap" class="shrink-0 px-2.5 py-1.5 rounded-lg text-sm font-bold transition ${level === 'EAR' && !words.length ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">🎧 Words by ear<span class="ml-1.5 text-xs font-semibold text-slate-400">3,000</span></button>`);
+            }).join('') + `<button type="button" role="tab" aria-selected="${level === 'MINE' && !words.length}" data-level="MINE" style="white-space:nowrap" class="shrink-0 px-2.5 py-1.5 rounded-lg text-sm font-bold transition ${level === 'MINE' && !words.length ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">⭐ My words<span class="ml-1.5 text-xs font-semibold ${level === 'MINE' && !words.length ? 'text-amber-600' : 'text-slate-400'}">${mineWords().length}</span></button>` + (!adm() ? '' : `<button type="button" role="tab" aria-selected="${level === 'EAR' && !words.length}" data-level="EAR" style="white-space:nowrap" class="shrink-0 px-2.5 py-1.5 rounded-lg text-sm font-bold transition ${level === 'EAR' && !words.length ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">🎧 Words by ear<span class="ml-1.5 text-xs font-semibold text-slate-400">3,000</span></button>`);
             { const bar = $('topic-levels'), on = bar.querySelector('[aria-selected="true"]');   // one row: keep the chosen level in view
               if (on && (on.offsetLeft < bar.scrollLeft || on.offsetLeft + on.offsetWidth > bar.scrollLeft + bar.clientWidth)) bar.scrollLeft = on.offsetLeft - 8; }
-            const ear = level === 'EAR' && !words.length;
-            $('ear-words').classList.toggle('hidden', !ear); $('topic-grid').classList.toggle('hidden', ear); $('topic-tools').classList.toggle('hidden', ear);
+            const ear = level === 'EAR' && !words.length, mine = level === 'MINE' && !words.length;
+            $('ear-words').classList.toggle('hidden', !ear); $('mine-view').classList.toggle('hidden', !mine); $('topic-grid').classList.toggle('hidden', ear || mine); $('topic-tools').classList.toggle('hidden', ear);
             if (ear) { mountEarWords(); return; }
+            if (mine) { renderMine(); return; }
             if (window.ByEar && ByEar.Player.current) ByEar.Player.current.stop();
             // search: topic titles, and the words inside each topic (French and English); a search word must start a word
             const titleHit = (x) => words.every(w => startsWord(plain(x.title + ' ' + (x.lesson ? x.lesson.title : '')), w));
