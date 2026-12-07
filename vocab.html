@@ -1755,8 +1755,14 @@
         }
         function renderMineCard() {
             const ws = mineWords(), due = ws.filter(isDue).length, known = ws.filter(w => (progress[w.key] || {}).box >= 4).length;
-            $('mine-card').classList.toggle('hidden', !ws.length);
-            $('mine-sub').textContent = `${ws.length} starred in Speaking and Writing · ${due ? due + ' due now' : 'nothing due now'} · ${known} known`;
+            // Always shown, so it can be found; with no starred word yet it explains how to add some and opens Speaking
+            const card = $('mine-card');
+            card.classList.remove('hidden');
+            if (ws.length) { card.href = 'vocab.html?topic=mine&step=practise'; card.dataset.topic = 'mine'; }
+            else { card.href = 'speaking.html'; delete card.dataset.topic; }
+            card.lastElementChild.textContent = ws.length ? 'Practise →' : 'Go to Speaking →';
+            $('mine-sub').textContent = ws.length ? `${ws.length} starred in Speaking and Writing · ${due ? due + ' due now' : 'nothing due now'} · ${known} known`
+                : 'No words yet. In Speaking, open a Tâche 2 or 3 question, go to the 🔤 Words tab and tap ☆ on the words you want to learn.';
         }
         function showTopics(push) {
             topic = null;
