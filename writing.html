@@ -21,6 +21,9 @@
     <script src="js/tcf.js"></script>
     <script src="js/themes.js"></script>
     <script src="js/nclc.js"></script>
+    <script src="js/word-bank.js"></script>
+    <script src="js/star-words.js"></script>
+    <script src="js/w-models.js"></script>
     <style>
         .fix-del { text-decoration: line-through; text-decoration-thickness: 2px; }
         details > summary { list-style: none; } details > summary::-webkit-details-marker { display: none; }
@@ -65,6 +68,15 @@
             .sq-wide { display: block; }
             .sq-split { display: grid; grid-template-columns: 26rem minmax(0, 1fr); gap: 24px; align-items: start; }
             .sq-side { display: block; position: sticky; top: 0; max-height: calc(100vh - 10rem); overflow-y: auto; padding-right: 4px; }
+        }
+        .xq-grid { display: flex; flex-direction: column; gap: 16px; }
+        .xq-help { max-height: 65vh; overflow-y: auto; }
+        .xq-help [data-help] { display: none; }
+        .xq-help [data-help].on { display: block; }
+        @media (min-width: 1024px) {
+            .xq-grid { display: grid; grid-template-columns: 24rem minmax(0, 1fr); grid-template-areas: "help head" "help main"; grid-template-rows: auto 1fr; gap: 16px 24px; align-items: start; }
+            .xq-head { grid-area: head; } .xq-main { grid-area: main; }
+            .xq-help { grid-area: help; position: sticky; top: 0; max-height: calc(100vh - 6rem); overflow-y: auto; }
         }
     </style>
 </head>
@@ -140,23 +152,23 @@
             </div>
 
             <!-- ===== ONE TASK ===== -->
-            <div id="task-view" class="hidden space-y-4">
-                <div id="x-controls" class="sq-wide"></div>
-                <div class="sq-split">
-                <aside id="x-list" class="sq-side space-y-3" data-scroll-ok aria-label="Questions"></aside>
-                <div class="sq-main space-y-4 min-w-0">
-                <button id="back" type="button" class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All questions</button>
-                <div class="flex flex-col sm:flex-row sm:items-end gap-3">
-                    <div class="min-w-0 flex-1">
-                        <span id="crumb" class="text-xs font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600"></span>
-                        <h1 id="task-title" class="text-2xl lg:text-3xl font-black text-slate-900 leading-tight mt-2"></h1>
-                    </div>
-                    <button id="btn-another" type="button" class="hidden shrink-0 self-start sm:self-end min-h-[44px] px-4 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 font-semibold rounded-xl">🔀 New question</button>
+            <!-- One question. Laptop: help on the left (tabs: structure / words / phrases), the question and your text on the right.
+                 Phone: the question, then the help tabs, then your text. The question list is on the Questions page. -->
+            <div id="task-view" class="hidden space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="back" type="button" class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All questions</button>
+                    <span class="flex-1"></span>
+                    <span id="x-pos" class="text-sm text-slate-500"></span>
+                    <button id="x-prev" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40" aria-label="Previous question">‹<span class="hidden sm:inline"> Previous</span></button>
+                    <button id="x-next" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40" aria-label="Next question"><span class="hidden sm:inline">Next </span>›</button>
+                    <button id="btn-another" type="button" class="hidden min-h-[40px] px-3 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 text-sm font-semibold rounded-xl">🔀 New question</button>
                 </div>
-
-                <div class="flex flex-col gap-4">
-                    <!-- Task, checklist and word bank -->
-                    <aside class="space-y-3">
+                <div class="xq-grid">
+                    <div class="xq-head space-y-3 min-w-0">
+                        <div>
+                            <span id="crumb" class="text-xs font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600"></span>
+                            <h1 id="task-title" class="text-xl lg:text-2xl font-black text-slate-900 leading-tight mt-2"></h1>
+                        </div>
                         <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
                             <div class="flex items-center justify-between gap-2">
                                 <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Your task</h2>
@@ -168,24 +180,28 @@
                             <p id="task-fr" class="text-base text-slate-900 leading-relaxed whitespace-pre-line"></p>
                             <p id="task-en" class="hidden text-sm text-slate-500 leading-relaxed border-t border-slate-100 pt-2"></p>
                         </section>
-                        <section id="include-box" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                            <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Include</h2>
-                            <ul id="checklist" class="space-y-1.5 text-sm text-slate-700"></ul>
-                        </section>
-                        <details id="bank-box" class="bg-white border border-slate-200 rounded-2xl group">
-                            <summary class="cursor-pointer p-4 flex items-center justify-between">
-                                <span class="text-sm font-bold uppercase tracking-wide text-slate-500">Word bank</span>
-                                <span class="chev text-slate-400 transition" aria-hidden="true">▾</span>
-                            </summary>
-                            <div class="px-4 pb-4 space-y-2">
-                                <p class="text-xs text-slate-500">Tap a phrase to add it to your text.</p>
+                    </div>
+                    <!-- Help: one tab at a time -->
+                    <aside id="w-help" class="xq-help bg-white border border-slate-200 rounded-2xl p-3 space-y-3" data-scroll-ok aria-label="Help">
+                        <div id="help-tabs" class="sq-chips" role="tablist"></div>
+                        <div data-help="plan" class="space-y-3">
+                            <div id="plan-body"></div>
+                            <section id="include-box" class="space-y-2 border-t border-slate-100 pt-3">
+                                <h2 class="text-xs font-bold uppercase tracking-wide text-slate-500">Checklist</h2>
+                                <ul id="checklist" class="space-y-1.5 text-sm text-slate-700"></ul>
+                            </section>
+                        </div>
+                        <div data-help="words" class="space-y-3">
+                            <div id="model-words"></div>
+                            <section id="bank-box" class="space-y-1.5">
+                                <h2 class="text-xs font-bold uppercase tracking-wide text-slate-500">Theme words · tap to add</h2>
                                 <div id="bank" class="space-y-1.5"></div>
-                            </div>
-                        </details>
+                            </section>
+                        </div>
+                        <div data-help="phrases" id="phrases-body" class="space-y-2"></div>
                     </aside>
-
-                    <!-- Editor, model answer and feedback -->
-                    <div class="space-y-4 min-w-0">
+                    <!-- Your text, the model answer and the feedback -->
+                    <div class="xq-main space-y-4 min-w-0">
                         <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500">
                             <textarea id="text" rows="10" spellcheck="false" lang="fr" placeholder="Write your text in French here…" class="block w-full min-h-[14rem] p-4 text-base leading-relaxed text-slate-900 resize-y focus:outline-none"></textarea>
                             <div class="flex flex-wrap gap-1 px-3 py-2 border-t border-slate-100 bg-slate-50" aria-label="French letters">
@@ -211,8 +227,6 @@
                         <section id="feedback" class="hidden space-y-3"></section>
                         <section id="attempts" class="hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-2"></section>
                     </div>
-                </div>
-                </div>
                 </div>
             </div>
         </div>
@@ -315,6 +329,7 @@
         const saveSQ = () => store.set('writing_q', { task: SQ.task, theme: SQ.theme, src: SQ.src });
         let bankList = null, bankLoading = null, listShown = 60;
         function loadBankList() {
+            WModels.load();   // the model answers, for the 📖 marks
             if (bankList) return Promise.resolve(bankList);
             return bankLoading || (bankLoading = fetch('content/tcf/writing-list.json').then(r => { if (!r.ok) throw new Error('Could not load the questions.'); return r.json(); })
                 .then(d => (bankList = d.q)).catch(e => { bankLoading = null; throw e; }));
@@ -365,7 +380,7 @@
         }
         function qCardHtml(q, current) {
             const th = themeOf(q.th), st = LEVEL_STYLE[q.level] || LEVEL_STYLE.B1;
-            const badge = q.s === 'exam' ? `<span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">📋 Past exam #${q.n}${q.f ? ` · seen ${q.f}×` : ''}</span>`
+            const badge = q.s === 'exam' ? `<span class="flex flex-wrap gap-1"><span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">📋 Past exam #${q.n}${q.f ? ` · seen ${q.f}×` : ''}</span>${WModels.has(q.t, q.n) ? '<span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full">📖 Model answer</span>' : ''}</span>`
                 : q.s === 'pack' ? `<span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">📖 ${th ? th.e + ' ' + escapeHtml(th.name) : 'Practice'}</span>`
                 : q.s === 'everyday' ? `<span class="text-xs font-bold ${st[0]} ${st[1]} px-2 py-0.5 rounded-full">📗 ${escapeHtml(q.level)} · ${escapeHtml(q.type)}</span>`
                 : `<span class="text-xs font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full">${q.posted ? '📝 Pasted' : '✨ Made for you'}${q.level ? ' · ' + escapeHtml(q.level) : ''}</span>`;
@@ -382,16 +397,38 @@
                 + (list.length > listShown ? `<button type="button" data-sq-more class="w-full min-h-[48px] bg-white border border-slate-200 hover:border-indigo-300 rounded-xl font-semibold">Show more (${list.length - listShown} left)</button>` : '');
         }
         async function renderQuestions() {
-            try { await loadBankList(); } catch (e) { $('q-list').innerHTML = `<p class="text-sm text-rose-700">${escapeHtml(e.message)}</p>`; return; }
+            try { await Promise.all([loadBankList(), WModels.load()]); } catch (e) { $('q-list').innerHTML = `<p class="text-sm text-rose-700">${escapeHtml(e.message)}</p>`; return; }
             $('q-controls').innerHTML = controlsHtml();
             $('q-list').innerHTML = listHtml(null);
         }
+        // On an open question: its place in the chosen list, with ‹ Previous / Next ›
+        let xNav = { prev: null, next: null };
         async function renderSide() {
             try { await loadBankList(); } catch (e) { return; }
-            $('x-controls').innerHTML = controlsHtml();
-            $('x-list').innerHTML = listHtml(task && task.id);
-            const cur = $('x-list').querySelector('[aria-current="true"]');
-            if (cur) $('x-list').scrollTop = cur.offsetTop - $('x-list').offsetTop - 80;
+            const list = filtered(), i = task ? list.findIndex(q => q.id === task.id) : -1;
+            xNav = { prev: i > 0 ? list[i - 1].id : null, next: i >= 0 && i < list.length - 1 ? list[i + 1].id : null };
+            $('x-pos').textContent = i >= 0 ? `${i + 1} of ${list.length}` : '';
+            $('x-prev').disabled = !xNav.prev; $('x-next').disabled = !xNav.next;
+            $('x-prev').classList.toggle('hidden', i < 0); $('x-next').classList.toggle('hidden', i < 0);
+        }
+        // ---------- Help tabs: 🧱 Structure · 🔤 Words · 💬 Phrases (js/w-models.js), one at a time, last one remembered ----------
+        function setHelpTab(k) {
+            const tabs = [...document.querySelectorAll('#help-tabs [data-help-tab]')].map(b => b.dataset.helpTab);
+            if (!tabs.includes(k)) k = tabs[0];
+            document.querySelectorAll('#help-tabs [data-help-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.helpTab === k)));
+            document.querySelectorAll('#w-help [data-help]').forEach(el => el.classList.toggle('on', el.dataset.help === k));
+            if (k) store.set('write_help_tab', k);
+        }
+        function renderHelp(t) {
+            const tk = taskOfAny(t), m = window.WModels ? WModels.of(t) : null, plan = WModels.planHtml(tk);
+            $('plan-body').innerHTML = plan;
+            $('phrases-body').innerHTML = WModels.phrasesHtml(tk);
+            $('model-words').innerHTML = m ? `<h2 class="text-xs font-bold uppercase tracking-wide text-slate-500 pb-1">Words from the model answer</h2>${WModels.wordsHtml(m)}` : '';
+            const hasWords = !!m || (t.bank || []).length;
+            const tabs = [plan || t.include.length ? ['plan', '🧱 Structure'] : null, hasWords ? ['words', '🔤 Words'] : null, plan ? ['phrases', '💬 Phrases'] : null].filter(Boolean);
+            $('help-tabs').innerHTML = tabs.map(([k, label]) => `<button type="button" role="tab" class="sq-chip" data-help-tab="${k}">${label}</button>`).join('');
+            $('w-help').classList.toggle('hidden', !tabs.length);
+            setHelpTab(store.get('write_help_tab', 'plan'));
         }
         function refreshLists() { listShown = 60; saveSQ(); if ($('list-view').classList.contains('hidden')) renderSide(); else renderQuestions(); }
         async function randomQuestion() {
@@ -591,14 +628,15 @@
             $('checklist').innerHTML = t.include.map((x, i) => `<li class="flex items-start gap-2" data-check="${i}"><span class="check-mark shrink-0 w-5 h-5 mt-0.5 rounded-full border-2 border-slate-300"></span><span>${escapeHtml(x)}</span></li>`).join('');
             $('bank').innerHTML = (t.bank || []).map(([fr, en]) => `<button type="button" data-insert="${escapeHtml(fr)}" class="w-full text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-100">
                 <span class="block text-sm font-semibold text-slate-900">${escapeHtml(fr)}</span><span class="block text-xs text-slate-500">${escapeHtml(en)}</span></button>`).join('');
-            $('bank-box').open = window.innerWidth >= 1024;
             $('include-box').classList.toggle('hidden', !t.include.length);
             $('bank-box').classList.toggle('hidden', !(t.bank || []).length);
             $('btn-another').classList.toggle('hidden', !(t.own && t.source !== 'posted'));
-            $('btn-model').classList.toggle('hidden', !t.model && !(t.plan || []).length);
+            const wm = window.WModels ? WModels.of(t) : null;
+            $('btn-model').classList.toggle('hidden', !wm && !t.model && !(t.plan || []).length);
             $('text').value = drafts[t.id] || (results[t.id] && results[t.id].text) || '';
             $('saved').textContent = drafts[t.id] ? 'Draft saved on this device' : '';
-            $('btn-model').textContent = t.tcf ? '📖 Sample answer' : t.model ? '📖 Model answer' : '🗺️ See a plan';
+            $('btn-model').textContent = wm || t.model ? '📖 Model answer' : '🗺️ See a plan';
+            renderHelp(t);
             $('model-box').classList.add('hidden');
             updateCount();
             const r = results[t.id];
@@ -655,6 +693,22 @@
             const box = $('model-box');
             if (!box.classList.contains('hidden') && box.dataset.kind === 'model') { box.classList.add('hidden'); return; }
             box.dataset.kind = 'model';
+            const wm = window.WModels ? WModels.of(task) : null;
+            if (wm) {
+                const tk = taskOfAny(task), tooEarly = countWords($('text').value) < task.words[0] / 2;
+                const n = (wm.a.join(' ').match(/[\p{L}\p{N}'’-]+/gu) || []).length;
+                box.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">Model answer · ${n} words</h2>
+                        <button type="button" id="say-model" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">🔊 Listen to all</button>
+                    </div>
+                    ${tooEarly ? '<p class="text-sm text-amber-800">Tip: try writing your own text first, then compare.</p>' : ''}
+                    ${WModels.modelHtml(wm, tk)}
+                    <p class="text-sm text-amber-900">The words worth reusing are in the <button type="button" data-help-go="words" class="font-bold underline">🔤 Words</button> tab, with ☆ to learn them.</p>`;
+                box.classList.remove('hidden');
+                $('say-model').onclick = () => speakFrench((wm.t ? wm.t + '. ' : '') + wm.a.join('\n'));
+                return;
+            }
             if (task.tcf) {
                 const th = await TCF.theme(task.tcf.theme), p = th.prompts.find(x => x.id === task.tcf.prompt);
                 examTheme = th;
@@ -979,13 +1033,19 @@ Reply with JSON only:
             if (nt) { const v = nt.dataset.nudgeType; if (TASKS[v]) { SQ.task = v; SQ.src = 'all'; } else SQ.src = v; SQ.theme = 'all'; refreshLists(); return; }
             const na = e.target.closest('[data-nudge-ai]');
             if (na) { openNewSheet(na.dataset.nudgeAi); return; }
+            const ht = e.target.closest('[data-help-tab]');
+            if (ht) { setHelpTab(ht.dataset.helpTab); return; }
+            const hg = e.target.closest('[data-help-go]');
+            if (hg) { setHelpTab(hg.dataset.helpGo); $('w-help').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+            const ws = e.target.closest('[data-w-say]');
+            if (ws) { speakFrench(ws.dataset.wSay); return; }
             const op = e.target.closest('[data-sq-open]');
             if (op && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openAny(op.dataset.sqOpen, true).catch(() => { location.href = op.href; }); return; }
             const tk2 = e.target.closest('[data-sq-task]');
             if (tk2) { if (SQ.task !== tk2.dataset.sqTask) { SQ.task = tk2.dataset.sqTask; SQ.theme = 'all'; } refreshLists(); return; }
             const sr = e.target.closest('[data-sq-src]');
             if (sr) { SQ.src = sr.dataset.sqSrc; refreshLists(); return; }
-            if (e.target.closest('[data-sq-more]')) { listShown += 60; const box = e.target.closest('#x-list') ? $('x-list') : $('q-list'); box.innerHTML = listHtml(box.id === 'x-list' && task ? task.id : null); return; }
+            if (e.target.closest('[data-sq-more]')) { listShown += 60; const box = $('q-list'); box.innerHTML = listHtml(null); return; }
             const act = e.target.closest('[data-sq-act]');
             if (act) { const a = act.dataset.sqAct; if (a === 'new') openNewSheet(); else if (a === 'paste') openSheet(); else randomQuestion(); return; }
             const nab = e.target.closest('[data-new-about]');
@@ -1022,6 +1082,7 @@ Reply with JSON only:
         });
         // Open any question by its id, loading exam-style questions from the bank first
         async function openAny(id, push) {
+            await WModels.load();
             if (!findTask(id) && TCF.parseId(id)) {
                 const t = await TCF.taskFromId(id);
                 if (t) examTasks = [t, ...examTasks.filter(x => x.id !== t.id)];
@@ -1029,6 +1090,8 @@ Reply with JSON only:
             if (findTask(id)) openTask(id, push);
         }
         $('post-btn').addEventListener('click', postQuestion);
+        $('x-prev').addEventListener('click', () => { if (xNav.prev) openAny(xNav.prev, true); });
+        $('x-next').addEventListener('click', () => { if (xNav.next) openAny(xNav.next, true); });
         $('continue').addEventListener('click', (e) => { e.preventDefault(); openAny($('continue').dataset.task, true); });
         $('btn-sample').addEventListener('click', () => showSample(false));
         $('btn-another').addEventListener('click', () => {
