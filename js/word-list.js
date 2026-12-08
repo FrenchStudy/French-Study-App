@@ -9,7 +9,17 @@
 //            topics: [id], detail (HTML shown when the row is opened), ex, exe, key (search text) }
 //   optional: load() (a Promise of the json, in place of url; without prep it must be { items, topics }), hookLang ('fr' when the "hook" column holds French), hookName (its name in the Play list options),
 //             practise(list) (adds 🃏 Practise for the words shown), rowExtra(it) (HTML after the row's buttons)
+//             compact (true: no search box, the phone layout at any width, for a narrow side panel)
 //   returns { stop(), redraw(), items() } (redraw after changing items' g values from outside)
+//
+//   WordList.mountWords(el, words, o): a list of sample-answer words with the same tools as Vocab → ⭐ My words
+//   (Filters, 🃏 Practise, Play list, Copy, ✓, Review, ☆). Used by Speaking → a theme's 🔤 Words.
+//   Needs js/word-bank.js and js/star-words.js.
+//   words = [{ fr, en, ex (example, optional), n (in how many answers here, optional) }]
+//   o = { key (LocalStore prefix), title (the flashcards' title), here ('this theme': adds the "how often here" filter),
+//         compact }
+//   The example sentence and "how often in all the sample answers" come from content/tcf/sample-words.json.
+//   🃏 Practise opens Vocab flashcards of the words shown (vocab.html reads vocab_mine_practise once).
 (function () {
 'use strict';
 const esc = ByEar.esc, norm = ByEar.norm;
@@ -41,6 +51,16 @@ const WL_CSS = `
 @media (max-width: 767px){.wl-list .be-top{grid-template-columns:28px minmax(0,1fr) auto}.wl-list .be-top > .wl-acts{grid-column:3;grid-row:1}}
 .wl-rev{min-height:36px;padding:0 10px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#475569;font-size:12px;font-weight:700;cursor:pointer}
 .wl-rev:hover{border-color:#6366f1;color:#4338ca}.wl-rev:disabled{cursor:default;color:#059669;border-color:#a7f3d0}
+.wl-compact .wl-search{display:none}
+.wl-compact .wl-btn{padding:0 11px}
+.wl-compact .wl-list .be-top{grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px}
+.wl-compact .be-num{display:none}
+.wl-compact .be-top > .be-w{grid-column:2}
+.wl-compact .wl-list .be-top > .wl-acts{grid-column:3;grid-row:1}
+.wl-compact .be-top > .be-tags{grid-column:2 / -1;flex-direction:row;flex-wrap:wrap}
+.wl-compact .be-top > .be-hook{grid-column:2 / -1}
+.wl-compact .be-detail{margin-left:0}
+.wl-compact .be-row-lbl{min-width:100%}
 .wl-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0f172a;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:12px;z-index:70}
 `;
 function addCss() { if (document.getElementById('wl-css')) return; const s = document.createElement('style'); s.id = 'wl-css'; s.textContent = WL_CSS; document.head.appendChild(s); }
@@ -57,7 +77,7 @@ function mount(el, cfg) {
     const refreshKnown = () => { const r = WordBank.reader(); known = (it) => r(word(it).fr) === 'known'; inReview = (it) => r(word(it).fr) === 'learning'; };
     refreshKnown();
     let ITEMS = [], TOPICS = [], query = '', shownN = 60, list = [], openId = null, chipsUi = null;
-    el.innerHTML = `<div class="space-y-3">
+    el.innerHTML = `<div class="space-y-3${cfg.compact ? ' wl-compact' : ''}">
         <div class="wl-bar">
             <input type="search" class="wl-search" data-r="q" placeholder="${esc(cfg.placeholder || 'Search French or English')}" aria-label="Search the ${esc(noun)}">
             <select class="wl-sel" data-r="topic" aria-label="Topic"><option value="">All topics</option></select>
@@ -206,5 +226,46 @@ function mount(el, cfg) {
     }).catch(err => { R('count').textContent = err.message + ' Reload the page to try again.'; });
     return { stop: () => player.stop(), redraw: () => { if (ITEMS.length) { if (chipsUi) chipsUi.redraw(); draw(); } }, items: () => ITEMS };
 }
-window.WordList = { mount };
+const live = new Set();   // lists made by mountWords: their "Starred" filter follows ☆
+window.addEventListener('starwords', () => {
+    const S = LocalStore.get('star_words', {});
+    live.forEach(x => { if (!x.el.isConnected) { live.delete(x); return; }
+        x.list.items().forEach(it => { it.g.st = (S[it.id] || {}).on ? 'yes' : 'no'; }); x.list.redraw(); });
+});
+function mountWords(el, words, o) {
+    o = o || {};
+    const S = LocalStore.get('star_words', {});
+    const ALL = (n) => n >= 5 ? 'core' : n >= 3 ? 'freq' : 'less', HERE = (n) => n >= 3 ? 'h3' : n === 2 ? 'h2' : 'h1';
+    const groups = (o.here ? [{ key: 'h', label: `How often in ${o.here}`, items: [['h3', 'In 3+ answers'], ['h2', 'In 2 answers'], ['h1', 'In 1 answer']] }] : []).concat([
+        { key: 'f', label: 'How often in all the sample answers', items: [['core', '🔥 Core (5+ answers)'], ['freq', 'Frequent (3–4)'], ['less', 'Less often (1–2)']] },
+        { key: 'st', label: 'Starred', items: [['yes', '⭐ Starred'], ['no', 'Not starred']] }
+    ]);
+    const list = mount(el, {
+        key: o.key || 'words_list', noun: 'words', hookLang: 'fr', hookName: 'the example sentence', compact: !!o.compact,
+        placeholder: 'Search French or English', groups,
+        load: () => ByEar.load('content/tcf/sample-words.json').catch(() => ({ w: [] })).then(j => {
+            const all = new Map((j.w || []).map(r => [WordBank.key(r[0]), r])), seen = new Set();
+            const rows = [];
+            words.forEach((w, i) => { const id = WordBank.key(w.fr) || String(w.fr).toLowerCase(); if (!id || seen.has(id)) return; seen.add(id);
+                const r = all.get(id); rows.push({ id, i, fr: w.fr, en: w.en, n: w.n || 1, ex: w.ex || (r && r[4]) || '', total: (r && r[5]) || w.n || 1 }); });
+            if (o.here) rows.sort((a, b) => b.n - a.n || b.total - a.total || a.i - b.i);
+            return { topics: [], items: rows.map((w, k) => {
+                const f = ALL(w.total);
+                return { id: w.id, n: k + 1, fr: w.fr, say: w.fr, en: w.en, hooks: w.ex ? [w.ex] : [], ex: '', exe: '', topics: [],
+                    tags: [...(f === 'core' ? [['xb', '🔥 Core']] : f === 'freq' ? [['', 'Frequent']] : []), ...(o.here ? [['', `${w.n} answer${w.n === 1 ? '' : 's'} here`]] : [])],
+                    g: Object.assign({ f, st: (S[w.id] || {}).on ? 'yes' : 'no' }, o.here ? { h: HERE(w.n) } : {}),
+                    key: norm(w.fr + ' ' + w.en + ' ' + w.ex),
+                    detail: `<div class="m">${o.here ? `In ${w.n} sample answer${w.n === 1 ? '' : 's'} of ${esc(o.here)} · ` : ''}In ${w.total} of all the sample answers (Speaking and Writing)</div>` };
+            }) };
+        }),
+        practise: (items) => {
+            LocalStore.set('vocab_mine_practise', { keys: items.map(it => it.id), title: `${o.title || 'Words'} · ${items.length} words`, at: Date.now() });
+            location.href = 'vocab.html?topic=mine&step=practise';
+        },
+        rowExtra: (it) => window.StarWords ? StarWords.btn(it.fr, it.en, it.hooks[0] || '') : ''
+    });
+    live.add({ el, list });
+    return list;
+}
+window.WordList = { mount, mountWords };
 })();
