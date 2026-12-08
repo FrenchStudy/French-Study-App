@@ -660,8 +660,11 @@
                 } else if (type === 'mine') {
                     await loadSampleWords();
                     const byKey = new Map(allMine().map(w => [w.key, w]));
+                    // Words sent from another page (Speaking → a theme's 🔤 Words → 🃏 Practise), used once, within the hour
+                    const sent = store.get('vocab_mine_practise', null); let sentTitle = '';
+                    if (sent) { store.set('vocab_mine_practise', null); if (!minePractise && Array.isArray(sent.keys) && Date.now() - (sent.at || 0) < 3600e3) { minePractise = sent.keys; sentTitle = sent.title || ''; } }
                     const picked = minePractise ? minePractise.map(k => byKey.get(k)).filter(Boolean) : allMine().filter(w => isStarred(w.key));
-                    next = { id: 'mine', title: minePractise ? `⭐ My words · ${picked.length.toLocaleString('en')} words` : '⭐ My words · starred', words: picked.map(deckWord) };
+                    next = { id: 'mine', title: sentTitle ? `⭐ ${sentTitle}` : minePractise ? `⭐ My words · ${picked.length.toLocaleString('en')} words` : '⭐ My words · starred', words: picked.map(deckWord) };
                     if (topic && topic.id === 'mine') { $('deck-title').textContent = next.title; document.title = `${next.title} - Vocabulary`; }
                 } else if (type === 'lesson') {
                     next = { id: value, title: '', words: [] };
