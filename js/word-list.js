@@ -7,7 +7,7 @@
 //           groups: [{ key, label, items: [[value, label]] }], example (true: the Play list can read the example) }
 //   item = { id, n (number shown), fr, say, en, tags: [[class, text]], hooks: [text], pic, g: { groupKey: value },
 //            topics: [id], detail (HTML shown when the row is opened), ex, exe, key (search text) }
-//   optional: hookLang ('fr' when the "hook" column holds French), hookName (its name in the Play list options),
+//   optional: load() (a Promise of the json, in place of url; without prep it must be { items, topics }), hookLang ('fr' when the "hook" column holds French), hookName (its name in the Play list options),
 //             practise(list) (adds 🃏 Practise for the words shown), rowExtra(it) (HTML after the row's buttons)
 //   returns { stop(), redraw(), items() } (redraw after changing items' g values from outside)
 (function () {
@@ -191,8 +191,8 @@ function mount(el, cfg) {
     });
 
     window.addEventListener('wordbank', () => { refreshKnown(); if (ITEMS.length) draw(); });
-    ByEar.load(cfg.url).then(json => {
-        const p = cfg.prep(json); ITEMS = p.items; TOPICS = p.topics || [];
+    (cfg.load ? cfg.load() : ByEar.load(cfg.url)).then(json => {
+        const p = cfg.prep ? cfg.prep(json) : json; ITEMS = p.items; TOPICS = p.topics || [];
         // ticks made before the shared word bank (this device only) move into it once
         const old = new Set(LocalStore.get(K + '_learned', []));
         WordBank.migrate(K + '_learned_moved', ITEMS.filter(it => old.has(it.id)).map(word));
@@ -200,6 +200,7 @@ function mount(el, cfg) {
         R('topic').innerHTML = `<option value="">All topics (${TOPICS.length})</option>` + TOPICS.map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
         if (!TOPICS.some(t => t.id === opts.topic)) opts.topic = '';
         R('topic').value = opts.topic;
+        R('topic').hidden = !TOPICS.length;   // a list without topics (e.g. one Speaking theme): no menu
         chipsUi = ByEar.chips(R('chips'), cfg.groups, F, (g, v) => ITEMS.filter(it => passes(it, g) && it.g[g] === v).length, () => { save(); shownN = 60; draw(); });
         draw();
     }).catch(err => { R('count').textContent = err.message + ' Reload the page to try again.'; });

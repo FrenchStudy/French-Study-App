@@ -28,6 +28,8 @@
     <script src="js/s2-models.js"></script>
     <script src="js/word-bank.js"></script>
     <script src="js/star-words.js"></script>
+    <script src="js/by-ear-kit.js"></script>
+    <script src="js/word-list.js"></script>
     <script src="js/nclc.js"></script>
     <script src="js/ai-maker.js"></script>
     <style>
@@ -881,7 +883,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
         // No theme chosen: [🗂️ Themes | 🎯 All questions]. A theme chosen: [🎯 Questions | 🖼️ Scene] (Tâche 2) or
         // [🎯 Questions | 🧱 Structure | 🔤 Words] (Tâche 3); only the chosen tab shows. Scene: js/s2-scenes.js;
         // structure and words: js/s3-guide.js and the theme's sample answers (content/tcf/s3-models.json).
-        let s3Models = null, s2Models = null, qView = null;   // qView: 'themes' | 'q' | 'scene' | 'plan' | 'words' (null = the default)
+        let s3Models = null, s2Models = null, qView = null, wordsList = null;   // wordsList: the 🔤 Words tab's list; qView: 'themes' | 'q' | 'scene' | 'plan' | 'words' (null = the default)
         // Written sample answers: Tâche 2 content/tcf/s2-models.json (js/s2-models.js), Tâche 3 content/tcf/s3-models.json
         async function loadModels() {
             if (!s3Models && window.S3Guide) s3Models = await S3Guide.models();
@@ -912,7 +914,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
                 return view === 'q';
             }
             const k = String(SQ.theme).slice(2), t = xt.find(x => x.k === k) || { e: '', name: k };
-            const tabs = SQ.task === 'S2' ? [['q', `🎯 Questions (${filtered().length})`], ['scene', '🖼️ Scene & words']]
+            const tabs = SQ.task === 'S2' ? [['q', `🎯 Questions (${filtered().length})`], ['scene', '🖼️ Scene & words'], ['words', '🔤 Words']]
                 : [['q', `🎯 Questions (${filtered().length})`], ['plan', '🧱 Answer structure'], ['words', '🔤 Words']];
             const view = tabs.some(x => x[0] === qView) ? qView : 'q';
             let body = '';
@@ -920,18 +922,73 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             else if (view === 'scene') body = `<p class="text-sm text-slate-600">Tap a number: you see the word, hear it and get a question you can ask with it.</p><div id="q-scene"></div>`;
             else if (view === 'plan') body = `<p class="text-sm text-slate-600">6 steps, 3 ways to say each. The red line names the grammar; use a different way each time to show variety. The grey box is an example for this theme.</p><div class="space-y-2">${window.S3Guide ? S3Guide.structureHtml(k) : ''}</div>`;
             else {
-                const seen = new Set(), words = [];
-                Object.keys(s3Models || {}).filter(n => of[n] === k).forEach(n => (s3Models[n].w || []).forEach(w => { const key = w[0].toLowerCase(); if (!seen.has(key)) { seen.add(key); words.push(w); } }));
-                body = words.length ? `<p class="text-sm text-slate-600">${words.length} words from this theme's sample answers.</p>${window.StarWords ? StarWords.helpHtml() : ''}<ul class="divide-y divide-slate-100">${words.map(w => `<li class="py-2 flex gap-2 items-center">${sayBtn(w[0])}<span class="flex-1 min-w-0"><b lang="fr" class="text-slate-900">${escapeHtml(w[0])}</b> <span class="text-slate-500">· ${escapeHtml(w[1])}</span></span>${window.StarWords ? StarWords.btn(w[0], w[1]) : ''}</li>`).join('')}</ul>`
+                const words = themeWords(k);
+                body = words.length ? `<p class="text-sm text-slate-600">${words.length} words from this theme's sample answers, the most used first. Tap ☆ to keep a word, ✓ when you know it; 🃏 Practise makes flashcards of the words shown.</p><div id="q-words"></div>`
                     : '<p class="text-sm text-slate-500">No sample answers in this theme yet, so no word list.</p>';
             }
+            if (wordsList) { wordsList.stop(); wordsList = null; }
             box.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
                 <div class="flex items-center justify-between gap-2"><h2 class="text-xl font-black text-slate-900">${t.e} ${escapeHtml(t.name)}</h2>
                 <button type="button" data-sq-xtheme="" class="min-h-[44px] px-3 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All themes</button></div>
                 ${tabBar(tabs, view)}${body}</div>`;
             if (view === 'scene' && window.S2Scenes && S2Scenes.has(k)) S2Scenes.render($('q-scene'), k, (w) => speakFrench(w));
+            if (view === 'words' && $('q-words')) mountThemeWords($('q-words'), k, t);
             return view === 'q';
         }
+        // 🔤 Words of one exam theme: the same list as Vocab → ⭐ My words (js/word-list.js): Filters, 🃏 Practise,
+        // Play list, Copy, ✓ learned, Review and ☆. Words come from this task's sample answers in the theme; the example
+        // sentence and "how often in all answers" from content/tcf/sample-words.json (made by tools/exam-bank/sample_words.py).
+        function themeWords(k) {
+            const of = (window.EXAM_THEME_OF || {})[SQ.task] || {}, M = curModels() || {}, by = new Map();
+            Object.keys(M).filter(n => of[n] === k).forEach(n => {
+                const seenHere = new Set();
+                (M[n].w || []).forEach(w => { const key = WordBank.key(w[0]) || w[0].toLowerCase(); if (seenHere.has(key)) return; seenHere.add(key);
+                    const x = by.get(key); if (x) x.n++; else by.set(key, { fr: w[0], en: w[1], n: 1, i: by.size }); });
+            });
+            return [...by.values()];
+        }
+        function mountThemeWords(el, k, t) {
+            const words = themeWords(k);
+            const S = () => LocalStore.get('star_words', {});
+            const starred = (fr, s) => !!((s || S())[WordBank.key(fr)] || {}).on;
+            const HERE = (n) => n >= 3 ? 'h3' : n === 2 ? 'h2' : 'h1', ALL = (n) => n >= 5 ? 'core' : n >= 3 ? 'freq' : 'less';
+            wordsList = WordList.mount(el, {
+                key: 'speak_words', noun: 'words', hookLang: 'fr', hookName: 'the example sentence',
+                placeholder: 'Search French or English',
+                groups: [
+                    { key: 'h', label: 'How often in this theme', items: [['h3', 'In 3+ answers'], ['h2', 'In 2 answers'], ['h1', 'In 1 answer']] },
+                    { key: 'f', label: 'How often in all the sample answers', items: [['core', '🔥 Core (5+ answers)'], ['freq', 'Frequent (3–4)'], ['less', 'Less often (1–2)']] },
+                    { key: 'st', label: 'Starred', items: [['yes', '⭐ Starred'], ['no', 'Not starred']] }
+                ],
+                load: () => ByEar.load('content/tcf/sample-words.json').catch(() => ({ w: [] })).then(j => {
+                    const all = new Map((j.w || []).map(r => [WordBank.key(r[0]), r]));
+                    const s = S();
+                    const rows = words.map(w => { const r = all.get(WordBank.key(w.fr)); return Object.assign({}, w, { ex: r ? r[4] || '' : '', total: r ? r[5] || 1 : w.n }); })
+                        .sort((a, b) => b.n - a.n || b.total - a.total || a.i - b.i);
+                    return { topics: [], items: rows.map((w, i) => {
+                        const id = WordBank.key(w.fr), f = ALL(w.total);
+                        return { id, n: i + 1, fr: w.fr, say: w.fr, en: w.en, hooks: w.ex ? [w.ex] : [], ex: '', exe: '', topics: [],
+                            tags: [...(f === 'core' ? [['xb', '🔥 Core']] : f === 'freq' ? [['', 'Frequent']] : []), ['', `${w.n} answer${w.n === 1 ? '' : 's'} here`]],
+                            g: { h: HERE(w.n), f, st: starred(w.fr, s) ? 'yes' : 'no' },
+                            key: ByEar.norm(w.fr + ' ' + w.en + ' ' + w.ex),
+                            detail: `<div class="m">In ${w.n} sample answer${w.n === 1 ? '' : 's'} of ${escapeHtml(t.name)} · ${w.total} in all the sample answers (Speaking and Writing)</div>` };
+                    }) };
+                }),
+                practise: (list) => {
+                    // Vocab → ⭐ My words opens flashcards of exactly these words (vocab.html reads vocab_mine_practise once)
+                    LocalStore.set('vocab_mine_practise', { keys: list.map(it => it.id), title: `${t.e} ${t.name} · ${list.length} words`, at: Date.now() });
+                    location.href = 'vocab.html?topic=mine&step=practise';
+                },
+                rowExtra: (it) => window.StarWords ? StarWords.btn(it.fr, it.en, it.hooks[0] || '') : ''
+            });
+        }
+        // ☆ tapped: keep the "Starred" filter right
+        window.addEventListener('starwords', () => {
+            if (!wordsList) return;
+            const s = LocalStore.get('star_words', {});
+            wordsList.items().forEach(it => { it.g.st = (s[it.id] || {}).on ? 'yes' : 'no'; });
+            wordsList.redraw();
+        });
         function refreshLists() { listShown = 60; saveSQ(); if ($('home-view').classList.contains('hidden')) renderSide(); else renderQuestions(); }
         async function randomQuestion() {
             await loadBankList();
