@@ -1425,7 +1425,8 @@ Reply with JSON only:
  "corrections": [{"wrong": "the exact words copied from the text", "right": "the corrected French", "why": "one short explanation in simple English", "type": "grammar|agreement|conjugation|vocabulary|style"}],
  "better": "the whole answer said the way a strong ${exam.tcf ? 'B2' : exam.level} speaker would say it, keeping the learner's ideas",
  "next_time": "one tip in English to sound more natural next time"}
-Only list real mistakes, at most 10, in order. "wrong" must be copied exactly from the text, as short as possible.${liveDialogue ? `
+Only list real mistakes, at most 10, in order. "wrong" must be copied exactly from the text, as short as possible.${taskOf(exam) === 'S2' && window.LiveExam ? `
+Tu or vous: ${{ tu: 'the examiner plays a friend or someone close, so the candidate should say "tu" to them.', vous: 'the examiner plays someone the candidate should say "vous" to.', either: 'the examiner plays a colleague, so "tu" and "vous" are both fine.' }[LiveExam.register(exam)]} The candidate must not mix "tu" and "vous" for the same person. If they used the wrong form or mixed them, list each case in "corrections" with type "style" and say it in "summary".` : ''}${liveDialogue ? `
 This was a live role-play: the examiner's lines are there only for context. Mark only the candidate's lines. Also judge the interaction: a greeting, enough varied questions (8 to 10, with different question forms), reacting to the answers, and a polite closing. "better" is only the candidate's side, one line per turn.` : ''}` },
                     { role: 'user', content: liveDialogue
                         ? `Task: ${exam.fr}\nSpeaking time: ${fmtTime(seconds)}\n\nThe role-play:\n${liveDialogue}\n\nThe candidate's lines only (copy "wrong" from these):\n${text}`

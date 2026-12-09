@@ -25,7 +25,8 @@
         else if (/(hôtel|hotel|réception|reception|accueil|agence de voyage|office de tourisme|camping|auberge|vendeu|boutique|magasin|banque|assurance|location de|loue des|restaurant|serveu|cinéma|cinema|musée|musee|théâtre|billet)/.test(t)) id = 'karim';
         else if (/(propriétaire|proprietaire|loyer|appartement|logement|agence immobili|mairie|urbanist|promoteur|consultation|je vends|annonce)/.test(t)) id = 'bernard';
         const tu = friend || /je suis (ton|ta)\b/.test(t);
-        return { id, reg: tu ? 'tu' : 'vous' };
+        const colleague = !tu && /\b(collègue|collegue)/.test(t);
+        return { id, reg: tu ? 'tu' : 'vous', either: colleague };
     }
     // "Vous parlez avec le bibliothécaire." / "Je travaille dans une agence de voyages." / "Je suis votre collègue."
     function roleOf(task) {
@@ -357,7 +358,9 @@ Reply with JSON only:
             reset();
         },
         stop() { if (phase !== 'off') { stopAll(); if (ex) ex.idle(); if (phase !== 'done' && phase !== 'ready') setPhase('paused'); } },
-        isLive() { return live && phase !== 'off'; }
+        isLive() { return live && phase !== 'off'; },
+        // Which form the candidate should use with the person the examiner plays: 'tu', 'vous' or 'either'
+        register(t) { const c = cast(t || {}); return c.either ? 'either' : c.reg; }
     };
     window.LiveExam = LiveExam;
 })();
