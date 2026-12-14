@@ -47,14 +47,14 @@ const LessonKit = (function () {
         32: [19], 33: [18], 35: [21], 36: [24], 39: [23], 40: [22], 42: [20], 45: [31], 47: [27], 48: [26],
         49: [28], 50: [30], 52: [32], 59: [29] };
     // Teaching order per level: numbers are grammar lessons, "vN" are verb lessons of their own.
-    // Inside each level, related topics sit together: articles and places, then pronouns, then verbs, then sentences.
+    // Inside each level, related topics sit together (articles and places, pronouns, adjectives, quantities); the verb lessons (tenses, moods, participles) come last.
     const ORDER = [
-        [1, 2, 10, 4, 29, 9, 'v1', 11, 5, 13, 14, 8, 6, 7],
-        [19, 20, 31, 30, 21, 22, 24, 'v10', 15, 18, 16, 17, 23, 'v17', 28, 25, 26],
-        [43, 44, 37, 45, 38, 36, 32, 42, 33, 34, 35, 'v25', 40, 39, 41, 46],
-        [48, 49, 60, 47, 53, 54, 50, 58, 52, 59, 51, 55, 56, 57, 'v33'],
-        ['v34', 'v35', 'v39', 67, 68, 'v36', 'v37', 'v38', 'v40', 64, 65, 61, 69, 70],
-        ['v41', 'v42', 'v43', 71, 72, 73, 74, 75, 76, 'v44', 78]
+        [1, 2, 11, 10, 4, 29, 9, 8, 'v1', 5, 13, 14, 6, 7],
+        [30, 21, 22, 28, 19, 20, 31, 26, 25, 24, 'v10', 15, 18, 16, 17, 23, 'v17'],
+        [43, 44, 37, 38, 46, 45, 36, 32, 42, 33, 34, 35, 'v25', 40, 39, 41],
+        [51, 55, 56, 57, 53, 54, 60, 48, 49, 47, 50, 58, 52, 59, 'v33'],
+        [61, 69, 70, 64, 65, 67, 68, 'v34', 'v35', 'v39', 'v36', 'v37', 'v38', 'v40'],
+        [73, 74, 75, 76, 71, 72, 'v41', 'v42', 'v43', 'v44', 78]
     ];
     // Lessons folded into one (Nov 2026): 2 holds 27 (countries and cities) and 3 (partitive); v1 holds v2 (aller, faire),
     // v3 (modals) and v6 (key irregular verbs). Their content is rewritten as one lesson in lessons-data.js.
