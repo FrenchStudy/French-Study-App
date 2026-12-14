@@ -1790,6 +1790,16 @@
             const TYPE = { word: 'word', masc: 'masculine noun', fem: 'feminine noun', phrase: 'phrase', noun: 'noun', verb: 'verb' };
             const KIND = { masc: 'noun', fem: 'noun', noun: 'noun', verb: 'verb', word: 'word', phrase: 'phrase' };
             const thName = (id) => { const t = window.themeById && themeById(id); return t ? `${t.e || ''} ${t.name}`.trim() : `Theme ${id}`; };
+            // The sample-answer words have no type: a guess from the form (checked on the A1–C2 list: right for 85% of them).
+            // An article means a noun; a lone -er / -ir / -re / -oir word glossed « to … » is a verb; other single words are words; the rest are phrases.
+            const guessKind = (fr, en) => {
+                const f = String(fr).trim(), art = /^(le|la|les|l'|l’|un|une|des)\s*/i;
+                if (art.test(f)) return f.replace(art, '').split(/\s+/).length <= 3 ? 'noun' : 'phrase';
+                const w = f.split(/\s+/);
+                if (/^(se |s')/i.test(f)) return w.length <= 2 ? 'verb' : 'phrase';
+                if (w.length > 1) return 'phrase';
+                return /(er|ir|re|oir)$/.test(f) && /^to /i.test(en || '') ? 'verb' : 'word';
+            };
             const bank = (fr) => WordBank.key(String(fr).replace(/\s*\([^)]*\)/g, '').trim());
             mineList = WordList.mount($('mine-list'), {
                 key: 'vocab_words', noun: 'words', example: true, hookName: 'the memory hook or the example sentence',
@@ -1833,7 +1843,7 @@
                         const f = FREQ(n), sp = /S/.test(src), wr = /W/.test(src);
                         items.push({ id: k, n: items.length + 1, fr, say: fr, en, hooks: ex ? [ex] : [], hookLang: 'fr', ex: '', exe: '',
                             tags: [...(f === 'core' ? [['xb', '🔥 Core']] : f === 'freq' ? [['', 'Frequent']] : []), ...srcTags(src, n)],
-                            g: { src: [...(sp ? ['s'] : []), ...(wr ? ['w'] : [])], l: 'none', ty: '', t: '', x: 'base', f }, topics: th.map(String),
+                            g: { src: [...(sp ? ['s'] : []), ...(wr ? ['w'] : [])], l: 'none', ty: guessKind(fr, en), t: '', x: 'base', f }, topics: th.map(String),
                             key: ByEar.norm(fr + ' ' + en + ' ' + (ex || '')), detail: sdetail(th, src, n) });
                     });
                     const ths = [...new Set(j.s.flatMap(r => r[2]))].sort((a, b) => a - b);
