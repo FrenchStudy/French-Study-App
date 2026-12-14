@@ -102,10 +102,12 @@ function mount(el, cfg) {
     </div>`;
     const R = (k) => el.querySelector(`[data-r="${k}"]`);
 
+    // A group's value for a row, always a list: it.g[key], or g.val(it, { known, review }) for values that change (Status)
+    const gvals = (g, it) => [].concat(g.val ? g.val(it, { known: known(it), review: inReview(it) }) : it.g[g.key]);
     const passes = (it, skip) => {
         if (opts.hideLearned && known(it)) return false;
         if (opts.topic && !it.topics.includes(opts.topic)) return false;
-        return cfg.groups.every(g => g.key === skip || !F[g.key].length || F[g.key].includes(it.g[g.key]));
+        return cfg.groups.every(g => g.key === skip || !F[g.key].length || gvals(g, it).some(v => F[g.key].includes(v)));
     };
     function compute() {
         const q = norm(query);
@@ -124,7 +126,7 @@ function mount(el, cfg) {
                 <span class="be-num">${it.n}</span>
                 <div class="be-w"><div class="be-word"><button type="button" class="be-spk main" data-act="say" aria-label="Hear ${esc(it.fr)}">${ByEar.icons.SPK}</button><span lang="fr">${esc(it.fr)}</span></div><span class="be-mean">${esc(it.en)}</span></div>
                 <div class="be-tags">${it.tags.map(([c, t]) => c === 'lvl' ? `<span class="be-lvl">${esc(t)}</span>` : c === 'xb' ? `<span class="be-tag" style="background:#fef3c7;color:#92400e">${esc(t)}</span>` : `<span class="be-tag ${c}">${esc(t)}</span>`).join('')}</div>
-                <div class="be-hook">${it.pic ? `<span class="be-pic" role="img" aria-label="Picture for ${esc(it.fr)}">${it.pic}</span>` : ''}${it.hooks.length ? `<button type="button" class="be-spk" data-act="hook" aria-label="Hear ${esc(cfg.hookName || 'the memory hook')}">${ByEar.icons.SPK}</button><span class="wl-hooks"${cfg.hookLang ? ` lang="${cfg.hookLang}"` : ''}>${it.hooks.map(h => `<span>${esc(h)}</span>`).join('')}</span>` : `<span class="be-empty">${cfg.hookLang ? '' : 'No hook needed'}</span>`}</div>
+                <div class="be-hook">${it.pic ? `<span class="be-pic" role="img" aria-label="Picture for ${esc(it.fr)}">${it.pic}</span>` : ''}${it.hooks.length ? `<button type="button" class="be-spk" data-act="hook" aria-label="Hear ${esc(cfg.hookName || 'the memory hook')}">${ByEar.icons.SPK}</button><span class="wl-hooks"${(it.hookLang || cfg.hookLang) ? ` lang="${it.hookLang || cfg.hookLang}"` : ''}>${it.hooks.map(h => `<span>${esc(h)}</span>`).join('')}</span>` : `<span class="be-empty">${cfg.hookLang ? '' : 'No hook needed'}</span>`}</div>
                 <span class="wl-acts"><button type="button" class="wl-rev" data-act="review" aria-label="Add ${esc(it.fr)} to Review" title="Add to Review"${inReview(it) ? ' disabled' : ''}>${inReview(it) ? 'In Review' : 'Review'}</button>
                 <button type="button" class="be-learn" data-act="learn" aria-pressed="${known(it)}" aria-label="I know ${esc(it.fr)}" title="I know it">${ByEar.icons.TICK}</button>${cfg.rowExtra ? cfg.rowExtra(it) : ''}</span>
             </div>
@@ -151,7 +153,7 @@ function mount(el, cfg) {
         const r = a.closest('.be-item'), it = r && ITEMS.find(x => x.id === r.dataset.id); if (!it) return;
         if (a.dataset.act === 'open') toggle(it.id);
         else if (a.dataset.act === 'say') ByEar.say(it.say, 'fr');
-        else if (a.dataset.act === 'hook') ByEar.say(it.hooks.join(' '), cfg.hookLang || 'en');
+        else if (a.dataset.act === 'hook') ByEar.say(it.hooks.join(' '), it.hookLang || cfg.hookLang || 'en');
         else if (a.dataset.act === 'ex') ByEar.say(it.ex, 'fr');
         else if (a.dataset.act === 'learn') {
             const on = !known(it);
@@ -183,7 +185,7 @@ function mount(el, cfg) {
     R('rate').addEventListener('change', (e) => ByEar.setRate(+e.target.value));
 
     const player = new ByEar.Player({
-        steps: (it) => [[it.say, 'fr']].concat(opts.mean ? [[it.en, 'en']] : [], opts.hook && it.hooks.length ? [[it.hooks.join(' '), cfg.hookLang || 'en']] : [], opts.ex && it.ex ? [[it.ex, 'fr']] : []),
+        steps: (it) => [[it.say, 'fr']].concat(opts.mean ? [[it.en, 'en']] : [], opts.hook && it.hooks.length ? [[it.hooks.join(' '), it.hookLang || cfg.hookLang || 'en']] : [], opts.ex && it.ex ? [[it.ex, 'fr']] : []),
         label: (it) => it.fr,
         onItem: (it, i) => {
             if (i >= shownN) { shownN = Math.ceil((i + 1) / 60) * 60; draw(); }
@@ -210,7 +212,7 @@ function mount(el, cfg) {
         const tt = document.createElement('div'); tt.className = 'wl-toast'; tt.textContent = `Copied ${list.length.toLocaleString()} ${noun}: paste into Excel or Sheets`; document.body.appendChild(tt); setTimeout(() => tt.remove(), 2200);
     });
 
-    window.addEventListener('wordbank', () => { refreshKnown(); if (ITEMS.length) draw(); });
+    window.addEventListener('wordbank', () => { refreshKnown(); if (ITEMS.length) { if (chipsUi) chipsUi.redraw(); draw(); } });
     (cfg.load ? cfg.load() : ByEar.load(cfg.url)).then(json => {
         const p = cfg.prep ? cfg.prep(json) : json; ITEMS = p.items; TOPICS = p.topics || [];
         // ticks made before the shared word bank (this device only) move into it once
@@ -221,8 +223,9 @@ function mount(el, cfg) {
         if (!TOPICS.some(t => t.id === opts.topic)) opts.topic = '';
         R('topic').value = opts.topic;
         R('topic').hidden = !TOPICS.length;   // a list without topics (e.g. one Speaking theme): no menu
-        chipsUi = ByEar.chips(R('chips'), cfg.groups, F, (g, v) => ITEMS.filter(it => passes(it, g) && it.g[g] === v).length, () => { save(); shownN = 60; draw(); });
+        chipsUi = ByEar.chips(R('chips'), cfg.groups, F, (g, v) => { const G = cfg.groups.find(x => x.key === g); return ITEMS.filter(it => passes(it, g) && gvals(G, it).includes(v)).length; }, () => { save(); shownN = 60; draw(); });
         draw();
+        if (cfg.onLoad) cfg.onLoad(ITEMS);
     }).catch(err => { R('count').textContent = err.message + ' Reload the page to try again.'; });
     return { stop: () => player.stop(), redraw: () => { if (ITEMS.length) { if (chipsUi) chipsUi.redraw(); draw(); } }, items: () => ITEMS };
 }
