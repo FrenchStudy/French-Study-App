@@ -21,6 +21,7 @@ from playwright.sync_api import sync_playwright
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ap = argparse.ArgumentParser()
 ap.add_argument('--mock'); ap.add_argument('--out'); ap.add_argument('--quick', action='store_true'); ap.add_argument('--port', type=int, default=8977); ap.add_argument('--workers', type=int, default=4)
+ap.add_argument('--strict', action='store_true', help='exit with code 1 when a serious problem is found (used by the pull request check)')
 A = ap.parse_args()
 OUT = A.out or os.path.join(tempfile.gettempdir(), 'fs-audit')
 os.makedirs(OUT, exist_ok=True)
@@ -231,6 +232,8 @@ def main():
         lines += [f'- {b}' for b in bias] + ['']
     open(os.path.join(OUT, 'report.md'), 'w').write('\n'.join(lines) + '\n')
     print('\n'.join(lines[:13])); print('report:', os.path.join(OUT, 'report.md'))
+    if A.strict and (any(r['errors'] or r['wide'] or r['textLen'] < 20 for r in rows) or lens or bias):
+        print('STRICT: serious problems found, see the report'); sys.exit(1)
 
 if __name__ == '__main__':
     main()

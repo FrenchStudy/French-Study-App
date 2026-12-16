@@ -1,0 +1,35 @@
+# Checks the app on every pull request: opens every page and lesson on a phone and a desktop screen
+# and fails the pull request on JavaScript errors, sideways scrolling, empty screens,
+# writing sample answers outside their word range, or exam answers that can be guessed by length.
+# The full report (with screenshots) is attached to the run as "qa-report".
+name: App check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and Chromium
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Run the app check
+        run: python3 tools/qa/audit.py --strict --out qa-out
+      - name: Attach the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report
+          path: qa-out
