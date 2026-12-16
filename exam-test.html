@@ -18,6 +18,7 @@
     <script src="js/ai.js"></script>
     <script src="js/tcf.js"></script>
     <script src="js/nclc.js"></script>
+    <script src="js/word-bank.js"></script>
 </head>
 <body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
@@ -264,6 +265,11 @@
                 <a href="exam.html" class="${btn('bg-indigo-600 hover:bg-indigo-700 text-white')}">See your four skills</a>
                 <a href="${part}.html" class="${btn('bg-white border border-slate-200 hover:border-indigo-300 text-slate-700')}">Practise in ${part === 'reading' ? 'Reading' : 'Listening'}</a>
             </div>
+            ${qs.some((q, i) => answers[i] !== 0) ? `<section class="${card} space-y-2"><h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Learn from your mistakes</h2>
+                <p class="text-sm text-slate-700">${qs.filter((q, i) => answers[i] !== 0).length} question${qs.filter((q, i) => answers[i] !== 0).length > 1 ? 's' : ''} missed. Put the right answers in Review, and they come back until you know them.</p>
+                <div class="flex flex-wrap gap-2"><button type="button" id="mistakes-all" class="${btn('bg-indigo-600 hover:bg-indigo-700 text-white')}">Add all to Review</button>
+                <a href="vocab.html" class="${btn('bg-white border border-slate-200 hover:border-indigo-300 text-slate-700')}">Open Review</a>
+                <a href="lesson.html" class="${btn('bg-white border border-slate-200 hover:border-indigo-300 text-slate-700')}">Revise grammar</a></div></section>` : ''}
             <section class="space-y-2"><h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Check your answers</h2>
                 ${qs.map((q, i) => { const a = answers[i], ok = a === 0; return `<details class="${card} group">
                     <summary class="list-none cursor-pointer flex items-start gap-3 [&::-webkit-details-marker]:hidden">
@@ -276,9 +282,21 @@
                         ${!ok ? `<p class="text-rose-700">Your answer: <span lang="fr">${a === null ? '(none)' : escapeHtml(q.o[a])}</span></p>` : ''}
                         <p class="text-emerald-700 font-semibold">Right answer: <span lang="fr">${escapeHtml(q.o[0])}</span></p>
                         <p class="text-slate-600">${escapeHtml(q.why)}</p>
+                        ${!ok ? `<button type="button" data-review="${i}" class="min-h-[36px] px-2.5 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg">+ Add to Review</button>` : ''}
                     </div></details>`; }).join('')}
             </section>`;
         app.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => playLines(test.questions[Number(b.dataset.replay)].lines));
+        // Missed questions -> Review: the card shows the right answer, with the reason and the question as the example
+        const card1 = (q) => ({ fr: q.o[0], en: q.why, ex: q.q });
+        app.querySelectorAll('[data-review]').forEach(b => b.onclick = () => { if (window.WordBank) { WordBank.review(card1(test.questions[Number(b.dataset.review)])); b.textContent = '✓ In Review'; b.disabled = true; } });
+        const all = $('mistakes-all');
+        if (all) all.onclick = () => {
+            if (!window.WordBank) return;
+            const miss = qs.map((q, i) => i).filter(i => answers[i] !== 0);
+            miss.forEach(i => WordBank.review(card1(qs[i])));
+            all.textContent = `✓ ${miss.length} added to Review`; all.disabled = true;
+            app.querySelectorAll('[data-review]').forEach(b => { b.textContent = '✓ In Review'; b.disabled = true; });
+        };
         $('scroller').scrollTop = 0;
     }
 
