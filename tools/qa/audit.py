@@ -63,7 +63,7 @@ CHECK = r"""() => {
   out.scroll = [...new Set(out.scroll)];
   const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   // a word tile (its French in bold) and a button of the tool on the same page with the same word, or two tiles alike
-  const tiles = [...document.querySelectorAll('#learn-body button[data-say]')].filter(e => e.offsetParent).map(e => norm((e.querySelector('.font-bold') || e).textContent));
+  const tiles = [...document.querySelectorAll('#learn-body [role="button"][data-say]')].filter(e => e.offsetParent).map(e => norm((e.querySelector('.font-bold') || e).textContent));
   const tool = [...document.querySelectorAll('#learn-body [data-place] button')].filter(e => e.offsetParent).map(e => norm((e.querySelector('b') || e).textContent));
   const shown = tiles.concat([...new Set(tool)]);
   out.twice = [...new Set(shown.filter((t, i) => shown.indexOf(t) !== i))];

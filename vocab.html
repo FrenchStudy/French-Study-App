@@ -788,13 +788,13 @@
             const edge = w.gender === 'm' ? 'border-b-sky-500' : w.gender === 'f' ? 'border-b-rose-500' : 'border-b-slate-300';
             const amber = w.exam ? ' style="background:#fffbeb;border-top-color:#fcd34d;border-left-color:#fcd34d;border-right-color:#fcd34d"' : '';
             return `<div${amber} class="flex flex-col bg-white border border-slate-200 border-b-4 ${edge} rounded-2xl overflow-hidden">
-                <button type="button" data-say="${escapeHtml(w.key)}" aria-label="Listen: ${escapeHtml(w.fr)}" class="flex-1 flex flex-col items-center text-center gap-1 px-2 pt-3 pb-2 hover:bg-emerald-50/60">
+                <div role="button" tabindex="0" data-say="${escapeHtml(w.key)}" aria-label="Listen: ${escapeHtml(w.fr)}" class="flex-1 flex flex-col items-center text-center gap-1 px-2 pt-3 pb-2 cursor-pointer hover:bg-emerald-50/60">
                     ${w.exam || w.examToo ? `<span class="self-start text-xs font-bold px-1.5 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e">📋 TCF${w.tier ? ' · ' + ({ core: 'core', useful: 'useful', spec: 'specialised' }[w.tier] || '') : ''}</span>` : ''}
                     <span class="${pic ? 'text-4xl' : 'text-2xl opacity-60'} leading-tight" aria-hidden="true">${pic || '🔊'}</span>
                     <span class="text-base font-bold leading-snug break-words ${genderClass(w)}">${escapeHtml(w.fr)}</span>
                     <span class="text-xs text-slate-500 break-words">${escapeHtml(w.en)}</span>
                     ${w.exFr ? `<span data-tile-ex class="hidden mt-1 text-sm text-slate-700 break-words"><span lang="fr">${escapeHtml(w.exFr)}</span>${w.exEn ? `<span class="block text-xs text-slate-500">${escapeHtml(w.exEn)}</span>` : ''}</span>` : ''}
-                </button>
+                </div>
                 <div class="flex items-center justify-between gap-1 px-2 pb-2">
                     <span class="text-xs font-bold px-1.5 py-0.5 rounded-full ${cls}" title="${escapeHtml(whenDue(w))}">${label}</span>
                     ${easy ? '' : `<label class="flex items-center gap-1.5 text-sm text-slate-600 min-h-[44px] pl-2 -ml-2 pr-1 cursor-pointer" title="I know it">
@@ -2086,6 +2086,9 @@
             const byKey = (k) => deck.words.find(x => x.key === k);
             const say = e.target.closest('[data-say]');
             if (say) {   // a tile: say the word and show (or hide) its example sentence
+                // Text selected in the tile (dragging across the word to copy it): leave the tile as it is
+                const sel = window.getSelection && window.getSelection();
+                if (sel && !sel.isCollapsed && say.contains(sel.anchorNode)) return;
                 const w = byKey(say.dataset.say); if (w) speakFrench(w.fr);
                 const ex = say.querySelector('[data-tile-ex]'); if (ex) ex.classList.toggle('hidden');
                 return;
@@ -2095,6 +2098,12 @@
                 const i = Number(wa.dataset.chapterWatch), c = deck.chapters[i];
                 WatchMode.open(c.words, { title: `${topic.title} · Chapter ${i + 1}` });
             }
+        });
+        // Tiles are not real buttons (so their word can be selected and copied): Enter and Space open them
+        $('learn-body').addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const t = e.target.closest('[role="button"][data-say]'); if (!t || t !== e.target) return;
+            e.preventDefault(); t.click();
         });
         $('learn-body').addEventListener('change', (e) => {
             const c = e.target.closest('[data-known]'); if (!c) return;
