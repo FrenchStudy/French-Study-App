@@ -148,7 +148,16 @@ function mount(el, cfg) {
 
     R('list').addEventListener('click', (e) => {
         const a = e.target.closest('[data-act]');
-        if (!a) { if (e.target.closest('.be-w') && !e.target.closest('button')) { const r = e.target.closest('.be-item'); if (r) toggle(r.dataset.id); } return; }
+        if (!a) {
+            if (e.target.closest('.be-w') && !e.target.closest('button')) {
+                const r = e.target.closest('.be-item');
+                // Text selected in the row (dragging across the word to copy it): leave the row as it is
+                const sel = window.getSelection && window.getSelection();
+                if (r && sel && !sel.isCollapsed && r.contains(sel.anchorNode)) return;
+                if (r) toggle(r.dataset.id);
+            }
+            return;
+        }
         if (a.dataset.act === 'more') { shownN += 60; draw(); return; }
         const r = a.closest('.be-item'), it = r && ITEMS.find(x => x.id === r.dataset.id); if (!it) return;
         if (a.dataset.act === 'open') toggle(it.id);
