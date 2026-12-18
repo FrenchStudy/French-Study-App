@@ -1777,7 +1777,7 @@
             $('topic-progress').classList.add('hidden');
             loadDeck(tp.id === 'review' || tp.id === 'mine' ? tp.id : tp.lex ? tp.id : tp.n ? `theme:${tp.n}` : tp.freq || tp.tcf ? tp.id : `lesson:${l.id}`);
         }
-        // Words tab: one list of the A1–C2 words with hooks (content/by-ear/words.json, admins only for now) and every word of the
+        // Words tab: one list of the A1–C2 words with hooks (content/by-ear/words.json, shown to everyone since 18 Dec 2026) and every word of the
         // sample answers (content/tcf/sample-words.json). A word in both lists shows once. Filters: Status, Source, Level, Type,
         // how often in the answers, like English, TCF exam words; Practise, Play list, Copy, ✓ and Review work on the words shown.
         let mineList = null, minePractise = null, mineTotal = 0;
@@ -1817,7 +1817,7 @@
                 load: async () => {
                     const [sj, ej] = await Promise.all([
                         ByEar.load('content/tcf/sample-words.json').catch(() => ({ w: [] })),
-                        adm() ? ByEar.load('content/by-ear/words.json').catch(() => ({ words: [], topics: [] })) : Promise.resolve({ words: [], topics: [] })
+                        ByEar.load('content/by-ear/words.json').catch(() => ({ words: [], topics: [] }))
                     ]);
                     return { s: sj.w || [], e: ej.words || [], et: ej.topics || [] };
                 },
