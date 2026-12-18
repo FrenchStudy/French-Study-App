@@ -1838,12 +1838,13 @@
                             detail: (w.ex ? `<div><button type="button" class="be-spk" data-act="ex" aria-label="Hear the example">${ByEar.icons.SPK}</button> <b lang="fr">${escapeHtml(w.ex)}</b> <span class="m">· ${escapeHtml(w.exe || '')}</span></div>` : '') +
                                 `<div class="m">${escapeHtml((w.tp || []).join(' · '))}${w.ch ? ' · ' + escapeHtml(w.ch) : ''}</div>` + (r ? sdetail(r[2], src, n) : '') });
                     });
-                    j.s.forEach(([fr, en, th, src, ex, n]) => {
+                    // like = looks like English? (yes / close / no / false friend), labelled by hand: content/tcf/sample-like.json
+                    j.s.forEach(([fr, en, th, src, ex, n, like]) => {
                         const k = bank(fr); if (seen.has(k)) return; seen.add(k); n = n || 1;
                         const f = FREQ(n), sp = /S/.test(src), wr = /W/.test(src);
                         items.push({ id: k, n: items.length + 1, fr, say: fr, en, hooks: ex ? [ex] : [], hookLang: 'fr', ex: '', exe: '',
-                            tags: [...(f === 'core' ? [['xb', '🔥 Core']] : f === 'freq' ? [['', 'Frequent']] : []), ...srcTags(src, n)],
-                            g: { src: [...(sp ? ['s'] : []), ...(wr ? ['w'] : [])], l: 'none', ty: guessKind(fr, en), t: '', x: 'base', f }, topics: th.map(String),
+                            tags: [...(f === 'core' ? [['xb', '🔥 Core']] : f === 'freq' ? [['', 'Frequent']] : []), ...(like ? [LIKE[like] || ['', like]] : []), ...srcTags(src, n)],
+                            g: { src: [...(sp ? ['s'] : []), ...(wr ? ['w'] : [])], l: 'none', ty: guessKind(fr, en), t: like || '', x: 'base', f }, topics: th.map(String),
                             key: ByEar.norm(fr + ' ' + en + ' ' + (ex || '')), detail: sdetail(th, src, n) });
                     });
                     const ths = [...new Set(j.s.flatMap(r => r[2]))].sort((a, b) => a - b);
