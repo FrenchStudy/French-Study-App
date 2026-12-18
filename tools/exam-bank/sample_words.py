@@ -1,6 +1,7 @@
 # The words of the written sample answers (Speaking Tâche 2/3, Writing Tâche 1-3), in one list for
-# Vocab → ⭐ My words: content/tcf/sample-words.json  { "w": [[fr, en, [themes], "S2 S3 W1…", example, answers], …] }
-# Each row: [fr, en, [themes], "S2 S3 W1…", example, answers]; answers = how many sample answers list the word.
+# Vocab → ⭐ My words: content/tcf/sample-words.json  { "w": [[fr, en, [themes], "S2 S3 W1…", example, answers, like], …] }
+# Each row: [fr, en, [themes], "S2 S3 W1…", example, answers, like]; answers = how many sample answers list the word;
+# like = looks like English? (yes / close / no / false friend), from content/tcf/sample-like.json.
 # The list is sorted by it, most useful first.
 # One row per word (same key as js/word-bank.js), with every theme and task it appears in, and a short
 # sentence from a sample answer that uses it. Run after changing s2-models / s3-models / w-models.
@@ -48,7 +49,12 @@ for n, m in load('s3-models.json').items():
 for k, m in load('w-models.json').items():
     add(k[:2], k.split('.')[1], m.get('w', []), m.get('a', []))
 
-out = [[r['fr'], r['en'], sorted(r['th']), ' '.join(r['src']), r['ex'], r['n']] for r in rows.values()]
+# Like English? (yes / close / no / false friend), labelled by hand in content/tcf/sample-like.json, by word key.
+# A word with no label yet gets '' (it then shows under no "Like English?" choice): label new words there.
+LIKE = load('sample-like.json')
+out = [[r['fr'], r['en'], sorted(r['th']), ' '.join(r['src']), r['ex'], r['n'], LIKE.get(key(r['fr']), '')] for r in rows.values()]
 out.sort(key=lambda r: (-r[5], plain(ART.sub('', r[0]))))
 json.dump({'w': out}, open(C('sample-words.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+missing = [r[0] for r in out if not r[6]]
+if missing: print(len(missing), 'words have no "Like English?" label in sample-like.json, e.g.', ', '.join(missing[:8]))
 print(len(out), 'words ·', sum(1 for r in out if r[5] >= 5), 'core ·', sum(1 for r in out if r[5] >= 3), 'in 3+ ·', sum(1 for r in out if r[4]), 'with an example ·', sum(1 for r in out if not r[2]), 'without a theme')
