@@ -1785,7 +1785,7 @@
         const PRACTISE_MAX = 300;
         function mountMine() {
             if (mineList) { mineList.redraw(); return; }
-            $('mine-view').innerHTML = `<p class="text-sm text-slate-600">The A1–C2 word list and every word of the sample answers (Speaking Tâche 2–3, Writing Tâche 1–3) in one place, a word in both lists shown once. Use <b>Status → New</b> with a level or a topic to see a small set, then Practise or Play list. ✓ means you know it.</p><div id="mine-list"></div>`;
+            $('mine-view').innerHTML = `<p class="text-sm text-slate-600">The A1–C2 word list, the verbs of Conjugations and every word of the sample answers (Speaking Tâche 2–3, Writing Tâche 1–3) in one place, a word in several lists shown once. Use <b>Status → New</b> with a level or a topic to see a small set, then Practise or Play list. ✓ means you know it.</p><div id="mine-list"></div>`;
             const LIKE = { yes: ['yes', 'like English'], close: ['close', 'close to English'], 'false friend': ['ff', 'false friend'], no: ['', 'not like English'] };
             const TYPE = { word: 'word', masc: 'masculine noun', fem: 'feminine noun', phrase: 'phrase', noun: 'noun', verb: 'verb' };
             const KIND = { masc: 'noun', fem: 'noun', noun: 'noun', verb: 'verb', word: 'word', phrase: 'phrase' };
@@ -1807,7 +1807,7 @@
                 groups: [
                     { key: 's', label: 'Status', items: [['new', 'New'], ['learning', 'Learning'], ['known', 'Known']],
                       val: (it, st) => st.known ? 'known' : (st.review || isStarred(bank(it.fr), store.get('star_words', {}))) ? 'learning' : 'new' },
-                    { key: 'src', label: 'Source', items: [['ear', 'A1–C2 list'], ['s', 'Speaking answers'], ['w', 'Writing answers']] },
+                    { key: 'src', label: 'Source', items: [['ear', 'A1–C2 list'], ['cj', 'Conjugation verbs'], ['s', 'Speaking answers'], ['w', 'Writing answers']] },
                     { key: 'l', label: 'Level', items: [...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(l => [l, l]), ['none', 'No level yet']] },
                     { key: 'ty', label: 'Type', items: [['noun', 'Nouns'], ['verb', 'Verbs'], ['word', 'Other words'], ['phrase', 'Phrases']] },
                     { key: 'f', label: 'How often in the sample answers', items: [['core', '🔥 Core (5+ answers)'], ['freq', 'Frequent (3–4)'], ['two', 'In 2 answers'], ['one', 'In 1 answer']] },
@@ -1815,11 +1815,12 @@
                     { key: 'x', label: 'TCF exam words', items: [['exam', '📋 TCF exam words']] }
                 ],
                 load: async () => {
-                    const [sj, ej] = await Promise.all([
+                    const [sj, ej, vj] = await Promise.all([
                         ByEar.load('content/tcf/sample-words.json').catch(() => ({ w: [] })),
-                        ByEar.load('content/by-ear/words.json').catch(() => ({ words: [], topics: [] }))
+                        ByEar.load('content/by-ear/words.json').catch(() => ({ words: [], topics: [] })),
+                        ByEar.load('content/by-ear/verbs.json').catch(() => [])
                     ]);
-                    return { s: sj.w || [], e: ej.words || [], et: ej.topics || [] };
+                    return { s: sj.w || [], e: ej.words || [], et: ej.topics || [], v: Array.isArray(vj) ? vj : [] };
                 },
                 prep: (j) => {
                     const sample = new Map(j.s.map(r => [bank(r[0]), r]));
@@ -1847,7 +1848,29 @@
                             g: { src: [...(sp ? ['s'] : []), ...(wr ? ['w'] : [])], l: 'none', ty: guessKind(fr, en), t: like || '', x: 'base', f }, topics: th.map(String),
                             key: ByEar.norm(fr + ' ' + en + ' ' + (ex || '')), detail: sdetail(th, src, n) });
                     });
-                    const ths = [...new Set(j.s.flatMap(r => r[2]))].sort((a, b) => a - b);
+                    // The verbs of Conjugations (content/by-ear/verbs.json): a verb already in the list gets the Conjugation verbs source,
+                    // its level if it had none, and a link to its tenses; the others are added with their level, hook and themes.
+                    const byKey = new Map(items.map(it => [bank(it.fr), it]));
+                    const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+                    const conjLink = (v) => `<div><a class="font-semibold text-indigo-700 underline" href="conjugations.html?verb=${encodeURIComponent(v)}">See all its tenses in Conjugations →</a></div>`;
+                    j.v.forEach(v => {
+                        const k = bank(v.v), it = byKey.get(k), th = (v.th || []).map(String);
+                        if (it) {
+                            if (!it.g.src.includes('cj')) it.g.src = it.g.src.concat('cj');
+                            if (it.g.l === 'none' && LEVELS.includes(v.l)) { it.g.l = v.l; it.tags = [['', v.l], ...it.tags]; }
+                            if (!it.g.t && v.t) { it.g.t = v.t; it.tags = it.tags.concat([LIKE[v.t] || ['', v.t]]); }
+                            it.g.ty = 'verb';
+                            it.detail = (it.detail || '') + conjLink(v.v);
+                            return;
+                        }
+                        const add = { id: 'v' + v.o, n: items.length + 1, fr: v.v, say: v.v, en: v.e, hooks: v.m ? [v.m] : [], ex: '', exe: '',
+                            tags: [['', v.l], ...(v.t ? [LIKE[v.t] || ['', v.t]] : []), ['lvl', 'verb']],
+                            g: { src: ['cj'], l: LEVELS.includes(v.l) ? v.l : 'none', ty: 'verb', t: v.t || '', x: 'base', f: '' }, topics: th,
+                            key: ByEar.norm(v.v + ' ' + v.e + ' ' + (v.m || '')),
+                            detail: (th.length ? `<div class="m">${th.map(t => escapeHtml(thName(t))).join(' · ')}</div>` : '') + conjLink(v.v) };
+                        items.push(add); byKey.set(k, add);
+                    });
+                    const ths = [...new Set(j.s.flatMap(r => r[2]).concat(j.v.flatMap(v => v.th || [])))].sort((a, b) => a - b);
                     return { topics: [...j.et, ...ths.map(id => ({ id: String(id), name: thName(id) }))], items };
                 },
                 practise: (list) => {
