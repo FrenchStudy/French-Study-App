@@ -32,6 +32,8 @@ the 720 practice questions of the theme packs in Speaking, and in Vocab the 5,00
 the 📋 TCF exam words and topics 66–70. Nothing is deleted; ticks on hidden words stay in the word bank.
 Since 18 Dec 2026 the Vocab → Words tab shows everyone the whole list (the A1–C2 words and the sample-answer words)
 with all its filters, including 📋 TCF exam words.
+It also holds every verb of Conjugations (content/by-ear/verbs.json; Source → Conjugation verbs), each with a link
+to its tenses; a verb already in the list is shown once.
 
 Speaking's past-exam questions use the exam themes of `js/exam-themes.js` (7 for Tâche 2, 9 for Tâche 3) instead of the 70
 shared themes. Tâche 2 past-exam questions have a 🖼️ Scene (`js/s2-scenes.js`); Tâche 3 past-exam questions have a 🧱 Structure
