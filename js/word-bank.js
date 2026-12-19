@@ -7,6 +7,9 @@
 //   WordBank.reader()           a fast lookup for drawing a list: r(fr) -> 'new' | 'learning' | 'known'
 //   WordBank.setKnown(word, on) tick or untick a word as known (word = { fr, en, ex?, exe?, pos? })
 //   WordBank.review(word)       put a word in Review now (box 1, due today)
+//   WordBank.forget(words)      take words out of Review (and unstar them); ticked (known) words stay known
+// A word taken out is saved as { box: 0, due: 0, at: time } rather than deleted, so the account copy can't bring it
+// back when syncing (config.js keeps the newer of the two).
 //   WordBank.migrate(flag, words) one-time move of an old per-list tick list into the shared store
 // Every change fires a "wordbank" event on window, so a page holding its own copy can reload it.
 (function () {
@@ -34,11 +37,18 @@
         words.forEach(w => { const k = key(w.fr); if (k) fn(k, w, P, C); });
         set('vocab_progress', P); set('vocab_words', C); changed();
     }
+    const cleared = () => ({ box: 0, due: 0, at: Date.now() });
     function setKnown(w, on) {
         write([w], (k, w, P, C) => {
             if (on) { P[k] = { box: 5, due: Date.now() + INTERVAL_DAYS[5] * DAY }; cache(k, w, C); }
-            else delete P[k];
+            else P[k] = cleared();
         });
+    }
+    function forget(words) {
+        write(words, (k, w, P) => { if (P[k] && P[k].box && P[k].box < 4) P[k] = cleared(); });
+        const S = get('star_words', {}), at = Date.now(); let n = 0;
+        words.forEach(w => { const k = key(w.fr); if (S[k] && S[k].on) { S[k] = { on: false, at }; n++; } });
+        if (n) { set('star_words', S); try { window.dispatchEvent(new CustomEvent('starwords')); } catch (e) {} }
     }
     function review(w) { write([w], (k, w, P, C) => { P[k] = { box: 1, due: Date.now() }; cache(k, w, C); }); }
     // Old lists kept their own ticks on this device only: move them once, never untick anything
@@ -49,5 +59,5 @@
     }
     // Keep the word's card (for Review and ⭐ My exam words) without changing its progress
     function cacheOnly(w) { write([w], (k, w, P, C) => cache(k, w, C)); }
-    window.WordBank = { key, reader, setKnown, review, migrate, cacheOnly };
+    window.WordBank = { key, reader, setKnown, review, forget, migrate, cacheOnly };
 })();

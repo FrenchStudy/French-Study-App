@@ -299,7 +299,7 @@
             const words = [...$('text-body').querySelectorAll('.w')].map(w => w.dataset.w);
             const progress = store.get('vocab_progress', {});
             const cache = store.get('vocab_words', {});
-            const saved = Object.values(cache).filter(c => progress[c.key] && c.exFr && $('text-body').textContent.includes(c.exFr));
+            const saved = Object.values(cache).filter(c => progress[c.key] && progress[c.key].box && c.exFr && $('text-body').textContent.includes(c.exFr));
             $('saved-box').classList.toggle('hidden', !saved.length);
             $('saved-words').innerHTML = saved.map(c => `<span class="text-sm font-semibold px-2.5 py-1 bg-slate-100 text-slate-800 rounded-full">${escapeHtml(c.fr)}</span>`).join('');
             return words;
