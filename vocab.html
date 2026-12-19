@@ -439,7 +439,7 @@
         }
         function setKnown(w, known) {
             if (known) progress[w.key] = { box: 5, due: Date.now() + INTERVAL_DAYS[5] * DAY };
-            else delete progress[w.key];
+            else progress[w.key] = { box: 0, due: 0, at: Date.now() };   // not deleted: see js/word-bank.js
             saveProgress();
             cacheWords([w]);
         }

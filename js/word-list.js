@@ -141,7 +141,15 @@ function mount(el, cfg) {
             : `<p class="p-4 text-sm text-slate-500">Nothing matches. Try fewer filters or another spelling.</p>`;
         const nf = cfg.groups.reduce((n, g) => n + (F[g.key].length ? 1 : 0), 0) + (opts.hideLearned ? 1 : 0);
         R('badge').hidden = !nf; R('badge').textContent = nf;
-        R('count').innerHTML = `Showing <b>${list.length.toLocaleString()}</b> of ${ITEMS.length.toLocaleString()} ${esc(noun)}${nf || query || opts.topic ? ' <button type="button" data-r="clear">Clear search and filters</button>' : ''}`;
+        // Words shown that are in Review (or starred): one button takes them all out
+        const sg = cfg.groups.find(g => g.key === 's'), inRev = list.filter(it => inReview(it) || (sg && gvals(sg, it).includes('learning')));
+        R('count').innerHTML = `Showing <b>${list.length.toLocaleString()}</b> of ${ITEMS.length.toLocaleString()} ${esc(noun)}${nf || query || opts.topic ? ' <button type="button" data-r="clear">Clear search and filters</button>' : ''}` +
+            (inRev.length ? ` <button type="button" data-r="unreview">Take ${inRev.length.toLocaleString()} out of Review</button>` : '');
+        const u = R('unreview'); if (u) u.onclick = () => {
+            if (!confirm(`Take ${inRev.length.toLocaleString()} ${inRev.length === 1 ? 'word' : 'words'} out of Review?\n\nThey go back to New. Words you ticked ✓ stay known.`)) return;
+            WordBank.forget(inRev.map(word)); draw(); if (chipsUi) chipsUi.redraw();
+            toast(`${inRev.length.toLocaleString()} taken out of Review`);
+        };
         const c = R('clear'); if (c) c.onclick = () => { query = ''; R('q').value = ''; opts.topic = ''; R('topic').value = ''; cfg.groups.forEach(g => F[g.key] = []); opts.hideLearned = false; el.querySelector('[data-o="hideLearned"]').checked = false; save(); chipsUi.redraw(); shownN = 60; draw(); };
     }
     const save = () => { LocalStore.set(K + '_filters', F); LocalStore.set(K + '_play', opts); };

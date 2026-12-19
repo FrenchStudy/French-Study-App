@@ -408,7 +408,12 @@ const ProgressSync = (function () {
     // How to combine the copy on this device (a) with the copy in the account (b)
     const KEYS = {
         lessons_done: perKey((x, y) => x || y),
-        vocab_progress: perKey((x, y) => ((x.box || 0) > (y.box || 0) || ((x.box || 0) === (y.box || 0) && (x.due || 0) >= (y.due || 0))) ? x : y),
+        // A word taken out of Review or unticked is { box: 0, at: time }: then the newer change wins (a practised word's
+        // time is its due date minus its box's interval), so a removal sticks and later practice still counts.
+        vocab_progress: perKey((x, y) => {
+            if (!x.box || !y.box) { const t = (p) => p.at || ((p.due || 0) - (({ 1: 0, 2: 1, 3: 3, 4: 7, 5: 21 })[p.box] || 0) * 86400000); return t(x) >= t(y) ? x : y; }
+            return ((x.box || 0) > (y.box || 0) || ((x.box || 0) === (y.box || 0) && (x.due || 0) >= (y.due || 0))) ? x : y;
+        }),
         vocab_words: perKey((x) => x),
         star_words: perKey((x, y) => ((x && x.at) || 0) >= ((y && y.at) || 0) ? x : y),
         vocab_hooks: perKey((x) => x),
