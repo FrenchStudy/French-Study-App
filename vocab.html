@@ -1807,6 +1807,7 @@
                 groups: [
                     { key: 's', label: 'Status', items: [['new', 'New'], ['learning', 'Learning'], ['known', 'Known']],
                       val: (it, st) => st.known ? 'known' : (st.review || isStarred(bank(it.fr), store.get('star_words', {}))) ? 'learning' : 'new' },
+                    { key: 'p', label: 'Priority for NCLC 9 (TCF Canada)', items: [['use', '1 · Use actively'], ['learn', '2 · Learn'], ['recognise', '3 · Recognise'], ['later', '4 · Later']] },
                     { key: 'src', label: 'Source', items: [['ear', 'A1–C2 list'], ['cj', 'Conjugation verbs'], ['s', 'Speaking answers'], ['w', 'Writing answers']] },
                     { key: 'l', label: 'Level', items: [...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(l => [l, l]), ['none', 'No level yet']] },
                     { key: 'ty', label: 'Type', items: [['noun', 'Nouns'], ['verb', 'Verbs'], ['word', 'Other words'], ['phrase', 'Phrases']] },
@@ -1833,7 +1834,7 @@
                         const th = r ? r[2].map(String) : [];
                         items.push({ id: 'e' + w.o, n: items.length + 1, fr: w.v, say: w.a || w.v, en: w.e, hooks: w.m ? [w.m] : [], ex: w.ex || (r && r[4]) || '', exe: w.exe || '',
                             tags: [...(w.x ? [['xb', `📋 TCF · ${({ core: 'core', useful: 'useful', spec: 'specialised' })[w.x] || w.x}`]] : []), ['', w.l], LIKE[w.t] || ['', w.t], ['lvl', TYPE[w.ty] || w.ty], ...(r ? srcTags(src, n) : [])],
-                            g: { src: ['ear'].concat(/S/.test(src) ? ['s'] : [], /W/.test(src) ? ['w'] : []), l: w.l, ty: KIND[w.ty] || w.ty, t: w.t, x: w.x ? 'exam' : 'base', f: r ? FREQ(n) : '' },
+                            g: { src: ['ear'].concat(/S/.test(src) ? ['s'] : [], /W/.test(src) ? ['w'] : []), l: w.l, ty: KIND[w.ty] || w.ty, t: w.t, x: w.x ? 'exam' : 'base', xt: w.x || '', f: r ? FREQ(n) : '' },
                             topics: [...(w.tp || []), ...th], exam: !!w.x,
                             key: ByEar.norm(w.v + ' ' + w.e + ' ' + (w.m || '') + ' ' + (w.ex || '')),
                             detail: (w.ex ? `<div><button type="button" class="be-spk" data-act="ex" aria-label="Hear the example">${ByEar.icons.SPK}</button> <b lang="fr">${escapeHtml(w.ex)}</b> <span class="m">· ${escapeHtml(w.exe || '')}</span></div>` : '') +
@@ -1869,6 +1870,15 @@
                             key: ByEar.norm(v.v + ' ' + v.e + ' ' + (v.m || '')),
                             detail: (th.length ? `<div class="m">${th.map(t => escapeHtml(thName(t))).join(' · ')}</div>` : '') + conjLink(v.v) };
                         items.push(add); byKey.set(k, add);
+                    });
+                    // Priority for NCLC 9 (TCF Canada reading/listening about C1, speaking/writing 14/20):
+                    // 1 use actively: used in 3+ sample answers, or TCF exam core/useful · 2 learn: A1–B2 words and verbs ·
+                    // 3 recognise: C1, and phrases used in 2 answers · 4 later: C2 and phrases used in 1 answer
+                    items.forEach(it => {
+                        const g = it.g;
+                        g.p = (g.f === 'core' || g.f === 'freq' || g.xt === 'core' || g.xt === 'useful') ? 'use'
+                            : ['A1', 'A2', 'B1', 'B2'].includes(g.l) ? 'learn'
+                            : (g.l === 'C1' || (g.l === 'none' && g.f === 'two')) ? 'recognise' : 'later';
                     });
                     const ths = [...new Set(j.s.flatMap(r => r[2]).concat(j.v.flatMap(v => v.th || [])))].sort((a, b) => a - b);
                     return { topics: [...j.et, ...ths.map(id => ({ id: String(id), name: thName(id) }))], items };
