@@ -34,6 +34,8 @@ Since 18 Dec 2026 the Vocab → Words tab shows everyone the whole list (the A1�
 with all its filters, including 📋 TCF exam words.
 It also holds every verb of Conjugations (content/by-ear/verbs.json; Source → Conjugation verbs), each with a link
 to its tenses; a verb already in the list is shown once.
+Filter Priority for NCLC 9 (TCF Canada): 1 use actively (3+ sample answers, or TCF core/useful) · 2 learn (A1–B2) ·
+3 recognise (C1, and phrases in 2 answers) · 4 later (C2, phrases in 1 answer).
 
 Speaking's past-exam questions use the exam themes of `js/exam-themes.js` (7 for Tâche 2, 9 for Tâche 3) instead of the 70
 shared themes. Tâche 2 past-exam questions have a 🖼️ Scene (`js/s2-scenes.js`); Tâche 3 past-exam questions have a 🧱 Structure
