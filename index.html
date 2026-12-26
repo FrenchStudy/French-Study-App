@@ -5,128 +5,102 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Apprendre le Français</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b5d46">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Français">
     <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/look.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.104.0"></script>
     <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
     <script src="config.js"></script>
     <script src="js/lessons-index.js"></script>
     <script src="js/ai.js"></script>
+    <script src="js/nclc.js"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="lk-page bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-    <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0 h-14"></header>
+    <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
 
-    <main class="flex-1 max-w-6xl mx-auto px-4 py-5 sm:py-6 w-full">
-        <div id="loading" class="text-sm text-slate-400 animate-pulse">Loading your day…</div>
+    <main class="lk-home flex-1 w-full">
+        <div id="loading" class="lk-w lk-mute" style="padding-top:1.5rem">Loading…</div>
 
-        <div id="today" class="hidden flex flex-col gap-5 md:block md:space-y-5">
-            <!-- Greeting -->
-            <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                <div>
-                    <h1 id="greeting" class="text-2xl sm:text-3xl font-black text-slate-900"></h1>
-                    <p id="subtitle" class="text-sm text-slate-500 mt-0.5"></p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 text-sm">
-                    <span id="ai-chip" class="hidden inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-full px-3 py-1.5" title="AI activities: writing checks, conversations, new questions…"><span aria-hidden="true">✨</span><b id="ai-left" class="text-violet-600">0</b><span id="ai-label" class="text-slate-500">free AI uses left</span></span>
-                    <button type="button" data-install class="hidden inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-full px-3 py-1.5">📲 Install the app</button>
-                    <a href="exam.html#progress" class="font-semibold text-indigo-600 hover:underline px-1">See your progress →</a>
-                    <a href="welcome.html" id="change-level" class="font-semibold text-indigo-600 hover:underline px-1">Change level or goal</a>
-                </div>
-            </section>
-
-            <!-- Translate: always at hand (detects French or English by itself) -->
-            <section aria-label="Translate">
-                <div class="flex-1 min-w-0 bg-white border border-slate-200 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500">
-                    <div class="flex items-center justify-between gap-2 px-4 pt-3">
-                        <h2 class="text-sm font-black uppercase tracking-wide text-slate-500">Translate</h2>
-                        <span id="q-dir" class="inline-flex items-center gap-1.5 min-h-[36px] px-3 text-sm font-bold text-indigo-700 bg-indigo-50 rounded-full" title="The language is detected for you: French becomes English, anything else becomes French"><span id="q-from">English</span><span aria-hidden="true">⇄</span><span id="q-to">French</span></span>
-                    </div>
-                    <label for="q-source" class="sr-only">Text to translate</label>
-                    <div class="flex items-start gap-2" style="padding-right:.75rem">
-                        <textarea id="q-source" rows="3" maxlength="1000" spellcheck="false" autocapitalize="sentences" class="block flex-1 min-w-0 px-4 py-2 text-lg leading-relaxed text-slate-900 resize-y focus:outline-none" placeholder="Type or speak in English or in French…"></textarea>
-                        <button type="button" id="q-say-src" class="hover:bg-slate-50" style="display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;min-height:28px;padding:0 .75rem;font-size:.75rem;font-weight:600;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:9999px;margin-top:.5rem" aria-label="Listen to the text you wrote" title="Listen to the text you wrote">🔊 <span>Listen · French</span></button>
-                    </div>
-                    <div id="q-result" class="hidden px-4 pb-3">
-                        <div class="flex items-start gap-2 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2">
-                            <p id="q-output" class="flex-1 min-w-0 text-lg leading-relaxed text-slate-900"></p>
-                            <button type="button" id="q-say" class="shrink-0 hover:bg-slate-50" style="display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;min-height:28px;padding:0 .75rem;font-size:.75rem;font-weight:600;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:9999px" aria-label="Listen to the translation">🔊 <span>Listen · English</span></button>
+        <div id="today" class="hidden">
+            <!-- Your goal, your four levels (js/nclc.js) and one button to go on -->
+            <section class="lk-band" aria-label="Your goal">
+                <div class="lk-w lk-band-in lk-two">
+                    <div>
+                        <p id="greeting" class="lk-soft text-lg"></p>
+                        <h1 id="headline" class="lk-h1"></h1>
+                        <p id="subtitle" class="lk-soft" style="margin-top:.375rem"></p>
+                        <div id="levels" class="lk-levels hidden"></div>
+                        <div class="lk-go"><a id="go" href="vocab.html" class="lk-btn lk-yellow"><span id="go-title"></span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span id="go-note" class="lk-soft"></span></div>
+                        <div class="lk-tools">
+                            <label id="goal-box" class="hidden">My goal <select id="goal-nclc"><option value="7">NCLC 7</option><option value="8">NCLC 8</option><option value="9">NCLC 9</option><option value="10">NCLC 10</option></select></label>
+                            <a href="welcome.html" id="change-level">Change level</a>
+                            <button type="button" data-install class="hidden">Install the app</button>
+                            <span id="ai-chip" class="hidden lk-soft" title="AI activities: writing checks, conversations, new questions…"><b id="ai-left">0</b> <span id="ai-label">free AI uses left</span></span>
+                            <span id="today-note" class="lk-soft"></span>
                         </div>
-                        <p id="q-error" class="hidden text-sm text-rose-600 mt-1"></p>
                     </div>
-                    <div class="flex items-center gap-2 px-3 py-2 border-t border-slate-100">
-                        <button type="button" id="q-mic" class="inline-flex items-center gap-1 min-h-[36px] px-3 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-full">🎙️ Speak</button>
-                        <a id="q-more" href="translator.html" class="text-sm font-semibold text-indigo-600 hover:underline px-1">Notes and tutor →</a>
-                        <button type="button" id="q-go" class="ml-auto inline-flex items-center min-h-[36px] px-4 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 rounded-full">Translate</button>
+                    <div class="lk-show" aria-hidden="true">
+                        <div class="lk-show-a"><small>Your answer</small><svg viewBox="0 0 180 40" aria-hidden="true"><rect x="0" y="16" width="5" height="8" rx="2.5" fill="#e8573f"/><rect x="9" y="13" width="5" height="14" rx="2.5" fill="#e8573f"/><rect x="18" y="8" width="5" height="24" rx="2.5" fill="#e8573f"/><rect x="27" y="3" width="5" height="34" rx="2.5" fill="#e8573f"/><rect x="36" y="10" width="5" height="20" rx="2.5" fill="#e8573f"/><rect x="45" y="14" width="5" height="12" rx="2.5" fill="#e8573f"/><rect x="54" y="6" width="5" height="28" rx="2.5" fill="#e8573f"/><rect x="63" y="1" width="5" height="38" rx="2.5" fill="#e8573f"/><rect x="72" y="7" width="5" height="26" rx="2.5" fill="#e8573f"/><rect x="81" y="13" width="5" height="14" rx="2.5" fill="#e8573f"/><rect x="90" y="9" width="5" height="22" rx="2.5" fill="#e8573f"/><rect x="99" y="4" width="5" height="32" rx="2.5" fill="#e8573f"/><rect x="108" y="11" width="5" height="18" rx="2.5" fill="#e8573f"/><rect x="117" y="15" width="5" height="10" rx="2.5" fill="#f3c1b6"/><rect x="126" y="10" width="5" height="20" rx="2.5" fill="#f3c1b6"/><rect x="135" y="5" width="5" height="30" rx="2.5" fill="#f3c1b6"/><rect x="144" y="12" width="5" height="16" rx="2.5" fill="#f3c1b6"/><rect x="153" y="8" width="5" height="24" rx="2.5" fill="#f3c1b6"/><rect x="162" y="14" width="5" height="12" rx="2.5" fill="#f3c1b6"/><rect x="171" y="16" width="5" height="8" rx="2.5" fill="#f3c1b6"/></svg><span lang="fr">Je pense que <s>la problème</s> <strong>le problème</strong> est réel.</span></div>
+                        <div class="lk-show-b"><strong>le problème</strong><br>This word is masculine.</div>
+                        <img src="icons/art/hero.svg" alt="">
                     </div>
                 </div>
             </section>
 
-            <!-- Continue where you left off -->
-            <section class="bg-white border border-slate-200 rounded-2xl">
-                <div class="flex items-baseline justify-between px-4 pt-3">
-                    <h2 class="text-sm font-black uppercase tracking-wide text-slate-500">Continue</h2>
-                    <span id="today-note" class="text-sm text-slate-500"></span>
+            <div class="lk-w lk-secs">
+            <section aria-labelledby="h-practise">
+                <h2 id="h-practise" class="lk-h2">Practise for the exam</h2>
+                <div class="lk-four">
+                <a href="speaking.html" class="lk-skill lk-t-speaking"><span class="lk-h2">Speaking</span><small id="sk-speaking">&nbsp;</small><em id="nc-speaking" class="hidden"></em><img src="icons/art/speaking.svg" alt="" width="146" height="138"></a>
+                <a href="writing.html" class="lk-skill lk-t-writing"><span class="lk-h2">Writing</span><small id="sk-writing">&nbsp;</small><em id="nc-writing" class="hidden"></em><img src="icons/art/writing.svg" alt="" width="146" height="138"></a>
+                <a href="listening.html" class="lk-skill lk-t-listening"><span class="lk-h2">Listening</span><small id="sk-listening">&nbsp;</small><em id="nc-listening" class="hidden"></em><img src="icons/art/listening.svg" alt="" width="146" height="138"></a>
+                <a href="reading.html" class="lk-skill lk-t-reading"><span class="lk-h2">Reading</span><small id="sk-reading">&nbsp;</small><em id="nc-reading" class="hidden"></em><img src="icons/art/reading.svg" alt="" width="146" height="138"></a>
                 </div>
-                <div id="tasks" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 divide-slate-100 p-1.5"></div>
             </section>
 
-            <!-- The sections: the courses, then the skills -->
-            <section aria-label="Sections" class="space-y-3">
-                <div id="courses" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <a href="vocab.html" class="group flex items-center gap-3 sm:gap-4 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-3 sm:p-4">
-                        <span class="shrink-0 w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-2xl sm:text-3xl">🗂️</span>
-                        <span class="min-w-0 flex-1"><span class="block text-lg font-black text-slate-900 group-hover:text-indigo-700">Vocab</span><span class="block text-sm text-slate-500 leading-snug">Topics from A1 to C2<span data-admin-only>, plus the 5,000 most common words</span></span>
-                        <span class="hidden sm:block text-xs font-semibold text-slate-400 mt-1">Learn → Practise → Test</span></span>
-                        <span class="shrink-0 text-indigo-600 font-black text-xl group-hover:translate-x-0.5 transition" aria-hidden="true">→</span>
-                    </a>
-                    <a href="lesson.html" class="group flex items-center gap-3 sm:gap-4 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-3 sm:p-4">
-                        <span class="shrink-0 w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-sky-50 flex items-center justify-center text-2xl sm:text-3xl">📚</span>
-                        <span class="min-w-0 flex-1"><span class="block text-lg font-black text-slate-900 group-hover:text-indigo-700">Grammar</span><span class="block text-sm text-slate-500 leading-snug">93 lessons from A1 to C2, verb tenses included</span>
-                        <span class="hidden sm:block text-xs font-semibold text-slate-400 mt-1">Rule → Examples → Practice</span></span>
-                        <span class="shrink-0 text-indigo-600 font-black text-xl group-hover:translate-x-0.5 transition" aria-hidden="true">→</span>
-                    </a>
-                    <a href="conjugations.html" class="group flex items-center gap-3 sm:gap-4 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-3 sm:p-4">
-                        <span class="shrink-0 w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-amber-50 flex items-center justify-center text-2xl sm:text-3xl">⚡</span>
-                        <span class="min-w-0 flex-1"><span class="block text-lg font-black text-slate-900 group-hover:text-indigo-700">Conjugations</span><span class="block text-sm text-slate-500 leading-snug">2,062 verbs in every tense, with memory hooks, a Play list and practice</span>
-                        <span class="hidden sm:block text-xs font-semibold text-slate-400 mt-1">Look up → Listen → Practise</span></span>
-                        <span class="shrink-0 text-indigo-600 font-black text-xl group-hover:translate-x-0.5 transition" aria-hidden="true">→</span>
-                    </a>
-                    <a href="exam.html" class="group flex items-center gap-3 sm:gap-4 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-3 sm:p-4">
-                        <span class="shrink-0 w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-indigo-50 flex items-center justify-center text-2xl sm:text-3xl">🎓</span>
-                        <span class="min-w-0 flex-1"><span class="block text-lg font-black text-slate-900 group-hover:text-indigo-700">Exam guide</span><span class="block text-sm text-slate-500 leading-snug">Exam-style writing and speaking questions on 24 themes</span>
-                        <span class="hidden sm:block text-xs font-semibold text-slate-400 mt-1">Question → Your answer → Sample answer</span></span>
-                        <span class="shrink-0 text-indigo-600 font-black text-xl group-hover:translate-x-0.5 transition" aria-hidden="true">→</span>
-                    </a>
-                </div>
-                <div id="sections" class="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-3">
-                    <a href="reading.html" class="group flex flex-col items-start gap-2 sm:gap-3 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-3 sm:p-4">
-                        <span class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-violet-50 flex items-center justify-center text-2xl">📖</span>
-                        <span class="min-w-0"><span class="block text-sm sm:text-base font-bold text-slate-900 group-hover:text-indigo-700">Reading</span><span class="hidden sm:block text-sm text-slate-500 leading-snug">Texts with tap-to-translate</span></span>
-                    </a>
-                    <a href="listening.html" class="group flex flex-col items-start gap-2 sm:gap-3 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-3 sm:p-4">
-                        <span class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-pink-50 flex items-center justify-center text-2xl">🎧</span>
-                        <span class="min-w-0"><span class="block text-sm sm:text-base font-bold text-slate-900 group-hover:text-indigo-700">Listening</span><span class="hidden sm:block text-sm text-slate-500 leading-snug">Audio with transcripts</span></span>
-                    </a>
-                    <a href="writing.html" class="group flex flex-col items-start gap-2 sm:gap-3 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-3 sm:p-4">
-                        <span class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-orange-50 flex items-center justify-center text-2xl">✍️</span>
-                        <span class="min-w-0"><span class="block text-sm sm:text-base font-bold text-slate-900 group-hover:text-indigo-700">Writing</span><span class="hidden sm:block text-sm text-slate-500 leading-snug">Feedback on your texts</span></span>
-                    </a>
-                    <a href="speaking.html" class="group flex flex-col items-start gap-2 sm:gap-3 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-3 sm:p-4">
-                        <span class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-teal-50 flex items-center justify-center text-2xl">🗣️</span>
-                        <span class="min-w-0"><span class="block text-sm sm:text-base font-bold text-slate-900 group-hover:text-indigo-700">Speaking</span><span class="hidden sm:block text-sm text-slate-500 leading-snug">Role-play and voice practice</span></span>
-                    </a>
-                    <a href="translator.html" class="group flex flex-col items-start gap-2 sm:gap-3 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-3 sm:p-4">
-                        <span class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl">💬</span>
-                        <span class="min-w-0"><span class="block text-sm sm:text-base font-bold text-slate-900 group-hover:text-indigo-700">Translator</span><span class="hidden sm:block text-sm text-slate-500 leading-snug">Translate, with grammar notes and a tutor</span></span>
-                    </a>
+            <!-- Each course, and under it the next step for you -->
+            <section aria-labelledby="h-learn">
+                <h2 id="h-learn" class="lk-h2">Keep learning</h2>
+                <div class="lk-four">
+                <div class="lk-card lk-learn"><a href="vocab.html"><span class="lk-ic lk-t-vocabulary"><img src="icons/art/vocabulary.svg" alt="" width="38" height="38"></span><span><span class="lk-h3">Vocabulary</span><small>Topics from A1 to C2<span data-admin-only>, plus the 5,000 most common words</span></small></span></a><span id="le-vocab"></span></div>
+                <div class="lk-card lk-learn"><a href="lesson.html"><span class="lk-ic lk-t-grammar"><img src="icons/art/grammar.svg" alt="" width="38" height="38"></span><span><span class="lk-h3">Grammar</span><small>Lessons from A1 to C2, verb tenses included</small></span></a><span id="le-grammar"></span></div>
+                <div class="lk-card lk-learn"><a href="conjugations.html"><span class="lk-ic lk-t-conjugations"><img src="icons/art/conjugations.svg" alt="" width="38" height="38"></span><span><span class="lk-h3">Conjugations</span><small>2,062 verbs in every tense, with memory hooks and a Play list</small></span></a><a href="conjugations.html" class="lk-next">Look up a verb</a></div>
+                <div class="lk-card lk-learn"><a href="exam.html"><span class="lk-ic lk-t-exam"><img src="icons/art/exam.svg" alt="" width="38" height="38"></span><span><span class="lk-h3">Exam guide</span><small>24 themes, and how each part of the exam works</small></span></a><a href="exam.html" class="lk-next">Open the guide</a></div>
                 </div>
             </section>
+
+            <section class="lk-mock" aria-labelledby="h-mock">
+                <img src="icons/art/exam.svg" alt="" width="130" height="120">
+                <div><h2 id="h-mock" class="lk-h2">Take a mock exam</h2><p>Listening, reading and writing, with the time and the number of questions of the real TCF Canada.</p></div>
+                <a href="exam.html" class="lk-btn lk-yellow">Choose a test</a>
+            </section>
+
+            <!-- Translate: detects French or English by itself -->
+            <section class="lk-card lk-tr" aria-labelledby="h-tr">
+                <div class="lk-tr-head">
+                    <h2 id="h-tr" class="lk-h3">Quick translate</h2>
+                    <span id="q-dir" class="lk-dir" title="The language is detected for you: French becomes English, anything else becomes French"><span id="q-from">English</span><span aria-hidden="true">⇄</span><span id="q-to">French</span></span>
+                </div>
+                <label for="q-source" class="sr-only">Text to translate</label>
+                <textarea id="q-source" rows="2" maxlength="1000" spellcheck="false" autocapitalize="sentences" placeholder="Type or speak in English or in French…"></textarea>
+                <div id="q-result" class="hidden">
+                    <div class="lk-tr-out"><p id="q-output"></p><button type="button" id="q-say" class="lk-btn lk-line" aria-label="Listen to the translation"><span>Listen · English</span></button></div>
+                    <p id="q-error" class="hidden" style="margin-top:.5rem;color:#b0321c;font-weight:600"></p>
+                </div>
+                <div class="lk-tr-row">
+                    <button type="button" id="q-mic" class="lk-btn lk-line">Speak</button>
+                    <button type="button" id="q-say-src" class="lk-btn lk-line" aria-label="Listen to the text you wrote" title="Listen to the text you wrote"><span>Listen · French</span></button>
+                    <a id="q-more" href="translator.html">Notes and tutor</a>
+                    <button type="button" id="q-go" class="lk-btn lk-solid">Translate</button>
+                </div>
+            </section>
+            </div>
         </div>
     </main>
 
@@ -139,7 +113,6 @@
         const GOALS = { travel: 'Travel', work: 'Work or study', exam: 'Pass an exam', fun: 'For fun' };
         // Vocab themes that fit each goal, and what to suggest once they are all done
         const GOAL_THEMES = { travel: [18, 21, 22, 23, 24, 25, 37, 36], work: [11, 27, 28, 33, 38, 40, 42, 43], fun: [26, 32, 35, 29, 34, 39, 36, 38] };
-        const GOAL_EMOJI = { travel: '✈️', work: '💼', exam: '📝', fun: '🎉' };
         const GOAL_SKILL = {
             travel: { href: 'speaking.html?mode=conversation', title: 'Talk your way through a trip' },
             work: { href: 'writing.html', title: 'Write a formal email' },
@@ -190,52 +163,83 @@
             return ids.find(n => IX.themeLevels[n] === lv && !finished(n)) || ids.find(n => !finished(n)) || null;
         }
 
-        function taskCard({ href, emoji, label, title }) {
-            return `<a href="${href}" class="group flex items-center gap-3 rounded-xl px-2.5 py-2.5 hover:bg-slate-50 min-w-0">
-                <span class="shrink-0 w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-lg">${emoji}</span>
-                <span class="min-w-0 flex-1">
-                    <span class="block text-xs font-bold text-slate-500">${esc(label)}</span>
-                    <span class="block text-sm font-semibold text-slate-900 truncate" title="${esc(title)}">${esc(title)}</span>
-                </span>
-                <span class="shrink-0 text-indigo-600 font-black group-hover:translate-x-0.5 transition" aria-hidden="true">→</span>
-            </a>`;
+        // ---------- Your goal and your four levels ----------
+        const SKILLS = [['speaking', 'Speaking', 'speaking.html?mode=questions'], ['writing', 'Writing', 'writing.html?view=task'],
+            ['listening', 'Listening', 'exam-test.html?part=listening'], ['reading', 'Reading', 'exam-test.html?part=reading']];
+        const goalNclc = () => { const n = Number(LocalStore.get('nclc_goal', 9)); return n >= 7 && n <= 10 ? n : 9; };
+        function showLevels(S) {
+            const goal = goalNclc(), cols = [4, 5, 6, 7, 8, 9, 10], COLOR = { speaking: '#f4876e', writing: '#f5b82e', listening: '#7db4f5', reading: '#7fddb0' };
+            $('headline').textContent = 'Your goal: NCLC ' + goal;
+            $('goal-nclc').value = goal;
+            $('levels').innerHTML = `<div class="lk-lv lk-soft" aria-hidden="true"><span>NCLC</span>${cols.map(n => `<span${n === goal ? ' class="lk-goal"' : ''}>${n}</span>`).join('')}</div>` + SKILLS.map(([k, name, href]) => {
+                const n = S[k] ? S[k].nclc : 0;
+                return `<div class="lk-lv"><b>${name}</b>${n < 4 ? `<a class="lk-none" href="${href}">${S[k] ? 'Below NCLC 4: practise' : 'No result yet: start'}</a>`
+                    : `<span class="sr-only">${esc(NCLC.label(n))}</span>` + cols.map(c => `<i aria-hidden="true"${c <= n ? ` style="background:${COLOR[k]}"` : ''}>${c === n ? c : ''}</i>`).join('')}</div>`;
+            }).join('');
+            $('levels').classList.remove('hidden'); $('goal-box').classList.remove('hidden');
+        }
+        // One next step. For the exam: your lowest level, then a skill with no result yet; else what fits your goal, else the next topic.
+        function nextStep(profile, S, tp) {
+            const topic = tp ? { href: `vocab.html?topic=theme:${tp}`, title: IX.themes[tp], note: `Vocabulary, ${IX.themeLevels[tp] || ''}` } : { href: 'vocab.html', title: 'Vocabulary', note: 'Every topic done!' };
+            if (profile.goal === 'exam') {
+                const tested = SKILLS.filter(([k]) => S[k]);
+                if (!tested.length) return { ...goalTask('exam'), note: 'For your exam' };
+                const low = tested.reduce((a, b) => S[b[0]].nclc < S[a[0]].nclc ? b : a), none = SKILLS.find(([k]) => !S[k]);
+                if (S[low[0]].nclc < goalNclc()) return { href: low[2], title: `${low[1]} for the exam`, note: tested.length > 1 ? 'Your lowest level' : 'Below your goal' };
+                if (none) return { href: none[2], title: `${none[1]} for the exam`, note: 'No result yet in this skill' };
+                return { ...goalTask('exam'), note: 'Every level at your goal: keep going' };
+            }
+            const fit = goalTask(profile.goal, profile.level, tp);
+            return fit ? { ...fit, note: 'For your goal' } : topic;
         }
 
         function render(profile, guest) {
             const level = LEVELS.includes(profile.level) ? profile.level : 'A1';
-            const name = profile.display_name ? `, ${profile.display_name}` : '';
-            $('greeting').textContent = `Bonjour${name} 👋`;
+            const exam = !guest && profile.goal === 'exam';
+            const S = NCLC.summary();
+            $('greeting').textContent = `Bonjour${profile.display_name ? ' ' + profile.display_name : ''}`;
+            $('headline').textContent = guest ? 'Learn French for the TCF Canada' : `Level ${level}: ${LEVEL_NAMES[level]}`;
             $('subtitle').textContent = guest ? 'Vocabulary, grammar and verb tables are free. Pick a section to start.'
-                : `Level ${level} · ${LEVEL_NAMES[level]}${profile.goal ? ' · Goal: ' + (GOALS[profile.goal] || profile.goal) : ''}`;
+                : exam ? `Level ${level}, ${LEVEL_NAMES[level].toLowerCase()}` : profile.goal ? 'Goal: ' + (GOALS[profile.goal] || profile.goal) : '';
             $('change-level').classList.toggle('hidden', !!guest);
+            const tested = SKILLS.some(([k]) => S[k]);
+            if (exam || (!guest && tested)) showLevels(S);
 
-            // Progress on this device
-            const vocab = LocalStore.get('vocab_progress', {});
-            const studied = Object.values(LocalStore.get('vocab_words', {}));
-            const due = studied.filter(w => vocab[w.key] && vocab[w.key].box && vocab[w.key].due <= Date.now()).length;
-            const todayCount = Activity.today();
-            $('today-note').textContent = todayCount ? `${todayCount} done today, nice!` : 'About 15 minutes a day';
-
-            const tasks = [];
-            // 1. Vocab: the next topic
             const tp = nextTopic(level);
-            tasks.push(tp
-                ? taskCard({ href: `vocab.html?topic=theme:${tp}`, emoji: '🗂️', label: `Vocab · ${IX.themeLevels[tp] || ''}`, title: IX.themes[tp] })
-                : taskCard({ href: 'vocab.html', emoji: '🏆', label: 'Vocab', title: 'Every topic done!' }));
-            // 2. Grammar: the next lesson
-            const g = nextLesson(level);
-            tasks.push(g
-                ? taskCard({ href: `lesson.html?g=${g.id}`, emoji: '📚', label: `Grammar · ${g.level}`, title: g.title })
-                : taskCard({ href: 'lesson.html', emoji: '🏆', label: 'Grammar', title: 'Every lesson done!' }));
-            // 3. Words due for review
-            if (due > 0) tasks.push(taskCard({ href: 'vocab.html?topic=review&step=practise', emoji: '🔁', label: 'Review', title: `${due} word${due === 1 ? '' : 's'} due today` }));
-            // 4. For your goal
-            const goal = profile.goal;
-            const gt = goalTask(goal, level, tp);
-            if (gt) tasks.push(taskCard({ ...gt, emoji: GOAL_EMOJI[goal], label: 'For your goal' }));
-            $('tasks').innerHTML = tasks.join('');
+            const step = () => { const t = nextStep(profile, S, tp); $('go').href = t.href; $('go-title').textContent = `${guest ? 'Start' : 'Continue'}: ${t.title}`; $('go-note').textContent = t.note || ''; };
+            step();
+            $('goal-nclc').addEventListener('change', (e) => { LocalStore.set('nclc_goal', Number(e.target.value)); showLevels(S); step(); });
+            const todayCount = Activity.today();
+            $('today-note').textContent = todayCount ? `${todayCount} done today, nice!` : '';
 
-            showAiQuota();
+            // The four skills: exam answers and tests saved on this device
+            const answers = (key) => Object.values(LocalStore.get(key, {})).filter(r => r && Number.isFinite(r.score)).length;
+            const tests = (part) => NCLC.tests().filter(t => t.part === part).length;
+            const count = (n, one, many, none) => n ? `${n} ${n === 1 ? one : many} done` : none;
+            $('sk-speaking').textContent = count(answers('speak_results'), 'answer', 'answers', 'Role-play and exam questions');
+            $('sk-writing').textContent = count(answers('writing_results'), 'text', 'texts', 'Your texts, corrected');
+            $('sk-listening').textContent = count(tests('listening'), 'test', 'tests', 'Audio with transcripts');
+            $('sk-reading').textContent = count(tests('reading'), 'test', 'tests', 'Tap a word to translate');
+            SKILLS.forEach(([k]) => { if (S[k]) { $('nc-' + k).textContent = NCLC.label(S[k].nclc).replace(/^b/, 'B'); $('nc-' + k).classList.remove('hidden'); } });
+
+            // The courses: how far you are, words to review, and the next step
+            const meter = (n, total, color, label) => `<span><span class="lk-meter"><span style="width:${total ? Math.min(100, Math.round(n / total * 100)) : 0}%;background:${color}"></span></span><small style="margin-top:.375rem">${label}</small></span>`;
+            const next = (href, label, title) => `<a href="${href}" class="lk-next"><span>${label}</span>${esc(title)}</a>`;
+            const stats = LocalStore.get('vocab_topic_stats', {}), themes = Object.keys(IX.themes);
+            const topicsDone = themes.filter(n => { const t = stats['theme:' + n]; return t && t.total && t.known >= t.total; }).length;
+            const vocab = LocalStore.get('vocab_progress', {});
+            const known = Object.values(vocab).filter(p => p && p.box >= 4).length;
+            const due = Object.values(LocalStore.get('vocab_words', {})).filter(w => vocab[w.key] && vocab[w.key].box && vocab[w.key].due <= Date.now()).length;
+            $('le-vocab').outerHTML = meter(topicsDone, themes.length, '#e8573f', `${topicsDone} of ${themes.length} topics done${known ? `, ${known.toLocaleString('en')} word${known === 1 ? '' : 's'} known` : ''}`)
+                + (due ? next('vocab.html?topic=review&step=practise', 'Review today', `${due} word${due === 1 ? '' : 's'}`) : '')
+                + (tp ? next(`vocab.html?topic=theme:${tp}`, `Next topic, ${IX.themeLevels[tp] || ''}`, IX.themes[tp]) : next('vocab.html', 'Bravo !', 'Every topic done'));
+            const done = LocalStore.get('lessons_done', {}), all = IX.course.flatMap(([, items]) => items);
+            const lessons = all.filter(([id]) => done[typeof id === 'string' ? 'c:' + id.slice(1) : 'g:' + id]).length;
+            const g = nextLesson(level);
+            $('le-grammar').outerHTML = meter(lessons, all.length, '#1f8a5b', `${lessons} of ${all.length} lessons done`)
+                + (g ? next(`lesson.html?g=${g.id}`, `Next lesson, ${g.level}`, g.title) : next('lesson.html', 'Bravo !', 'Every lesson done'));
+
+            if (!guest) showAiQuota();
             $('loading').classList.add('hidden');
             $('today').classList.remove('hidden');
         }
@@ -337,7 +341,7 @@ Give 2 to 6 notes about the most useful French words or grammar points. The text
             const btn = $('q-mic');
             if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)) { btn.classList.add('hidden'); return; }
             let recorder = null;
-            const ready = () => { btn.textContent = '🎙️ Speak'; btn.classList.remove('bg-rose-500', 'text-white'); btn.disabled = false; };
+            const ready = () => { btn.textContent = 'Speak'; btn.classList.remove('lk-rec'); btn.disabled = false; };
             const miss = "Didn't catch anything. Tap Speak and try again.";
             btn.addEventListener('click', async () => {
                 if (recorder) { if (recorder.state !== 'inactive') recorder.stop(); return; }
@@ -355,7 +359,7 @@ Give 2 to 6 notes about the most useful French words or grammar points. The text
                     clearInterval(tick); stream.getTracks().forEach(t => t.stop()); if (ctx) ctx.close().catch(() => {});
                     const mime = recorder.mimeType; recorder = null;
                     if (!spoke || !chunks.length) { ready(); qtShow('', miss); return; }
-                    btn.textContent = 'Recognising…'; btn.disabled = true; btn.classList.remove('bg-rose-500', 'text-white');
+                    btn.textContent = 'Recognising…'; btn.disabled = true; btn.classList.remove('lk-rec');
                     try {
                         const heard = await transcribeAudio(new Blob(chunks, { type: mime }));
                         if (!heard.text) { qtShow('', miss); }
@@ -376,7 +380,7 @@ Give 2 to 6 notes about the most useful French words or grammar points. The text
                     }, 100);
                 } else setTimeout(stop, 15000);
                 recorder.start();
-                btn.textContent = '⏹ Stop'; btn.classList.add('bg-rose-500', 'text-white');
+                btn.textContent = 'Stop'; btn.classList.add('lk-rec');
             });
         })();
         qtDirection();

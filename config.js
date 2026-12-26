@@ -197,43 +197,63 @@ const Activity = {
     }
 };
 
-// One header for every page: <header id="app-header"></header>
-const APP_NAV = [
-    ['index.html', 'Home'], ['vocab.html', 'Vocab'], ['lesson.html', 'Grammar'], ['conjugations.html', 'Conjugations'],
-    ['reading.html', 'Reading'], ['listening.html', 'Listening'], ['writing.html', 'Writing'],
-    ['speaking.html', 'Speaking'], ['exam.html', 'Exam']
+// One header for every page: <header id="app-header"></header>. Styles: css/look.css (lk-…), pictures: icons/art
+// Practise and Learn open a list of pages; on a phone or tablet, one Menu button shows everything.
+const NAV_GROUPS = [
+    ['Practise', [
+        ['speaking.html', 'Speaking', 'Record an answer and get it corrected', 'speaking'], ['writing.html', 'Writing', 'Messages, articles and opinions', 'writing'],
+        ['listening.html', 'Listening', 'Audio with questions and transcripts', 'listening'], ['reading.html', 'Reading', 'Texts: tap a word to translate it', 'reading']]],
+    ['Learn', [
+        ['vocab.html', 'Vocabulary', 'Topics from A1 to C2', 'vocabulary'], ['lesson.html', 'Grammar', 'Lessons from A1 to C2', 'grammar'],
+        ['conjugations.html', 'Conjugations', '2,062 verbs in every tense', 'conjugations']]]
 ];
+const NAV_LINKS = [['exam.html', 'Mock exams'], ['exam.html#progress', 'My progress'], ['translator.html', 'Translate']];
+const escapeHeader = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 function renderAppHeader() {
     const header = document.getElementById('app-header');
     if (!header) return;
-    let page = location.pathname.split('/').pop() || 'index.html';
-    const current = APP_NAV.find(([href]) => href === page);
-    const flag = '<span class="inline-flex overflow-hidden rounded-[3px] shadow-sm shrink-0" style="width:1.5rem;height:1rem" aria-hidden="true"><span class="flex-1" style="background:#0055a4"></span><span class="flex-1" style="background:#ffffff"></span><span class="flex-1" style="background:#ef4135"></span></span>';
-    header.className = 'bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0';
+    const page = location.pathname.split('/').pop() || 'index.html';
+    const inExam = page === 'exam.html' || page === 'exam-test.html';
+    const isOn = (href) => href === 'exam.html' ? inExam && location.hash !== '#progress'
+        : href === 'exam.html#progress' ? page === 'exam.html' && location.hash === '#progress' : href === page;
+    const cur = (href) => isOn(href) ? ' aria-current="page"' : '';
+    const item = ([href, label, note, art]) => `<a href="${href}" class="lk-item"${cur(href)}><span class="lk-ic lk-t-${art}"><img src="icons/art/${art}.svg" alt="" width="36" height="36"></span><span><b>${label}</b><small>${note}</small></span></a>`;
+    const chevron = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10.500 12.500 6" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const letter = ((Account.local().display_name || '').trim()[0] || '').toUpperCase();
+    const person = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21a8.500 8.500 0 0 1 17 0z"/></svg>';
+    const row = (href, label) => `<a href="${href}" class="lk-row"${cur(href)}>${label}</a>`;
+    header.className = 'lk-bar bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0';
     header.innerHTML = `
-        <div class="max-w-6xl mx-auto px-4 h-14 flex items-center gap-3">
-            <a href="index.html" aria-label="Home: Apprendre le Français" class="shrink-0 flex items-center gap-2 min-h-[44px] min-w-[44px] font-black text-slate-900">${flag}<span class="hidden 2xl:inline">Apprendre le Français</span></a>
-            <button id="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" class="lg:hidden flex-1 min-w-0 flex items-center gap-1.5 min-h-[44px] text-left font-bold text-slate-900">
-                <span class="truncate">${current ? current[1] : 'Menu'}</span>
-                <svg class="shrink-0 w-4 h-4 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.25 4.39a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
-            </button>
-            <nav class="hidden lg:flex flex-1 min-w-0 items-center gap-1 overflow-x-auto text-sm font-semibold" style="scrollbar-width:none" aria-label="Main">
-                ${APP_NAV.map(([href, label]) => `<a href="${href}" class="shrink-0 px-3 py-1.5 rounded-lg ${href === page ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'}"${href === page ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
+        <div class="lk-bar-in">
+            <a href="index.html" class="lk-brand"><img src="icons/art/logo.svg" alt="" width="36" height="36">Apprendre le Français</a>
+            <nav class="lk-nav" aria-label="Main">
+                <a href="index.html" class="lk-link"${cur('index.html')}>Home</a>
+                ${NAV_GROUPS.map(([name, items], i) => `<div class="lk-drop"><button type="button" class="lk-link${items.some(([h]) => isOn(h)) ? ' lk-on' : ''}" aria-expanded="false" aria-controls="lk-pop-${i}">${name}${chevron}</button><div id="lk-pop-${i}" class="lk-pop lk-wide" hidden>${items.map(item).join('')}</div></div>`).join('')}
+                ${NAV_LINKS.map(([href, label]) => `<a href="${href}" class="lk-link"${cur(href)}>${label}</a>`).join('')}
             </nav>
-            <a href="admin.html" class="shrink-0 text-sm font-semibold px-2 py-1.5 rounded-lg ${page === 'admin.html' ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:text-indigo-700 hover:bg-slate-100'}"${page === 'admin.html' ? ' aria-current="page"' : ''} style="display:none">Admin</a>
-            <button id="logoutBtn" type="button" class="shrink-0 min-h-[44px] text-sm font-semibold text-slate-600 hover:text-rose-600 px-2 rounded-lg hover:bg-slate-100">Log out</button>
-        </div>
-        <nav id="nav-menu" class="hidden lg:hidden absolute left-0 right-0 top-full bg-white border-b border-slate-200 shadow-lg" aria-label="Main">
-            <div class="max-w-6xl mx-auto p-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
-                ${APP_NAV.map(([href, label]) => `<a href="${href}" class="flex items-center min-h-[48px] px-3 rounded-xl text-base font-semibold ${href === page ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'}"${href === page ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
+            <div class="lk-drop lk-acct" data-account>
+                <button type="button" class="lk-me" aria-expanded="false" aria-controls="lk-pop-me" aria-label="Your account">${letter ? escapeHeader(letter) : person}</button>
+                <div id="lk-pop-me" class="lk-pop lk-right" hidden>${row('welcome.html', 'Change level or goal')}${row('admin.html', 'Admin')}<button id="logoutBtn" type="button" class="lk-row">Log out</button></div>
             </div>
+            <button id="nav-menu-btn" type="button" class="lk-burger" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>Menu</button>
+        </div>
+        <nav id="nav-menu" class="lk-sheet" aria-label="Menu" data-scroll-ok hidden>
+            ${row('index.html', 'Home')}
+            ${NAV_GROUPS.map(([name, items]) => `<h2>${name}</h2>${items.map(item).join('')}`).join('')}
+            <hr>${NAV_LINKS.map(([href, label]) => row(href, label)).join('')}
+            <div data-account><hr>${row('welcome.html', 'Change level or goal')}${row('admin.html', 'Admin')}<button type="button" class="lk-row" data-logout>Log out</button></div>
         </nav>`;
-    // Phones and tablets: one button with the page name opens the full menu
-    const menuBtn = header.querySelector('#nav-menu-btn'), menu = header.querySelector('#nav-menu');
-    const setMenu = (open) => { menu.classList.toggle('hidden', !open); menuBtn.setAttribute('aria-expanded', open); };
-    menuBtn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
-    document.addEventListener('click', (e) => { if (!menu.classList.contains('hidden') && !e.target.closest('#nav-menu, #nav-menu-btn')) setMenu(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.classList.contains('hidden')) { setMenu(false); menuBtn.focus(); } });
+    // One open list at a time; a click outside, Escape or the same button closes it
+    const buttons = [...header.querySelectorAll('button[aria-controls]')];
+    const panel = (btn) => header.querySelector('#' + btn.getAttribute('aria-controls'));
+    const setOpen = (btn, open) => { panel(btn).hidden = !open; btn.setAttribute('aria-expanded', open); };
+    const closeAll = (but) => buttons.forEach(b => { if (b !== but) setOpen(b, false); });
+    buttons.forEach(b => b.addEventListener('click', () => { closeAll(b); setOpen(b, panel(b).hidden); }));
+    document.addEventListener('click', (e) => { if (!e.target.closest('#app-header button[aria-controls], .lk-pop, .lk-sheet')) closeAll(); });
+    header.addEventListener('click', (e) => { if (e.target.closest('.lk-pop a, .lk-sheet a')) closeAll(); });
+    document.addEventListener('keydown', (e) => { const b = e.key === 'Escape' && buttons.find(x => !panel(x).hidden); if (b) { setOpen(b, false); b.focus(); } });
+    // My progress and Mock exams are the same page: mark the right one when the address changes
+    window.addEventListener('hashchange', () => header.querySelectorAll('a[href^="exam.html"]').forEach(a => isOn(a.getAttribute('href')) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     // Keyboard users: a "Skip to content" link, shown when it gets focus
     const main = document.querySelector('main');
     if (main && !document.getElementById('skip-link')) {
@@ -363,13 +383,13 @@ const GuestBanner = {
         const page = location.pathname.split('/').pop() || 'index.html';
         if (['login.html', 'reset.html', 'welcome.html'].includes(page) || !window.mySupabase) return;
         if (await Account.session()) return;
-        const out = document.getElementById('logoutBtn');
-        if (out) {
+        document.querySelectorAll('#app-header [data-account]').forEach((box, i) => {   // the bar, then the phone menu
             const a = document.createElement('a');
-            a.href = 'login.html'; a.textContent = 'Sign in';
-            a.className = 'shrink-0 inline-flex items-center min-h-[44px] text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-4 rounded-xl';
-            out.replaceWith(a);
-        }
+            a.href = 'login.html'; a.textContent = 'Sign in'; a.className = 'lk-signin';
+            if (i === 1) a.style.cssText = 'display:flex;justify-content:center;margin:12px 12px 0;min-height:48px';
+            box.replaceWith(a);
+            if (i === 0) a.classList.add('lk-acct');
+        });
         if (['terms.html', 'privacy.html', 'contact.html'].includes(page)) return;   // legal and contact pages: Sign in button, no banner
         let hidden = false;
         try { hidden = sessionStorage.getItem('fs_guest_banner') === 'hidden'; } catch (e) {}
@@ -378,12 +398,12 @@ const GuestBanner = {
         const bar = document.createElement('div');
         bar.id = 'guest-banner';
         bar.setAttribute('role', 'status');
-        bar.className = 'shrink-0 bg-indigo-50 border-b border-indigo-100 text-indigo-900 text-sm';
+        bar.className = 'lk-guest shrink-0 text-sm';
         bar.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span class="flex-1 min-w-[14rem]">👋 You're trying the app as a guest. Lessons, flashcards and verb tables are free. <b>Sign in to save your progress</b> and to get 5 free AI uses.</span>
-            <a href="login.html?mode=signup" class="inline-flex items-center min-h-[40px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg px-3">Create a free account</a>
-            <a href="login.html" class="inline-flex items-center min-h-[40px] px-1 font-semibold text-indigo-700 hover:underline">Sign in</a>
-            <button type="button" class="w-10 h-10 rounded-lg text-indigo-400 hover:bg-indigo-100 hover:text-indigo-700" aria-label="Hide this message">✕</button></div>`;
+            <span class="flex-1 min-w-[14rem]">You're trying the app as a guest. Lessons, flashcards and verb tables are free. <b>Sign in to save your progress</b> and to get 5 free AI uses.</span>
+            <a href="login.html?mode=signup" class="lk-signin">Create a free account</a>
+            <a href="login.html" class="inline-flex items-center min-h-[40px] px-1 font-semibold underline">Sign in</a>
+            <button type="button" class="w-10 h-10 rounded-lg" aria-label="Hide this message">✕</button></div>`;
         bar.querySelector('button').addEventListener('click', () => { bar.remove(); try { sessionStorage.setItem('fs_guest_banner', 'hidden'); } catch (e) {} });
         header.insertAdjacentElement('afterend', bar);
     }
