@@ -19,6 +19,7 @@
     <script src="js/lessons-index.js"></script>
     <script src="js/ai.js"></script>
     <script src="js/nclc.js"></script>
+    <script src="js/mistakes.js"></script>
 </head>
 <body class="nx-page bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
@@ -83,6 +84,9 @@
                 <a href="reading.html" class="nx-skill nx-t-reading"><span class="nx-h2">Reading</span><small id="sk-reading">&nbsp;</small><em id="nc-reading" class="hidden"></em><img src="icons/art/reading.svg" alt="" width="146" height="138"></a>
                 </div>
             </section>
+
+            <!-- Your own corrections to practise (js/mistakes.js); shown when there are some -->
+            <a id="mis" href="mistakes.html" class="hidden nx-card nx-slim"><span class="flex items-center gap-3 min-w-0"><span class="nx-ic nx-t-mistakes"><img src="icons/art/mistakes.svg" alt="" width="36" height="36"></span><span class="min-w-0"><span class="nx-h3 block">My mistakes</span><span id="mis-n"></span></span></span><span class="nx-btn nx-solid">Practise</span></a>
 
             <!-- Each course, and under it the next step for you -->
             <section aria-labelledby="h-learn">
@@ -240,6 +244,8 @@
             $('le-grammar').outerHTML = meter(lessons, all.length, '#1f8a5b', `${lessons} of ${all.length} lessons done`)
                 + (g ? next(`lesson.html?g=${g.id}`, `Next lesson, ${g.level}`, g.title) : next('lesson.html', 'Bravo !', 'Every lesson done'));
 
+            const mis = guest ? 0 : Mistakes.due(Mistakes.local()).length;
+            if (mis) { $('mis-n').textContent = `${mis} to practise today`; $('mis').classList.remove('hidden'); }
             const st = LocalStore.get('story_stats', null);
             if (st && st.done) $('le-stories').firstElementChild.textContent = `${st.done} of ${st.total} stories known`;
             if (!guest) showAiQuota();

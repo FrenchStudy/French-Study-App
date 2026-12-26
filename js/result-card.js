@@ -66,7 +66,7 @@
                     ${w.after ? `<div class="nx-ba" lang="fr">${w.before ? `<p>${esc(w.before)}</p>` : ''}<p>${esc(w.after)}</p></div>` : ''}</div>`).join('')}</div></section>` : ''}
             ${texts || side ? `<div class="nx-fixes">${texts ? `<div class="space-y-4 min-w-0">${texts}</div>` : ''}${side}</div>` : ''}
             ${o.note ? `<p class="text-sm text-slate-500">${o.note}</p>` : ''}
-            <div class="flex flex-wrap gap-2"><button type="button" data-rc-again class="nx-btn nx-yellow">${esc(o.again.label)}</button>${o.next ? `<button type="button" data-rc-next class="nx-btn nx-line">${esc(o.next.label)}</button>` : ''}</div>`;
+            <div class="flex flex-wrap gap-2"><button type="button" data-rc-again class="nx-btn nx-yellow">${esc(o.again.label)}</button>${o.next ? `<button type="button" data-rc-next class="nx-btn nx-line">${esc(o.next.label)}</button>` : ''}${corr.length ? '<a href="mistakes.html" class="nx-btn nx-line">Practise my mistakes</a>' : ''}</div>`;
         box.classList.remove('hidden');
         const showFix = (i, tapped) => {
             i = (i + corr.length) % corr.length;
