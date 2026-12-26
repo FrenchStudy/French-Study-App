@@ -54,8 +54,8 @@
             <p class="text-sm text-slate-600"><b class="text-slate-900">${tk === 'W1' ? 'Tâche 1 · Message' : tk === 'W2' ? 'Tâche 2 · Article' : 'Tâche 3 · Two documents'}</b> · ${TOTAL[tk]}</p>
             <ol class="space-y-2">${P.map(([l, d, n], i) => `<li class="flex gap-2"><span class="shrink-0 w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-black flex items-center justify-center">${i + 1}</span>
                 <span class="min-w-0"><b lang="fr" class="text-slate-900">${esc(l)}</b>${n ? ` <span class="text-xs text-slate-500">· ${n} words</span>` : ''}<span class="block text-sm text-slate-600">${esc(d)}</span></span></li>`).join('')}</ol>
-            <ul class="text-sm text-slate-700 bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-1">${TIPS[tk].map(x => `<li>💡 ${esc(x)}</li>`).join('')}</ul>
-        </div>`;
+            <ul class="text-sm text-slate-700 bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-1">${TIPS[tk].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>`.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»');   // the French quotes stay with their words
     }
 
     // Phrases by part of the text: [group, [[fr, en], …]]
@@ -87,7 +87,7 @@
         </div>`).join('')}`;
     }
 
-    const sayBtn = (text, label) => `<button type="button" data-w-say="${esc(text)}" class="shrink-0 w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700" aria-label="${esc(label)}">🔊</button>`;
+    const sayBtn = (text, label) => `<button type="button" data-w-say="${esc(text)}" class="shrink-0 w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700" aria-label="${esc(label)}"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>`;
     function modelHtml(m, tk) {
         const P = PLAN[tk] || [];
         return `${m.t ? `<p lang="fr" class="text-lg font-black text-slate-900">${esc(m.t)}</p>` : ''}

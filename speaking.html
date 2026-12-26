@@ -32,6 +32,7 @@
     <script src="js/by-ear-kit.js"></script>
     <script src="js/word-list.js"></script>
     <script src="js/nclc.js"></script>
+    <script src="js/result-card.js"></script>
     <script src="js/ai-maker.js"></script>
     <script src="js/examiner.js"></script>
     <script src="js/live-examiner.js"></script>
@@ -924,7 +925,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             $('exam-pos').textContent = i >= 0 ? `${i + 1} of ${list.length}` : '';
             $('exam-prev').disabled = !examNav.prev; $('exam-next').disabled = !examNav.next;
             $('exam-prev').classList.toggle('hidden', i < 0); $('exam-next').classList.toggle('hidden', i < 0);
-            if ($('exam-after')) $('exam-after').classList.toggle('hidden', !examNav.next);
+            showNext();
         }
         // ---------- Tâche 2 / 3: tabs instead of one long page ----------
         // No theme chosen: every question of the task. A theme chosen: [🎯 Questions | 🖼️ Scene] (Tâche 2) or
@@ -1410,8 +1411,7 @@ Reply with JSON only:
  "corrections": [{"wrong": "the exact words copied from the text", "right": "the corrected French", "why": "one short explanation in simple English", "type": "grammar|agreement|conjugation|vocabulary|style"}],
  "better": "the whole answer said the way a strong ${exam.tcf ? 'B2' : exam.level} speaker would say it, keeping the learner's ideas",
  "next_time": "one tip in English to sound more natural next time",
- "parts": {"task": 0-5, "vocabulary": 0-5, "grammar": 0-5, "organisation": 0-5} (whole numbers, consistent with the score),
- "work_on": [{"title": "short name in simple English, e.g. Use si with the imparfait", "tip": "one short sentence in simple English: why it helps", "before": "a few of the learner's own words, or empty if it is missing", "after": "the same idea in better French"}] (the 3 changes that would raise the score most)}
+${ResultCard.JSON_PARTS}}
 Only list real mistakes, at most 10, in order. "wrong" must be copied exactly from the text, as short as possible.${taskOf(exam) === 'S2' && window.LiveExam ? `
 Tu or vous: ${{ tu: 'the examiner plays a friend or someone close, so the candidate should say "tu" to them.', vous: 'the examiner plays someone the candidate should say "vous" to.', either: 'the examiner plays a colleague, so "tu" and "vous" are both fine.' }[LiveExam.register(exam)]} The candidate must not mix "tu" and "vous" for the same person. If they used the wrong form or mixed them, list each case in "corrections" with type "style" and say it in "summary".` : ''}${liveDialogue ? `
 This was a live role-play: the examiner's lines are there only for context. Mark only the candidate's lines. Also judge the interaction: a greeting, enough varied questions (8 to 10, with different question forms), reacting to the answers, and a polite closing. "better" is only the candidate's side, one line per turn.` : ''}` },
@@ -1433,71 +1433,14 @@ This was a live role-play: the examiner's lines are there only for context. Mark
                 $('exam-feedback').innerHTML = errorBox(err.message);
             } finally { btn.disabled = false; btn.textContent = 'Get feedback'; }
         }
-        // What you said, with each mistake as a yellow button (its correction shows beside it)
-        function markedText(text, corrections) {
-            let html = '', pos = 0;
-            const spots = corrections.map((c, i) => ({ i, wrong: String(c.wrong || ''), at: c.wrong ? text.indexOf(String(c.wrong)) : -1 })).filter(x => x.at >= 0).sort((a, b) => a.at - b.at);
-            spots.forEach(({ i, wrong, at }) => {
-                if (at < pos) at = text.indexOf(wrong, pos);
-                if (at < 0) return;
-                html += escapeHtml(text.slice(pos, at)) + `<button type="button" class="nx-mark" data-fix="${i}" aria-pressed="false">${escapeHtml(wrong)}</button>`;
-                pos = at + wrong.length;
-            });
-            return html + escapeHtml(text.slice(pos));
+        function renderExamFeedback(fb, text) {   // js/result-card.js
+            ResultCard.render($('exam-feedback'), { fb, text, tcf: !!exam.tcf, skill: 'speaking', said: 'What you said',
+                note: exam.tcf ? 'This mark comes from the words the microphone heard. Pronunciation, fluency and hesitations are a big part of the real speaking mark, and the AI cannot hear them: get a tutor or a language partner to listen to you every week or two.' : '',
+                again: { label: 'Try again', go() { $('exam-text').value = ''; seconds = 0; updateTimer(); setMicUi(false); $('scroller').scrollTop = 0; } },
+                next: { label: 'Next question', go() { if (examNav.next) openAnyTask(examNav.next, true); } } });
+            showNext();
         }
-        const PARTS = [['task', 'Task'], ['vocabulary', 'Vocabulary'], ['grammar', 'Grammar'], ['organisation', 'Organisation']];
-        function renderExamFeedback(fb, text) {
-            const score = fb.score, tcf = !!exam.tcf, now = NCLC.from20(score), goal = Number(LocalStore.get('nclc_goal', 9)) || 9;
-            const need = { 7: 10, 8: 12, 9: 14, 10: 16 }[goal] || 14, C = '#f4876e';
-            const corr = Array.isArray(fb.corrections) ? fb.corrections.slice(0, 10) : [];
-            const spot = (c) => { const i = text.indexOf(String(c.wrong || ' ')); return i < 0 ? 1e9 : i; };
-            corr.sort((x, y) => spot(x) - spot(y));   // in the order you said them
-            const parts = fb.parts && typeof fb.parts === 'object' ? PARTS.map(([k, n]) => [n, Math.round(Number(fb.parts[k]))]).filter(([, v]) => v >= 0 && v <= 5) : [];
-            const work = (Array.isArray(fb.work_on) ? fb.work_on : []).filter(w => w && w.title).slice(0, 3);
-            $('exam-feedback').innerHTML = `
-                <section class="nx-score nx-t-speaking" aria-label="Your feedback">
-                    <div class="nx-score-n"><span>Your score</span><b>${score}<small> / 20</small></b>${tcf ? `<span class="font-semibold">About ${NCLC.label(now)}</span>` : ''}</div>
-                    <div class="min-w-0">
-                        <h2>${escapeHtml(fb.summary || 'Your feedback')}</h2>
-                        ${tcf ? `<div class="nx-scale" aria-hidden="true">${[4, 5, 6, 7, 8, 9, 10].map(n => `<span class="${n === goal ? 'nx-goal' : ''}${n === now ? ' nx-now' : ''}"><i${n <= now ? ` style="background:${C}"` : ''}></i>${n}</span>`).join('')}</div>
-                        <p class="mt-2">The green box is your goal. You need ${need}/20 for ${NCLC.label(goal)}.</p>` : ''}
-                    </div>
-                </section>
-                ${parts.length ? `<section class="nx-card nx-parts" aria-label="Marks">${parts.map(([n, v]) => `<div><span><b>${n}</b>${v}/5</span><p aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i <= v ? ` style="background:${C}"` : ''}></i>`).join('')}</p></div>`).join('')}</section>` : ''}
-                <section class="space-y-3">
-                    <div><h2 class="text-2xl">What you said</h2>${corr.length ? '<p class="text-slate-600">Tap a yellow part to see the correction.</p>' : ''}</div>
-                    <div class="nx-fixes"><div class="nx-card nx-said" lang="fr">${markedText(text, corr)}</div>
-                    ${corr.length ? '<div id="fix-panel" class="nx-card nx-fix" aria-live="polite"></div>' : '<div class="nx-good font-semibold">No mistakes found. Bravo !</div>'}</div>
-                </section>
-                ${work.length ? `<section class="space-y-3"><h2 class="text-2xl">${work.length === 1 ? 'One thing' : work.length === 2 ? 'Two things' : 'Three things'} to work on</h2>
-                    <div class="nx-three">${work.map(w => `<div class="nx-card"><h3 class="text-xl">${escapeHtml(w.title)}</h3><p class="text-slate-600">${escapeHtml(w.tip || '')}</p>
-                        ${w.after ? `<div class="nx-ba" lang="fr">${w.before ? `<p>${escapeHtml(w.before)}</p>` : ''}<p>${escapeHtml(w.after)}</p></div>` : ''}</div>`).join('')}</div></section>` : ''}
-                <div class="nx-fixes">
-                    ${fb.better ? `<section class="nx-card space-y-2">
-                        <div class="nx-split"><h2 class="text-xl">Your ideas, in stronger French</h2><button type="button" data-say="${escapeHtml(fb.better)}" class="nx-btn nx-line">${ICON.say} Listen</button></div>
-                        <p lang="fr" class="text-lg leading-relaxed whitespace-pre-line">${escapeHtml(fb.better)}</p></section>` : ''}
-                    ${(fb.strengths || []).length || fb.next_time ? `<section class="nx-good">${(fb.strengths || []).length ? `<h2 class="text-xl">You did this well</h2><ul>${fb.strengths.map(x => `<li><span>${escapeHtml(x)}</span></li>`).join('')}</ul>` : ''}
-                        ${fb.next_time ? `<h2 class="text-xl ${(fb.strengths || []).length ? 'mt-4' : ''}">Next time</h2><p class="mt-1">${escapeHtml(fb.next_time)}</p>` : ''}</section>` : ''}
-                </div>
-                ${tcf ? '<p class="text-sm text-slate-500">This mark comes from the words the microphone heard. Pronunciation, fluency and hesitations are a big part of the real speaking mark, and the AI cannot hear them: get a tutor or a language partner to listen to you every week or two.</p>' : ''}
-                <div class="flex flex-wrap gap-2"><button type="button" id="exam-retry" class="nx-btn nx-yellow">Try again</button><button type="button" id="exam-after" class="nx-btn nx-line">Next question</button></div>`;
-            $('exam-feedback').classList.remove('hidden');
-            const showFix = (i, tapped) => {
-                i = (i + corr.length) % corr.length;
-                const c = corr[i], p = $('fix-panel');
-                p.innerHTML = `<p class="text-slate-600">Correction ${i + 1} of ${corr.length}${c.type ? ', ' + escapeHtml(c.type) : ''}</p><s lang="fr">${escapeHtml(c.wrong || '')}</s><strong lang="fr">${escapeHtml(c.right || '')}</strong>
-                    <p class="mt-2">${escapeHtml(c.why || '')}</p>
-                    <div class="flex flex-wrap gap-2 mt-4">${corr.length > 1 ? `<button type="button" class="nx-btn nx-line" data-fix="${i - 1}">Previous</button><button type="button" class="nx-btn nx-solid" style="min-height:48px" data-fix="${i + 1}">Next</button>` : ''}
-                    <button type="button" class="nx-btn nx-line" data-say="${escapeHtml(c.right || '')}">${ICON.say} Listen</button></div>`;
-                document.querySelectorAll('#exam-feedback .nx-mark').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.fix) === i)));
-                if (tapped) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            };
-            if (corr.length) { showFix(0); $('exam-feedback').onclick = (e) => { const b = e.target.closest('[data-fix]'); if (b) showFix(Number(b.dataset.fix), b.classList.contains('nx-mark')); }; }
-            else $('exam-feedback').onclick = null;
-            $('exam-retry').onclick = () => { $('exam-text').value = ''; seconds = 0; updateTimer(); setMicUi(false); $('scroller').scrollTop = 0; };
-            $('exam-after').classList.toggle('hidden', !examNav.next);
-            $('exam-after').onclick = () => { if (examNav.next) openAnyTask(examNav.next, true); };
-        }
+        const showNext = () => { const b = document.querySelector('#exam-feedback [data-rc-next]'); if (b) b.classList.toggle('hidden', !examNav.next); };
         async function showExamSample(fresh) {
             const box = $('exam-sample-box');
             if (!fresh && !box.classList.contains('hidden')) { box.classList.add('hidden'); return; }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Writing - Apprendre le Français</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b5d46">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,66 +22,40 @@
     <script src="js/tcf.js"></script>
     <script src="js/themes.js"></script>
     <script src="js/nclc.js"></script>
+    <script src="js/result-card.js"></script>
     <script src="js/word-bank.js"></script>
     <script src="js/star-words.js"></script>
     <script src="js/w-models.js"></script>
     <style>
-        .fix-del { text-decoration: line-through; text-decoration-thickness: 2px; }
         details > summary { list-style: none; } details > summary::-webkit-details-marker { display: none; }
         details[open] .chev { transform: rotate(180deg); }
-        /* Questions page (renderQuestions) */
-        .sq-bar, .sq-row { display: flex; flex-direction: column; gap: 12px; }
-        .sq-tasks, .sq-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-        .sq-task { min-height: 76px; padding: 10px 6px; border-radius: 14px; border: 2px solid #e2e8f0; background: #fff; color: #334155; text-align: center; }
-        .sq-task:hover { border-color: #a5b4fc; }
-        .sq-task[aria-selected="true"] { background: #4f46e5; border-color: #4f46e5; color: #fff; }
-        .sq-task b { display: block; font-size: 1rem; font-weight: 800; }
-        .sq-task span { display: block; font-size: .875rem; font-weight: 600; }
-        .sq-task small { display: block; font-size: .75rem; font-weight: 600; opacity: .85; padding-top: 2px; }
-        .sq-act { min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; color: #0f172a; font-weight: 700; }
-        .sq-act:hover { border-color: #a5b4fc; }
-        .sq-act.sq-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; font-weight: 800; }
-        .sq-act.sq-primary:hover { background: #4338ca; }
         .sq-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-        .sq-chip { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: .875rem; font-weight: 700; }
-        .sq-chip[aria-pressed="true"] { background: #0f172a; border-color: #0f172a; color: #fff; }
+        .sq-chip { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #bccbc4; background: #fff; color: #33443d; font-size: .875rem; font-weight: 700; }
+        .sq-chip[aria-pressed="true"] { background: var(--nx-green); border-color: var(--nx-green); color: #fff; }
         .sq-chip span { font-weight: 600; opacity: .8; }
         .sq-levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-        .sq-level { min-height: 44px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; color: #334155; font-weight: 800; }
-        .sq-level[aria-pressed="true"] { border: 2px solid #4f46e5; background: #eef2ff; color: #3730a3; }
+        .sq-level { min-height: 44px; border-radius: 12px; border: 1px solid #dce5e0; background: #fff; color: #33443d; font-weight: 800; }
+        .sq-level[aria-pressed="true"] { border: 2px solid var(--nx-green); background: #e6f2ec; color: var(--nx-green); }
         .sq-prog { display: flex; align-items: center; gap: 10px; }
-        .sq-prog > div { flex: 1; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-        .sq-prog > div > div { height: 100%; background: #10b981; border-radius: 99px; }
-        .sq-card[aria-current="true"] { border: 2px solid #4f46e5; background: #eef2ff; }
-        .sq-wide, .sq-side { display: none; }
+        .sq-prog > div { flex: 1; height: 8px; background: #e3eae6; border-radius: 4px; overflow: hidden; }
+        .sq-prog > div > div { height: 100%; background: var(--nx-green); border-radius: 4px; }
+        /* One question: the task and your text on the left, the help on the right (a phone: task, text, help) */
+        .nx-task { border-radius: 22px; padding: 1.25rem; }
+        .xq-grid { display: flex; flex-direction: column; gap: 1rem; } .xq-grid > * { margin: 0 !important; min-width: 0; }
+        .xq-main { display: flex; flex-direction: column; gap: 1rem; } .xq-main > * { margin: 0 !important; }
+        .xq-help { order: 2; max-height: 65vh; overflow-y: auto; }
+        .xq-help [data-help] { display: none; } .xq-help [data-help].on { display: block; }
+        #text { min-height: 15rem; } .acc { display: flex; flex-wrap: wrap; gap: 6px; }
+        .acc button { min-width: 44px; min-height: 44px; border: 1px solid #bccbc4; border-radius: 12px; background: #fff; font-weight: 700; } .acc button:hover { border-color: var(--nx-green); color: var(--nx-green); }
         @media (min-width: 1024px) {
-            .sq-bar { flex-direction: row; align-items: center; justify-content: space-between; }
-            .sq-tasks, .sq-acts { display: flex; }
-            .sq-task { min-height: 56px; padding: 6px 16px; text-align: left; }
-            .sq-task span { display: inline; }
-            .sq-task b { display: inline; }
-            .sq-task b::after { content: " · "; }
-            .sq-row { flex-direction: row; flex-wrap: wrap; align-items: center; }
-            .sq-row .sq-prog { margin-left: auto; min-width: 220px; }
-            .sq-row select { width: 260px; }
-            .sq-row .sq-chips { flex-wrap: nowrap; }
-            .sq-row .sq-chip { white-space: nowrap; }
-            .sq-wide { display: block; }
-            .sq-split { display: grid; grid-template-columns: 26rem minmax(0, 1fr); gap: 24px; align-items: start; }
-            .sq-side { display: block; position: sticky; top: 0; max-height: calc(100vh - 10rem); overflow-y: auto; padding-right: 4px; }
-        }
-        .xq-grid { display: flex; flex-direction: column; gap: 16px; }
-        .xq-help { max-height: 65vh; overflow-y: auto; }
-        .xq-help [data-help] { display: none; }
-        .xq-help [data-help].on { display: block; }
-        @media (min-width: 1024px) {
-            .xq-grid { display: grid; grid-template-columns: 24rem minmax(0, 1fr); grid-template-areas: "help head" "help main"; grid-template-rows: auto 1fr; gap: 16px 24px; align-items: start; }
-            .xq-head { grid-area: head; } .xq-main { grid-area: main; }
-            .xq-help { grid-area: help; position: sticky; top: 0; max-height: calc(100vh - 6rem); overflow-y: auto; }
+            .nx-task { padding: 1.75rem 2.25rem; border-radius: 28px; }
+            .xq-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-areas: "head help" "main help"; grid-template-rows: auto 1fr; gap: 20px; align-items: start; }
+            .xq-head { grid-area: head; } .xq-main { grid-area: main; } #text { min-height: 19rem; }
+            .xq-help { grid-area: help; position: sticky; top: 0; max-height: calc(100vh - 6rem); }
         }
     </style>
 </head>
-<body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
+<body class="nx-app nx-is-writing h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
     <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
 
@@ -90,36 +64,48 @@
 
             <!-- ===== ALL TASKS ===== -->
             <div id="list-view" class="space-y-5">
-                <div>
-                    <h1 class="text-2xl font-black text-slate-900">Writing</h1>
-                    <p class="text-sm text-slate-500 mt-1">The three TCF Canada writing tasks. Pick one, then a question: write your text and the AI corrects it.</p>
+                <section class="nx-hero nx-t-writing">
+                    <h1>Writing</h1>
+                    <p>Pick a question and write your text. You get your level, every correction and a stronger version.</p>
+                    <div id="wr-facts" class="nx-facts"></div>
+                    <img src="icons/art/writing.svg" alt="">
+                </section>
+                <div class="nx-tabs nx-tabs-3" role="tablist" aria-label="Task">
+                    <button type="button" role="tab" class="nx-tab" data-sq-task="W1"><b>Tâche 1</b><span>Message, <i>60–120</i> words</span></button>
+                    <button type="button" role="tab" class="nx-tab" data-sq-task="W2"><b>Tâche 2</b><span>Experience, <i>120–150</i> words</span></button>
+                    <button type="button" role="tab" class="nx-tab" data-sq-task="W3"><b>Tâche 3</b><span>Two views, <i>120–180</i> words</span></button>
                 </div>
                 <!-- Your last unfinished text -->
-                <a id="continue" href="#" class="hidden flex items-center gap-3 bg-amber-50 border border-amber-200 hover:border-amber-400 rounded-2xl p-3">
-                    <span class="text-2xl" aria-hidden="true">✏️</span>
-                    <span class="min-w-0 flex-1"><span id="continue-title" class="block font-bold text-slate-900 truncate"></span><span id="continue-meta" class="block text-sm text-amber-800"></span></span>
-                    <span class="shrink-0 font-bold text-amber-700">Continue →</span>
+                <a id="continue" href="#" class="hidden nx-card flex items-center gap-3">
+                    <span class="min-w-0 flex-1"><span id="continue-title" class="block text-lg font-bold truncate"></span><span id="continue-meta" class="block text-sm text-slate-600"></span></span>
+                    <span class="nx-start shrink-0 font-bold">Continue</span>
                 </a>
                 <!-- After three good scores in a row: a suggestion to go up -->
-                <div id="nudge" class="hidden flex items-start gap-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-sm text-emerald-900">
-                    <span class="text-xl" aria-hidden="true">🚀</span><span id="nudge-text" class="flex-1"></span>
-                    <button id="nudge-close" type="button" class="shrink-0 min-h-[32px] px-2 font-bold text-emerald-800 hover:text-emerald-950" aria-label="Hide this tip">✕</button>
+                <div id="nudge" class="hidden nx-good flex items-center gap-3">
+                    <span id="nudge-text" class="flex-1"></span>
+                    <button id="nudge-close" type="button" class="shrink-0 w-11 h-11 text-xl" aria-label="Hide this tip">✕</button>
                 </div>
                 <!-- The three TCF writing tasks, one list of every question (past exam, practice, everyday, your own): renderQuestions() -->
                 <div id="q-controls"></div>
-                <div id="q-list" class="space-y-3"><p class="text-sm text-slate-400 animate-pulse">Loading the questions…</p></div>
+                <div class="nx-side">
+                    <aside class="nx-card" aria-label="Themes"><h2>Themes</h2><div id="q-themes"></div></aside>
+                    <section class="nx-card nx-list" aria-label="Questions">
+                        <div class="nx-list-top"><div id="q-head"></div></div>
+                        <div id="q-list"><p class="text-sm text-slate-400 animate-pulse p-4">Loading the questions…</p></div>
+                    </section>
+                </div>
             </div>
 
             <!-- Your own question: a panel over the page (from the bottom on phones) -->
             <div id="sheet" class="hidden fixed inset-0 z-[60] flex items-end sm:items-start justify-center sm:pt-20 bg-slate-900/40" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
                 <div class="w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-2xl p-5 space-y-3 max-h-[90vh] overflow-y-auto shadow-xl">
                     <div id="sheet-post" class="space-y-3">
-                        <h2 id="sheet-title" class="text-lg font-black text-slate-900">📝 Your own question</h2>
+                        <h2 id="sheet-title" class="text-lg font-black text-slate-900">Your own question</h2>
                         <p class="text-sm text-slate-500">Paste a question from a book, an exam or your teacher, in French or English.</p>
                         <textarea id="post-text" rows="5" maxlength="1200" placeholder="e.g. Vous avez passé un week-end chez des amis. Écrivez-leur pour les remercier…" class="w-full text-base p-3 bg-white border border-slate-200 rounded-xl resize-y focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
                         <div class="flex flex-wrap gap-2">
-                            <button id="post-btn" type="button" class="min-h-[48px] px-5 bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-bold rounded-xl">Use my question</button>
-                            <button type="button" data-sheet-close class="min-h-[48px] px-4 bg-white border border-slate-200 font-semibold rounded-xl">Cancel</button>
+                            <button id="post-btn" type="button" class="nx-btn nx-yellow disabled:opacity-50">Use my question</button>
+                            <button type="button" data-sheet-close class="nx-btn nx-line">Cancel</button>
                         </div>
                         <p id="post-error" class="hidden text-sm text-rose-700"></p>
                     </div>
@@ -131,7 +117,7 @@
                 <div class="w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-xl">
                     <div class="flex items-start justify-between gap-3">
                         <div class="space-y-1">
-                            <h2 id="new-title" class="text-lg font-black text-slate-900">✨ New question</h2>
+                            <h2 id="new-title" class="text-lg font-black text-slate-900">New question</h2>
                             <p id="new-sub" class="text-sm text-slate-500"></p>
                         </div>
                         <button type="button" data-new-close class="shrink-0 w-11 h-11 rounded-xl text-slate-500 hover:bg-slate-100 text-xl" aria-label="Close">✕</button>
@@ -145,57 +131,51 @@
                     <div class="space-y-2">
                         <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Level</div>
                         <div id="new-level" class="sq-levels" role="group" aria-label="Level"></div>
-                        <p class="text-sm text-slate-500">B2 is the NCLC 7 target. Your choice is remembered.</p>
+                        <p id="new-level-note" class="text-sm text-slate-500"></p>
                     </div>
                     <p id="new-error" class="hidden text-sm text-rose-700"></p>
-                    <button id="new-go" type="button" class="w-full min-h-[52px] px-5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-lg font-black rounded-xl">✨ Write my question</button>
+                    <button id="new-go" type="button" class="nx-btn nx-yellow w-full disabled:opacity-50">Write my question</button>
                 </div>
             </div>
 
             <!-- ===== ONE TASK ===== -->
-            <!-- One question. Laptop: help on the left (tabs: structure / words / phrases), the question and your text on the right.
-                 Phone: the question, then the help tabs, then your text. The question list is on the Questions page. -->
+            <!-- One question. Laptop: the question and your text on the left, help on the right (tabs: structure / words / phrases).
+                 Phone: the question, your text, then the help tabs. The results come below, over the whole width. The question list is on the Questions page. -->
             <div id="task-view" class="hidden space-y-3">
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="xq-nav flex flex-wrap items-center gap-2">
                     <button id="back" type="button" class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All questions</button>
                     <span class="flex-1"></span>
                     <span id="x-pos" class="text-sm text-slate-500"></span>
-                    <button id="x-prev" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40" aria-label="Previous question">‹<span class="hidden sm:inline"> Previous</span></button>
-                    <button id="x-next" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40" aria-label="Next question"><span class="hidden sm:inline">Next </span>›</button>
-                    <button id="btn-another" type="button" class="hidden min-h-[40px] px-3 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 text-sm font-semibold rounded-xl">🔀 New question</button>
+                    <button id="x-prev" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40" aria-label="Previous question">Previous</button>
+                    <button id="x-next" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40" aria-label="Next question">Next</button>
+                    <button id="btn-another" type="button" class="hidden min-h-[40px] px-3 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 text-sm font-semibold rounded-xl">New question</button>
                 </div>
                 <div class="xq-grid">
-                    <div class="xq-head space-y-3 min-w-0">
-                        <div>
-                            <span id="crumb" class="text-xs font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600"></span>
-                            <h1 id="task-title" class="text-xl lg:text-2xl font-black text-slate-900 leading-tight mt-2"></h1>
+                    <div class="xq-head min-w-0 nx-task nx-t-writing">
+                        <span id="crumb" class="text-sm font-semibold"></span>
+                        <h1 id="task-title" class="text-2xl lg:text-3xl leading-tight mt-2"></h1>
+                        <p id="task-fr" lang="fr" class="text-lg leading-relaxed whitespace-pre-line mt-2"></p>
+                        <p id="task-en" class="hidden text-base leading-relaxed whitespace-pre-line mt-2"></p>
+                        <div class="flex flex-wrap items-center gap-2 mt-4">
+                            <button id="say-task" type="button" class="nx-btn nx-line" aria-label="Listen to the task"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button>
+                            <button id="toggle-en" type="button" class="nx-btn nx-line">English</button>
+                            <span id="task-words" class="font-semibold"></span>
                         </div>
-                        <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Your task</h2>
-                                <div class="flex gap-1.5">
-                                    <button id="say-task" type="button" class="min-h-[36px] px-2.5 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg" aria-label="Listen to the task">🔊</button>
-                                    <button id="toggle-en" type="button" class="min-h-[36px] px-2.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg">English</button>
-                                </div>
-                            </div>
-                            <p id="task-fr" class="text-base text-slate-900 leading-relaxed whitespace-pre-line"></p>
-                            <p id="task-en" class="hidden text-sm text-slate-500 leading-relaxed border-t border-slate-100 pt-2"></p>
-                        </section>
                     </div>
                     <!-- Help: one tab at a time -->
-                    <aside id="w-help" class="xq-help bg-white border border-slate-200 rounded-2xl p-3 space-y-3" data-scroll-ok aria-label="Help">
+                    <aside id="w-help" class="xq-help nx-card space-y-3" data-scroll-ok aria-label="Help">
                         <div id="help-tabs" class="sq-chips" role="tablist"></div>
                         <div data-help="plan" class="space-y-3">
                             <div id="plan-body"></div>
                             <section id="include-box" class="space-y-2 border-t border-slate-100 pt-3">
-                                <h2 class="text-xs font-bold uppercase tracking-wide text-slate-500">Checklist</h2>
+                                <h2 class="text-lg">Checklist</h2>
                                 <ul id="checklist" class="space-y-1.5 text-sm text-slate-700"></ul>
                             </section>
                         </div>
                         <div data-help="words" class="space-y-3">
                             <div id="model-words"></div>
                             <section id="bank-box" class="space-y-1.5">
-                                <h2 class="text-xs font-bold uppercase tracking-wide text-slate-500">Theme words · tap to add</h2>
+                                <h2 class="text-lg">Theme words</h2><p class="text-sm text-slate-600">Tap a word to add it to your text.</p>
                                 <div id="bank" class="space-y-1.5"></div>
                             </section>
                         </div>
@@ -203,32 +183,30 @@
                     </aside>
                     <!-- Your text, the model answer and the feedback -->
                     <div class="xq-main space-y-4 min-w-0">
-                        <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500">
-                            <textarea id="text" rows="10" spellcheck="false" lang="fr" placeholder="Write your text in French here…" class="block w-full min-h-[14rem] p-4 text-base leading-relaxed text-slate-900 resize-y focus:outline-none"></textarea>
-                            <div class="flex flex-wrap gap-1 px-3 py-2 border-t border-slate-100 bg-slate-50" aria-label="French letters">
-                                <span class="text-xs text-slate-400 self-center mr-1">Accents:</span>
-                            </div>
-                            <div class="px-4 py-2 border-t border-slate-100 space-y-1">
-                                <div class="flex items-center justify-between text-sm">
-                                    <span><b id="word-count" class="text-slate-900">0</b> <span class="text-slate-500">words</span> <span id="word-target" class="text-slate-400"></span></span>
-                                    <span id="saved" class="text-xs text-slate-400"></span>
+                        <section class="nx-card space-y-3">
+                            <h2 class="text-xl">Your text</h2>
+                            <textarea id="text" rows="10" spellcheck="false" lang="fr" placeholder="Write your text in French here…" class="block w-full p-4 text-lg leading-relaxed text-slate-900 bg-white border border-slate-200 rounded-xl resize-y focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                            <div class="acc" aria-label="French letters"></div>
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span><b id="word-count">0</b> words <span id="word-target" class="text-slate-500"></span></span>
+                                    <span id="saved" class="text-sm text-slate-500"></span>
                                 </div>
-                                <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div id="word-bar" class="h-full bg-slate-300 rounded-full transition-all" style="width:0%"></div></div>
+                                <div style="height:8px;border-radius:4px" class="bg-slate-100 overflow-hidden"><div id="word-bar" class="h-full transition-all" style="width:0%"></div></div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="btn-check" type="button" class="nx-btn nx-yellow disabled:opacity-50">Check my writing</button>
+                                <button id="btn-model" type="button" class="nx-btn nx-line"></button>
+                                <button id="btn-sample" type="button" class="nx-btn nx-line disabled:opacity-50">AI sample answer</button>
+                                <button id="btn-clear" type="button" class="nx-btn nx-line">Clear</button>
                             </div>
                         </section>
 
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button id="btn-check" type="button" class="min-h-[48px] px-5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold rounded-xl">✨ Check my writing</button>
-                            <button id="btn-model" type="button" class="min-h-[48px] px-4 bg-white border border-slate-200 hover:border-indigo-300 text-slate-800 font-semibold rounded-xl"></button>
-                            <button id="btn-sample" type="button" class="min-h-[48px] px-4 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 text-slate-800 font-semibold rounded-xl">✨ AI sample reply</button>
-                            <button id="btn-clear" type="button" class="ml-auto min-h-[44px] px-2 text-sm font-semibold text-slate-500 hover:text-rose-600">Clear</button>
-                        </div>
-
-                        <section id="model-box" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2"></section>
-                        <section id="feedback" class="hidden space-y-3"></section>
-                        <section id="attempts" class="hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-2"></section>
+                        <section id="model-box" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-3"></section>
                     </div>
                 </div>
+                <section id="feedback" class="hidden space-y-5 pt-2"></section>
+                <section id="attempts" class="hidden nx-card space-y-2"></section>
             </div>
         </div>
     </main>
@@ -237,10 +215,6 @@
         const db = window.mySupabase;
         const $ = (id) => document.getElementById(id);
         const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-        const LEVEL_STYLE = {
-            A1: ['text-emerald-700', 'bg-emerald-50'], A2: ['text-teal-700', 'bg-teal-50'], B1: ['text-sky-700', 'bg-sky-50'],
-            B2: ['text-indigo-700', 'bg-indigo-50'], C1: ['text-purple-700', 'bg-purple-50'], C2: ['text-rose-700', 'bg-rose-50']
-        };
         const ACCENTS = ['é', 'è', 'ê', 'à', 'â', 'ç', 'ù', 'û', 'î', 'ï', 'ô', 'œ', 'ë', '«', '»', 'É', 'À', 'Ç'];
         const store = {
             get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } },
@@ -271,15 +245,14 @@
         }
         const lastEstimate = () => { const r = Object.values(results).filter(x => x && x.feedback && LEVELS.includes(x.feedback.level)).sort((a, b) => b.at - a.at)[0]; return r ? r.feedback.level : null; };
 
-        // ---------- Question cards: score or draft ----------
-        const badge = (cls, text) => `<span class="text-xs font-bold uppercase tracking-wide ${cls} px-2 py-0.5 rounded-full">${escapeHtml(text)}</span>`;
-        function statusHtml(id) {
-            const r = results[id];
-            if (r) return `<span class="shrink-0 flex flex-wrap justify-end gap-1"><span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ ${r.score}/20</span>${id.startsWith('tcf-') ? NCLC.badge20(r.score) : ''}</span>`;
-            if (drafts[id]) return '<span class="shrink-0 text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Draft</span>';
-            return '';
+        // How you are doing, on the coloured top
+        const goalNclc = () => Number(LocalStore.get('nclc_goal', 9)) || 9;
+        function showFacts() {
+            const lv = NCLC.summary().writing, goal = goalNclc(), n = practisedIds().size;
+            $('wr-facts').innerHTML = (lv ? `<span><b>${NCLC.label(lv.nclc)}</b> now</span>` : '') + `<span><b>NCLC ${goal}</b> goal</span>` + (n ? `<span><b>${n}</b> question${n === 1 ? '' : 's'} practised</span>` : '');
         }
         function renderList() {
+            showFacts();
             renderQuestions();
             renderContinue();
             renderNudge();
@@ -292,7 +265,7 @@
             if (!t && TCF.parseId(id)) { try { t = await TCF.taskFromId(id); if (t) examTasks = [t, ...examTasks.filter(x => x.id !== t.id)]; } catch (e) { t = null; } }
             if (!t) { box.classList.add('hidden'); return; }
             $('continue-title').textContent = `Continue: ${t.title}`;
-            $('continue-meta').textContent = `Draft · ${countWords(drafts[id])} of ${t.words[0]}–${t.words[1]} words · ${t.tcf ? t.type.split(' · ')[0] + ' · ' + t.subject : levelOf(t) + ' · ' + kindLabel(t)}`;
+            $('continue-meta').textContent = `Draft · ${countWords(drafts[id])} of ${t.words[0]}–${t.words[1]} words · ${t.tcf ? TASKS[taskOfAny(t)].name + ' · ' + ((themeOf(Number(t.th)) || {}).name || t.subject) : levelOf(t) + ' · ' + kindLabel(t)}`;
             box.href = `writing.html?task=${encodeURIComponent(id)}`; box.dataset.task = id;
             box.classList.remove('hidden');
         }
@@ -304,9 +277,9 @@
             const [id] = recent[0], m = /^tcf-.+-W(\d)\./.exec(id), lv = lastEstimate() || levelOf(findTask(id));
             const next = LEVELS[Math.min(LEVELS.length - 1, LEVELS.indexOf(lv) + 1)];
             $('nudge-text').innerHTML = m && m[1] !== '3'
-                ? `Three scores of 16/20 or more in a row! Try <button type="button" data-nudge-type="W${Number(m[1]) + 1}" class="font-bold underline">Writing ${Number(m[1]) + 1}</button>.`
+                ? `Three scores of 16/20 or more in a row! Try <button type="button" data-nudge-type="W${Number(m[1]) + 1}" class="font-bold underline">Tâche ${Number(m[1]) + 1}</button>.`
                 : lv === 'C2' ? 'Three scores of 16/20 or more in a row: excellent work!'
-                : `Three scores of 16/20 or more in a row! Try a <b>${next}</b> question: <button type="button" data-nudge-ai="${next}" class="font-bold underline">✨ New</button>, or one from <button type="button" data-nudge-type="everyday" class="font-bold underline">📗 Everyday</button>.`;
+                : `Three scores of 16/20 or more in a row! Try a <b>${next}</b> question: <button type="button" data-nudge-ai="${next}" class="font-bold underline">New question</button>, or one from <button type="button" data-nudge-type="everyday" class="font-bold underline">Everyday</button>.`;
             box.classList.remove('hidden');
         }
 
@@ -330,7 +303,7 @@
         const saveSQ = () => store.set('writing_q', { task: SQ.task, theme: SQ.theme, src: SQ.src });
         let bankList = null, bankLoading = null, listShown = 60;
         function loadBankList() {
-            WModels.load();   // the model answers, for the 📖 marks
+            WModels.load();   // the model answers, for the marks
             if (bankList) return Promise.resolve(bankList);
             return bankLoading || (bankLoading = fetch('content/tcf/writing-list.json').then(r => { if (!r.ok) throw new Error('Could not load the questions.'); return r.json(); })
                 .then(d => (bankList = d.q)).catch(e => { bankLoading = null; throw e; }));
@@ -347,7 +320,8 @@
         const inSrc = (list) => SQ.src === 'all' ? list : list.filter(q => q.s === SQ.src);
         const filtered = () => inSrc(inTopic(inTask()));
         const practisedIds = () => { const ids = new Set(Object.keys(results)); Object.keys(WriteDB.localAll()).forEach(k => ids.add(k)); return ids; };
-        const SOURCES = [['all', 'All'], ['exam', '📋 Past exam'], ['pack', '📖 Practice'], ['everyday', '📗 Everyday'], ['mine', '✨ Mine']];
+        const SOURCES = [['all', 'All'], ['exam', 'Past exam'], ['pack', 'Practice'], ['everyday', 'Everyday'], ['mine', 'Mine']];
+        const markTabs = () => document.querySelectorAll('.nx-tab[data-sq-task]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.sqTask === SQ.task)));
         function controlsHtml() {
             const task = inTask(), topic = inTopic(task), done = practisedIds();
             const byTheme = {};
@@ -357,60 +331,65 @@
             const n = (s) => topic.filter(q => s === 'all' || q.s === s).length;
             const list = filtered(), did = list.filter(q => done.has(q.id)).length;
             const pct = list.length ? Math.max(did ? 2 : 0, Math.round(did / list.length * 100)) : 0;
-            return `<div class="space-y-3">
-                <div class="sq-bar">
-                    <div class="sq-tasks" role="tablist" aria-label="Task">${Object.entries(TASKS).map(([k, T]) => `<button type="button" role="tab" class="sq-task" data-sq-task="${k}" aria-selected="${k === SQ.task}"><b>${T.name}</b><span>${T.kind}</span><small>${T.time}</small></button>`).join('')}</div>
-                    <div class="sq-acts">
-                        <button type="button" class="sq-act sq-primary" data-sq-act="new">✨ New<span class="hidden sm:inline"> question</span></button>
-                        <button type="button" class="sq-act" data-sq-act="random">🔀 Random</button>
-                        <button type="button" class="sq-act" data-sq-act="paste">📝 Paste</button>
-                    </div>
-                </div>
-                <p class="text-sm text-slate-600">${escapeHtml(TASKS[SQ.task].about)}</p>
-                <div class="sq-row">
-                    <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2"><span class="text-xs font-bold uppercase tracking-wide text-slate-500">Theme</span>
-                        <select data-sq-topic aria-label="Theme" class="min-h-[44px] w-full sm:w-auto px-3 text-base bg-white border border-slate-200 rounded-xl">
-                            <option value="all">All themes</option>
-                            ${themes.map(id => { const th = themeOf(id); return th ? `<option value="${id}" ${String(id) === String(SQ.theme) ? 'selected' : ''}>${id}. ${th.e} ${escapeHtml(th.name)} (${byTheme[id] || 0})</option>` : ''; }).join('')}
-                        </select></label>
-                    <div class="sq-chips" role="group" aria-label="Show">${SOURCES.filter(([k]) => k === 'all' || n(k) || SQ.src === k || k === 'mine').map(([k, label]) =>
+            const names = themes.map(id => [String(id), (themeOf(id) || {}).name, byTheme[id] || 0]).filter(x => x[1]);
+            const btn = ([v, name, count]) => `<button type="button" class="nx-th" data-sq-th="${v}" aria-pressed="${String(SQ.theme) === v}"><span>${escapeHtml(name)}</span><span>${count}</span></button>`;
+            return {
+                about: `<p>${escapeHtml(TASKS[SQ.task].about)}</p>
+                    <label class="lg:hidden block mt-3 font-semibold">Theme
+                        <select data-sq-topic class="block w-full min-h-[48px] mt-1 px-3 text-base font-normal bg-white border border-slate-200 rounded-xl"><option value="all">All themes (${task.length})</option>
+                            ${names.map(([v, name, c]) => `<option value="${v}" ${v === String(SQ.theme) ? 'selected' : ''}>${escapeHtml(name)} (${c})</option>`).join('')}</select></label>`,
+                themes: btn(['all', 'All themes', task.length]) + names.map(btn).join(''),
+                head: `<div class="space-y-3">
+                    <div class="nx-split"><h2>Questions</h2>
+                        <div class="nx-acts">
+                            <button type="button" class="nx-btn nx-line" data-sq-act="random">Random</button>
+                            <button type="button" class="nx-btn nx-line" data-sq-act="paste">My own question</button>
+                            <button type="button" class="nx-btn nx-line" data-sq-act="new">New question</button>
+                        </div></div>
+                    <div class="nx-split"><div class="sq-chips" role="group" aria-label="Show">${SOURCES.filter(([k]) => k === 'all' || n(k) || SQ.src === k || k === 'mine').map(([k, label]) =>
                         `<button type="button" class="sq-chip" data-sq-src="${k}" aria-pressed="${k === SQ.src}">${label} <span>${n(k)}</span></button>`).join('')}</div>
-                    <div class="sq-prog"><div><div style="width:${pct}%"></div></div><span class="text-sm font-semibold text-slate-600 whitespace-nowrap">${did} of ${list.length} practised</span></div>
-                </div>
-            </div>`;
+                        <div class="sq-prog" style="flex:1 1 200px;max-width:320px"><div><div style="width:${pct}%"></div></div><span class="text-sm font-semibold whitespace-nowrap">${did} of ${list.length} practised</span></div></div>
+                </div>`
+            };
         }
-        function qCardHtml(q, current) {
-            const th = themeOf(q.th), st = LEVEL_STYLE[q.level] || LEVEL_STYLE.B1;
-            const badge = q.s === 'exam' ? `<span class="flex flex-wrap gap-1"><span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">📋 Past exam #${q.n}${q.f ? ` · seen ${q.f}×` : ''}</span>${WModels.has(q.t, q.n) ? '<span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full">📖 Model answer</span>' : ''}</span>`
-                : q.s === 'pack' ? `<span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">📖 ${th ? th.e + ' ' + escapeHtml(th.name) : 'Practice'}</span>`
-                : q.s === 'everyday' ? `<span class="text-xs font-bold ${st[0]} ${st[1]} px-2 py-0.5 rounded-full">📗 ${escapeHtml(q.level)} · ${escapeHtml(q.type)}</span>`
-                : `<span class="text-xs font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full">${q.posted ? '📝 Pasted' : '✨ Made for you'}${q.level ? ' · ' + escapeHtml(q.level) : ''}</span>`;
-            return `<a href="writing.html?task=${encodeURIComponent(q.id)}" data-sq-open="${escapeHtml(q.id)}" ${current ? 'aria-current="true"' : ''} class="sq-card group flex flex-col gap-1.5 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                <span class="flex items-center justify-between gap-2">${badge}${statusHtml(q.id)}</span>
-                <span ${q.s === 'exam' || q.s === 'pack' ? 'lang="fr"' : ''} class="font-bold text-slate-900 leading-snug group-hover:text-indigo-700">${escapeHtml(q.fr)}</span>
-                ${q.l ? `<span class="text-sm text-slate-600 leading-snug line-clamp-2">${escapeHtml(q.l)}</span>` : ''}
+        // One question, one row: its text, where it comes from, and your score (or Draft)
+        function qRowHtml(q, next) {
+            const th = themeOf(q.th), res = results[q.id];
+            const from = q.s === 'exam' ? `Past exam #${q.n}${q.f ? `, seen ${q.f} times` : ''}${th ? ' · ' + th.name : ''}` : q.s === 'pack' ? `Practice${th ? ' · ' + th.name : ''}`
+                : q.s === 'everyday' ? `Everyday · ${q.level} · ${q.type}` : `${q.posted ? 'Your own question' : 'Made for you'}${q.level ? ', ' + q.level : ''}`;
+            const right = res ? `${res.score}/20 <span style="color:var(--nx-green)">✓</span>${q.id.startsWith('tcf-') ? `<i>${NCLC.label(NCLC.from20(res.score))}</i>` : ''}`
+                : drafts[q.id] ? '<span class="nx-start">Continue</span><i>Draft</i>' : next ? '<span class="nx-start">Start</span>' : '<i>To do</i>';
+            return `<a href="writing.html?task=${encodeURIComponent(q.id)}" data-sq-open="${escapeHtml(q.id)}" class="nx-q${next ? ' nx-up' : ''}">
+                <span class="min-w-0"><span ${q.s === 'exam' || q.s === 'pack' ? 'lang="fr"' : ''} class="nx-q-t">${escapeHtml(q.fr)}</span>
+                ${q.l ? `<span ${q.s === 'exam' || q.s === 'pack' ? 'lang="fr"' : ''} class="nx-q-l">${escapeHtml(q.l)}</span>` : ''}
+                <small>${escapeHtml(from)}${q.s === 'exam' && WModels.has(q.t, q.n) ? ' · <b>Model answer</b>' : ''}</small></span>
+                <span class="nx-q-r">${right}</span>
             </a>`;
         }
-        function listHtml(currentId) {
-            const list = filtered();
-            if (!list.length) return `<p class="text-sm text-slate-500 bg-white border border-slate-200 rounded-2xl p-4">${SQ.src === 'mine' ? 'Questions you make with ✨ New or 📝 Paste appear here.' : 'No questions here yet. Try another theme, or ✨ New.'}</p>`;
-            return list.slice(0, listShown).map(q => qCardHtml(q, q.id === currentId)).join('')
-                + (list.length > listShown ? `<button type="button" data-sq-more class="w-full min-h-[48px] bg-white border border-slate-200 hover:border-indigo-300 rounded-xl font-semibold">Show more (${list.length - listShown} left)</button>` : '');
+        function listHtml() {
+            const list = filtered(), done = practisedIds(), first = list.find(q => !done.has(q.id));
+            if (!list.length) return `<p class="text-slate-500 p-4 border-t border-slate-200">${SQ.src === 'mine' ? 'Questions you make with “New question” or “My own question” appear here.' : 'No questions here yet. Try another theme, or tap New question.'}</p>`;
+            return list.slice(0, listShown).map(q => qRowHtml(q, q === first)).join('')
+                + (list.length > listShown ? `<button type="button" data-sq-more class="w-full min-h-[56px] border-t border-slate-200 font-semibold hover:bg-indigo-50">Show more (${list.length - listShown} left)</button>` : '');
         }
         async function renderQuestions() {
             try { await Promise.all([loadBankList(), WModels.load()]); } catch (e) { $('q-list').innerHTML = `<p class="text-sm text-rose-700">${escapeHtml(e.message)}</p>`; return; }
-            $('q-controls').innerHTML = controlsHtml();
-            $('q-list').innerHTML = listHtml(null);
+            markTabs();
+            const ui = controlsHtml();
+            $('q-controls').innerHTML = ui.about; $('q-themes').innerHTML = ui.themes; $('q-head').innerHTML = ui.head;
+            $('q-list').innerHTML = listHtml();
         }
         // On an open question: its place in the chosen list, with ‹ Previous / Next ›
         let xNav = { prev: null, next: null };
         async function renderSide() {
             try { await loadBankList(); } catch (e) { return; }
-            const list = filtered(), i = task ? list.findIndex(q => q.id === task.id) : -1;
+            let list = filtered(), i = task ? list.findIndex(q => q.id === task.id) : -1;
+            if (task && i < 0) { list = inTask(); i = list.findIndex(q => q.id === task.id); }   // not in the chosen theme or kind: every question of the task
             xNav = { prev: i > 0 ? list[i - 1].id : null, next: i >= 0 && i < list.length - 1 ? list[i + 1].id : null };
             $('x-pos').textContent = i >= 0 ? `${i + 1} of ${list.length}` : '';
             $('x-prev').disabled = !xNav.prev; $('x-next').disabled = !xNav.next;
             $('x-prev').classList.toggle('hidden', i < 0); $('x-next').classList.toggle('hidden', i < 0);
+            showNext();
         }
         // ---------- Help tabs: 🧱 Structure · 🔤 Words · 💬 Phrases (js/w-models.js), one at a time, last one remembered ----------
         function setHelpTab(k) {
@@ -426,7 +405,7 @@
             $('phrases-body').innerHTML = WModels.phrasesHtml(tk);
             $('model-words').innerHTML = m ? `<h2 class="text-xs font-bold uppercase tracking-wide text-slate-500 pb-1">Words from the model answer</h2>${WModels.wordsHtml(m)}` : '';
             const hasWords = !!m || (t.bank || []).length;
-            const tabs = [plan || t.include.length ? ['plan', '🧱 Structure'] : null, hasWords ? ['words', '🔤 Words'] : null, plan ? ['phrases', '💬 Phrases'] : null].filter(Boolean);
+            const tabs = [plan || t.include.length ? ['plan', 'Structure'] : null, hasWords ? ['words', 'Words'] : null, plan ? ['phrases', 'Phrases'] : null].filter(Boolean);
             $('help-tabs').innerHTML = tabs.map(([k, label]) => `<button type="button" role="tab" class="sq-chip" data-help-tab="${k}">${label}</button>`).join('');
             $('w-help').classList.toggle('hidden', !tabs.length);
             setHelpTab(store.get('write_help_tab', 'plan'));
@@ -451,16 +430,18 @@
             const th = SQ.theme !== 'all' ? themeOf(SQ.theme) : null, L = recentLessons();
             if (newSt.about === 'topic' && !th) newSt.about = 'any';
             if (newSt.about === 'lessons' && !L.vocab && !L.grammar) newSt.about = th ? 'topic' : 'any';
-            $('new-title').textContent = `✨ New ${TASKS[SQ.task].name} question`;
+            $('new-title').textContent = `New ${TASKS[SQ.task].name} question`;
             $('new-sub').textContent = `The AI writes a new question for ${TASKS[SQ.task].name} (${TASKS[SQ.task].time}). It is saved to your list, so you can come back to it.`;
             const chip = (k, label, on) => `<button type="button" class="sq-chip" data-new-about="${k}" aria-pressed="${on}">${label}</button>`;
             const own = $('new-own').value.trim();
-            $('new-about').innerHTML = (th ? chip('topic', `${th.e} ${escapeHtml(th.name)}`, !own && newSt.about === 'topic') : '')
-                + chip('any', '🎲 Any theme', !own && newSt.about === 'any')
-                + ((L.vocab || L.grammar) ? chip('lessons', '📚 My lessons', !own && newSt.about === 'lessons') : '');
+            $('new-about').innerHTML = (th ? chip('topic', escapeHtml(th.name), !own && newSt.about === 'topic') : '')
+                + chip('any', 'Any theme', !own && newSt.about === 'any')
+                + ((L.vocab || L.grammar) ? chip('lessons', 'My lessons', !own && newSt.about === 'lessons') : '');
             $('new-about-note').textContent = own ? 'Your own subject.' : newSt.about === 'lessons'
                 ? `Uses words from ${[L.vocab && L.vocab.title, L.grammar && L.grammar.title].filter(Boolean).join(' and ')}.`
                 : newSt.about === 'topic' ? 'The theme chosen in the list. The AI picks a precise situation inside it.' : 'A theme picked at random; the AI picks a precise situation inside it.';
+            const goal = goalNclc();
+            $('new-level-note').textContent = `For NCLC ${goal}, choose ${goal >= 9 ? 'C1' : 'B2'}. Your choice is remembered.`;
             $('new-level').innerHTML = NEW_LEVELS.map(l => `<button type="button" class="sq-level" data-new-level="${l}" aria-pressed="${l === newSt.level}">${l}</button>`).join('');
         }
         function openNewSheet(level) { if (NEW_LEVELS.includes(level)) newSt.level = level; $('new-error').classList.add('hidden'); $('new-own').value = ''; drawNewSheet(); $('new-sheet').classList.remove('hidden'); }
@@ -480,7 +461,7 @@
                 focus = { note: 'Choose the exact topic yourself, inside this area: something specific and interesting, not the obvious one.' };
             }
             const btn = $('new-go'), label = btn.textContent;
-            btn.disabled = true; btn.textContent = '✨ The AI is writing your question…'; $('new-error').classList.add('hidden');
+            btn.disabled = true; btn.textContent = 'The AI is writing your question…'; $('new-error').classList.add('hidden');
             try {
                 const q = await generateQuestion(subject, TASKS[SQ.task].fmt, newSt.level, focus, { task: SQ.task, th });
                 closeNewSheet(); openTask(q.id, true);
@@ -612,21 +593,21 @@
             if (push) history.pushState({}, '', `writing.html?task=${encodeURIComponent(t.id)}`);
             $('list-view').classList.add('hidden');
             $('task-view').classList.remove('hidden');
-            const st = LEVEL_STYLE[levelOf(t)];
-            $('crumb').className = `text-xs font-bold px-2 py-1 rounded-full ${st[1]} ${st[0]}`;
             const tk = taskOfAny(t), th = themeOf(Number(t.th) || 0);
             if (TASKS[tk] && tk !== SQ.task) { SQ.task = tk; SQ.theme = 'all'; saveSQ(); }
-            const where = [TASKS[tk] ? `${TASKS[tk].name} · ${TASKS[tk].kind}` : '', th ? `${th.e} ${th.name}` : ''].filter(Boolean).join(' · ');
-            $('crumb').textContent = t.tcf ? `${t.examNo ? `📋 Past exam #${t.examNo}${t.freq ? ` · seen ${t.freq}×${t.last ? ', last ' + t.last : ''}` : ''}` : '📖 Practice'} · ${where}`
-                : t.own ? `${t.source === 'posted' ? '📝 Pasted' : '✨ Made for you'}${t.noLevel ? '' : ' · ' + t.level} · ${where}` : `📗 Everyday · ${t.level} · ${t.type}`;
+            const where = [TASKS[tk] ? `${TASKS[tk].name} · ${TASKS[tk].kind}` : '', th ? th.name : ''].filter(Boolean).join(' · ');
+            $('crumb').textContent = t.tcf ? `${t.examNo ? `Past exam #${t.examNo}${t.freq ? `, seen ${t.freq} times${t.last ? ', last ' + t.last : ''}` : ''}` : 'Practice'} · ${where}`
+                : t.own ? `${t.source === 'posted' ? 'Your own question' : 'Made for you'}${t.noLevel ? '' : ' · ' + t.level} · ${where}` : `Everyday · ${t.level} · ${t.type}`;
             $('back').textContent = '← All questions';
             $('task-title').textContent = t.title;
+            $('task-title').lang = t.tcf ? 'fr' : '';
+            $('task-words').textContent = `${t.words[0]} to ${t.words[1]} words`;
             document.title = `${t.title} - Writing`;
             $('task-fr').textContent = t.fr;
             $('task-en').textContent = t.en;
             $('task-en').classList.add('hidden');
             $('toggle-en').textContent = 'English';
-            $('checklist').innerHTML = t.include.map((x, i) => `<li class="flex items-start gap-2" data-check="${i}"><span class="check-mark shrink-0 w-5 h-5 mt-0.5 rounded-full border-2 border-slate-300"></span><span>${escapeHtml(x)}</span></li>`).join('');
+            $('checklist').innerHTML = t.include.map((x, i) => `<li class="flex items-start gap-2" data-check="${i}"><span class="check-mark shrink-0 w-5 h-5 mt-0.5 rounded border-2 border-slate-300"></span><span>${escapeHtml(x)}</span></li>`).join('');
             $('bank').innerHTML = (t.bank || []).map(([fr, en]) => `<button type="button" data-insert="${escapeHtml(fr)}" class="w-full text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-100">
                 <span class="block text-sm font-semibold text-slate-900">${escapeHtml(fr)}</span><span class="block text-xs text-slate-500">${escapeHtml(en)}</span></button>`).join('');
             $('include-box').classList.toggle('hidden', !t.include.length);
@@ -636,7 +617,7 @@
             $('btn-model').classList.toggle('hidden', !wm && !t.model && !(t.plan || []).length);
             $('text').value = drafts[t.id] || (results[t.id] && results[t.id].text) || '';
             $('saved').textContent = drafts[t.id] ? 'Draft saved on this device' : '';
-            $('btn-model').textContent = wm || t.model ? '📖 Model answer' : '🗺️ See a plan';
+            $('btn-model').textContent = wm || t.model ? 'Model answer' : 'See a plan';
             renderHelp(t);
             $('model-box').classList.add('hidden');
             updateCount();
@@ -663,10 +644,11 @@
             const n = countWords($('text').value);
             const [min, max] = task.words;
             $('word-count').textContent = n;
-            $('word-target').textContent = `· aim for ${min}–${max}`;
+            $('word-target').textContent = n > max ? `(too long: ${min} to ${max})` : `(aim for ${min} to ${max})`;
             const bar = $('word-bar');
             bar.style.width = Math.min(100, Math.round(n / max * 100)) + '%';
-            bar.className = 'h-full rounded-full transition-all ' + (n > max * 1.15 ? 'bg-amber-400' : n >= min ? 'bg-emerald-500' : 'bg-indigo-400');
+            bar.className = 'h-full transition-all';
+            bar.style.background = n > max ? '#c4321c' : n >= min ? 'var(--nx-green)' : 'var(--nx-yellow)';
         }
         let saveTimer = null;
         function saveDraft() {
@@ -700,12 +682,12 @@
                 const n = (wm.a.join(' ').match(/[\p{L}\p{N}'’-]+/gu) || []).length;
                 box.innerHTML = `
                     <div class="flex items-center justify-between gap-2">
-                        <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">Model answer · ${n} words</h2>
-                        <button type="button" id="say-model" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">🔊 Listen to all</button>
+                        <h2 class="text-xl">Model answer · ${n} words</h2>
+                        <button type="button" id="say-model" class="nx-btn nx-line"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen to all</button>
                     </div>
                     ${tooEarly ? '<p class="text-sm text-amber-800">Tip: try writing your own text first, then compare.</p>' : ''}
                     ${WModels.modelHtml(wm, tk)}
-                    <p class="text-sm text-amber-900">The words worth reusing are in the <button type="button" data-help-go="words" class="font-bold underline">🔤 Words</button> tab, with ☆ to learn them.</p>`;
+                    <p class="text-sm text-amber-900">The words worth reusing are in the <button type="button" data-help-go="words" class="font-bold underline">Words</button> tab, with ☆ to learn them.</p>`;
                 box.classList.remove('hidden');
                 $('say-model').onclick = () => speakFrench((wm.t ? wm.t + '. ' : '') + wm.a.join('\n'));
                 return;
@@ -716,10 +698,10 @@
                 const tooEarly = countWords($('text').value) < task.words[0] / 2;
                 box.innerHTML = `
                     <div class="flex items-center justify-between gap-2">
-                        <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">Sample answer (B2–C1)</h2>
+                        <h2 class="text-xl">Sample answer (B2–C1)</h2>
                         <span class="flex gap-1.5">
-                            <button type="button" id="say-model" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">🔊 Listen</button>
-                            ${(p.answer_en || []).length ? '<button type="button" id="model-en" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">English</button>' : ''}
+                            <button type="button" id="say-model" class="nx-btn nx-line"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button>
+                            ${(p.answer_en || []).length ? '<button type="button" id="model-en" class="nx-btn nx-line">English</button>' : ''}
                         </span>
                     </div>
                     ${tooEarly ? '<p class="text-sm text-amber-800">Tip: try writing your own text first, then compare.</p>' : ''}
@@ -737,12 +719,12 @@
             const tooEarly = countWords($('text').value) < task.words[0] / 2;
             box.innerHTML = task.model ? `
                 <div class="flex items-center justify-between gap-2">
-                    <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">Model answer</h2>
-                    <button type="button" id="say-model" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg" aria-label="Listen">🔊 Listen</button>
+                    <h2 class="text-xl">Model answer</h2>
+                    <button type="button" id="say-model" class="nx-btn nx-line" aria-label="Listen"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button>
                 </div>
                 ${tooEarly ? '<p class="text-sm text-amber-800">Tip: try writing your own text first, then compare.</p>' : ''}
                 <p class="text-base text-slate-900 leading-relaxed whitespace-pre-line">${escapeHtml(task.model)}</p>` : `
-                <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">A plan you can follow</h2>
+                <h2 class="text-xl">A plan you can follow</h2>
                 <ol class="list-decimal pl-5 space-y-1.5 text-base text-slate-800">${(task.plan || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ol>
                 <p class="text-sm text-amber-800">Use the word bank for the linking words.</p>`;
             box.classList.remove('hidden');
@@ -764,7 +746,7 @@
             box.classList.remove('hidden');
             let s = !fresh && samples[task.id];
             if (!s) {
-                box.innerHTML = '<p class="text-sm text-amber-800 animate-pulse">Writing a sample reply…</p>';
+                box.innerHTML = '<p class="text-sm text-amber-800 animate-pulse">Writing a sample answer…</p>';
                 $('btn-sample').disabled = true;
                 try {
                     const r = await askAI([
@@ -782,11 +764,11 @@
             const tooEarly = countWords($('text').value) < task.words[0] / 2;
             box.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">✨ Sample reply</h2>
+                    <h2 class="text-xl">AI sample answer</h2>
                     <div class="flex gap-1.5">
-                        <button type="button" id="say-sample" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">🔊 Listen</button>
-                        ${s.en ? '<button type="button" id="sample-en" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">English</button>' : ''}
-                        <button type="button" id="sample-new" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">Another one</button>
+                        <button type="button" id="say-sample" class="nx-btn nx-line"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button>
+                        ${s.en ? '<button type="button" id="sample-en" class="nx-btn nx-line">English</button>' : ''}
+                        <button type="button" id="sample-new" class="nx-btn nx-line">Another one</button>
                     </div>
                 </div>
                 ${tooEarly ? '<p class="text-sm text-amber-800">Tip: try writing your own text first, then compare.</p>' : ''}
@@ -804,7 +786,7 @@
             const btn = $('btn-check');
             btn.disabled = true; btn.textContent = 'Checking…';
             $('feedback').classList.remove('hidden');
-            $('feedback').innerHTML = '<div class="bg-white border border-slate-200 rounded-2xl p-4 text-sm text-indigo-600 animate-pulse">Reading your text…</div>';
+            $('feedback').innerHTML = '<div class="nx-card animate-pulse">Reading your text…</div>';
             try {
                 const open = task.tcf || task.noLevel;   // exam-style and pasted questions: no level is assumed
                 const who = task.tcf ? `This is an exam-style task (TCF/TEF, ${task.type}). Mark it as a TCF Canada examiner would, whatever the student's level. On the TCF scale, 4-5/20 is A2, 6-9 B1, 10-13 B2, 14-15 C1, 16-20 C2: a text that shows solid B1 French gets at most 9, even if it does the task well.`
@@ -819,7 +801,9 @@ Reply with JSON only:
  "strengths": ["up to 3 short points in English"],
  "corrections": [{"wrong": "the exact words copied from the student's text", "right": "the corrected French", "why": "one short explanation in simple English", "type": "grammar|spelling|agreement|conjugation|vocabulary|punctuation|style"}],
  "checklist": [true/false for each checklist item, in order],
- "corrected": "the whole text corrected, keeping the student's ideas and level"}
+ "corrected": "the whole text corrected, keeping the student's ideas and level",
+ "better": "the same ideas rewritten in stronger French (${task.tcf ? 'C1' : 'one level higher'}), ${task.words[0]}-${task.words[1]} words",
+${ResultCard.JSON_PARTS}}
 Only list real mistakes, at most 12, in the order they appear. "wrong" must be copied exactly from the text, as short as possible (a few words).` },
                     { role: 'user', content: `Task: ${task.fr}\nChecklist: ${JSON.stringify(task.include)}\nTarget length: ${task.words[0]}-${task.words[1]} words.\n\nStudent's text:\n${text}` }
                 ], { json: true, temperature: 0.2, feature: 'writing-check' });
@@ -839,7 +823,7 @@ Only list real mistakes, at most 12, in the order they appear. "wrong" must be c
             } catch (err) {
                 showError(err.message + ' Meanwhile, compare your text with the ' + (task.model ? 'model answer.' : 'plan.'));
             } finally {
-                btn.disabled = false; btn.textContent = '✨ Check my writing';
+                btn.disabled = false; btn.textContent = 'Check my writing';
             }
         }
         function showErrorBox(msg) { showError(msg); }
@@ -856,71 +840,17 @@ Only list real mistakes, at most 12, in the order they appear. "wrong" must be c
             } catch (err) { console.warn('Progress saved on this device only.', err); }
         }
 
-        // The student's text with each mistake crossed out and the correction next to it
-        function markedText(text, corrections) {
-            let html = '', pos = 0;
-            corrections.forEach((c, i) => {
-                const wrong = String(c.wrong || '');
-                const at = wrong ? text.indexOf(wrong, pos) : -1;
-                if (at < 0) { c.unplaced = true; return; }
-                html += escapeHtml(text.slice(pos, at)) +
-                    `<span class="whitespace-normal"><span class="fix-del text-rose-700 decoration-rose-400">${escapeHtml(wrong)}</span> <span class="font-semibold text-emerald-700 bg-emerald-50 rounded px-0.5">${escapeHtml(c.right || '')}</span><sup class="text-xs font-bold text-slate-400 ml-0.5">${i + 1}</sup></span>`;
-                pos = at + wrong.length;
-            });
-            return html + escapeHtml(text.slice(pos));
-        }
-        function renderFeedback(fb, text) {
-            const score = fb.score;
-            const tone = score >= 15 ? ['text-emerald-700', 'bg-emerald-50', 'border-emerald-200'] : score >= 10 ? ['text-amber-700', 'bg-amber-50', 'border-amber-200'] : ['text-rose-700', 'bg-rose-50', 'border-rose-200'];
-            const corrections = Array.isArray(fb.corrections) ? fb.corrections.slice(0, 12) : [];
-            const marked = markedText(text, corrections);
-            // Checklist ticks
-            (fb.checklist || []).forEach((ok, i) => {
+        function renderFeedback(fb, text) {   // js/result-card.js
+            (fb.checklist || []).forEach((ok, i) => {   // the checklist beside your text gets its ticks
                 const li = document.querySelector(`#checklist [data-check="${i}"] .check-mark`);
-                if (li) li.className = `check-mark shrink-0 w-5 h-5 mt-0.5 rounded-full flex items-center justify-center text-xs font-black text-white ${ok ? 'bg-emerald-500' : 'bg-rose-400'}`, li.textContent = ok ? '✓' : '✗';
+                if (li) li.className = `check-mark shrink-0 w-5 h-5 mt-0.5 rounded flex items-center justify-center text-xs font-black text-white ${ok ? 'bg-emerald-500' : 'bg-rose-400'}`, li.textContent = ok ? '✓' : '✗';
             });
-            $('feedback').innerHTML = `
-                <div class="bg-white border ${tone[2]} rounded-2xl p-4 flex items-start gap-4">
-                    <div class="shrink-0 w-16 h-16 rounded-2xl ${tone[1]} ${tone[0]} flex flex-col items-center justify-center">
-                        <span class="text-2xl font-black leading-none">${score}</span><span class="text-xs font-bold">/ 20</span>
-                    </div>
-                    <div class="min-w-0 space-y-1">
-                        <h2 class="font-black text-slate-900">Your feedback</h2>
-                        ${task.tcf ? `<p class="text-sm font-semibold text-slate-900">${score}/20 ≈ <b>${NCLC.label(NCLC.from20(score))}</b> <span class="font-normal text-slate-500">(TCF Canada: NCLC 7 starts at 10/20)</span></p>` : ''}
-                        ${fb.level ? `<p class="text-sm font-semibold text-indigo-700">Your text is at about <b>${escapeHtml(fb.level)}</b> level.</p>` : ''}
-                        <p class="text-sm text-slate-700">${escapeHtml(fb.summary || '')}</p>
-                        ${(fb.strengths || []).length ? `<ul class="text-sm text-emerald-800 space-y-0.5">${fb.strengths.map(s => `<li>✓ ${escapeHtml(s)}</li>`).join('')}</ul>` : ''}
-                    </div>
-                </div>
-                <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                    <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Your text, corrected</h2>
-                    <div class="text-base leading-8 text-slate-900 whitespace-pre-wrap">${marked}</div>
-                </section>
-                ${corrections.length ? `<section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                    <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">${corrections.length} correction${corrections.length === 1 ? '' : 's'}</h2>
-                    <ol class="divide-y divide-slate-100">${corrections.map((c, i) => `
-                        <li class="py-2.5 flex gap-3">
-                            <span class="shrink-0 w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">${i + 1}</span>
-                            <span class="min-w-0 space-y-0.5">
-                                <span class="block text-base"><span class="fix-del text-rose-700">${escapeHtml(c.wrong || '')}</span> → <span class="font-semibold text-emerald-700">${escapeHtml(c.right || '')}</span>
-                                ${c.type ? `<span class="ml-1 text-xs font-bold uppercase tracking-wide text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">${escapeHtml(c.type)}</span>` : ''}</span>
-                                <span class="block text-sm text-slate-600">${escapeHtml(c.why || '')}</span>
-                            </span>
-                        </li>`).join('')}</ol>
-                </section>` : '<p class="text-sm text-emerald-700 font-semibold">No mistakes found. Bravo !</p>'}
-                ${fb.corrected ? `<section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Clean version</h2>
-                        <button type="button" id="say-corrected" class="min-h-[36px] px-2.5 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg">🔊 Listen</button>
-                    </div>
-                    <p class="text-base text-slate-900 leading-relaxed whitespace-pre-line">${escapeHtml(fb.corrected)}</p>
-                </section>` : ''}
-                <button type="button" id="try-again" class="min-h-[44px] px-4 bg-white border border-slate-200 hover:border-indigo-300 font-semibold rounded-xl">✏️ Improve my text and check again</button>`;
-            $('feedback').classList.remove('hidden');
-            const say = $('say-corrected');
-            if (say) say.onclick = () => speakFrench(fb.corrected);
-            $('try-again').onclick = () => { $('text').focus(); $('text').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+            ResultCard.render($('feedback'), { fb, text, tcf: !!task.tcf, skill: 'writing', said: 'What you wrote',
+                again: { label: 'Improve my text', go() { $('text').focus(); $('text').scrollIntoView({ behavior: 'smooth', block: 'center' }); } },
+                next: { label: 'Next question', go() { if (xNav.next) openAny(xNav.next, true); } } });
+            showNext();
         }
+        const showNext = () => { const b = document.querySelector('#feedback [data-rc-next]'); if (b) b.classList.toggle('hidden', !xNav.next); };
 
         // ---------- New questions (AI) and your own questions ----------
         const cleanTask = (t) => ({
@@ -1020,7 +950,7 @@ Reply with JSON only:
 
         // ---------- Wiring ----------
         const accentBar = document.querySelector('[aria-label="French letters"]');
-        accentBar.insertAdjacentHTML('beforeend', ACCENTS.map(c => `<button type="button" data-insert="${c}" class="min-w-[36px] min-h-[36px] px-1.5 bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 text-sm font-semibold rounded-lg">${c}</button>`).join(''));
+        accentBar.insertAdjacentHTML('beforeend', ACCENTS.map(c => `<button type="button" data-insert="${c}" >${c}</button>`).join(''));
         document.addEventListener('mousedown', (e) => { if (e.target.closest('[data-insert]')) e.preventDefault(); });   // keep the cursor in the text
         document.addEventListener('click', (e) => {
             const ins = e.target.closest('[data-insert]');
@@ -1042,11 +972,13 @@ Reply with JSON only:
             if (ws) { speakFrench(ws.dataset.wSay); return; }
             const op = e.target.closest('[data-sq-open]');
             if (op && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openAny(op.dataset.sqOpen, true).catch(() => { location.href = op.href; }); return; }
+            const thb = e.target.closest('[data-sq-th]');
+            if (thb) { SQ.theme = thb.dataset.sqTh; refreshLists(); return; }
             const tk2 = e.target.closest('[data-sq-task]');
             if (tk2) { if (SQ.task !== tk2.dataset.sqTask) { SQ.task = tk2.dataset.sqTask; SQ.theme = 'all'; } refreshLists(); return; }
             const sr = e.target.closest('[data-sq-src]');
             if (sr) { SQ.src = sr.dataset.sqSrc; refreshLists(); return; }
-            if (e.target.closest('[data-sq-more]')) { listShown += 60; const box = $('q-list'); box.innerHTML = listHtml(null); return; }
+            if (e.target.closest('[data-sq-more]')) { listShown += 60; const box = $('q-list'); box.innerHTML = listHtml(); return; }
             const act = e.target.closest('[data-sq-act]');
             if (act) { const a = act.dataset.sqAct; if (a === 'new') openNewSheet(); else if (a === 'paste') openSheet(); else randomQuestion(); return; }
             const nab = e.target.closest('[data-new-about]');
