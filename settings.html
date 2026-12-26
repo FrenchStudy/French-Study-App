@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Apprendre le Français</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b5d46">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Français">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/look.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.104.0"></script>
+    <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
+    <script src="config.js"></script>
+</head>
+<body class="nx-app nx-is-settings h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
+
+    <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
+
+    <main id="scroller" class="flex-1 overflow-y-auto">
+        <div class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+            <section class="nx-hero nx-hero-s nx-dark">
+                <div class="nx-split"><div class="min-w-0"><h1 id="who">Settings</h1><p id="who-note">Your account, your exam and your level.</p></div>
+                    <div id="days" class="nx-days hidden"><b id="days-n"></b><span id="days-t"></span></div></div>
+            </section>
+            <div id="guest" class="hidden nx-card nx-split"><p class="min-w-0"><b>You are not signed in.</b> Your choices below are kept on this device only.</p><a href="login.html" class="nx-btn nx-solid">Sign in</a></div>
+
+            <div class="nx-pair">
+                <form id="you" class="nx-card" novalidate>
+                    <h2 class="text-2xl">Account</h2>
+                    <div class="nx-field"><label for="name">Name</label><input id="name" class="nx-input" type="text" maxlength="60" autocomplete="given-name" placeholder="Your first name"></div>
+                    <div class="nx-field account"><div><b>Email</b><small>To change it, <a href="contact.html" class="underline">write to us</a></small></div><p id="email" class="font-semibold" style="overflow-wrap:anywhere"></p></div>
+                    <div class="nx-field account"><div><b>Password</b><small>At least 8 characters</small></div><button id="pw-open" type="button" class="nx-btn nx-line">Change password</button></div>
+                    <div id="pw-box" class="hidden space-y-3 pb-4">
+                        <div><label for="pw1" class="font-semibold">New password</label><input id="pw1" class="nx-input" type="password" autocomplete="new-password"></div>
+                        <div><label for="pw2" class="font-semibold">Repeat it</label><input id="pw2" class="nx-input" type="password" autocomplete="new-password"></div>
+                        <button id="pw-save" type="button" class="nx-btn nx-solid">Save new password</button>
+                        <p id="pw-msg" class="hidden" role="alert"></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 mt-4"><button class="nx-btn nx-yellow" type="submit">Save my name</button><span id="name-msg" class="font-semibold" role="status"></span></div>
+                </form>
+
+                <section class="nx-card">
+                    <h2 class="text-2xl">Exam and level</h2>
+                    <div class="nx-field"><div><label for="date">Exam date</label><small>Home shows how many days are left</small></div>
+                        <div class="flex gap-2"><input id="date" class="nx-input" type="date"><button id="date-clear" type="button" class="nx-btn nx-line">Clear</button></div></div>
+                    <div class="nx-field"><div><label for="goal">NCLC goal</label><small>Your results are compared with it</small></div>
+                        <select id="goal" class="nx-input"><option value="7">NCLC 7</option><option value="8">NCLC 8</option><option value="9">NCLC 9</option><option value="10">NCLC 10</option></select></div>
+                    <div class="nx-field"><div><label for="level">French level</label><small>Every page opens at this level. <a href="welcome.html?step=level" class="underline">Take the 2-minute test</a></small></div>
+                        <select id="level" class="nx-input"><option value="A1">A1, Beginner</option><option value="A2">A2, Elementary</option><option value="B1">B1, Intermediate</option><option value="B2">B2, Upper intermediate</option><option value="C1">C1, Advanced</option><option value="C2">C2, Mastery</option></select></div>
+                    <div class="nx-field"><div><label for="why">Why you learn French</label><small>It decides what Continue suggests</small></div>
+                        <select id="why" class="nx-input"><option value="exam">Pass an exam</option><option value="travel">Travel</option><option value="work">Work or study</option><option value="fun">For fun</option></select></div>
+                    <p id="saved" class="font-semibold mt-4" role="status" style="min-height:1.5rem"></p>
+                </section>
+            </div>
+
+            <section class="nx-card account nx-split"><div class="min-w-0"><h2 class="text-xl">Your data</h2><p class="text-slate-600">Your progress is saved in your account and follows you to every device. To get a copy or delete your account, <a href="contact.html?topic=privacy" class="underline font-semibold">write to us</a>.</p></div>
+                <button type="button" class="nx-btn nx-line" data-logout>Log out</button></section>
+        </div>
+    </main>
+
+    <script>
+        const $ = (id) => document.getElementById(id);
+        let user = null, tick = null;
+        // Every choice is saved as soon as it is made
+        const saved = (text) => { $('saved').textContent = text || 'Saved'; clearTimeout(tick); tick = setTimeout(() => { $('saved').textContent = ''; }, 2500); };
+        function draw(profile) {
+            $('who').textContent = profile.display_name || 'Settings';
+            const n = ExamDate.days();
+            $('days').classList.toggle('hidden', n === null || n < 0);
+            if (n !== null && n >= 0) { $('days-n').textContent = n; $('days-t').textContent = n === 1 ? 'day to your exam' : 'days to your exam'; }
+        }
+        function fill(profile) {
+            $('name').value = profile.display_name || '';
+            $('level').value = profile.level || 'A1';
+            $('why').value = profile.goal || 'exam';
+            $('goal').value = String(LocalStore.get('nclc_goal', 9));
+            $('date').value = ExamDate.get();
+            draw(profile);
+        }
+        fill(Account.local());
+        $('goal').addEventListener('change', () => { LocalStore.set('nclc_goal', Number($('goal').value)); saved(); });
+        $('level').addEventListener('change', async () => { await Account.save({ level: $('level').value }); saved(); });
+        $('why').addEventListener('change', async () => { await Account.save({ goal: $('why').value }); saved(); });
+        $('date').addEventListener('change', () => { ExamDate.set($('date').value); draw(Account.local()); saved(); });
+        $('date-clear').addEventListener('click', () => { $('date').value = ''; ExamDate.set(''); draw(Account.local()); saved('Date removed'); });
+        $('you').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await Account.save({ display_name: $('name').value.trim() });
+            draw(Account.local()); $('name-msg').textContent = 'Saved'; setTimeout(() => { $('name-msg').textContent = ''; }, 2500);
+        });
+        $('pw-open').addEventListener('click', () => { $('pw-box').classList.toggle('hidden'); if (!$('pw-box').classList.contains('hidden')) $('pw1').focus(); });
+        const pwMsg = (kind, text) => { $('pw-msg').className = kind; $('pw-msg').textContent = text; };
+        $('pw-save').addEventListener('click', async () => {
+            const a = $('pw1').value, b = $('pw2').value;
+            if (a.length < 8) return pwMsg('nx-bad', 'Your password needs at least 8 characters.');
+            if (a !== b) return pwMsg('nx-bad', "The two passwords don't match.");
+            $('pw-save').disabled = true;
+            try {
+                const { error } = await window.mySupabase.auth.updateUser({ password: a });
+                if (error) throw error;
+                $('pw1').value = ''; $('pw2').value = ''; pwMsg('nx-ok', 'Your new password is saved.');
+            } catch (err) { pwMsg('nx-bad', (err && err.message) || 'Could not save the new password. Please try again.'); }
+            $('pw-save').disabled = false;
+        });
+        (async () => {
+            const r = await Account.profile();
+            user = r.user;
+            document.querySelectorAll('.account').forEach(el => el.classList.toggle('hidden', !user));
+            $('guest').classList.toggle('hidden', !!user);
+            if (user) $('email').textContent = user.email || '';
+            fill(r.profile);
+        })();
+    </script>
+</body>
+</html>

@@ -5,91 +5,92 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome - Apprendre le Français</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b5d46">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Français">
     <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/look.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.104.0"></script>
     <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
     <script src="config.js"></script>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-emerald-50 font-sans text-slate-800">
-    <main class="min-h-screen flex items-start sm:items-center justify-center px-4 py-8">
+<body class="nx-app nx-small">
+    <main class="nx-center">
         <div class="w-full max-w-xl space-y-5">
-            <!-- Progress dots -->
-            <div class="flex items-center justify-center gap-2" aria-hidden="true">
-                <span data-dot="goal" class="dot w-8 h-2 rounded-full bg-slate-200"></span>
-                <span data-dot="level" class="dot w-8 h-2 rounded-full bg-slate-200"></span>
-                <span data-dot="result" class="dot w-8 h-2 rounded-full bg-slate-200"></span>
+            <p class="nx-brand" style="justify-content:center"><img src="icons/art/logo.svg" alt="" width="36" height="36">Apprendre le Français</p>
+            <!-- How far you are: three bars -->
+            <div class="nx-bars" aria-hidden="true">
+                <span data-dot="goal" class="dot"></span>
+                <span data-dot="level" class="dot"></span>
+                <span data-dot="result" class="dot"></span>
             </div>
 
             <!-- Step 1: name and goal -->
-            <section id="step-goal" class="step bg-white border border-slate-200 rounded-3xl shadow-sm p-6 space-y-5">
+            <section id="step-goal" class="step nx-card space-y-5">
                 <div class="space-y-1">
-                    <h1 class="text-2xl font-black text-slate-900">Bienvenue ! 👋</h1>
+                    <h1 class="text-3xl">Bienvenue !</h1>
                     <p class="text-base text-slate-600">Two quick questions so we can start you in the right place.</p>
                 </div>
                 <div>
-                    <label for="name" class="block text-sm font-semibold text-slate-700 mb-1">What should we call you?</label>
-                    <input id="name" type="text" autocomplete="given-name" class="w-full text-base px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Your first name">
+                    <label for="name" class="block font-semibold mb-1">What should we call you?</label>
+                    <input id="name" type="text" autocomplete="given-name" class="nx-input" placeholder="Your first name">
                 </div>
                 <div class="space-y-2">
-                    <div class="text-sm font-semibold text-slate-700">Why are you learning French?</div>
+                    <div class="font-semibold">Why are you learning French?</div>
                     <div class="grid grid-cols-2 gap-2">
-                        <button type="button" data-goal="travel" class="choice min-h-[88px] p-3 rounded-2xl border-2 border-slate-200 bg-white text-left hover:border-indigo-400"><span class="block text-2xl">✈️</span><span class="block font-bold">Travel</span><span class="block text-xs text-slate-500">Get around and chat on holiday</span></button>
-                        <button type="button" data-goal="work" class="choice min-h-[88px] p-3 rounded-2xl border-2 border-slate-200 bg-white text-left hover:border-indigo-400"><span class="block text-2xl">💼</span><span class="block font-bold">Work or study</span><span class="block text-xs text-slate-500">Meetings, emails, university</span></button>
-                        <button type="button" data-goal="exam" class="choice min-h-[88px] p-3 rounded-2xl border-2 border-slate-200 bg-white text-left hover:border-indigo-400"><span class="block text-2xl">📝</span><span class="block font-bold">Pass an exam</span><span class="block text-xs text-slate-500">TCF, TEF or DELF</span></button>
-                        <button type="button" data-goal="fun" class="choice min-h-[88px] p-3 rounded-2xl border-2 border-slate-200 bg-white text-left hover:border-indigo-400"><span class="block text-2xl">🎉</span><span class="block font-bold">For fun</span><span class="block text-xs text-slate-500">Family, friends, films, books</span></button>
+                        <button type="button" data-goal="travel" class="choice nx-choice"><b>Travel</b><span>Get around and chat on holiday</span></button>
+                        <button type="button" data-goal="work" class="choice nx-choice"><b>Work or study</b><span>Meetings, emails, university</span></button>
+                        <button type="button" data-goal="exam" class="choice nx-choice"><b>Pass an exam</b><span>TCF, TEF or DELF</span></button>
+                        <button type="button" data-goal="fun" class="choice nx-choice"><b>For fun</b><span>Family, friends, films, books</span></button>
                     </div>
                 </div>
-                <button type="button" id="btn-goal-next" class="w-full min-h-[48px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl disabled:opacity-40" disabled>Next</button>
+                <button type="button" id="btn-goal-next" class="nx-btn nx-yellow w-full disabled:opacity-50" disabled>Next</button>
             </section>
 
             <!-- Step 2: level -->
-            <section id="step-level" class="step hidden bg-white border border-slate-200 rounded-3xl shadow-sm p-6 space-y-4">
+            <section id="step-level" class="step hidden nx-card space-y-4">
                 <div class="space-y-1">
-                    <h1 class="text-2xl font-black text-slate-900">How much French do you know?</h1>
+                    <h1 class="text-3xl">How much French do you know?</h1>
                     <p class="text-base text-slate-600">Pick the closest. You can change it any time.</p>
                 </div>
                 <div class="space-y-2">
-                    <button type="button" data-level="A1" class="choice w-full min-h-[64px] p-3 rounded-2xl border-2 border-slate-200 bg-white text-left hover:border-indigo-400 flex items-center gap-3"><span class="shrink-0 w-11 h-11 rounded-full bg-emerald-500 text-white font-black flex items-center justify-center">A1</span><span><span class="block font-bold">I'm a complete beginner</span><span class="block text-sm text-slate-500">Bonjour, merci… and not much more</span></span></button>
-                    <button type="button" data-level="A2" class="choice w-full min-h-[64px] p-3 rounded-2xl border-2 border-slate-200 bg-white text-left hover:border-indigo-400 flex items-center gap-3"><span class="shrink-0 w-11 h-11 rounded-full bg-teal-500 text-white font-black flex items-center justify-center">A2</span><span><span class="block font-bold">I know the basics</span><span class="block text-sm text-slate-500">I can introduce myself and order in a café</span></span></button>
-                    <button type="button" data-level="B1" class="choice w-full min-h-[64px] p-3 rounded-2xl border-2 border-slate-200 bg-white text-left hover:border-indigo-400 flex items-center gap-3"><span class="shrink-0 w-11 h-11 rounded-full bg-sky-500 text-white font-black flex items-center justify-center">B1</span><span><span class="block font-bold">I can hold a simple conversation</span><span class="block text-sm text-slate-500">About my day, my plans, my past</span></span></button>
-                    <button type="button" data-level="B2" class="choice w-full min-h-[64px] p-3 rounded-2xl border-2 border-slate-200 bg-white text-left hover:border-indigo-400 flex items-center gap-3"><span class="shrink-0 w-11 h-11 rounded-full bg-indigo-500 text-white font-black flex items-center justify-center">B2</span><span><span class="block font-bold">I'm comfortable in most situations</span><span class="block text-sm text-slate-500">I follow the news and give my opinion</span></span></button>
-                    <button type="button" data-level="C1" class="choice w-full min-h-[64px] p-3 rounded-2xl border-2 border-slate-200 bg-white text-left hover:border-indigo-400 flex items-center gap-3"><span class="shrink-0 w-11 h-11 rounded-full bg-purple-500 text-white font-black flex items-center justify-center">C1</span><span><span class="block font-bold">I'm advanced</span><span class="block text-sm text-slate-500">I read novels and follow debates with ease</span></span></button>
-                    <button type="button" data-level="C2" class="choice w-full min-h-[64px] p-3 rounded-2xl border-2 border-slate-200 bg-white text-left hover:border-indigo-400 flex items-center gap-3"><span class="shrink-0 w-11 h-11 rounded-full bg-rose-500 text-white font-black flex items-center justify-center">C2</span><span><span class="block font-bold">I'm near-native</span><span class="block text-sm text-slate-500">I want to polish style, idioms and nuance</span></span></button>
-                    <button type="button" id="btn-test" class="w-full min-h-[64px] p-3 rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50 text-left hover:border-indigo-500 flex items-center gap-3"><span class="shrink-0 w-11 h-11 rounded-full bg-white text-2xl flex items-center justify-center">🧭</span><span><span class="block font-bold text-indigo-900">Not sure? Take a 2-minute test</span><span id="test-count" class="block text-sm text-indigo-800/80">Quick questions from A1 to C2</span></span></button>
+                    <button type="button" data-level="A1" class="choice nx-choice nx-choice-l"><em>A1</em><span><b>I'm a complete beginner</b><span class="block">Bonjour, merci… and not much more</span></span></button>
+                    <button type="button" data-level="A2" class="choice nx-choice nx-choice-l"><em>A2</em><span><b>I know the basics</b><span class="block">I can introduce myself and order in a café</span></span></button>
+                    <button type="button" data-level="B1" class="choice nx-choice nx-choice-l"><em>B1</em><span><b>I can hold a simple conversation</b><span class="block">About my day, my plans, my past</span></span></button>
+                    <button type="button" data-level="B2" class="choice nx-choice nx-choice-l"><em>B2</em><span><b>I'm comfortable in most situations</b><span class="block">I follow the news and give my opinion</span></span></button>
+                    <button type="button" data-level="C1" class="choice nx-choice nx-choice-l"><em>C1</em><span><b>I'm advanced</b><span class="block">I read novels and follow debates with ease</span></span></button>
+                    <button type="button" data-level="C2" class="choice nx-choice nx-choice-l"><em>C2</em><span><b>I'm near-native</b><span class="block">I want to polish style, idioms and nuance</span></span></button>
+                    <button type="button" id="btn-test" class="nx-choice nx-choice-l" style="background:var(--nx-green-soft);border-color:var(--nx-green)"><em>?</em><span><span class="block font-bold">Not sure? Take a 2-minute test</span><span id="test-count" class="block text-sm">Quick questions from A1 to C2</span></span></button>
                 </div>
-                <button type="button" id="btn-level-back" class="w-full min-h-[44px] text-sm font-semibold text-slate-600">← Back</button>
+                <button type="button" id="btn-level-back" class="nx-btn nx-line w-full">Back</button>
             </section>
 
             <!-- Step 2b: placement quiz -->
-            <section id="step-quiz" class="step hidden bg-white border border-slate-200 rounded-3xl shadow-sm p-6 space-y-4">
+            <section id="step-quiz" class="step hidden nx-card space-y-4">
                 <div class="flex items-center justify-between text-sm text-slate-500">
                     <span id="quiz-count"></span>
                     <button type="button" id="btn-quiz-quit" class="font-semibold text-slate-500 hover:text-slate-800">Skip the test</button>
                 </div>
-                <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div id="quiz-bar" class="h-full bg-indigo-500 rounded-full transition-all" style="width:0%"></div></div>
+                <div class="h-2 bg-slate-100 rounded overflow-hidden"><div id="quiz-bar" class="h-full bg-indigo-500 transition-all" style="width:0%"></div></div>
                 <p id="quiz-hint" class="text-sm font-semibold text-slate-500"></p>
                 <p id="quiz-question" class="text-xl font-bold text-slate-900"></p>
                 <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-                <button type="button" id="btn-idk" class="w-full min-h-[44px] text-sm font-semibold text-slate-500 hover:text-slate-800">I don't know</button>
+                <button type="button" id="btn-idk" class="nx-btn nx-line w-full">I don't know</button>
             </section>
 
             <!-- Step 3: result -->
-            <section id="step-result" class="step hidden bg-white border border-slate-200 rounded-3xl shadow-sm p-6 space-y-5 text-center">
-                <div class="text-5xl">🎯</div>
+            <section id="step-result" class="step hidden nx-card space-y-5 text-center">
                 <div class="space-y-1">
-                    <p class="text-sm font-bold uppercase tracking-wide text-slate-500">Your starting level</p>
-                    <p id="result-level" class="text-4xl font-black text-indigo-700"></p>
+                    <p class="text-lg">Your starting level</p>
+                    <p id="result-level" class="nx-biglevel"></p>
                     <p id="result-text" class="text-base text-slate-600"></p>
                     <p id="result-score" class="text-sm text-slate-500"></p>
                 </div>
-                <button type="button" id="btn-start" class="w-full min-h-[52px] bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold rounded-xl disabled:opacity-60">Start learning →</button>
-                <button type="button" id="btn-change" class="w-full min-h-[44px] text-sm font-semibold text-slate-600">Choose a different level</button>
+                <button type="button" id="btn-start" class="nx-btn nx-yellow w-full disabled:opacity-50">Start learning</button>
+                <button type="button" id="btn-change" class="nx-btn nx-line w-full">Choose a different level</button>
             </section>
         </div>
     </main>
@@ -130,16 +131,14 @@
             const dot = name === 'quiz' ? 'level' : name;
             const reached = ['goal', 'level', 'result'].indexOf(dot);
             document.querySelectorAll('.dot').forEach((d, i) => {
-                d.classList.toggle('bg-indigo-500', i <= reached);
-                d.classList.toggle('bg-slate-200', i > reached);
+                d.classList.toggle('on', i <= reached);
             });
             window.scrollTo(0, 0);
         }
         function select(group, btn) {
             document.querySelectorAll(group).forEach(b => {
                 const on = b === btn;
-                b.classList.toggle('border-indigo-500', on); b.classList.toggle('bg-indigo-50', on);
-                b.classList.toggle('border-slate-200', !on); b.classList.toggle('bg-white', !on);
+                b.classList.toggle('nx-on', on); b.setAttribute('aria-pressed', on);
             });
         }
 
@@ -174,7 +173,7 @@
             $('quiz-hint').textContent = item.q.includes('___') ? 'Fill in the blank' : 'Choose the answer';
             $('quiz-question').textContent = item.q;
             $('quiz-options').innerHTML = shuffled[qi].map((o, i) =>
-                `<button type="button" data-opt="${i}" class="min-h-[52px] px-4 py-2 text-left text-base font-semibold bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-xl">${escapeText(o.text)}</button>`).join('');
+                `<button type="button" data-opt="${i}" class="nx-opt">${escapeText(o.text)}</button>`).join('');
             $('quiz-options').querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => answer(shuffled[qi][Number(b.dataset.opt)].right)));
         }
         function escapeText(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
@@ -232,7 +231,7 @@
                 const b = document.querySelector(`[data-goal="${profile.goal}"]`);
                 if (b) { goal = profile.goal; select('[data-goal]', b); $('btn-goal-next').disabled = false; }
             }
-            step('goal');
+            step(new URLSearchParams(location.search).get('step') === 'level' ? 'level' : 'goal');
         })();
     </script>
 </body>

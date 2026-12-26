@@ -5,84 +5,87 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign in - Apprendre le Français</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b5d46">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Français">
     <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/look.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.104.0"></script>
     <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
     <script src="config.js"></script>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-emerald-50 font-sans text-slate-800">
-    <main class="min-h-screen flex items-center justify-center px-4 py-10">
-        <div class="w-full max-w-md space-y-6">
-            <div class="text-center space-y-2">
-                <div class="flex justify-center"><span class="inline-flex overflow-hidden rounded-[3px] shadow-sm align-middle" style="width:3.25rem;height:2.25rem" role="img" aria-label="French flag"><span class="flex-1" style="background:#0055a4"></span><span class="flex-1" style="background:#ffffff"></span><span class="flex-1" style="background:#ef4135"></span></span></div>
-                <h1 class="text-3xl font-black text-slate-900">Apprendre le Français</h1>
-                <p class="text-base text-slate-600">Vocabulary, grammar and real conversation practice, A1 to C2.</p>
-            </div>
+<body class="nx-app nx-login">
+    <main>
+        <div class="nx-login-form">
+            <a href="index.html" class="nx-brand" style="width:max-content"><img src="icons/art/logo.svg" alt="" width="36" height="36">Apprendre le Français</a>
+            <div><h1 id="title" class="text-4xl">Welcome back</h1><p id="lead" class="text-slate-600 mt-1">Sign in to continue your practice.</p></div>
 
-            <section class="bg-white border border-slate-200 rounded-3xl shadow-sm p-6 space-y-5">
+            <section class="space-y-5">
                 <!-- Tabs -->
-                <nav id="tabs" class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl text-sm font-bold" role="tablist">
-                    <button type="button" data-tab="signin" class="tab min-h-[44px] rounded-lg">Sign in</button>
-                    <button type="button" data-tab="signup" class="tab min-h-[44px] rounded-lg">Create account</button>
+                <nav id="tabs" class="nx-seg" role="tablist">
+                    <button type="button" data-tab="signin" class="tab">Sign in</button>
+                    <button type="button" data-tab="signup" class="tab">Create account</button>
                 </nav>
 
-                <div id="message" class="hidden text-sm rounded-xl p-3" role="alert"></div>
+                <div id="message" class="hidden" role="alert"></div>
 
                 <!-- Sign in / Create account -->
                 <form id="auth-form" class="space-y-4" novalidate>
                     <div id="name-field" class="hidden">
-                        <label for="name" class="block text-sm font-semibold text-slate-700 mb-1">Your first name</label>
-                        <input id="name" type="text" autocomplete="given-name" class="w-full text-base px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g. Sam">
+                        <label for="name" class="block font-semibold mb-1">Your first name</label>
+                        <input id="name" type="text" autocomplete="given-name" class="nx-input" placeholder="e.g. Sam">
                     </div>
                     <div>
-                        <label for="email" class="block text-sm font-semibold text-slate-700 mb-1">Email</label>
-                        <input id="email" type="email" autocomplete="email" required class="w-full text-base px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="you@example.com">
+                        <label for="email" class="block font-semibold mb-1">Email</label>
+                        <input id="email" type="email" autocomplete="email" required class="nx-input" placeholder="you@example.com">
                     </div>
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <label for="password" class="block text-sm font-semibold text-slate-700">Password</label>
-                            <button type="button" id="btn-forgot" class="min-h-[44px] px-1 text-sm font-semibold text-indigo-600 hover:underline">Forgot password?</button>
+                            <label for="password" class="block font-semibold">Password</label>
+                            <button type="button" id="btn-forgot" class="min-h-[44px] px-1 font-semibold text-indigo-600 underline">Forgot password?</button>
                         </div>
                         <div class="relative">
-                            <input id="password" type="password" autocomplete="current-password" required minlength="8" class="w-full text-base pl-3 pr-16 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <input id="password" type="password" autocomplete="current-password" required minlength="8" class="nx-input" style="padding-right:4.5rem">
                             <button type="button" id="btn-show" class="absolute right-1 top-1/2 -translate-y-1/2 min-h-[40px] min-w-[48px] text-sm font-semibold text-slate-500 px-2">Show</button>
                         </div>
                         <p id="pw-hint" class="hidden text-xs text-slate-500 mt-1">At least 8 characters.</p>
                         <p id="consent" class="hidden text-xs text-slate-500 mt-2">By creating an account, you agree to the <a href="terms.html" class="text-indigo-700 font-semibold underline">Terms of use</a> and the <a href="privacy.html" class="text-indigo-700 font-semibold underline">Privacy policy</a>.</p>
                     </div>
-                    <button type="submit" id="btn-submit" class="w-full min-h-[48px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl disabled:opacity-60">Sign in</button>
+                    <button type="submit" id="btn-submit" class="nx-btn nx-solid w-full">Sign in</button>
                 </form>
 
                 <!-- Forgot password -->
                 <form id="reset-form" class="hidden space-y-4" novalidate>
                     <p class="text-base text-slate-700">Enter your email and we'll send you a link to choose a new password.</p>
                     <div>
-                        <label for="reset-email" class="block text-sm font-semibold text-slate-700 mb-1">Email</label>
-                        <input id="reset-email" type="email" autocomplete="email" class="w-full text-base px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label for="reset-email" class="block font-semibold mb-1">Email</label>
+                        <input id="reset-email" type="email" autocomplete="email" class="nx-input">
                     </div>
-                    <button type="submit" id="btn-reset" class="w-full min-h-[48px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl disabled:opacity-60">Send reset link</button>
-                    <button type="button" id="btn-reset-back" class="w-full min-h-[44px] text-sm font-semibold text-slate-600">← Back to sign in</button>
+                    <button type="submit" id="btn-reset" class="nx-btn nx-solid w-full">Send reset link</button>
+                    <button type="button" id="btn-reset-back" class="nx-btn nx-line w-full">Back to sign in</button>
                 </form>
 
                 <div id="google-block" class="hidden space-y-3">
                     <div class="flex items-center gap-3 text-xs text-slate-400"><span class="flex-1 h-px bg-slate-200"></span>or<span class="flex-1 h-px bg-slate-200"></span></div>
-                    <button type="button" id="btn-google" class="w-full min-h-[48px] bg-white border border-slate-300 hover:bg-slate-50 rounded-xl font-semibold text-slate-700 flex items-center justify-center gap-2">
+                    <button type="button" id="btn-google" class="nx-btn nx-line w-full">
                         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
                         Continue with Google
                     </button>
                 </div>
             </section>
 
-            <div class="text-center space-y-2">
-                <a id="try-guest" href="index.html" class="inline-flex items-center min-h-[44px] px-4 font-semibold text-indigo-700 hover:text-indigo-900 hover:underline">Just looking? Try it without an account →</a>
-                <p class="text-sm text-slate-500">Lessons, flashcards and verb tables are free. Sign in to save your progress and get 5 free AI uses.</p>
+            <div class="space-y-2">
+                <a id="try-guest" href="index.html" class="inline-flex items-center min-h-[44px] font-semibold text-indigo-700 underline">Look around without an account</a>
+                <p class="text-slate-600">Lessons, flashcards and verb tables are free. Sign in to save your progress and get 5 free AI uses.</p>
             </div>
+        </div>
+        <div class="nx-login-show" aria-hidden="true">
+            <h2>Know what to fix before your TCF Canada.</h2>
+            <p>Speak or write. See your level and every correction, explained in simple English.</p>
+            <div class="nx-show"><div class="nx-show-a"><small>Your answer</small><p>Je pense que <s>la problème</s> <mark>le problème</mark> est réel.</p></div><div class="nx-show-b"><strong>le problème</strong><br>This word is masculine.</div><img src="icons/art/hero.svg" alt=""></div>
         </div>
     </main>
 
@@ -111,7 +114,7 @@
         function show(kind, text) {
             const box = $('message');
             box.textContent = text;
-            box.className = 'text-sm rounded-xl p-3 ' + (kind === 'error' ? 'bg-rose-50 text-rose-800 border border-rose-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200');
+            box.className = kind === 'error' ? 'nx-bad' : 'nx-ok';
         }
         function clearMessage() { $('message').className = 'hidden'; }
 
@@ -119,10 +122,10 @@
             mode = m;
             clearMessage();
             const signup = m === 'signup';
+            $('title').textContent = signup ? 'Create your account' : 'Welcome back';
+            $('lead').textContent = signup ? 'It is free. Your progress follows you to every device.' : 'Sign in to continue your practice.';
             document.querySelectorAll('.tab').forEach(t => {
                 const on = t.dataset.tab === m;
-                t.classList.toggle('bg-white', on); t.classList.toggle('shadow-sm', on);
-                t.classList.toggle('text-indigo-700', on); t.classList.toggle('text-slate-600', !on);
                 t.setAttribute('aria-selected', on);
             });
             $('auth-form').classList.remove('hidden');

@@ -54,6 +54,26 @@
             </section>
 
             <div class="nx-w nx-secs">
+            <!-- Translate: detects French or English by itself -->
+            <section class="nx-card nx-tr" aria-labelledby="h-tr">
+                <div class="nx-tr-head">
+                    <h2 id="h-tr" class="nx-h3">Quick translate</h2>
+                    <span id="q-dir" class="nx-dir" title="The language is detected for you: French becomes English, anything else becomes French"><span id="q-from">English</span><span aria-hidden="true">⇄</span><span id="q-to">French</span></span>
+                </div>
+                <label for="q-source" class="sr-only">Text to translate</label>
+                <textarea id="q-source" rows="2" maxlength="1000" spellcheck="false" autocapitalize="sentences" placeholder="Type or speak in English or in French…"></textarea>
+                <div id="q-result" class="hidden">
+                    <div class="nx-tr-out"><p id="q-output"></p><button type="button" id="q-say" class="nx-btn nx-line" aria-label="Listen to the translation"><span>Listen · English</span></button></div>
+                    <p id="q-error" class="hidden" style="margin-top:.5rem;color:#b0321c;font-weight:600"></p>
+                </div>
+                <div class="nx-tr-row">
+                    <button type="button" id="q-mic" class="nx-btn nx-line">Speak</button>
+                    <button type="button" id="q-say-src" class="nx-btn nx-line" aria-label="Listen to the text you wrote" title="Listen to the text you wrote"><span>Listen · French</span></button>
+                    <a id="q-more" href="translator.html">Notes and tutor</a>
+                    <button type="button" id="q-go" class="nx-btn nx-solid">Translate</button>
+                </div>
+            </section>
+
             <section aria-labelledby="h-practise">
                 <h2 id="h-practise" class="nx-h2">Practise for the exam</h2>
                 <div class="nx-four">
@@ -79,26 +99,6 @@
                 <img src="icons/art/exam.svg" alt="" width="130" height="120">
                 <div><h2 id="h-mock" class="nx-h2">Take a mock exam</h2><p>Listening, reading and writing, with the time and the number of questions of the real TCF Canada.</p></div>
                 <a href="exam.html" class="nx-btn nx-yellow">Choose a test</a>
-            </section>
-
-            <!-- Translate: detects French or English by itself -->
-            <section class="nx-card nx-tr" aria-labelledby="h-tr">
-                <div class="nx-tr-head">
-                    <h2 id="h-tr" class="nx-h3">Quick translate</h2>
-                    <span id="q-dir" class="nx-dir" title="The language is detected for you: French becomes English, anything else becomes French"><span id="q-from">English</span><span aria-hidden="true">⇄</span><span id="q-to">French</span></span>
-                </div>
-                <label for="q-source" class="sr-only">Text to translate</label>
-                <textarea id="q-source" rows="2" maxlength="1000" spellcheck="false" autocapitalize="sentences" placeholder="Type or speak in English or in French…"></textarea>
-                <div id="q-result" class="hidden">
-                    <div class="nx-tr-out"><p id="q-output"></p><button type="button" id="q-say" class="nx-btn nx-line" aria-label="Listen to the translation"><span>Listen · English</span></button></div>
-                    <p id="q-error" class="hidden" style="margin-top:.5rem;color:#b0321c;font-weight:600"></p>
-                </div>
-                <div class="nx-tr-row">
-                    <button type="button" id="q-mic" class="nx-btn nx-line">Speak</button>
-                    <button type="button" id="q-say-src" class="nx-btn nx-line" aria-label="Listen to the text you wrote" title="Listen to the text you wrote"><span>Listen · French</span></button>
-                    <a id="q-more" href="translator.html">Notes and tutor</a>
-                    <button type="button" id="q-go" class="nx-btn nx-solid">Translate</button>
-                </div>
             </section>
             </div>
         </div>
@@ -193,6 +193,7 @@
             return fit ? { ...fit, note: 'For your goal' } : topic;
         }
 
+        const examIn = () => { const n = ExamDate.days(); return n === null || n < 0 ? '' : n === 0 ? '. Your exam is today: bonne chance !' : `. ${n} day${n === 1 ? '' : 's'} to your exam`; };
         function render(profile, guest) {
             const level = LEVELS.includes(profile.level) ? profile.level : 'A1';
             const exam = !guest && profile.goal === 'exam';
@@ -200,7 +201,7 @@
             $('greeting').textContent = `Bonjour${profile.display_name ? ' ' + profile.display_name : ''}`;
             $('headline').textContent = guest ? 'Learn French for the TCF Canada' : `Level ${level}: ${LEVEL_NAMES[level]}`;
             $('subtitle').textContent = guest ? 'Vocabulary, grammar and verb tables are free. Pick a section to start.'
-                : exam ? `Level ${level}, ${LEVEL_NAMES[level].toLowerCase()}` : profile.goal ? 'Goal: ' + (GOALS[profile.goal] || profile.goal) : '';
+                : exam ? `Level ${level}, ${LEVEL_NAMES[level].toLowerCase()}${examIn()}` : profile.goal ? 'Goal: ' + (GOALS[profile.goal] || profile.goal) : '';
             $('change-level').classList.toggle('hidden', !!guest);
             const tested = SKILLS.some(([k]) => S[k]);
             if (exam || (!guest && tested)) showLevels(S);
