@@ -1,4 +1,4 @@
-// nclc.js - TCF Canada scores as NCLC levels (the scale IRCC uses), and the four-skill summary on exam.html.
+// nclc.js - TCF Canada scores as NCLC levels (the scale IRCC uses), and the four-skill summary on progress.html.
 // Official IRCC table for TCF Canada (canada.ca, "Language test equivalency charts"):
 //   writing and speaking are marked /20, reading and listening /699.
 // Reading and listening tests in the app are scored with the widely used (unofficial) TCF weighting:
@@ -8,6 +8,7 @@
 //   NCLC.from699('reading'|'listening', score) -> the same
 //   NCLC.points(qNumber)            -> points for question 1…39
 //   NCLC.label(n)                   -> 'NCLC 8', 'NCLC 10+', 'below NCLC 4'
+//   NCLC.need('reading'|'listening'|'writing'|'speaking', n) -> the score where NCLC n starts
 //   NCLC.badge20(score)             -> small HTML badge "≈ NCLC 8"
 //   NCLC.saveTest(part, setId, { correct, total, score })  -> stores a reading/listening test result
 //   NCLC.summary()                  -> { listening, reading, writing, speaking }: { nclc, n, detail, at } or null
@@ -55,5 +56,8 @@ function summary() {
     return out;
 }
 
-window.NCLC = { from20, from699, points, label, tone, badge20, saveTest, tests, summary };
+// The score where an NCLC level starts, e.g. need('reading', 9) -> 524, need('writing', 9) -> 14
+const need = (part, n) => { const row = (T699[part] || T20).find(([, k]) => k === n); return row ? row[0] : null; };
+const about = (n) => n >= 4 ? 'About ' + label(n) : 'Below NCLC 4';
+window.NCLC = { about, need, from20, from699, points, label, tone, badge20, saveTest, tests, summary };
 })();

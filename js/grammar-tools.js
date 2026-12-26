@@ -26,7 +26,7 @@ const CSS = `
 .gt-chips{display:flex;flex-wrap:wrap;gap:6px}
 .gt-w{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:6px 12px;min-height:44px;font:inherit;font-size:var(--fs-base);font-weight:800;color:#0f172a;cursor:pointer}
 .gt-w.sm{font-size:var(--fs-sm);min-height:40px;padding:4px 10px}
-.gt-w[aria-pressed="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.gt-w[aria-pressed="true"]{background:#0b5d46;border-color:#0b5d46;color:#fff}
 .gt-w.red[aria-pressed="true"]{background:#e11d48;border-color:#e11d48}
 .gt-box{border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0;padding:14px 12px;display:grid;gap:10px}
 .gt-big{font-size:var(--fs-2xl);font-weight:900;color:#0f172a;line-height:1.25}
@@ -35,7 +35,7 @@ const CSS = `
 .gt-note{font-size:var(--fs-base);color:#1e293b}
 .gt-grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}@media(max-width:520px){.gt-grid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gt-cell{border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:6px 8px;font:inherit;font-size:var(--fs-base);text-align:left;cursor:pointer;min-height:44px;color:#334155}
-.gt-cell[aria-pressed="true"]{border-color:#4f46e5;box-shadow:0 0 0 2px #c7d2fe}
+.gt-cell[aria-pressed="true"]{border-color:#0b5d46;box-shadow:0 0 0 2px #bfe0d2}
 .gt-line{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:60px}
 .gt-t{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 12px;border-radius:12px;background:#fff;border:2px solid #cbd5e1;font-size:var(--fs-xl);font-weight:900;color:#0f172a;white-space:nowrap}
 .gt-t.v{border-color:#0891b2;background:#ecfeff;color:#155e75}.gt-t.n{border-color:#e11d48;background:#e11d48;color:#fff}
@@ -49,7 +49,7 @@ const CSS = `
 .gt-bin b{font-size:var(--fs-base);color:#0f172a}.gt-bin small{font-size:var(--fs-xs);color:#64748b}
 .gt-bin.no{border-color:#e11d48;background:#fff1f2}.gt-bin.ok{border-color:#059669;background:#ecfdf5}
 .gt-in{font-size:var(--fs-sm);color:#065f46;background:#ecfdf5;border-radius:8px;padding:3px 6px}
-.gt-card{border:2px solid #4f46e5;background:#eef2ff;border-radius:14px;padding:12px;font-size:var(--fs-xl);font-weight:900;color:#1e1b4b;text-align:center}
+.gt-card{border:2px solid #0b5d46;background:#e6f2ec;border-radius:14px;padding:12px;font-size:var(--fs-xl);font-weight:900;color:#1e1b4b;text-align:center}
 .gt-card small{display:block;font-size:var(--fs-sm);font-weight:400;color:#475569;margin-top:2px}
 .gt-fb{font-size:var(--fs-base);border-radius:10px;padding:8px 10px}
 .gt-fb.ok{color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0}.gt-fb.no{color:#1e293b;background:#fffbeb;border:1px solid #fde68a}
@@ -57,9 +57,9 @@ const CSS = `
 .gt-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline;border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px 12px;font:inherit;text-align:left;cursor:pointer;min-height:44px}
 .gt-row b{font-size:var(--fs-xl);font-weight:900;color:#0f172a}.gt-row small{font-size:var(--fs-sm);color:#64748b}
 .gt-hl{color:#e11d48}
-.gt-stage{position:relative;height:110px;border-radius:16px;background:linear-gradient(#f8fafc,#eef2ff);overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px}
+.gt-stage{position:relative;height:110px;border-radius:16px;background:linear-gradient(#f8fafc,#e6f2ec);overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px}
 .gt-jt{display:inline-flex;align-items:center;justify-content:center;min-width:60px;height:54px;padding:0 14px;border-radius:12px;background:#fff;border:2px solid #cbd5e1;font-size:var(--fs-2xl);font-weight:900;color:#0f172a;transition:transform .6s cubic-bezier(.5,0,.3,1.4),opacity .4s}
-.gt-jt.res{position:absolute;opacity:0;transform:scale(.4);color:#fff;border:0;background:#4f46e5}
+.gt-jt.res{position:absolute;opacity:0;transform:scale(.4);color:#fff;border:0;background:#0b5d46}
 .gt-stage.go .ja{transform:translateX(var(--dx))}.gt-stage.go .jb{transform:translateX(calc(var(--dx) * -1))}
 .gt-stage.merge .ja,.gt-stage.merge .jb{opacity:0}.gt-stage.merge .res{opacity:1;transform:scale(1)}
 .gt-stage.stay .ja,.gt-stage.stay .jb{animation:gt-bump .5s}@keyframes gt-bump{50%{transform:translateY(-8px)}}
@@ -72,10 +72,10 @@ const CSS = `
 .gt-mk::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:56px;background:#94a3b8}.gt-mk.r1::after{height:12px}.gt-mk.r2::after{height:56px}
 .gt-mk.el{transform:translateX(-14px)}.gt-mk.el::after{left:13px}.gt-mk.er{transform:translateX(calc(-100% + 14px))}.gt-mk.er::after{left:auto;right:13px}
 @media(max-width:640px){.gt-tl{height:auto;display:flex;flex-direction:column;gap:6px;margin:0;padding:4px 0 4px 16px;border-left:3px solid #cbd5e1}.gt-tl .axis,.gt-tl .now,.gt-tl .nowl,.gt-mk::after{display:none}.gt-mk{position:static;transform:none!important;align-self:flex-start}}   /* phones: the time line runs down the page, past to future */
-.gt-mk[aria-pressed="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.gt-mk[aria-pressed="true"]{background:#0b5d46;border-color:#0b5d46;color:#fff}
 .gt-flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(max-width:640px){.gt-flips{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:400px){.gt-flips{grid-template-columns:1fr}}
-.gt-flip{border:2px solid #c7d2fe;background:#eef2ff;border-radius:14px;padding:10px;min-height:84px;text-align:left;font:inherit;cursor:pointer;display:grid;gap:4px;align-content:start}
-.gt-flip b{font-size:var(--fs-lg);color:#312e81}.gt-flip small{font-size:var(--fs-sm);color:#475569}
+.gt-flip{border:2px solid #bfe0d2;background:#e6f2ec;border-radius:14px;padding:10px;min-height:84px;text-align:left;font:inherit;cursor:pointer;display:grid;gap:4px;align-content:start}
+.gt-flip b{font-size:var(--fs-lg);color:#0b3d2e}.gt-flip small{font-size:var(--fs-sm);color:#475569}
 .gt-flip .tag{justify-self:start;font-size:var(--fs-xs);font-weight:800;border-radius:999px;padding:1px 8px;background:#fff;color:#334155;border:1px solid #e2e8f0}
 .gt-flip.on{border-color:#f9a8d4;background:#fdf2f8}.gt-flip.on b{color:#9d174d}.gt-flip.on .tag{background:#db2777;color:#fff;border-color:#db2777}
 .gt-pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;border:1px solid #e2e8f0;border-radius:12px;padding:8px 10px;background:#fff}

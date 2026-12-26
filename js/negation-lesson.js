@@ -74,7 +74,7 @@ const CSS = `
 .ng-sec h3{margin:0;font-size:var(--fs-lg);font-weight:900;color:#0f172a}.ng-sec h3 small{display:block;font-size:var(--fs-sm);font-weight:600;color:#64748b;margin-top:2px}
 .ng-chips{display:flex;flex-wrap:wrap;gap:6px}
 .ng-w{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:6px 12px;min-height:44px;font:inherit;font-size:var(--fs-base);font-weight:800;color:#0f172a;cursor:pointer}
-.ng-w[aria-pressed="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.ng-w[aria-pressed="true"]{background:#0b5d46;border-color:#0b5d46;color:#fff}
 .ng-w.big{font-size:var(--fs-lg);padding:8px 16px}
 .ng-w.no[aria-pressed="true"]{background:#e11d48;border-color:#e11d48}
 .ng-stage{border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0;padding:16px 12px;display:grid;gap:10px}

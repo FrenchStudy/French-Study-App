@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vocabulary - Apprendre le Français</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b5d46">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -62,7 +62,7 @@
     <script src="js/by-ear-kit.js"></script>
     <script src="js/word-list.js"></script>
 </head>
-<body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
+<body class="nx-app nx-is-vocab h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
     <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
 
@@ -71,31 +71,33 @@
 
             <!-- ===== ALL TOPICS ===== -->
             <div id="topics-view" class="space-y-4">
-                <div id="topics-head" class="flex flex-col md:flex-row gap-3">
-                <div class="min-w-0 flex-1">
-                    <h1 class="text-2xl font-black text-slate-900">Vocabulary</h1>
-                    <p class="text-sm text-slate-500 mt-1">Topics from A1 to C2. In each one: learn the words, practise them with flashcards, then play games to test yourself.<span data-admin-only> Admin: you also see the 5,000 most common words, <b class="text-slate-700">Words by ear</b> and 📋 Mon lexique (the TCF exam words, one list per topic).</span></p>
-                </div>
+                <section class="nx-hero nx-t-vocabulary">
+                    <h1>Vocabulary</h1>
+                    <p>Learn the words of a topic, practise them with cards, then test yourself with games.<span data-admin-only> Admin: you also see the 5,000 most common words, <b>Words by ear</b> and Mon lexique (the TCF exam words, one list per topic).</span></p>
+                    <div id="facts" class="nx-facts"></div>
+                    <img src="icons/art/vocabulary.svg" alt="">
+                </section>
+                <div id="continue-topic"></div>
+                <div id="topics-head" class="nx-split">
+                    <h2 class="text-2xl">Topics</h2>
                     <div id="topic-tools" class="flex items-center gap-2">
-                        <input id="topic-search" type="search" placeholder="Search topics or words, e.g. pomme" style="min-width:7rem" class="flex-1 min-w-0 text-base md:text-sm px-3 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <input id="topic-search" type="search" placeholder="Search topics or words, e.g. pomme" style="min-width:7rem" class="nx-input flex-1 min-w-0">
                         <!-- The word lists of many topics at once, for Excel or Google Sheets -->
                         <details id="bulk-menu" class="relative shrink-0">
-                            <summary class="list-none cursor-pointer inline-flex items-center gap-1.5 min-h-[44px] px-3.5 bg-white border border-slate-200 hover:border-indigo-400 rounded-xl text-sm font-semibold text-slate-700 [&::-webkit-details-marker]:hidden">⬇️ Word lists</summary>
+                            <summary class="list-none nx-btn nx-line [&::-webkit-details-marker]:hidden">Word lists</summary>
                             <div class="absolute right-0 z-20 mt-2 w-[min(20rem,calc(100vw-2rem))] bg-white border border-slate-200 rounded-2xl shadow-xl p-3 space-y-2">
                                 <p class="text-xs text-slate-500">All the words of several topics, for Excel or Google Sheets.</p>
                                 <select id="bulk-scope" aria-label="Which words to get" class="w-full text-base sm:text-sm px-3 py-2.5 bg-white border border-slate-200 rounded-xl"></select>
                                 <div class="flex gap-2">
-                                    <button id="bulk-download" type="button" class="flex-1 min-h-[44px] px-3 bg-slate-900 hover:bg-slate-700 text-white font-bold rounded-xl text-sm">Download (.csv)</button>
-                                    <button id="bulk-copy" type="button" class="min-h-[44px] px-3 bg-white border border-slate-200 hover:border-indigo-400 font-semibold rounded-xl text-sm">📋 Copy</button>
+                                    <button id="bulk-download" type="button" class="flex-1 nx-btn nx-solid" style="padding-left:.75rem;padding-right:.75rem">Download (.csv)</button>
+                                    <button id="bulk-copy" type="button" class="nx-btn nx-line">Copy</button>
                                 </div>
                                 <p id="bulk-status" class="text-sm text-emerald-700 empty:hidden" role="status" aria-live="polite"></p>
                             </div>
                         </details>
                     </div>
                 </div>
-                <div class="flex">
-                    <div id="topic-levels" class="flex gap-1 p-1 bg-slate-200/70 rounded-xl" style="flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;flex:0 1 auto;min-width:0" role="tablist" aria-label="Level"></div>
-                </div>
+                <div id="topic-levels" class="nx-seg nx-wrap" role="tablist" aria-label="Level"></div>
                 <!-- ⭐ My words tab: the words starred in Speaking and Writing (js/star-words.js) -->
                 <div id="mine-view" class="hidden space-y-3"></div>
                 <div id="topic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -104,7 +106,7 @@
             <!-- ===== ONE TOPIC ===== -->
             <div id="topic-view" class="hidden space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-3 min-w-0"><button id="topic-back" type="button" aria-label="All topics" class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← <span class="lbl-long">All topics</span><span class="lbl-short">Topics</span></button><span id="topic-crumb-md" class="hidden md:inline text-xs font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600" aria-hidden="true"></span></div>
+                    <div class="flex items-center gap-3 min-w-0"><button id="topic-back" type="button" aria-label="All topics" class="nx-back">← <span class="lbl-long">All topics</span><span class="lbl-short">Topics</span></button><span id="topic-crumb-md" class="hidden md:inline text-xs font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600" aria-hidden="true"></span></div>
                     <!-- Prev / Topic 3 of 7 ▾ / Next: the button opens this level's topics as a drop-down -->
                     <div class="relative">
                         <div id="topic-nav-top" class="flex items-center gap-1"></div>
@@ -116,28 +118,28 @@
                 <div class="flex flex-col md:flex-row md:items-end gap-3 md:gap-8">
                     <div class="min-w-0 flex-1">
                         <span id="topic-crumb" class="md:hidden text-xs font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600"></span>
-                        <h1 id="deck-title" class="text-2xl lg:text-3xl font-black text-slate-900 leading-tight mt-2 md:mt-0"></h1>
+                        <h1 id="deck-title" class="text-3xl lg:text-4xl leading-tight mt-2 md:mt-0"></h1>
                     </div>
                     <div id="topic-progress" class="md:w-96 space-y-1.5">
                         <div class="flex items-center justify-between text-sm"><span id="progress-label" class="font-semibold text-slate-700 whitespace-nowrap">Your progress</span><span id="deck-counts" class="text-slate-500 flex flex-wrap justify-end gap-x-3 gap-y-1"></span></div>
-                        <div class="h-2.5 bg-slate-200 rounded-full overflow-hidden flex">
+                        <div class="h-2.5 bg-slate-200 rounded overflow-hidden flex">
                             <div id="bar-known" class="h-full bg-emerald-500" style="width:0%"></div>
                             <div id="bar-learning" class="h-full bg-amber-400" style="width:0%"></div>
                         </div>
                         <div id="progress-legend" class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
-                            <span class="md:hidden"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 align-middle"></span> Known</span>
-                            <span class="md:hidden"><span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 align-middle"></span> Learning</span>
-                            <span class="md:hidden"><span class="inline-block w-2.5 h-2.5 rounded-full bg-slate-200 align-middle"></span> New</span>
+                            <span class="md:hidden"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-emerald-500 align-middle"></span> Known</span>
+                            <span class="md:hidden"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-400 align-middle"></span> Learning</span>
+                            <span class="md:hidden"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-slate-200 align-middle"></span> New</span>
                             <span class="sm:ml-auto"><span class="text-sky-700 font-bold">blue</span> = masculine · <span class="text-rose-600 font-bold">red</span> = feminine</span>
                         </div>
                     </div>
                 </div>
 
-                <nav id="step-tabs" class="flex gap-0.5 sm:gap-6 text-sm font-semibold overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0_#e2e8f0]" role="tablist" aria-label="Steps">
-                    <button data-step="palace" role="tab" class="step-tab shrink-0 min-h-[44px] px-1.5 sm:px-0 border-b-2 hidden"><span class="step-num">2</span> <span class="step-name">Memory palace</span></button>
-                    <button data-step="learn" role="tab" class="step-tab shrink-0 min-h-[44px] px-1.5 sm:px-0 border-b-2"><span class="step-num">2</span> Words</button>
-                    <button data-step="practise" role="tab" class="step-tab shrink-0 min-h-[44px] px-1.5 sm:px-0 border-b-2"><span class="step-num">2</span> <span class="lbl-long">Flashcards</span><span class="lbl-short">Cards</span></button>
-                    <button data-step="test" role="tab" class="step-tab shrink-0 min-h-[44px] px-1.5 sm:px-0 border-b-2"><span class="step-num">3</span> Games</button>
+                <nav id="step-tabs" class="nx-seg" role="tablist" aria-label="Steps">
+                    <button data-step="palace" role="tab" class="step-tab hidden"><span class="step-num">2</span> <span class="step-name">Memory palace</span></button>
+                    <button data-step="learn" role="tab" class="step-tab"><span class="step-num">2</span> Words</button>
+                    <button data-step="practise" role="tab" class="step-tab"><span class="step-num">2</span> <span class="lbl-long">Flashcards</span><span class="lbl-short">Cards</span></button>
+                    <button data-step="test" role="tab" class="step-tab"><span class="step-num">3</span> Games</button>
                 </nav>
 
                 <div id="loading" class="hidden text-sm text-indigo-600 animate-pulse">Loading words…</div>
@@ -154,13 +156,13 @@
                     </div>
                     <div id="learn-words" class="space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h2 id="learn-words-title" class="text-sm font-bold uppercase tracking-wide text-slate-500">Words</h2>
+                            <h2 id="learn-words-title" class="text-xl">Words</h2>
                             <div class="flex items-center gap-2">
                             <div id="words-view" role="group" aria-label="Show the words as" class="shrink-0 inline-flex bg-white border border-slate-200 rounded-xl p-1">
                             <button type="button" data-view="cards" aria-pressed="true" class="min-h-[40px] px-2.5 rounded-lg text-sm font-bold">Cards</button>
                             <button type="button" data-view="list" aria-pressed="false" class="min-h-[40px] px-2.5 rounded-lg text-sm font-bold">List</button>
                             </div>
-                            <button id="btn-watch" type="button" class="min-h-[44px] px-4 bg-slate-900 hover:bg-slate-700 text-white font-bold rounded-xl text-sm">▶ Watch hands-free</button>
+                            <button id="btn-watch" type="button" class="nx-btn nx-line">Watch hands-free</button>
                             </div>
                         </div>
                     <div id="words-tools" class="flex flex-wrap sm:flex-nowrap gap-2">
@@ -172,10 +174,10 @@
                             <option value="learning">Learning</option>
                             <option value="review">To review now</option>
                             <option value="new">New</option>
-                            <optgroup id="exam-filter" label="📋 TCF exam words" hidden></optgroup>
+                            <optgroup id="exam-filter" label="TCF exam words" hidden></optgroup>
                         </select>
-                        <button id="btn-copy-list" type="button" title="Copy list (paste into Excel)" aria-label="Copy list (paste into Excel)" class="shrink-0 w-[50px] min-h-[50px] text-xl bg-white border border-slate-200 hover:border-indigo-400 rounded-xl">📋</button>
-                        <button id="btn-download-list" type="button" title="Download for Excel (.csv)" aria-label="Download for Excel (.csv)" class="shrink-0 w-[50px] min-h-[50px] text-xl bg-white border border-slate-200 hover:border-indigo-400 rounded-xl">⬇️</button>
+                        <button id="btn-copy-list" type="button" title="Copy list (paste into Excel)" aria-label="Copy list (paste into Excel)" class="shrink-0 nx-btn nx-line">Copy</button>
+                        <button id="btn-download-list" type="button" title="Download for Excel (.csv)" aria-label="Download for Excel (.csv)" class="shrink-0 nx-btn nx-line">Download</button>
                     </div>
                     <p id="copy-status" class="text-sm text-emerald-700 empty:hidden" role="status" aria-live="polite"></p>
                         <p id="learn-hint" class="text-sm text-slate-500">Tap a word to hear it and see an example sentence. Tick “Know” for the words you already know: they skip the flashcards.</p>
@@ -186,8 +188,7 @@
                     </div>
                     <details id="learn-easy" class="hidden group bg-white border border-slate-200 rounded-2xl">
                         <summary class="min-h-[52px] px-4 py-3 flex items-center gap-3 cursor-pointer list-none">
-                            <span class="text-xl" aria-hidden="true">✅</span>
-                            <span class="flex-1 min-w-0"><span id="easy-title" class="block font-bold text-slate-900"></span>
+                                                        <span class="flex-1 min-w-0"><span id="easy-title" class="block font-bold text-slate-900"></span>
                             <span class="block text-sm text-slate-500">Same as in English, so they stay out of the flashcards and the games. Mind the gender.</span></span>
                             <span class="text-slate-400 group-open:rotate-180 transition" aria-hidden="true">▾</span>
                         </summary>
@@ -205,13 +206,12 @@
                 </div>
 
                 <div id="card-done" class="hidden bg-white border border-emerald-200 rounded-2xl p-6 text-center space-y-2">
-                    <div class="text-3xl">🎉</div>
                     <p class="text-lg font-bold text-emerald-800">Done for today</p>
                     <p id="card-done-text" class="text-sm text-slate-600"></p>
                 </div>
 
                 <div id="card-area">
-                    <button id="card" type="button" class="vc-stage w-full text-center rounded-3xl border border-emerald-100 shadow-sm p-5 sm:p-7 min-h-[340px] flex flex-col gap-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button id="card" type="button" class="vc-stage w-full text-center rounded-3xl p-5 sm:p-7 min-h-[340px] flex flex-col gap-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         <div class="flex items-center justify-between gap-2">
                             <span id="card-status" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
                             <span id="card-tag" class="min-w-0 truncate text-xs font-bold uppercase tracking-wider text-emerald-800 bg-white/80 px-2.5 py-1 rounded-full"></span>
@@ -243,33 +243,33 @@
                     </button>
 
                     <div class="flex justify-center gap-2 mt-2">
-                        <button id="btn-say" class="min-h-[44px] px-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold rounded-xl">🔊 Listen</button>
-                        <button id="btn-say-ex" class="hidden min-h-[44px] px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl">🔊 Example</button>
-                        <button id="btn-next" title="Next word without grading (→ key)" class="min-h-[44px] px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl">Next →</button>
+                        <button id="btn-say" class="nx-btn nx-line"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button>
+                        <button id="btn-say-ex" class="hidden nx-btn nx-line"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Example</button>
+                        <button id="btn-next" title="Next word without grading (→ key)" class="nx-btn nx-line">Next</button>
                     </div>
 
                     <!-- Memory hook -->
-                    <div id="hook-box" class="hidden mt-3 bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
-                        <div class="text-sm font-bold text-amber-900">💡 Memory aids</div>
+                    <div id="hook-box" class="hidden mt-3 nx-card space-y-2">
+                        <div class="text-xl font-bold">Memory aids</div>
                         <ul id="tips-list" class="hidden space-y-1.5 text-base text-slate-800"></ul>
                         <div id="hook-label" class="hidden text-xs font-bold uppercase tracking-wide text-amber-800 pt-1">Your memory hook</div>
                         <p id="hook-text" class="text-base text-slate-800"></p>
                         <div id="hook-edit" class="hidden space-y-2">
                             <textarea id="hook-input" rows="2" class="w-full text-base p-3 border border-amber-200 rounded-xl" placeholder="Write a picture or sound-alike that helps you remember…"></textarea>
-                            <button id="btn-hook-save" class="min-h-[44px] px-4 bg-amber-600 text-white font-semibold rounded-xl">Save my hook</button>
+                            <button id="btn-hook-save" class="nx-btn nx-yellow">Save my hook</button>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button id="btn-hook-ai" class="min-h-[44px] px-3 bg-white border border-amber-300 text-amber-800 font-semibold rounded-xl">✨ Create with AI</button>
-                            <button id="btn-hook-own" class="min-h-[44px] px-3 bg-white border border-amber-300 text-amber-800 font-semibold rounded-xl">✏️ Write my own</button>
+                            <button id="btn-hook-ai" class="nx-btn nx-line">Create with AI</button>
+                            <button id="btn-hook-own" class="nx-btn nx-line">Write my own</button>
                         </div>
                         <p id="hook-error" class="hidden text-sm text-rose-700"></p>
                     </div>
 
                     <!-- Grading -->
                     <div id="grade-buttons" class="hidden grid grid-cols-3 gap-2 mt-3">
-                        <button data-grade="dontknow" class="min-h-[56px] bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl text-sm">Don't know<span class="block text-xs font-normal opacity-90">again soon</span></button>
-                        <button data-grade="learning" class="min-h-[56px] bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-sm">Still learning<span class="block text-xs font-normal opacity-90">tomorrow</span></button>
-                        <button data-grade="know" class="min-h-[56px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm">I know it<span class="block text-xs font-normal opacity-90">later</span></button>
+                        <button data-grade="dontknow" class="nx-grade nx-g1">Don't know<span class="block text-sm font-normal">again soon</span></button>
+                        <button data-grade="learning" class="nx-grade nx-g2">Still learning<span class="block text-sm font-normal">tomorrow</span></button>
+                        <button data-grade="know" class="nx-grade nx-g3">I know it<span class="block text-sm font-normal">later</span></button>
                     </div>
                     <p id="flip-hint" class="text-center text-sm text-slate-500 mt-3">Try to recall the meaning, then flip the card.</p>
                 </div>
@@ -281,15 +281,15 @@
             <section id="step-palace" class="hidden space-y-3"></section>
             <section id="mode-quiz" class="hidden space-y-3 max-w-2xl lg:mx-auto">
                 <div id="quiz-types" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    <button data-quiz="meaning" class="quiz-type min-h-[56px] bg-white border border-slate-200 rounded-xl text-sm font-semibold">🎯 Pick the meaning</button>
-                    <button data-quiz="type" class="quiz-type min-h-[56px] bg-white border border-slate-200 rounded-xl text-sm font-semibold">⌨️ Type the French</button>
-                    <button data-quiz="listen" class="quiz-type min-h-[56px] bg-white border border-slate-200 rounded-xl text-sm font-semibold">👂 Listen and pick</button>
-                    <button data-quiz="picture" id="quiz-picture-btn" class="quiz-type hidden min-h-[56px] bg-white border border-slate-200 rounded-xl text-sm font-semibold">🖼️ Picture game</button>
-                    <button data-quiz="match" class="quiz-type min-h-[56px] bg-white border border-slate-200 rounded-xl text-sm font-semibold">🧩 Match pairs</button>
-                    <button data-quiz="gender" class="quiz-type min-h-[56px] bg-white border border-slate-200 rounded-xl text-sm font-semibold">⚖️ Le or la?</button>
-                    <button data-quiz="gap" class="quiz-type min-h-[56px] bg-white border border-slate-200 rounded-xl text-sm font-semibold">✏️ Fill the gap</button>
-                    <button data-quiz="build" class="quiz-type min-h-[56px] bg-white border border-slate-200 rounded-xl text-sm font-semibold">🔀 Build the sentence</button>
-                    <button data-quiz="say" class="quiz-type min-h-[56px] bg-white border border-slate-200 rounded-xl text-sm font-semibold">🎤 Say it</button>
+                    <button data-quiz="meaning" class="quiz-type nx-opt">Pick the meaning</button>
+                    <button data-quiz="type" class="quiz-type nx-opt">Type the French</button>
+                    <button data-quiz="listen" class="quiz-type nx-opt">Listen and pick</button>
+                    <button data-quiz="picture" id="quiz-picture-btn" class="quiz-type hidden nx-opt">Picture game</button>
+                    <button data-quiz="match" class="quiz-type nx-opt">Match pairs</button>
+                    <button data-quiz="gender" class="quiz-type nx-opt">Le or la?</button>
+                    <button data-quiz="gap" class="quiz-type nx-opt">Fill the gap</button>
+                    <button data-quiz="build" class="quiz-type nx-opt">Build the sentence</button>
+                    <button data-quiz="say" class="quiz-type nx-opt">Say it</button>
                 </div>
                 <div id="quiz-box" class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
                     <p class="text-base text-slate-600">Choose a test or a game above. Questions use the words you don't know yet first.</p>
@@ -513,12 +513,12 @@
             [2001, 3500, 'B1–B2', 'Newspapers, work and opinions'], [3501, 5000, 'B2–C1', 'Rich, precise vocabulary']];
         const bandOf = (start) => FREQ_BANDS.find(([a, z]) => start >= a && start <= z) || FREQ_BANDS[0];
         const LEVEL_STYLE = {
-            A1: ['text-emerald-700', 'bg-emerald-50', 'bg-emerald-500', 'border-emerald-400', 'ring-emerald-200', 'bg-emerald-600'],
-            A2: ['text-teal-700', 'bg-teal-50', 'bg-teal-500', 'border-teal-400', 'ring-teal-200', 'bg-teal-600'],
-            B1: ['text-sky-700', 'bg-sky-50', 'bg-sky-500', 'border-sky-400', 'ring-sky-200', 'bg-sky-600'],
-            B2: ['text-indigo-700', 'bg-indigo-50', 'bg-indigo-500', 'border-indigo-400', 'ring-indigo-200', 'bg-indigo-600'],
-            C1: ['text-purple-700', 'bg-purple-50', 'bg-purple-500', 'border-purple-400', 'ring-purple-200', 'bg-purple-600'],
-            C2: ['text-rose-700', 'bg-rose-50', 'bg-rose-500', 'border-rose-400', 'ring-rose-200', 'bg-rose-600'],
+            A1: ['text-indigo-700', 'bg-indigo-50', 'bg-indigo-500', 'border-indigo-400', 'ring-transparent', 'bg-indigo-600'],
+            A2: ['text-indigo-700', 'bg-indigo-50', 'bg-indigo-500', 'border-indigo-400', 'ring-transparent', 'bg-indigo-600'],
+            B1: ['text-indigo-700', 'bg-indigo-50', 'bg-indigo-500', 'border-indigo-400', 'ring-transparent', 'bg-indigo-600'],
+            B2: ['text-indigo-700', 'bg-indigo-50', 'bg-indigo-500', 'border-indigo-400', 'ring-transparent', 'bg-indigo-600'],
+            C1: ['text-indigo-700', 'bg-indigo-50', 'bg-indigo-500', 'border-indigo-400', 'ring-transparent', 'bg-indigo-600'],
+            C2: ['text-indigo-700', 'bg-indigo-50', 'bg-indigo-500', 'border-indigo-400', 'ring-transparent', 'bg-indigo-600'],
             LEX: ['text-amber-800', 'bg-amber-50', 'bg-amber-500', 'border-amber-400', 'ring-amber-200', 'bg-amber-600'],
             TOP: ['text-amber-700', 'bg-amber-50', 'bg-amber-500', 'border-amber-400', 'ring-amber-200', 'bg-amber-600']
         };
@@ -824,9 +824,9 @@
             plain: '', bold: '',
             sky: 'background:#f0f9ff;border-color:#bae6fd', amber: 'background:#fefce8;border-color:#fde68a',
             rose: 'background:#fff1f2;border-color:#fecdd3', green: 'background:#f0fdf4;border-color:#bbf7d0',
-            blue: 'background:#eff6ff;border-color:#bfdbfe', indigo: 'background:#eef2ff;border-color:#c7d2fe'
+            blue: 'background:#eff6ff;border-color:#bfdbfe', indigo: 'background:#e6f2ec;border-color:#bfe0d2'
         };
-        const GROUP_INK = { sky: '#0369a1', amber: '#a16207', rose: '#be123c', green: '#15803d', blue: '#1d4ed8', indigo: '#4338ca', bold: '#0f172a', plain: '#475569' };
+        const GROUP_INK = { sky: '#0369a1', amber: '#a16207', rose: '#be123c', green: '#15803d', blue: '#1d4ed8', indigo: '#084a37', bold: '#0f172a', plain: '#475569' };
         function groupTiles(words, groups) {
             const left = words.slice(), out = [];
             for (const g of groups) {
@@ -1215,7 +1215,7 @@
             $('hook-text').classList.toggle('text-slate-500', !h && !builtIn);
             $('hook-label').textContent = h ? 'Your memory hook' : 'Memory hook';
             $('hook-label').classList.toggle('hidden', !h && !builtIn && $('tips-list').classList.contains('hidden'));
-            $('btn-hook-ai').textContent = h || builtIn ? '✨ New AI hook' : '✨ Create with AI';
+            $('btn-hook-ai').textContent = h || builtIn ? '✨ New AI hook' : 'Create with AI';
         }
 
         async function aiHook() {
@@ -1480,8 +1480,7 @@
         function startQuiz(type) {
             document.querySelectorAll('.quiz-type').forEach(b => {
                 const on = b.dataset.quiz === type;
-                b.classList.toggle('bg-indigo-600', on); b.classList.toggle('text-white', on); b.classList.toggle('border-indigo-600', on);
-                b.classList.toggle('bg-white', !on);
+                b.classList.toggle('nx-on', on);
             });
             // On phones the questions start below the buttons: bring them into view
             requestAnimationFrame(() => { const r = $('quiz-box').getBoundingClientRect(); if (r.top > innerHeight * 0.55) $('quiz-box').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
@@ -1575,7 +1574,7 @@
                        <p class="text-7xl leading-none py-2" aria-label="Picture">${WordMemory.picture(w)}</p>`
                     : listen
                     ? `<p class="text-base text-slate-600">Listen and pick the word you hear.</p>
-                       <button id="quiz-play" class="min-h-[56px] px-6 bg-indigo-600 text-white text-lg font-bold rounded-xl">🔊 Play again</button>`
+                       <button id="quiz-play" class="min-h-[56px] px-6 bg-indigo-600 text-white text-lg font-bold rounded-xl"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Play again</button>`
                     : `<p class="text-base text-slate-600">What does this mean?</p>
                        <p class="text-3xl font-black break-words ${genderClass(w)}">${escapeHtml(quizFr(w))}</p>`}
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1665,8 +1664,6 @@
             document.querySelectorAll('.step-tab').forEach(b => {
                 const on = b.dataset.step === s;
                 b.classList.toggle('hidden', !allowed.includes(b.dataset.step));
-                b.classList.toggle('border-indigo-600', on); b.classList.toggle('text-indigo-700', on);
-                b.classList.toggle('border-transparent', !on); b.classList.toggle('text-slate-500', !on); b.classList.toggle('hover:text-slate-800', !on);
                 b.setAttribute('aria-selected', on);
             });
             $('step-tabs').classList.toggle('hidden', allowed.length < 2);
@@ -1684,7 +1681,7 @@
             const nxStep = allowed[allowed.indexOf(s) + 1];
             const nx = nxStep ? [nxStep, STEP_LABEL[nxStep]] : null;
             $('step-next').innerHTML = nx
-                ? `<button type="button" data-goto-step="${nx[0]}" class="min-h-[48px] px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl">Next: ${nx[1]} →</button>`
+                ? `<button type="button" data-goto-step="${nx[0]}" class="nx-btn nx-yellow">Next: ${nx[1]}</button>`
                 : '';
             // the palace needs the full width: hide the topic list beside it while it is open
             if (s === 'palace') {
@@ -1993,6 +1990,17 @@
             return WORD_INDEX;
         }
         const startsWord = (text, w) => (' ' + text.replace(/[’'\-(/,.;:?!…«»"]/g, ' ')).includes(' ' + w);
+        // The top of the page: how many words you know, and the topic to go on with
+        function showHub(nxt, searching) {
+            const prog = store.get('vocab_progress', {}), all = Object.values(prog).filter(p => p && p.box);
+            const known = all.filter(p => p.box >= 4).length, learning = all.length - known;
+            const due = Object.values(store.get('vocab_words', {})).filter(w => prog[w.key] && prog[w.key].box && prog[w.key].due <= Date.now()).length;
+            const fact = (n, label) => n ? `<span><b>${n.toLocaleString('en')}</b> ${label}</span>` : '';
+            $('facts').innerHTML = fact(known, 'known') + fact(learning, 'learning') + fact(due, 'to review today') || '<span>Tick the words you know as you go</span>';
+            const last = topicById(store.get('vocab_last_topic', '')), t = last && !topicState(last).done ? last : nxt;
+            $('continue-topic').innerHTML = searching || !t ? '' : `<section class="nx-card nx-split nx-cont"><div class="min-w-0"><p class="font-semibold" style="color:var(--nx-green)">Continue</p><h2 class="text-xl">${escapeHtml(t.short || t.title)}</h2><p class="text-slate-600">${(() => { const x = topicState(t); return `${levelLabel(t.level)}${x.total ? `. You know ${x.known} of ${x.total} words.` : ''}`; })()}</p></div>
+                <div class="nx-acts"><a href="${topicUrl(t.id)}" data-topic="${escapeHtml(t.id)}" class="nx-btn nx-yellow">Open the topic</a>${due ? `<a href="vocab.html?topic=review&step=practise" class="nx-btn nx-line">Review ${due} word${due === 1 ? '' : 's'}</a>` : ''}</div></section>`;
+        }
         function renderTopics() {
             renderBulkScope();
             const words = plain($('topic-search').value.trim()).split(/\s+/).filter(Boolean);
@@ -2002,9 +2010,9 @@
                 const list = shownTopics().filter(x => x.level === lv && (x.n || x.freq || x.lex));   // the small lessons are not counted
                 const n = list.filter(x => topicState(x).done).length;
                 const on = lv === level && !words.length;
-                return `<button type="button" role="tab" aria-selected="${on}" data-level="${lv}" style="white-space:nowrap" class="shrink-0 px-2.5 py-1.5 rounded-lg text-sm font-bold transition ${on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">
-                    ${levelLabel(lv)}<span class="ml-1.5 text-xs font-semibold ${on ? lvStyle(lv)[0] : 'text-slate-400'}">${n}/${list.length}${lv === 'TOP' ? ' sets' : ''}</span></button>`;
-            }).join('') + `<button type="button" role="tab" aria-selected="${level === 'MINE' && !words.length}" data-level="MINE" style="white-space:nowrap" class="shrink-0 ml-2 px-2.5 py-1.5 rounded-lg text-sm font-bold transition ${level === 'MINE' && !words.length ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">Words<span class="ml-1.5 text-xs font-semibold ${level === 'MINE' && !words.length ? 'text-amber-600' : 'text-slate-400'}">${mineTotal ? mineTotal.toLocaleString('en') : ''}</span></button>`;
+                return `<button type="button" role="tab" aria-selected="${on}" data-level="${lv}" >
+                    ${levelLabel(lv)}<span class="nx-n">${n}/${list.length}${lv === 'TOP' ? ' sets' : ''}</span></button>`;
+            }).join('') + `<button type="button" role="tab" aria-selected="${level === 'MINE' && !words.length}" data-level="MINE" >Words<span class="nx-n">${mineTotal ? mineTotal.toLocaleString('en') : ''}</span></button>`;
             { const bar = $('topic-levels'), on = bar.querySelector('[aria-selected="true"]');   // one row: keep the chosen level in view
               if (on && (on.offsetLeft < bar.scrollLeft || on.offsetLeft + on.offsetWidth > bar.scrollLeft + bar.clientWidth)) bar.scrollLeft = on.offsetLeft - 8; }
             const mine = level === 'MINE' && !words.length;
@@ -2022,6 +2030,7 @@
                 ? shownTopics().filter(x => !x.freq && !x.lex && (titleHit(x) || (hits[x.id] = hitsOf(x)).length)).sort((a, b) => titleHit(b) - titleHit(a))
                 : shownTopics().filter(x => x.level === level);
             const nxt = words.length ? null : nextTopicIn(list);
+            showHub(nxt, words.length);
             const bandHeading = (x) => {
                 if (!x.freq || words.length) return '';
                 const b = bandOf(x.start);
@@ -2033,18 +2042,18 @@
                 const s = topicState(x);
                 const ls = lvStyle(x.level);
                 const isNext = x === nxt;
-                const status = s.done ? '<span class="shrink-0 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Done</span>'
-                    : isNext ? `<span class="shrink-0 text-xs font-bold ${ls[0]} ${ls[1]} px-2 py-0.5 rounded-full">Next</span>` : '';
+                const status = s.done ? '<span class="shrink-0 font-bold text-indigo-700" aria-label="Done">✓</span>'
+                    : isNext ? '<span class="nx-tag" style="background:var(--nx-yellow)">Next</span>' : '';
                 const sub = x.n || x.freq || x.lex
-                    ? (s.total ? `<span class="mt-2 flex items-center gap-2"><span class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><span class="block h-full bg-emerald-500" style="width:${Math.round(s.known / s.total * 100)}%"></span></span><span class="text-xs text-slate-500">${s.known}/${s.total} known</span></span>` : '')
+                    ? (s.total ? `<span class="mt-2 flex items-center gap-2"><span class="nx-meter flex-1"><span style="background:#e8573f;width:${Math.round(s.known / s.total * 100)}%"></span></span><span class="text-xs text-slate-500">${s.known}/${s.total} known</span></span>` : '')
                     : `<span class="block text-sm text-slate-500 mt-0.5">${escapeHtml(x.lesson.blurb)}</span>`;
-                return `<a href="${topicUrl(x.id)}" data-topic="${escapeHtml(x.id)}" class="group flex gap-3 ${sub ? '' : 'items-center'} bg-white border ${isNext ? ls[3] + ' ring-2 ' + ls[4] : 'border-slate-200'} hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                    <span class="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center font-black ${s.done ? 'bg-emerald-50 text-emerald-700' : ls[1] + ' ' + ls[0]}">${x.no || x.set || x.emoji || '▶'}</span>
+                return `<a href="${topicUrl(x.id)}" data-topic="${escapeHtml(x.id)}" class="nx-topic group flex gap-3 ${sub ? '' : 'items-center'} ${isNext ? 'nx-up' : ''}">
+                    <span class="nx-num${s.done ? ' nx-num-ok' : ''}">${x.no || x.set || x.emoji || '▶'}</span>
                     <span class="min-w-0 flex-1">
                         <span class="flex items-start justify-between gap-2"><span class="font-bold text-slate-900 leading-snug group-hover:text-indigo-700">${escapeHtml(x.short || x.title)}</span>${status}</span>
                         ${sub}
                         ${hits[x.id] && hits[x.id].length ? `<span class="block mt-1.5 text-sm text-slate-600">🔎 ${hits[x.id].slice(0, 3).map(e => `<b class="text-slate-800">${escapeHtml(e.fr)}</b>${e.en ? ' · ' + escapeHtml(e.en) : ''}`).join(' &nbsp; ')}${hits[x.id].length > 3 ? ` <span class="text-slate-400">+${hits[x.id].length - 3}</span>` : ''}</span>` : ''}
-                        ${x.n && x.lesson ? `<span class="inline-block mt-2 text-xs font-bold uppercase tracking-wide text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">▶ Hands-on lesson</span>` : ''}
+                        ${x.n && x.lesson ? `<span class="block mt-1 text-sm text-slate-600">With a hands-on lesson</span>` : ''}
                         ${x.exam && adm() && examCount(x.n || x.lex) ? `<span class="inline-block mt-2 text-xs font-bold px-2 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e">📋 ${examCount(x.n || x.lex)} exam words</span>` : ''}
                     </span></a>`;
             })()).join('') : '<p class="text-sm text-slate-500">No topics match your search.</p>';

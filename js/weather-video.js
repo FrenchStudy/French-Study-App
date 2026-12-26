@@ -47,9 +47,9 @@ const CSS = `
 .wv{display:grid;gap:14px}
 .wv-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .wv-btn{font-weight:700;font-size:var(--fs-base);border:1px solid #e2e8f0;background:#fff;color:#0f172a;border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
-.wv-btn.pri{background:#4f46e5;border-color:#4f46e5;color:#fff}
-.wv-btn[aria-pressed="true"]{background:#eef2ff;border-color:#6366f1;color:#3730a3}
-.wv-btn:focus-visible,.wv-opt:focus-visible,.wv-ch:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.wv-btn.pri{background:#0b5d46;border-color:#0b5d46;color:#fff}
+.wv-btn[aria-pressed="true"]{background:#e6f2ec;border-color:#1f8a5b;color:#0b5d46}
+.wv-btn:focus-visible,.wv-opt:focus-visible,.wv-ch:focus-visible{outline:3px solid #1f8a5b;outline-offset:2px}
 .wv-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px;display:grid;gap:10px}
 .wv-card[hidden]{display:none}
 .wv-video{width:min(100%,max(480px,calc((100vh - 420px)*16/9)));aspect-ratio:16/9;border-radius:12px;background:#0E1631;display:block}

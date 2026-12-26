@@ -20,10 +20,10 @@ const CSS = `
 .be-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .be-row-lbl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#64748b;min-width:7.5rem}
 .be-chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#334155;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.be-chip:hover{border-color:#a5b4fc}
-.be-chip[aria-pressed="true"]{background:#eef2ff;border-color:#818cf8;color:#3730a3}
+.be-chip:hover{border-color:#7fb9a3}
+.be-chip[aria-pressed="true"]{background:#e6f2ec;border-color:#3f9c76;color:#0b5d46}
 .be-chip .n{font-size:12px;font-weight:600;color:#94a3b8}
-.be-chip[aria-pressed="true"] .n{color:#6366f1}
+.be-chip[aria-pressed="true"] .n{color:#1f8a5b}
 .be-list{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden}
 .be-item{border-top:1px solid #e2e8f0;padding:12px 16px}
 .be-item:first-child{border-top:0}
@@ -38,12 +38,12 @@ const CSS = `
 .be-word{font-size:18px;font-weight:800;color:#0f172a;line-height:1.3;display:flex;align-items:center;gap:8px}
 .be-word > span{min-width:0}
 .be-mean{display:block;font-size:14px;color:#64748b;font-weight:400;margin-top:2px}
-.be-spk{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #e2e8f0;background:#fff;color:#4f46e5;display:inline-grid;place-items:center;cursor:pointer}
-.be-spk:hover{background:#eef2ff}
-.be-spk.main{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.be-spk{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #e2e8f0;background:#fff;color:#0b5d46;display:inline-grid;place-items:center;cursor:pointer}
+.be-spk:hover{background:#e6f2ec}
+.be-spk.main{background:#0b5d46;border-color:#0b5d46;color:#fff}
 .be-tags{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding-top:2px}
 .be-tag{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;background:#f1f5f9;color:#475569;white-space:nowrap}
-.be-tag.er{background:#e0e7ff;color:#3730a3}.be-tag.ir{background:#dcfce7;color:#166534}.be-tag.re{background:#e0f2fe;color:#075985}.be-tag.irr{background:#fee2e2;color:#b91c1c}
+.be-tag.er{background:#d3e8de;color:#0b5d46}.be-tag.ir{background:#dcfce7;color:#166534}.be-tag.re{background:#e0f2fe;color:#075985}.be-tag.irr{background:#fee2e2;color:#b91c1c}
 .be-tag.rf{background:#f3e8ff;color:#6b21a8}.be-tag.yes{background:#dcfce7;color:#166534}.be-tag.close{background:#fef3c7;color:#92400e}.be-tag.ff{background:#ffe4e6;color:#9f1239}
 .be-lvl{font-size:12px;color:#64748b}
 .be-hook{display:flex;align-items:center;gap:10px;font-size:14px;color:#334155;line-height:1.45;min-width:0}
@@ -53,14 +53,14 @@ const CSS = `
 .be-learn[aria-pressed="true"]{background:#dcfce7;border-color:#86efac;color:#15803d}
 .be-detail{margin:12px 0 4px 80px}
 .be-ex{font-size:14px;color:#334155;margin-top:6px}.be-ex i{color:#64748b}
-.be-more{width:100%;min-height:48px;border:0;border-top:1px solid #e2e8f0;background:#f8fafc;color:#4338ca;font-size:14px;font-weight:700;cursor:pointer}
-.be-more:hover{background:#eef2ff}
+.be-more{width:100%;min-height:48px;border:0;border-top:1px solid #e2e8f0;background:#f8fafc;color:#084a37;font-size:14px;font-weight:700;cursor:pointer}
+.be-more:hover{background:#e6f2ec}
 .be-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;background:#0f172a;color:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 10px 30px rgba(15,23,42,.35);max-width:calc(100vw - 24px)}
 .be-bar .lbl{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw;margin-right:6px}
 .be-bar .lbl small{font-size:12px;color:#94a3b8;font-weight:400;margin-left:6px}
 .be-bar button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center}
 .be-bar button:hover{background:rgba(255,255,255,.22)}
-.be-bar button.pri{background:#4f46e5}
+.be-bar button.pri{background:#0b5d46}
 @media (max-width: 767px){
   .be-top{grid-template-columns:28px minmax(0,1fr) 40px;gap:4px 10px}
   .be-num{display:none}

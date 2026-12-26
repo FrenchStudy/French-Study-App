@@ -240,7 +240,7 @@ const LessonKit = (function () {
     function examplesBlock(ex) {
         return `<ul class="divide-y divide-slate-100">${ex.map(([fr, en]) => `
             <li class="py-2 flex items-start gap-3">
-                <button type="button" data-say="${escapeHtml(fr)}" class="shrink-0 w-10 h-10 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700" aria-label="Listen">🔊</button>
+                <button type="button" data-say="${escapeHtml(fr)}" class="shrink-0 w-10 h-10 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700" aria-label="Listen"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
                 <span><span class="block text-base text-slate-900">${escapeHtml(fr)}</span><span class="block text-sm text-slate-500">${escapeHtml(en)}</span></span>
             </li>`).join('')}</ul>`;
     }
@@ -373,7 +373,7 @@ const LessonKit = (function () {
         const show = verdict === 'wrong' && said ? diffHtml(said, ans, li.querySelector('template[data-question]').innerHTML) : ans;
         const rule = ruleOf(li);
         box.innerHTML = `<div class="font-bold ${ok ? 'text-emerald-800' : 'text-rose-800'}">${head}</div>
-            ${verdict === 'right' || verdict === 'hint' ? '' : `<div class="mt-1 font-semibold text-slate-900">${show} <button type="button" data-say="${escapeHtml(toText(ans))}" class="ml-1 text-indigo-600 text-sm" aria-label="Listen">🔊</button></div>`}
+            ${verdict === 'right' || verdict === 'hint' ? '' : `<div class="mt-1 font-semibold text-slate-900">${show} <button type="button" data-say="${escapeHtml(toText(ans))}" class="ml-1 text-indigo-600 text-sm" aria-label="Listen"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button></div>`}
             ${verdict === 'wrong' && said ? `<div class="text-sm text-slate-600">You wrote: ${escapeHtml(said)}</div>` : ''}
             ${!ok && rule ? `<div class="mt-1 text-sm text-slate-700 bg-white border border-slate-200 rounded-lg px-2 py-1">${rule}</div>` : ''}`;
         box.classList.remove('hidden');
@@ -431,8 +431,8 @@ const LessonKit = (function () {
     }
     function tabsHtml(lesson, practice, after) {
         // the same tabs as a Vocab topic: numbered, blue text and a blue line under the one you're on
-        const tab = (k, n, label, on) => `<button type="button" role="tab" class="lk-tab flex-1 sm:flex-none text-center shrink-0 min-h-[44px] px-1.5 sm:px-0 border-b-2 ${on ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-500 hover:text-slate-800'}" data-tab="${k}" aria-selected="${on}"><span class="hidden sm:inline">${n}</span> ${label}</button>`;
-        return `<nav class="lk-tabs flex gap-0 sm:gap-6 text-sm font-semibold overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0_#e2e8f0]" role="tablist" aria-label="Lesson or practice">${tab('lesson', 1, 'Leçon', true)}${tab('practice', 2, 'Exercices', false)}</nav>
+        const tab = (k, n, label, on) => `<button type="button" role="tab" class="lk-tab" data-tab="${k}" aria-selected="${on}"><span class="hidden sm:inline">${n}</span> ${label}</button>`;
+        return `<nav class="lk-tabs nx-seg" role="tablist" aria-label="Lesson or practice">${tab('lesson', 1, 'Leçon', true)}${tab('practice', 2, 'Exercices', false)}</nav>
             <div class="space-y-4" data-panel="lesson" role="tabpanel">${lesson}${after}</div>
             <div class="space-y-4" data-panel="practice" role="tabpanel" hidden>${practice}</div>`;
     }
@@ -538,12 +538,12 @@ const LessonKit = (function () {
 
     // ---------- Level colours (full class names so the CSS build keeps them) ----------
     const LEVEL_STYLE = {
-        A1: { solid: 'bg-emerald-500', soft: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-400', ring: 'ring-emerald-200', grad: 'from-emerald-400 to-teal-500', bar: 'bg-emerald-500', stroke: '#10b981' },
-        A2: { solid: 'bg-teal-500', soft: 'bg-teal-50', text: 'text-teal-700', border: 'border-teal-400', ring: 'ring-teal-200', grad: 'from-teal-400 to-cyan-500', bar: 'bg-teal-500', stroke: '#14b8a6' },
-        B1: { solid: 'bg-sky-500', soft: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-400', ring: 'ring-sky-200', grad: 'from-sky-400 to-blue-500', bar: 'bg-sky-500', stroke: '#0ea5e9' },
-        B2: { solid: 'bg-indigo-500', soft: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-400', ring: 'ring-indigo-200', grad: 'from-indigo-400 to-violet-500', bar: 'bg-indigo-500', stroke: '#6366f1' },
-        C1: { solid: 'bg-purple-500', soft: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-400', ring: 'ring-purple-200', grad: 'from-purple-400 to-fuchsia-500', bar: 'bg-purple-500', stroke: '#a855f7' },
-        C2: { solid: 'bg-rose-500', soft: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-400', ring: 'ring-rose-200', grad: 'from-rose-400 to-orange-400', bar: 'bg-rose-500', stroke: '#f43f5e' }
+        A1: { solid: 'bg-indigo-600', soft: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-400', ring: 'ring-transparent', grad: 'from-emerald-400 to-teal-500', bar: 'bg-indigo-500', stroke: '#1f8a5b' },
+        A2: { solid: 'bg-indigo-600', soft: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-400', ring: 'ring-transparent', grad: 'from-emerald-400 to-teal-500', bar: 'bg-indigo-500', stroke: '#1f8a5b' },
+        B1: { solid: 'bg-indigo-600', soft: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-400', ring: 'ring-transparent', grad: 'from-emerald-400 to-teal-500', bar: 'bg-indigo-500', stroke: '#1f8a5b' },
+        B2: { solid: 'bg-indigo-600', soft: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-400', ring: 'ring-transparent', grad: 'from-emerald-400 to-teal-500', bar: 'bg-indigo-500', stroke: '#1f8a5b' },
+        C1: { solid: 'bg-indigo-600', soft: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-400', ring: 'ring-transparent', grad: 'from-emerald-400 to-teal-500', bar: 'bg-indigo-500', stroke: '#1f8a5b' },
+        C2: { solid: 'bg-indigo-600', soft: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-400', ring: 'ring-transparent', grad: 'from-emerald-400 to-teal-500', bar: 'bg-indigo-500', stroke: '#1f8a5b' }
     };
     const styleOf = (code) => LEVEL_STYLE[code] || LEVEL_STYLE.A1;
 
@@ -563,13 +563,13 @@ const LessonKit = (function () {
             <div class="lk-list space-y-4">
                 ${opts.intro || ''}
                 <div class="flex flex-col md:flex-row md:items-center gap-3">
-                    <div class="lk-levels flex flex-wrap gap-1 p-1 bg-slate-200/70 rounded-xl" role="tablist" aria-label="Level"></div>
-                    <input type="search" class="lk-search md:ml-auto w-full md:w-72 text-base md:text-sm px-3 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="${escapeHtml(opts.searchPlaceholder || 'Search, e.g. subjonctif')}">
+                    <div class="lk-levels nx-seg nx-wrap flex-1" role="tablist" aria-label="Level"></div>
+                    <input type="search" class="lk-search nx-input md:w-72" placeholder="${escapeHtml(opts.searchPlaceholder || 'Search, e.g. subjonctif')}">
                 </div>
                 <div class="lk-results hidden space-y-5"></div>
                 <div class="lk-pathview flex flex-col gap-4 sm:block sm:space-y-4">
-                    <div class="lk-banner order-last sm:order-none"></div>
-                    <div class="lk-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                    <div class="lk-banner"></div>
+                    <div class="lk-grid nx-lessons"></div>
                 </div>
             </div>
             <article class="lk-view hidden">
@@ -577,7 +577,7 @@ const LessonKit = (function () {
                 <div class="space-y-4 min-w-0">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-3 min-w-0">
-                            <button type="button" class="lk-back min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600 whitespace-nowrap">← <span class="hidden sm:inline">All lessons</span><span class="sm:hidden">Lessons</span></button>
+                            <button type="button" class="lk-back nx-back whitespace-nowrap">← <span class="hidden sm:inline">All lessons</span><span class="sm:hidden">Lessons</span></button>
                             <span class="lk-crumb text-xs font-bold px-2 py-1 rounded-full"></span>
                         </div>
                         <div class="relative">
@@ -585,10 +585,10 @@ const LessonKit = (function () {
                             <div class="lk-side absolute right-0 top-full mt-2 z-40 w-80 max-w-[calc(100vw-2rem)] shadow-xl rounded-2xl" hidden data-scroll-ok></div>
                         </div>
                     </div>
-                    <header class="space-y-1">
+                    <header class="nx-lhead nx-t-grammar">
                         <span class="lk-crumb2 text-xs font-bold px-2 py-1 rounded-full"></span>
-                        <h1 class="lk-title text-2xl lg:text-3xl font-black text-slate-900 leading-tight"></h1>
-                        <p class="lk-blurb text-base text-slate-600"></p>
+                        <h1 class="lk-title text-3xl lg:text-4xl leading-tight"></h1>
+                        <p class="lk-blurb text-lg"></p>
                     </header>
                     <div class="lk-body space-y-4"></div>
                     <button type="button" class="lk-done min-h-[48px] px-5 rounded-xl font-bold"></button>
@@ -632,8 +632,8 @@ const LessonKit = (function () {
                 const code = levelCode(name);
                 const n = list.filter(id => isDone(section, id)).length;
                 const on = name === activeName;
-                return `<button type="button" role="tab" aria-selected="${on}" data-level="${code}" class="shrink-0 px-3.5 py-1.5 rounded-lg text-sm font-bold transition ${on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">
-                    ${code}<span class="ml-1.5 text-xs font-semibold ${on ? styleOf(code).text : 'text-slate-400'}">${n}/${list.length}</span>
+                return `<button type="button" role="tab" aria-selected="${on}" data-level="${code}" >
+                    ${code}<span class="nx-n">${n}/${list.length}</span>
                 </button>`;
             }).join('');
         }
@@ -653,34 +653,23 @@ const LessonKit = (function () {
 
             // Continue banner: progress for this level and the next lesson
             q('banner').innerHTML = `
-                <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-4">
-                    <div class="sm:w-72 shrink-0">
-                        <div class="text-xs font-bold uppercase tracking-wide ${st.text}">${escapeHtml(sec.name)} · ${code}${levelTitle ? ' · ' + escapeHtml(levelTitle) : ''}</div>
-                        <div class="mt-2 h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${st.bar} rounded-full" style="width:${pct}%"></div></div>
-                        <div class="mt-1 text-xs font-semibold text-slate-500">${n} of ${list.length} done</div>
-                    </div>
-                    ${nxt !== undefined ? `
-                    <div class="flex-1 min-w-0 sm:border-l sm:border-slate-100 sm:pl-4">
-                        <div class="text-xs font-bold text-slate-500">Continue with</div>
-                        <div class="font-bold text-slate-900 truncate">${escapeHtml(sec.get(nxt).title)}</div>
-                    </div>
-                    <a href="${url(nxt)}" data-open="${escapeHtml(String(nxt))}" class="lk-start shrink-0 inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl ${st.solid} text-white font-bold hover:opacity-90">Start →</a>`
-                    : `<div class="flex-1 font-bold text-emerald-700">Level ${code} complete! 🎉</div>`}
-                </div>`;
+                <section class="nx-card nx-split nx-cont"><div class="min-w-0">${nxt !== undefined ? `<p class="font-semibold" style="color:var(--nx-green)">Continue</p><h2 class="text-xl">${escapeHtml(sec.get(nxt).title)}</h2>` : `<h2 class="text-xl">Level ${code} complete. Bravo !</h2>`}
+                    <p class="text-slate-600">${code}${levelTitle ? ', ' + escapeHtml(levelTitle) : ''}. ${n} of ${list.length} lessons done.</p><span class="nx-meter mt-1" style="max-width:20rem"><span style="width:${pct}%;background:var(--nx-green)"></span></span></div>
+                    ${nxt !== undefined ? `<a href="${url(nxt)}" data-open="${escapeHtml(String(nxt))}" class="lk-start nx-btn nx-yellow">Start the lesson</a>` : ''}</section>`;
 
             // Lesson cards
             q('grid').innerHTML = list.map(id => {
                 const t = sec.get(id);
                 const d = isDone(section, id);
                 const isNext = id === nxt;
-                const status = d ? '<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Done</span>'
-                    : isNext ? `<span class="text-xs font-bold ${st.text} ${st.soft} px-2 py-0.5 rounded-full">Next</span>` : '';
-                return `<a href="${url(id)}" data-open="${escapeHtml(String(id))}" class="lk-card group flex gap-3 bg-white border ${isNext ? st.border + ' ring-2 ' + st.ring : 'border-slate-200'} hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                    <span class="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center font-black ${d ? 'bg-emerald-50 text-emerald-700' : st.soft + ' ' + st.text}">${escapeHtml(String(nodeLabel(id, t)))}</span>
+                const status = d ? ''
+                    : isNext ? '<span class="nx-tag" style="background:var(--nx-yellow)">Up next</span>' : '';
+                return `<a href="${url(id)}" data-open="${escapeHtml(String(id))}" class="lk-card group flex gap-3 ${isNext ? 'nx-up' : ''}">
+                    <span class="nx-num${d ? ' nx-num-ok' : ''}"${d ? ' aria-label="Done"' : ''}>${d ? '✓' : escapeHtml(String(nodeLabel(id, t)))}</span>
                     <span class="min-w-0 flex-1">
                         <span class="flex items-start justify-between gap-2"><span class="font-bold text-slate-900 leading-snug group-hover:text-indigo-700">${escapeHtml(t.title)}</span>${status}</span>
                         <span class="block text-sm text-slate-500 leading-snug mt-0.5 line-clamp-2">${escapeHtml(t.blurb || '')}</span>
-                        ${t.verbs ? `<span class="inline-block mt-2 text-xs font-bold uppercase tracking-wide text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full">${t.forms.length ? '+ verb forms' : 'Verbs'}</span>` : ''}
+                        ${t.verbs ? `<span class="block text-sm text-indigo-700 font-semibold">${t.forms.length ? 'With verb forms' : 'Verbs'}</span>` : ''}
                     </span>
                 </a>`;
             }).join('');
@@ -768,7 +757,7 @@ const LessonKit = (function () {
             const d = isDone(section, current);
             const btn = q('done');
             btn.textContent = d ? '✓ Done (tap to undo)' : 'Mark as done';
-            btn.className = 'lk-done min-h-[48px] px-5 rounded-xl font-bold ' + (d ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-600 hover:bg-emerald-700 text-white');
+            btn.className = 'lk-done nx-btn ' + (d ? 'nx-line' : 'nx-yellow');
             const list = ids();
             const i = list.indexOf(current);
             const prev = list[i - 1], next = list[i + 1];

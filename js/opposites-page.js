@@ -29,11 +29,11 @@ const CSS = `
 .op [hidden]{display:none!important}
 .op-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .op-btn{font-weight:700;font-size:var(--fs-base);border:1px solid #e2e8f0;background:#fff;color:#0f172a;border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
-.op-btn[aria-pressed="true"]{background:#eef2ff;border-color:#6366f1;color:#3730a3}
-.op-tab[aria-selected="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
-.op-btn:focus-visible,.op-side:focus-visible,.op-opt:focus-visible,.op-fm:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.op-btn[aria-pressed="true"]{background:#e6f2ec;border-color:#1f8a5b;color:#0b5d46}
+.op-tab[aria-selected="true"]{background:#0b5d46;border-color:#0b5d46;color:#fff}
+.op-btn:focus-visible,.op-side:focus-visible,.op-opt:focus-visible,.op-fm:focus-visible{outline:3px solid #1f8a5b;outline-offset:2px}
 .op-en{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:#475569;cursor:pointer;min-height:44px}
-.op-en input{width:18px;height:18px;accent-color:#4f46e5}
+.op-en input{width:18px;height:18px;accent-color:#0b5d46}
 .op-leg{font-size:var(--fs-sm);color:#64748b;margin:0}
 .op-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 @media (max-width:420px){.op-grid{grid-template-columns:1fr}}
@@ -45,7 +45,7 @@ const CSS = `
 .op-side b{font-size:var(--fs-lg);font-weight:900;line-height:1.15;text-align:center}
 .op-side span{font-size:var(--fs-sm);color:#64748b;text-align:center}
 .op.no-en .op-side span{visibility:hidden}
-.op-side.hl{background:#eef2ff}.op-side.ok{background:#ecfdf5;box-shadow:inset 0 0 0 2px #059669}.op-side.no{background:#fff1f2;box-shadow:inset 0 0 0 2px #e11d48}
+.op-side.hl{background:#e6f2ec}.op-side.ok{background:#ecfdf5;box-shadow:inset 0 0 0 2px #059669}.op-side.no{background:#fff1f2;box-shadow:inset 0 0 0 2px #e11d48}
 .op-panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 14px;min-height:56px;font-size:var(--fs-base);color:#1e293b}
 .op-big{font-size:var(--fs-xl);font-weight:900}
 .op-small{font-size:var(--fs-sm);color:#64748b}
@@ -60,7 +60,7 @@ const CSS = `
 .op-fem{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .op-fm{display:grid;gap:2px;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;cursor:pointer;font-size:var(--fs-base)}
 .op-fm span{color:#64748b;font-size:var(--fs-sm)}.op-fm b{color:#be123c}.op-fm small{color:#64748b;font-size:var(--fs-xs)}
-.op-p{background:#eef2ff;border-radius:16px;padding:12px 14px;font-size:var(--fs-base);color:#312e81;line-height:1.55;margin:0}`;
+.op-p{background:#e6f2ec;border-radius:16px;padding:12px 14px;font-size:var(--fs-base);color:#0b3d2e;line-height:1.55;margin:0}`;
 function css() { if (!document.getElementById('op-css')) { const s = document.createElement('style'); s.id = 'op-css'; s.textContent = CSS; document.head.appendChild(s); } }
 
 function mount(root, opts) {
@@ -99,7 +99,7 @@ function mount(root, opts) {
         q = { ...t, tries: 0 };
         root.querySelectorAll('.op-side').forEach(b => b.classList.remove('ok', 'no', 'hl'));
         if (mode === 'point') {
-            $('.op-panel').innerHTML = `<div class="op-row"><button type="button" class="op-btn" data-act="again">🔊 Listen again</button><span class="op-small">Tap the picture for the word you hear.</span></div>`;
+            $('.op-panel').innerHTML = `<div class="op-row"><button type="button" class="op-btn" data-act="again"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen again</button><span class="op-small">Tap the picture for the word you hear.</span></div>`;
             say(t.s.fr);
         } else {
             const others = shuffle(all.filter(x => x.s.fr !== t.s.fr)).slice(0, 3);

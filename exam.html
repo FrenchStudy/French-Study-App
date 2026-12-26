@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exam guide - Apprendre le Français</title>
+    <title>Mock exams - Apprendre le Français</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b5d46">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,86 +19,88 @@
     <script src="js/ai.js"></script>
     <script src="js/tcf.js"></script>
     <script src="js/nclc.js"></script>
-    <script src="js/lessons-index.js"></script>
-    <script src="js/progress.js"></script>
     <script src="js/word-bank.js"></script>
     <script src="js/by-ear-kit.js"></script>
 </head>
-<body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
+<body class="nx-app nx-is-exam h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
     <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
 
     <main id="scroller" class="flex-1 overflow-y-auto">
-        <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col gap-5 sm:block sm:space-y-5">
-            <div>
-                <h1 class="text-2xl font-black text-slate-900">Exam guide</h1>
-                <p class="text-sm text-slate-500 mt-1">How a French exam is built, and where to practise each part. The questions live in each skill's page: in Writing, pick <b>Writing 1, 2 or 3</b> and a topic; in Speaking, open the <b>🎯 Questions</b> tab.<span data-admin-only> The 1,066 exam words are inside the <a href="vocab.html" class="font-semibold text-indigo-700 hover:underline">Vocab</a> topics, in amber.</span></p>
-            </div>
+        <div class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+            <section class="nx-hero nx-dark">
+                <h1>Mock exams</h1>
+                <p>Same timing and same number of questions as the real TCF Canada. You get an estimated NCLC level at the end.</p>
+                <a href="exam-test.html?part=listening" class="nx-btn nx-yellow mt-4">Start with Listening</a>
+                <img src="icons/art/exam.svg" alt="">
+            </section>
 
-            <nav class="flex gap-1 sm:gap-6 text-sm font-semibold shadow-[inset_0_-1px_0_#e2e8f0]" role="tablist" aria-label="Exam guide">
-                <button data-tab="guide" role="tab" class="tab-btn shrink-0 min-h-[44px] px-2 sm:px-0 border-b-2">Guide</button>
-                <button data-tab="lexique" data-admin-only role="tab" class="tab-btn shrink-0 min-h-[44px] px-2 sm:px-0 border-b-2">Mon lexique TCF</button>
+            <nav data-admin-only class="nx-seg" role="tablist" aria-label="Mock exams">
+                <button data-tab="guide" role="tab" type="button" class="tab-btn">Mock exams</button>
+                <button data-tab="lexique" role="tab" type="button" class="tab-btn">Mon lexique TCF</button>
             </nav>
 
-            <div id="tab-guide" class="flex flex-col gap-5 sm:block sm:space-y-5">
-            <!-- Your four skills as NCLC levels (js/nclc.js) -->
-            <section id="nclc" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3" aria-labelledby="nclc-title"></section>
+            <div id="tab-guide" class="space-y-6">
+                <!-- The four parts, timed -->
+                <section class="space-y-3">
+                    <h2 class="text-2xl">One part at a time</h2>
+                    <div id="skills" class="nx-four"></div>
+                </section>
 
-            <!-- Your progress across the app (js/progress.js; moved here from the Home page) -->
-            <section id="progress" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-4"></section>
-
-            <!-- Your exam practice -->
-            <section class="order-last sm:order-none bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-                <div class="flex-1 min-w-0">
-                    <div class="text-xs font-bold uppercase tracking-wide text-indigo-700">Your exam practice</div>
-                    <div class="mt-2 h-2 bg-slate-100 rounded-full overflow-hidden"><div id="prog-bar" class="h-full bg-indigo-500 rounded-full" style="width:0%"></div></div>
-                    <div id="prog-text" class="mt-1 text-sm text-slate-600"></div>
+                <div class="nx-duo">
+                    <section class="nx-card space-y-3"><h2 class="text-xl">Your tests</h2><div id="my-tests"></div></section>
+                    <section class="nx-card space-y-3">
+                        <h2 class="text-xl">A full mock exam</h2>
+                        <ol class="nx-steps">
+                            <li><a href="exam-test.html?part=listening">Listening</a>: 39 questions, 35 minutes (3 tests).</li>
+                            <li><a href="exam-test.html?part=reading">Reading</a>: 39 questions, 60 minutes (3 tests).</li>
+                            <li><a href="exam-test.html?part=writing">Writing</a>: 3 tasks, 60 minutes.</li>
+                            <li><a href="speaking.html?mode=questions">Speaking</a>: one Tâche 1, 2 and 3 question in a row (about 12 minutes; Tâche 2 has 2 minutes to prepare).</li>
+                        </ol>
+                        <p>Do one about once a month, then every two weeks in the last two months before the test.</p>
+                        <p class="text-slate-600">The AI marks speaking from what the microphone hears, not your pronunciation: have a tutor or a language partner listen to you as well.</p>
+                    </section>
                 </div>
-                <div class="flex gap-2">
-                    <a href="writing.html?view=task" class="inline-flex items-center min-h-[44px] px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl">✍️ Writing</a>
-                    <a href="speaking.html?mode=questions" class="inline-flex items-center min-h-[44px] px-4 bg-slate-900 hover:bg-slate-700 text-white font-bold rounded-xl">🗣️ Speaking</a>
-                </div>
-            </section>
 
-            <!-- The four skills -->
-            <section class="space-y-3">
-                <h2 class="text-sm font-black uppercase tracking-wide text-slate-500">The four parts of the exam</h2>
-                <div id="skills" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-            </section>
+                <!-- Each task on its own -->
+                <section class="nx-card space-y-4">
+                    <div class="nx-split"><h2 class="text-xl">Practise one task</h2><div class="nx-prog"><div><div id="prog-bar" style="width:0%"></div></div></div></div>
+                    <p id="prog-text" class="text-slate-600"></p>
+                    <div id="tasks" class="nx-taskgrid"></div>
+                </section>
 
-            <!-- Themes -->
-            <section class="space-y-3">
-                <h2 class="text-sm font-black uppercase tracking-wide text-slate-500">24 themes</h2>
-                <p class="text-sm text-slate-600">Every theme has 10 questions per task, a B2–C1 sample answer with English, and about 50 key words. Pick one to see its writing questions.</p>
-                <div id="themes" class="flex flex-wrap gap-2"></div>
-            </section>
+                <!-- Themes -->
+                <section class="nx-card space-y-3">
+                    <h2 class="text-xl">24 exam themes</h2>
+                    <p class="text-slate-600">Every theme has 10 questions per task, a B2–C1 sample answer with English, and about 50 key words. Pick one to see its writing questions.</p>
+                    <div id="themes" class="nx-themes"></div>
+                </section>
 
-            <!-- Which exam -->
-            <details class="bg-white border border-slate-200 rounded-2xl group">
-                <summary class="list-none cursor-pointer flex items-center justify-between gap-2 p-4 [&::-webkit-details-marker]:hidden">
-                    <span class="font-bold text-slate-900">Which exam are you taking?</span>
-                    <span class="text-sm font-semibold text-indigo-600 group-open:hidden">Show</span><span class="text-sm font-semibold text-indigo-600 hidden group-open:inline">Hide</span>
-                </summary>
-                <div class="px-4 pb-4 space-y-3 text-sm text-slate-700 leading-relaxed">
-                    <p>The tasks here follow the <b>TCF</b> format: listening (39 questions, 35 minutes), reading (39 questions, 60 minutes), writing in 60 minutes (3 tasks) and speaking in about 12 minutes (3 tasks).</p>
-                    <p>The <b>TEF</b> is built differently, but most of the practice carries over:</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li><b>Speaking, section A</b> (a phone call about an advert, about 10 questions): practise with <b>Speaking 2 · Role-play</b>.</li>
-                        <li><b>Speaking, section B</b> (convince a friend about a document, answer their objections): practise with <b>Speaking 3 · Opinion</b>.</li>
-                        <li><b>Writing, section B</b> (a letter to a newspaper, at least 200 words, three arguments): practise with the opinion part of <b>Writing 3</b>, and write longer.</li>
-                        <li><b>Writing, section A</b> (continue a news story, at least 80 words) has no matching task here yet.</li>
-                    </ul>
-                </div>
-            </details>
+                <!-- Which exam -->
+                <details class="nx-card group">
+                    <summary class="list-none cursor-pointer nx-split [&::-webkit-details-marker]:hidden"><span class="text-xl font-bold">TCF or TEF: what is different?</span>
+                        <span class="font-semibold text-indigo-600 group-open:hidden">Show</span><span class="font-semibold text-indigo-600 hidden group-open:inline">Hide</span></summary>
+                    <div class="pt-3 space-y-3 leading-relaxed">
+                        <p>The tasks here follow the <b>TCF</b> format: listening (39 questions, 35 minutes), reading (39 questions, 60 minutes), writing in 60 minutes (3 tasks) and speaking in about 12 minutes (3 tasks).</p>
+                        <p>The <b>TEF</b> is built differently, but most of the practice carries over:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><b>Speaking, section A</b> (a phone call about an advert, about 10 questions): practise with <b>Speaking, Tâche 2</b>.</li>
+                            <li><b>Speaking, section B</b> (convince a friend about a document, answer their objections): practise with <b>Speaking, Tâche 3</b>.</li>
+                            <li><b>Writing, section B</b> (a letter to a newspaper, at least 200 words, three arguments): practise with the opinion part of <b>Writing, Tâche 3</b>, and write longer.</li>
+                            <li><b>Writing, section A</b> (continue a news story, at least 80 words) has no matching task here yet.</li>
+                        </ul>
+                    </div>
+                </details>
+                <p class="text-sm text-slate-500">This practice is original material in the style of the TCF and TEF. The app is not affiliated with France Éducation international, the CCI Paris Île-de-France or IRCC. <a href="terms.html" class="underline">Terms</a></p>
             </div>
 
             <!-- Mon lexique TCF: its 1,066 words now live in Vocab (content/vocab/exam-words.json); this tab points there -->
             <section id="tab-lexique" class="hidden space-y-2" aria-label="Mon lexique TCF">
-                <div class="bg-white border-2 rounded-2xl p-5 space-y-3" style="border-color:#f59e0b">
-                    <h2 class="text-lg font-black" style="color:#78350f">📋 Mon lexique TCF is now in Vocab</h2>
-                    <p class="text-base text-slate-700">The 1,066 exam words are in Vocab, in their own tab <b>📋 Mon lexique</b> (only admins see it): one list per topic (Health &amp; Medicine, Housing…), plus five subjects Vocab didn't have: 66 Immigration &amp; integration, 67 Equality &amp; diversity, 68 Time management, 69 The future &amp; sustainability, 70 Globalisation. They are no longer added inside the normal topics.</p>
+                <div class="nx-card space-y-3">
+                    <h2 class="text-xl">Mon lexique TCF is now in Vocab</h2>
+                    <p class="text-base text-slate-700">The 1,066 exam words are in Vocab, in their own tab <b>Mon lexique</b> (only admins see it): one list per topic (Health &amp; Medicine, Housing…), plus five subjects Vocab didn't have: 66 Immigration &amp; integration, 67 Equality &amp; diversity, 68 Time management, 69 The future &amp; sustainability, 70 Globalisation. They are no longer added inside the normal topics.</p>
                     <p class="text-sm text-slate-600">Your ticks are kept. In a list, the filter shows the words by core / useful / specialised.</p>
-                    <a href="vocab.html" class="inline-flex items-center min-h-[48px] px-5 rounded-xl text-white font-bold" style="background:#d97706">Open Vocab</a>
+                    <a href="vocab.html" class="nx-btn nx-yellow">Open Vocabulary</a>
                 </div>
             </section>
         </div>
@@ -109,6 +111,7 @@
         const T = TCF.TASKS;
         // Old links: exam.html?theme=…&q=W2.1 opens the question, exam.html?theme=… its list
         (function redirectOld() {
+            if (location.hash === '#progress') { location.replace('progress.html'); return; }   // My progress is its own page now
             const p = new URLSearchParams(location.search);
             const slug = p.get('theme'), q = p.get('q');
             if (slug && q && /^[WS]\d\.\d+$/.test(q)) { location.replace(`${q[0] === 'S' ? 'speaking' : 'writing'}.html?task=${encodeURIComponent(`tcf-${slug}-${q}`)}`); return; }
@@ -118,73 +121,28 @@
         const len = (t) => t.words ? `${t.words[0]}–${t.words[1]} words` : `about ${Math.round(t.seconds[1] / 60)} min`;
         const taskRow = (k) => {
             const t = T[k], page = t.kind === 'writing' ? `writing.html?view=task&t=${k}` : `speaking.html?mode=questions&t=${k}`;
-            return `<a href="${page}" class="group flex items-start gap-3 rounded-xl px-3 py-2.5 bg-slate-50 hover:bg-indigo-50 border border-slate-100 hover:border-indigo-200">
-                <span class="min-w-0 flex-1"><span class="flex flex-wrap items-baseline gap-x-2"><b class="text-slate-900 group-hover:text-indigo-700">${escapeHtml(t.label)}</b><span class="text-xs font-semibold text-slate-400">${len(t)}</span></span>
-                <span class="block text-sm text-slate-600 leading-snug">${escapeHtml(t.what)}</span></span>
-                <span class="shrink-0 text-indigo-600 font-black" aria-hidden="true">→</span></a>`;
+            return `<a href="${page}" class="nx-pick"><b>${escapeHtml(t.label.replace(/^(Writing|Speaking) (\d)/, '$1, Tâche $2'))}</b><small>${len(t)}</small><span>${escapeHtml(t.what)}</span></a>`;
         };
-        const skill = (emoji, name, note, body) => `<div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-xl">${emoji}</span>
-            <div><h3 class="font-black text-slate-900">${name}</h3><p class="text-xs text-slate-500">${note}</p></div></div>${body}</div>`;
-        const timed = (part, what, extra) => `<p class="text-sm text-slate-600">${what}</p>
-            <div class="flex flex-wrap gap-2"><a href="exam-test.html?part=${part}" class="inline-flex items-center min-h-[40px] px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">⏱️ Timed test</a>
-            <a href="${part}.html" class="inline-flex items-center min-h-[40px] px-3 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 text-sm font-semibold">Practise in ${part === 'reading' ? 'Reading' : 'Listening'} →</a></div>`;
-        $('skills').innerHTML =
-            skill('✍️', 'Writing', '3 tasks · 60 minutes', `<div class="space-y-2">${['W1', 'W2', 'W3'].map(taskRow).join('')}</div>
-                <a href="exam-test.html?part=writing" class="inline-flex items-center min-h-[40px] px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">⏱️ All 3 tasks in 60 minutes</a>`) +
-            skill('🗣️', 'Speaking', '3 tasks · about 12 minutes', `<div class="space-y-2">${['S1', 'S2', 'S3'].map(taskRow).join('')}</div>`) +
-            skill('📖', 'Reading', '39 questions · 60 minutes', timed('reading', 'Notices, emails, articles, essays and a literary text, from A1 to C2. Four answers each.')) +
-            skill('🎧', 'Listening', '39 questions · 35 minutes', timed('listening', 'Announcements, conversations, interviews and talks, from A1 to C2. Each recording is heard once.'));
-
-        // ---------- Your four skills (NCLC) ----------
-        // Your progress: drawn now, then again with your level once the profile has loaded
-        (async () => {
-            const el = document.getElementById('progress');
-            Progress.render(el, 'A1');
-            if (location.hash === '#progress') el.scrollIntoView();
-            try { const { profile } = await Account.profile(); if (profile && profile.level) Progress.render(el, profile.level); } catch (e) {}
-        })();
-        (function drawNclc() {
-            const S = NCLC.summary();
-            const SK = [['listening', '🎧', 'Listening', 'exam-test.html?part=listening'], ['reading', '📖', 'Reading', 'exam-test.html?part=reading'],
-                ['writing', '✍️', 'Writing', 'exam-test.html?part=writing'], ['speaking', '🗣️', 'Speaking', 'speaking.html?mode=questions']];
-            const have = SK.filter(([k]) => S[k]);
-            const low = have.length ? Math.min(...have.map(([k]) => S[k].nclc)) : null;
-            const bar = (k) => {
-                const r = S[k], n = r ? r.nclc : 0, pct = r ? Math.max(6, n / 10 * 100) : 0;
-                const col = !r ? 'bg-slate-200' : n >= 7 ? 'bg-emerald-500' : n >= 6 ? 'bg-amber-400' : 'bg-rose-500';
-                return `<div class="relative mt-1 h-3 bg-slate-100 rounded-full"><div class="h-full rounded-full ${col}" style="width:${pct}%"></div>
-                    <div class="absolute top-0 bottom-0 bg-slate-900" style="left:70%;width:2px" title="NCLC 7"></div></div>`;
-            };
-            $('nclc').innerHTML = `
-                <div class="flex flex-wrap items-baseline justify-between gap-2"><h2 id="nclc-title" class="font-black text-slate-900">Your four skills · NCLC</h2>
-                <span class="text-xs text-slate-500">The black line is NCLC 7. Your level is your <b>weakest</b> skill.</span></div>
-                <div class="space-y-3">${SK.map(([k, e, name, href]) => { const r = S[k], weak = r && have.length > 1 && r.nclc === low && low < 7;
-                    return `<a href="${href}" class="block rounded-xl px-2 py-1.5 ${weak ? 'bg-rose-50 border border-rose-200' : 'hover:bg-slate-50'}">
-                        <div class="flex flex-wrap items-baseline gap-x-2 text-sm"><span class="font-bold text-slate-900">${e} ${name}</span>
-                        ${r ? `<span class="text-xs font-bold ${NCLC.tone(r.nclc)} px-2 py-0.5 rounded-full">≈ ${NCLC.label(r.nclc)}</span><span class="text-xs text-slate-500">${escapeHtml(r.detail)}</span>` : '<span class="text-xs text-slate-400">No result yet: tap to start</span>'}
-                        ${weak ? '<span class="text-xs font-bold text-rose-700">Weakest skill</span>' : ''}</div>${bar(k)}</a>`; }).join('')}</div>
-                <p class="text-sm text-slate-600">${have.length < 4 ? 'Take a timed test (or answer exam-style questions) in each skill to see all four.'
-                    : low >= 7 ? `All four skills at NCLC 7 or above. Keep it up until the test day.` : `To reach NCLC 7 overall, work first on the skill in red.`}
-                    Writing and speaking use your last three exam-style answers; listening and reading your last timed test. These are estimates, not official results.</p>
-                <details class="group"><summary class="list-none cursor-pointer text-sm font-semibold text-indigo-600 [&::-webkit-details-marker]:hidden">How a full mock exam works</summary>
-                    <ol class="mt-2 list-decimal pl-5 space-y-1 text-sm text-slate-700">
-                        <li><a class="font-semibold text-indigo-700 hover:underline" href="exam-test.html?part=listening">Listening</a>: 39 questions, 35 minutes (3 tests).</li>
-                        <li><a class="font-semibold text-indigo-700 hover:underline" href="exam-test.html?part=reading">Reading</a>: 39 questions, 60 minutes (3 tests).</li>
-                        <li><a class="font-semibold text-indigo-700 hover:underline" href="exam-test.html?part=writing">Writing</a>: 3 tasks, 60 minutes.</li>
-                        <li><a class="font-semibold text-indigo-700 hover:underline" href="speaking.html?mode=questions">Speaking</a>: one Speaking 1, 2 and 3 question in a row (about 12 minutes; Speaking 2 has 2 minutes to prepare).</li>
-                    </ol>
-                    <p class="mt-2 text-sm text-slate-600">Do one about once a month, then every two weeks in the last two months before the test. The AI marks speaking from what the microphone hears, not your pronunciation: have a tutor or a language partner listen to you as well.</p>
-                </details>
-                <p class="text-xs text-slate-500">This practice is original material in the style of the TCF and TEF. The app is not affiliated with France Éducation international, the CCI Paris Île-de-France or IRCC. <a href="terms.html" class="underline">Terms</a></p>`;
+        $('tasks').innerHTML = ['W1', 'W2', 'W3', 'S1', 'S2', 'S3'].map(taskRow).join('');
+        // The four parts: a timed test, and the page to practise it
+        const PARTS = [['listening', 'Listening', '39 questions', '35 min', 'Announcements, conversations, interviews and talks, from A1 to C2. Each recording is heard once.', 'exam-test.html?part=listening', 'listening.html'],
+            ['reading', 'Reading', '39 questions', '60 min', 'Notices, emails, articles, essays and a literary text, from A1 to C2. Four answers each.', 'exam-test.html?part=reading', 'reading.html'],
+            ['writing', 'Writing', '3 tasks', '60 min', 'All three tasks with one timer. The AI marks them at the end.', 'exam-test.html?part=writing', 'writing.html'],
+            ['speaking', 'Speaking', '3 tasks', '12 min', 'An interview, a role-play and your opinion. Take one question of each.', 'speaking.html?mode=questions&t=S1', '']];
+        $('skills').innerHTML = PARTS.map(([k, name, n, time, what, href, more]) => `<div class="nx-part nx-t-${k}"><img src="icons/art/${k}.svg" alt="" width="64" height="64"><h3 class="text-xl">${name}</h3>
+            <p><b>${n}</b>, ${time}</p><p class="nx-what">${what}</p><a href="${href}" class="nx-btn nx-solid" aria-label="Start: ${name}">Start</a>${more ? `<a href="${more}" class="nx-under">Practise without a timer</a>` : '<span class="nx-under"></span>'}</div>`).join('');
+        // Your last timed tests
+        (() => {
+            const list = NCLC.tests().sort((a, b) => b.at - a.at).slice(0, 6);
+            $('my-tests').innerHTML = list.length ? list.map(t => `<div class="nx-line-row"><span class="min-w-0"><b>${t.part === 'reading' ? 'Reading' : 'Listening'} test ${Number(String(t.set).split('-')[1]) || 1}</b><small>${new Date(t.at).toLocaleDateString()}, ${t.correct}/${t.total} right</small></span>
+                <span class="whitespace-nowrap">${t.score} / 699</span><span class="nx-tag nx-t-${t.part}">${NCLC.label(t.nclc)}</span></div>`).join('') + '<p class="text-slate-600 mt-2">These are estimates, not official results. <a href="progress.html" class="underline font-semibold">See your four skills</a></p>'
+                : '<p class="text-slate-600">No timed test yet. Your score and NCLC level appear here after each one.</p>';
         })();
 
         // ---------- Tabs: Guide · Mon lexique TCF (?tab=lexique, or #lexique from old links) ----------
         function setExamTab(name, push) {
             document.querySelectorAll('.tab-btn').forEach(b => {
                 const on = b.dataset.tab === name;
-                b.classList.toggle('border-indigo-600', on); b.classList.toggle('text-indigo-700', on);
-                b.classList.toggle('border-transparent', !on); b.classList.toggle('text-slate-500', !on); b.classList.toggle('hover:text-slate-800', !on);
                 b.setAttribute('aria-selected', on);
             });
             document.getElementById('tab-guide').style.display = name === 'guide' ? '' : 'none';   // sm:block would beat « hidden »
@@ -204,8 +162,7 @@
             const total = ix.themes.length * 60, n = TCF.practised().size;
             $('prog-bar').style.width = Math.min(100, n / total * 100).toFixed(1) + '%';
             $('prog-text').textContent = n ? `${n} of ${total.toLocaleString('en')} questions practised` : `${total.toLocaleString('en')} questions to practise. Start with any task below.`;
-            $('themes').innerHTML = ix.themes.map(t => `<a href="writing.html?view=task&theme=${encodeURIComponent(t.slug)}" class="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-sm">
-                <span aria-hidden="true">${t.emoji}</span><span class="font-semibold text-slate-900" lang="fr">${escapeHtml(t.fr)}</span><span class="text-slate-400">${escapeHtml(t.en)}</span></a>`).join('');
+            $('themes').innerHTML = ix.themes.map(t => `<a href="writing.html?view=task&theme=${encodeURIComponent(t.slug)}" ><b lang="fr">${escapeHtml(t.fr)}</b><small>${escapeHtml(t.en)}</small></a>`).join('');
         }).catch(e => { $('prog-text').textContent = e.message; });
     </script>
 </body>

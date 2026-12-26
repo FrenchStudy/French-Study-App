@@ -31,7 +31,7 @@ const CSS = `
 .mp-title{font-weight:900;font-size:var(--fs-xl);color:#0f172a}
 .mp-modes{display:flex;gap:4px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:4px}
 .mp-modes button{font-weight:700;font-size:var(--fs-sm);color:#475569;background:transparent;border:0;border-radius:9px;padding:8px 12px;min-height:40px;cursor:pointer}
-.mp-modes button[aria-pressed="true"]{background:#4f46e5;color:#fff}
+.mp-modes button[aria-pressed="true"]{background:#0b5d46;color:#fff}
 .mp-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 @media (max-width:1023px){.mp-grid{grid-template-columns:minmax(0,1fr)}}
 .mp-scene{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px}
@@ -53,33 +53,33 @@ const CSS = `
 .mp-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;display:grid;gap:10px}
 @media (min-width:1024px){.mp-card{position:sticky;top:12px}}
 @media (max-width:1023px){.mp-card{position:sticky;bottom:8px;z-index:5;box-shadow:0 -6px 24px rgba(15,23,42,.18);max-height:46vh;overflow:auto;padding:12px;gap:8px}.mp-card .mp-big{font-size:var(--fs-2xl)}}
-.mp-eyebrow{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4f46e5}
+.mp-eyebrow{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0b5d46}
 .mp-big{font-size:var(--fs-3xl);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
 .mp-en{font-size:var(--fs-lg);font-weight:700;color:#047857}
-.mp-link{background:#eef2ff;border-radius:12px;padding:10px 12px;color:#1e293b}
+.mp-link{background:#e6f2ec;border-radius:12px;padding:10px 12px;color:#1e293b}
 .mp-hook{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;color:#1e293b;font-size:var(--fs-base)}
 .mp-row{display:flex;flex-wrap:wrap;gap:8px}
 .mp-btn{font-weight:700;font-size:var(--fs-base);border:1px solid #e2e8f0;background:#fff;color:#0f172a;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
-.mp-btn.pri{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.mp-btn.pri{background:#0b5d46;border-color:#0b5d46;color:#fff}
 .mp-btn:disabled{opacity:.45;cursor:default}
 .mp-muted{font-size:var(--fs-sm);color:#64748b}
 .mp-fb{font-weight:700}.mp-fb.ok{color:#047857}.mp-fb.no{color:#be123c}
 .mp-m{color:#0369a1}.mp-f{color:#e11d48}
-.mp-modes button:focus-visible,.mp-btn:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.mp-modes button:focus-visible,.mp-btn:focus-visible{outline:3px solid #1f8a5b;outline-offset:2px}
 .mp-spot{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:8px 4px;cursor:pointer;font:inherit;color:inherit;min-height:124px;transition:border-color .15s,background .15s,transform .15s}
-.mp-spot:hover{border-color:#a5b4fc}
+.mp-spot:hover{border-color:#7fb9a3}
 .mp-spot,.mp-tag{scroll-margin-top:84px}
-.mp-spot:focus-visible,.mp-tag:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.mp-spot:focus-visible,.mp-tag:focus-visible{outline:3px solid #1f8a5b;outline-offset:2px}
 .mp-spot img{width:64px;height:64px;object-fit:contain;display:block}
 .mp-spot img.mp-flag{width:60px;height:45px;margin:9px 2px 10px;border-radius:6px;box-shadow:0 0 0 1px rgba(15,23,42,.12),0 3px 8px rgba(15,23,42,.18)}
 .mp-spot .em{font-size:46px;line-height:64px;height:64px;display:block}
 .mp-spot .ar{font-size:var(--fs-xs);color:#64748b;min-height:15px;line-height:15px}
 .mp-spot .wd{font-size:var(--fs-base);font-weight:800;line-height:1.15;text-align:center;color:#0f172a;overflow-wrap:anywhere}
 .mp-spot .wd.m,.mp-tag.m{color:#0369a1}.mp-spot .wd.f,.mp-tag.f{color:#e11d48}
-.mp-spot.on{border-color:#4f46e5;background:#eef2ff;transform:scale(1.04)}
+.mp-spot.on{border-color:#0b5d46;background:#e6f2ec;transform:scale(1.04)}
 .mp-spot.right{border-color:#059669;background:#ecfdf5}.mp-spot.wrong{border-color:#e11d48;background:#fff1f2}
 .mp-tag{font:inherit;font-weight:800;font-size:var(--fs-sm);border:2px solid #cbd5e1;background:#f1f5f9;color:#0f172a;border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer}
-.mp-tag.on{border-color:#4f46e5;background:#eef2ff}.mp-tag.right{border-color:#059669}.mp-tag.wrong{border-color:#e11d48}
+.mp-tag.on{border-color:#0b5d46;background:#e6f2ec}.mp-tag.right{border-color:#059669}.mp-tag.wrong{border-color:#e11d48}
 .mp-quiz .mp-spot:not(.done) .ar,.mp-quiz .mp-spot:not(.done) .wd,.mp-quiz .mp-tag:not(.done) .lbl{visibility:hidden}
 .mp-quiz .mp-tag:not(.done)::after{content:'?';font-weight:900;color:#64748b}
 @media (max-width:640px){.mp-spot{min-height:112px;padding:6px 2px}.mp-spot img{width:56px;height:56px}.mp-spot .em{font-size:40px;line-height:56px;height:56px}.mp-spot .wd{font-size:var(--fs-sm)}}
@@ -234,7 +234,7 @@ function mount(root, themeId, deckWords, opts = {}) {
         if (walking && autoTimer) clearTimeout(autoTimer);   // a tap on the picture replaces the pending step
         const auto = walking && autoTimer !== null;
         card.innerHTML = wordHtml(it) + `<div class="mp-row">
-            <button type="button" class="mp-btn" data-a="say">🔊 Listen</button>
+            <button type="button" class="mp-btn" data-a="say"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button>
             ${walking ? `<button type="button" class="mp-btn" data-a="prev" ${i === 0 ? 'disabled' : ''}>← Back</button>
                          <button type="button" class="mp-btn pri" data-a="next">${i === order.length - 1 ? 'Finish' : 'Next →'}</button>` : ''}
             </div>${walking ? `<div class="mp-row"><button type="button" class="mp-btn" data-a="auto" aria-pressed="${auto}">${auto ? (window.MEDIA_ICON ? MEDIA_ICON.pause(16) + ' Pause' : 'Pause') : (window.MEDIA_ICON ? MEDIA_ICON.play(16) + ' Play the walk' : '▶ Play the walk')}</button></div>
@@ -292,7 +292,7 @@ function mount(root, themeId, deckWords, opts = {}) {
             const g = spots.get(it); g.classList.add('right', 'done');
             say(it.w.fr);
             card.innerHTML = wordHtml(it) + `<p class="mp-fb ok">${first ? 'Right first time!' : 'Found it.'}</p>
-                <div class="mp-row"><button type="button" class="mp-btn" data-a="say">🔊 Listen</button><button type="button" class="mp-btn pri" data-a="next">Next →</button></div>
+                <div class="mp-row"><button type="button" class="mp-btn" data-a="say"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button><button type="button" class="mp-btn pri" data-a="next">Next →</button></div>
                 <p class="mp-muted">Score ${quiz.score} · ${quiz.k + 1} of ${quiz.list.length}</p>`;
             card.querySelector('[data-a="say"]').addEventListener('click', () => say(it.w.fr));
             card.querySelector('[data-a="next"]').addEventListener('click', () => { g.classList.remove('right'); quiz.k++; ask(); });

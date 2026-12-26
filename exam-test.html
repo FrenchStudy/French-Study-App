@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Timed exam - Apprendre le Français</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b5d46">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,14 +19,15 @@
     <script src="js/ai.js"></script>
     <script src="js/tcf.js"></script>
     <script src="js/nclc.js"></script>
+    <script src="js/result-card.js"></script>
 </head>
-<body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
+<body class="nx-app nx-is-exam h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
     <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
 
     <main id="scroller" class="flex-1 overflow-y-auto">
         <div class="max-w-5xl mx-auto px-4 py-5 space-y-4">
-            <a href="exam.html" id="back" class="inline-flex items-center min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← Exam guide</a>
+            <a href="exam.html" id="back" class="nx-back inline-flex items-center">← Mock exams</a>
             <div id="app" class="space-y-4"></div>
         </div>
     </main>
@@ -59,8 +60,9 @@
         get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } },
         set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
     };
-    const btn = (cls) => `inline-flex items-center justify-center min-h-[48px] px-5 font-bold rounded-xl ${cls}`;
-    const card = 'bg-white border border-slate-200 rounded-2xl p-4';
+    const btn = (cls) => 'nx-btn ' + (/ml-auto/.test(cls) ? 'ml-auto ' : '') + (/bg-white/.test(cls) ? 'nx-line' : /bg-slate-900/.test(cls) ? 'nx-solid' : 'nx-yellow') + ' disabled:opacity-50';
+    const goal = Number(LocalStore.get('nclc_goal', 9)) || 9;   // the student's NCLC goal (Settings)
+    const card = 'nx-card';
     // The same shuffle every time for one question (so going back shows the options in the same order)
     function order(seed) {
         let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
@@ -73,7 +75,7 @@
         left = seconds; onTimeUp = done; clearInterval(timer);
         const tick = () => {
             const el = $('clock');
-            if (el) { el.textContent = fmt(left); el.className = `font-black ${left <= 300 ? 'text-rose-600' : 'text-slate-900'}`; }
+            if (el) { el.textContent = fmt(left); el.className = left <= 300 ? 'text-rose-600' : ''; }
             if (left <= 0) { clearInterval(timer); timer = null; onTimeUp && onTimeUp(true); return; }
             left--;
         };
@@ -85,9 +87,9 @@
     addEventListener('beforeunload', (e) => { if (running) { e.preventDefault(); e.returnValue = ''; } });
 
     const INTRO = {
-        reading: { emoji: '📖', title: 'Reading · timed test', time: 60, lines: ['39 questions, from A1 (short notices) to C2 (essays and literary texts). They get harder as you go.', 'Four answers each, only one is right. No mark is taken off for a wrong answer, so answer every question.', 'You can move between questions and change your answers until the time is up.'] },
-        listening: { emoji: '🎧', title: 'Listening · timed test', time: 35, lines: ['39 questions, from A1 (announcements, short dialogues) to C2 (talks and readings).', 'Read the question and the answers, then play the recording. <b>You hear each recording once</b>, as in the exam.', 'You cannot go back to an earlier question. Four answers each, only one is right; answer every question.'] },
-        writing: { emoji: '✍️', title: 'Writing · timed exam', time: 60, lines: ['The three TCF writing tasks with <b>one 60-minute timer</b>: you decide how to share the time.', 'Task 1: a short message (60–120 words). Task 2: an experience or advice (120–150 words). Task 3: sum up two documents and give your opinion (120–180 words).', 'When you finish, the AI marks each task out of 20, as a TCF examiner would, and shows the NCLC level.'] }
+        reading: { title: 'Reading, timed test', time: 60, lines: ['39 questions, from A1 (short notices) to C2 (essays and literary texts). They get harder as you go.', 'Four answers each, only one is right. No mark is taken off for a wrong answer, so answer every question.', 'You can move between questions and change your answers until the time is up.'] },
+        listening: { title: 'Listening, timed test', time: 35, lines: ['39 questions, from A1 (announcements, short dialogues) to C2 (talks and readings).', 'Read the question and the answers, then play the recording. <b>You hear each recording once</b>, as in the exam.', 'You cannot go back to an earlier question. Four answers each, only one is right; answer every question.'] },
+        writing: { title: 'Writing, timed exam', time: 60, lines: ['The three TCF writing tasks with <b>one 60-minute timer</b>: you decide how to share the time.', 'Task 1: a short message (60–120 words). Task 2: an experience or advice (120–150 words). Task 3: sum up two documents and give your opinion (120–180 words).', 'When you finish, the AI marks each task out of 20, as a TCF examiner would, and shows the NCLC level.'] }
     };
     function intro() {
         const I = INTRO[part];
@@ -95,26 +97,25 @@
         const past = all.slice(0, 3);
         if (part !== 'writing' && !chosen) chosen = pickSet();
         const setInfo = (id) => { const t = all.find(x => x.set === id); return t ? `Last: ${t.score}/699 · ≈ ${NCLC.label(t.nclc)}` : 'Not taken yet'; };
-        const chooser = part === 'writing' ? '' : `<div class="space-y-2"><h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Choose a test</h2>
+        const chooser = part === 'writing' ? '' : `<div class="space-y-2"><h2 class="text-xl">Choose a test</h2>
                 <div class="grid sm:grid-cols-3 gap-2" role="radiogroup">${SETS[part].map(id => `<button type="button" data-set="${id}" role="radio" aria-checked="${id === chosen}"
-                    class="text-left min-h-[56px] px-3 py-2 rounded-xl border ${id === chosen ? 'bg-indigo-50 border-indigo-500' : 'bg-white border-slate-200 hover:border-indigo-300'}">
-                    <span class="block font-bold text-slate-900">Test ${setNo(id)}</span><span class="block text-xs text-slate-500">${setInfo(id)}</span></button>`).join('')}</div></div>`;
+                    class="nx-opt ${id === chosen ? 'nx-on' : ''}">
+                    <span class="block text-lg font-bold">Test ${setNo(id)}</span><span class="block text-sm font-normal text-slate-500">${setInfo(id)}</span></button>`).join('')}</div></div>`;
         app.innerHTML = `
-            <div><h1 class="text-2xl font-black text-slate-900">${I.emoji} ${I.title}</h1>
-            <p class="text-sm text-slate-500 mt-1">TCF Canada format · ${I.time} minutes</p></div>
+            <section class="nx-hero nx-hero-s nx-t-${part}"><span class="font-semibold">TCF Canada format, ${I.time} minutes</span><h1>${I.title}</h1><img src="icons/art/${part}.svg" alt=""></section>
             <section class="${card} space-y-3">
-                <ul class="space-y-2 text-base text-slate-700">${I.lines.map(l => `<li class="flex gap-2"><span class="text-indigo-500">•</span><span>${l}</span></li>`).join('')}</ul>
+                <ul class="space-y-2 text-base text-slate-700">${I.lines.map(l => `<li class="flex gap-2"><span class="text-indigo-500" aria-hidden="true">✓</span><span>${l}</span></li>`).join('')}</ul>
                 ${part === 'listening' ? '<p id="voice-note" class="hidden text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2"></p>' : ''}
                 ${part !== 'writing' ? `<p class="text-sm text-slate-500">Your score is an <b>estimate</b>: the app counts each question with the points usually given to its level (3 for A1 up to 33 for C2, 699 in all), then reads the NCLC level from IRCC's table. The real test is marked by France Éducation international. These tests are original practice material; the app is not affiliated with France Éducation international or IRCC.</p>` : '<p class="text-sm text-slate-500">Have a quiet hour. Your texts are saved on this device while you write.</p>'}
                 ${chooser}
                 ${part === 'writing' && store.get('writing_exam', null) ? `<p class="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">You have an exam in progress. Start goes back to it, with the time that was left.</p>` : ''}
                 <div class="flex flex-wrap gap-2 pt-1">
-                    <button id="start" type="button" class="${btn('bg-indigo-600 hover:bg-indigo-700 text-white')}">▶ Start the ${I.time}-minute ${part === 'writing' ? 'exam' : 'test'}</button>
+                    <button id="start" type="button" class="${btn('bg-indigo-600 hover:bg-indigo-700 text-white')}">Start the ${I.time}-minute ${part === 'writing' ? 'exam' : 'test'}</button>
                     ${part === 'writing' && store.get('writing_exam', null) ? `<button id="restart" type="button" class="${btn('bg-white border border-slate-200 hover:border-indigo-300 text-slate-700')}">New questions</button>` : ''}
                 </div>
             </section>
-            ${past.length ? `<section class="${card} space-y-2"><h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Your last results</h2>
-                ${past.map(t => `<div class="flex flex-wrap items-center gap-2 text-sm"><span class="text-slate-500">${new Date(t.at).toLocaleDateString()}</span><span class="font-semibold text-slate-700">Test ${setNo(t.set)}</span><b>${t.score}/699</b><span class="text-slate-500">${t.correct}/${t.total} right</span><span class="text-xs font-bold ${NCLC.tone(t.nclc)} px-2 py-0.5 rounded-full">≈ ${NCLC.label(t.nclc)}</span></div>`).join('')}
+            ${past.length ? `<section class="${card} space-y-2"><h2 class="text-xl">Your last results</h2>
+                ${past.map(t => `<div class="flex flex-wrap items-center gap-2 text-sm"><span class="text-slate-500">${new Date(t.at).toLocaleDateString()}</span><span class="font-semibold text-slate-700">Test ${setNo(t.set)}</span><b>${t.score}/699</b><span class="text-slate-500">${t.correct}/${t.total} right</span><span class="nx-tag nx-t-${part}">≈ ${NCLC.label(t.nclc)}</span></div>`).join('')}
                 <p class="text-xs text-slate-500">Taking the same test again shows the questions you remember, not your level: try a test you haven't taken.</p></section>` : ''}`;
         $('start').onclick = () => part === 'writing' ? startWriting(false) : startQuiz();
         app.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { chosen = b.dataset.set; intro(); });
@@ -141,33 +142,32 @@
         const q = test.questions[at], n = at + 1, ord = qOrder(at), listen = part === 'listening';
         const done = answers.filter(a => a !== null).length;
         app.innerHTML = `
-            <div class="sticky top-0 z-10 py-2 bg-slate-100 flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span class="text-sm font-bold text-slate-900">Question ${n} / ${test.questions.length}</span>
-                <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${levelOf(n)}</span>
+            <div class="sticky top-0 z-10 py-2 nx-ground flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span class="text-lg font-bold">Question ${n} / ${test.questions.length}</span>
+                <span class="nx-tag nx-t-${part}">${levelOf(n)}</span>
                 <span class="text-sm text-slate-500">${done} answered</span>
-                <span class="ml-auto text-sm text-slate-500">⏱️ <b id="clock" class="font-black text-slate-900">${fmt(left)}</b></span>
+                <span class="ml-auto text-lg nx-clock"><b id="clock">${fmt(left)}</b></span>
             </div>
             ${listen ? `<section class="${card} flex flex-wrap items-center gap-3">
-                    <button id="play" type="button" ${played[at] ? 'disabled' : ''} class="${btn('bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white')}">${played[at] ? '✓ Heard' : '▶ Play the recording'}</button>
+                    <button id="play" type="button" ${played[at] ? 'disabled' : ''} class="${btn('bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white')}">${played[at] ? '✓ Heard' : 'Play the recording'}</button>
                     <span id="play-note" class="text-sm text-slate-500">${played[at] ? 'You have heard this recording.' : `${escapeHtml(q.kind)} · you can play it once.`}</span>
                 </section>`
                 : `<section class="${card} space-y-2"><span class="text-xs font-bold uppercase tracking-wide text-slate-500">${escapeHtml(q.kind)}</span>
-                    <div lang="fr" class="text-base text-slate-900 leading-relaxed whitespace-pre-line">${escapeHtml(q.doc)}</div></section>`}
+                    <div lang="fr" class="text-lg leading-relaxed whitespace-pre-line">${escapeHtml(q.doc)}</div></section>`}
             <section class="${card} space-y-3">
-                <h2 lang="fr" class="font-bold text-slate-900">${escapeHtml(q.q)}</h2>
+                <h2 lang="fr" class="text-xl">${escapeHtml(q.q)}</h2>
                 <div class="grid gap-2" role="radiogroup">${ord.map((k, j) => `<button type="button" data-opt="${k}" role="radio" aria-checked="${answers[at] === k}"
-                    class="text-left flex items-start gap-3 min-h-[48px] px-3 py-2.5 rounded-xl border ${answers[at] === k ? 'bg-indigo-50 border-indigo-500' : 'bg-white border-slate-200 hover:border-indigo-300'}">
-                    <span class="shrink-0 w-6 h-6 rounded-full ${answers[at] === k ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'} text-sm font-bold flex items-center justify-center">${'ABCD'[j]}</span>
-                    <span lang="fr" class="text-base text-slate-800 mt-0.5">${escapeHtml(q.o[k])}</span></button>`).join('')}</div>
+                    class="nx-opt flex items-start gap-3 ${answers[at] === k ? 'nx-on' : ''}">
+                    <span class="nx-abc">${'ABCD'[j]}</span><span lang="fr">${escapeHtml(q.o[k])}</span></button>`).join('')}</div>
             </section>
             <div class="flex flex-wrap items-center gap-2">
-                ${!listen && at > 0 ? `<button id="prev" type="button" class="${btn('bg-white border border-slate-200 hover:border-indigo-300 text-slate-700')}">← Previous</button>` : ''}
-                ${at < test.questions.length - 1 ? `<button id="next" type="button" class="${btn('bg-slate-900 hover:bg-slate-700 text-white')}">Next →</button>` : ''}
+                ${!listen && at > 0 ? `<button id="prev" type="button" class="${btn('bg-white border border-slate-200 hover:border-indigo-300 text-slate-700')}">Previous</button>` : ''}
+                ${at < test.questions.length - 1 ? `<button id="next" type="button" class="${btn('bg-slate-900 hover:bg-slate-700 text-white')}">Next</button>` : ''}
                 <button id="finish" type="button" class="${btn('ml-auto bg-white border border-slate-200 hover:border-indigo-300 text-slate-700')}">Finish the test</button>
             </div>
             <div id="confirm" class="hidden ${card} border-rose-200 space-y-2"></div>
-            ${!listen ? `<section class="${card} space-y-2"><h2 class="text-xs font-bold uppercase tracking-wide text-slate-500">Go to a question</h2>
-                <div class="flex flex-wrap gap-1.5">${test.questions.map((_, i) => `<button type="button" data-go="${i}" class="w-10 min-h-[40px] rounded-lg text-sm font-bold border ${i === at ? 'bg-indigo-600 border-indigo-600 text-white' : answers[i] !== null ? 'bg-indigo-50 border-indigo-200 text-indigo-800' : 'bg-white border-slate-200 text-slate-500'}">${i + 1}</button>`).join('')}</div></section>` : ''}`;
+            ${!listen ? `<section class="${card} space-y-2"><h2 class="text-xl">Go to a question</h2>
+                <div class="flex flex-wrap gap-1.5">${test.questions.map((_, i) => `<button type="button" data-go="${i}" class="w-10 min-h-[40px] rounded-lg text-sm font-bold border ${i === at ? 'bg-indigo-600 border-indigo-600 text-white' : answers[i] !== null ? 'bg-indigo-50 border-indigo-400 text-indigo-800' : 'bg-white border-slate-200 text-slate-500'}">${i + 1}</button>`).join('')}</div></section>` : ''}`;
         app.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => { answers[at] = Number(b.dataset.opt); drawQuestion(); });
         app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { at = Number(b.dataset.go); drawQuestion(); });
         if ($('prev')) $('prev').onclick = () => { at--; drawQuestion(); };
@@ -183,7 +183,7 @@
         };
         if ($('play')) $('play').onclick = () => {
             played[at] = true;
-            $('play').disabled = true; $('play').textContent = '🔊 Playing…';
+            $('play').disabled = true; $('play').textContent = 'Playing…';
             $('play-note').textContent = 'Listen carefully: once only.';
             const i = at;
             playLines(q.lines, () => { if (at === i && $('play')) { $('play').textContent = '✓ Heard'; $('play-note').textContent = 'You have heard this recording.'; } });
@@ -244,28 +244,27 @@
         qs.forEach((q, i) => { const ok = answers[i] === 0, l = levelOf(i + 1); band[l][1]++; if (ok) { correct++; score += NCLC.points(i + 1); band[l][0]++; } });
         const row = NCLC.saveTest(part, test.id, { correct, total: qs.length, score });
         if (typeof Activity !== 'undefined') try { Activity.record(); } catch (e) {}
-        const n = row.nclc, need = part === 'listening' ? 458 : 453;
+        const n = row.nclc, need = NCLC.need(part, goal), cols = [4, 5, 6, 7, 8, 9, 10], C = part === 'listening' ? '#7db4f5' : '#7fddb0';
         app.innerHTML = `
-            <div><h1 class="text-2xl font-black text-slate-900">${INTRO[part].emoji} Your result</h1>
-            ${timeUp ? '<p class="text-sm text-rose-700 font-semibold mt-1">Time is up.</p>' : ''}</div>
-            <section class="${card} flex flex-wrap items-center gap-4">
-                <div class="w-16 h-16 rounded-2xl ${NCLC.tone(n)} flex flex-col items-center justify-center"><span class="text-xs font-bold">≈ NCLC</span><span class="text-2xl font-black leading-none">${n >= 10 ? '10+' : n >= 4 ? n : '<4'}</span></div>
-                <div class="min-w-0 flex-1 space-y-1">
-                    <p class="text-lg font-black text-slate-900">${score} / 699 <span class="text-base font-semibold text-slate-500">· ${correct} of ${qs.length} right</span></p>
-                    <p class="text-sm text-slate-700">${n >= 7 ? `Above the NCLC 7 line (${need}).` : `NCLC 7 starts at <b>${need}</b> in ${part}: ${need - score} points to go.`}</p>
-                    <p class="text-xs text-slate-500">An estimate: the questions are counted with the usual TCF points per level, and the level is read from IRCC's table for TCF Canada.</p>
+            <section class="nx-score nx-t-${part}">
+                <div class="nx-score-n"><span>Your score</span><b>${score}<small> / 699</small></b><span class="font-semibold">${NCLC.about(n)}</span></div>
+                <div class="min-w-0">
+                    <h1 class="text-2xl lg:text-3xl">${timeUp ? 'Time is up. ' : ''}${correct} of ${qs.length} right</h1>
+                    <div class="nx-scale" aria-hidden="true">${cols.map(c => `<span class="${c === goal ? 'nx-goal' : ''}${c === n ? ' nx-now' : ''}"><i${c <= n ? ` style="background:${C}"` : ''}></i>${c}</span>`).join('')}</div>
+                    <p class="mt-2">${n >= goal ? `At or above your goal: NCLC ${goal} starts at ${need}.` : `The green box is your goal. NCLC ${goal} starts at <b>${need}</b> in ${part}: ${need - score} points to go.`}</p>
+                    <p class="text-sm mt-1">An estimate: the questions are counted with the usual TCF points per level, and the level is read from IRCC's table for TCF Canada.</p>
                 </div>
             </section>
-            <section class="${card} space-y-2"><h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">By level</h2>
+            <section class="${card} space-y-2"><h2 class="text-xl">By level</h2>
                 <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">${LEVELS.map(l => { const [ok, all] = band[l]; return `<div class="rounded-xl bg-slate-50 border border-slate-100 p-2 text-center">
                     <div class="text-xs font-bold text-slate-500">${l}</div><div class="text-lg font-black ${ok === all ? 'text-emerald-700' : ok / all >= 0.5 ? 'text-slate-900' : 'text-rose-700'}">${ok}/${all}</div></div>`; }).join('')}</div>
-                <p class="text-sm text-slate-600">${(() => { const weak = LEVELS.find(l => band[l][0] / band[l][1] < 0.6); return weak ? `Your points start slipping at <b>${weak}</b>. For NCLC 7 you need nearly every question up to B2, plus two or three at C1.` : 'Strong at every level. Bravo !'; })()}</p>
+                <p class="text-sm text-slate-600">${(() => { const weak = LEVELS.find(l => band[l][0] / band[l][1] < 0.6); return weak ? `Your points start slipping at <b>${weak}</b>. For NCLC ${goal} you need nearly every question up to B2${goal >= 9 ? ', and about half of the C1 and C2 ones' : ', plus two or three at C1'}.` : 'Strong at every level. Bravo !'; })()}</p>
             </section>
             <div class="flex flex-wrap gap-2">
-                <a href="exam.html" class="${btn('bg-indigo-600 hover:bg-indigo-700 text-white')}">See your four skills</a>
+                <a href="progress.html" class="${btn('bg-indigo-600 hover:bg-indigo-700 text-white')}">See your four skills</a>
                 <a href="${part}.html" class="${btn('bg-white border border-slate-200 hover:border-indigo-300 text-slate-700')}">Practise in ${part === 'reading' ? 'Reading' : 'Listening'}</a>
             </div>
-            <section class="space-y-2"><h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Check your answers</h2>
+            <section class="space-y-2"><h2 class="text-xl">Check your answers</h2>
                 ${qs.map((q, i) => { const a = answers[i], ok = a === 0; return `<details class="${card} group">
                     <summary class="list-none cursor-pointer flex items-start gap-3 [&::-webkit-details-marker]:hidden">
                         <span class="shrink-0 w-6 h-6 rounded-full ${ok ? 'bg-emerald-500' : 'bg-rose-400'} text-white text-sm font-black flex items-center justify-center">${ok ? '✓' : '✗'}</span>
@@ -273,7 +272,7 @@
                         <span class="shrink-0 text-sm font-semibold text-indigo-600 group-open:hidden">Show</span></summary>
                     <div class="pt-3 space-y-2 text-sm">
                         <p lang="fr" class="text-base text-slate-800 leading-relaxed whitespace-pre-line bg-slate-50 rounded-xl p-3">${q.doc ? escapeHtml(q.doc) : q.lines.map(([w, t]) => `<b>${w === 'f' ? 'Femme' : w === 'm' ? 'Homme' : 'Annonce'} :</b> ${escapeHtml(t)}`).join('\n')}</p>
-                        ${q.lines ? `<button type="button" data-replay="${i}" class="min-h-[36px] px-2.5 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg">🔊 Listen again</button>` : ''}
+                        ${q.lines ? `<button type="button" data-replay="${i}" class="min-h-[36px] px-2.5 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen again</button>` : ''}
                         ${!ok ? `<p class="text-rose-700">Your answer: <span lang="fr">${a === null ? '(none)' : escapeHtml(q.o[a])}</span></p>` : ''}
                         <p class="text-emerald-700 font-semibold">Right answer: <span lang="fr">${escapeHtml(q.o[0])}</span></p>
                         <p class="text-slate-600">${escapeHtml(q.why)}</p>
@@ -314,22 +313,22 @@
     function drawWriting() {
         const t = wTasks[wAt], range = t.words;
         app.innerHTML = `
-            <div class="sticky top-0 z-10 py-2 bg-slate-100 flex flex-wrap items-center gap-2">
+            <div class="sticky top-0 z-10 py-2 nx-ground flex flex-wrap items-center gap-2">
                 ${wTasks.map((x, i) => { const n = countWords(wx.texts[i]); return `<button type="button" data-wtask="${i}" class="min-h-[40px] px-3 rounded-xl text-sm font-semibold border ${i === wAt ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-300'}">Task ${i + 1} <span data-wn="${i}" class="text-xs font-medium ${i === wAt ? 'text-indigo-100' : 'text-slate-400'}">${n} words</span></button>`; }).join('')}
-                <span class="ml-auto text-sm text-slate-500">⏱️ <b id="clock" class="font-black text-slate-900">${fmt(left)}</b></span>
+                <span class="ml-auto text-lg nx-clock"><b id="clock">${fmt(left)}</b></span>
             </div>
             <section class="${card} space-y-2">
-                <div class="flex flex-wrap items-baseline gap-2"><span class="text-xs font-bold uppercase tracking-wide text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${escapeHtml(t.type)}</span><span class="text-sm text-slate-500">${range[0]}–${range[1]} words</span></div>
-                <h2 lang="fr" class="font-black text-slate-900">${escapeHtml(t.title)}</h2>
-                <p lang="fr" class="text-base text-slate-900 leading-relaxed whitespace-pre-line">${escapeHtml(t.fr)}</p>
+                <div class="flex flex-wrap items-baseline gap-2"><span class="nx-tag nx-t-writing">${escapeHtml(t.type)}</span><span class="text-sm text-slate-500">${range[0]}–${range[1]} words</span></div>
+                <h2 lang="fr" class="text-2xl">${escapeHtml(t.title)}</h2>
+                <p lang="fr" class="text-lg leading-relaxed whitespace-pre-line">${escapeHtml(t.fr)}</p>
             </section>
             <section class="${card} space-y-2">
                 <textarea id="wtext" rows="12" lang="fr" spellcheck="false" placeholder="Écrivez votre texte ici…" class="block w-full p-3 text-base leading-relaxed text-slate-900 bg-slate-50 border border-slate-200 rounded-xl resize-y focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(wx.texts[wAt])}</textarea>
                 <p id="wcount" class="text-sm text-slate-500"></p>
             </section>
             <div class="flex flex-wrap items-center gap-2">
-                ${wAt < 2 ? `<button id="wnext" type="button" class="${btn('bg-slate-900 hover:bg-slate-700 text-white')}">Task ${wAt + 2} →</button>` : ''}
-                <button id="wfinish" type="button" class="${btn('ml-auto bg-indigo-600 hover:bg-indigo-700 text-white')}">✨ Finish and get my marks</button>
+                ${wAt < 2 ? `<button id="wnext" type="button" class="${btn('bg-slate-900 hover:bg-slate-700 text-white')}">Task ${wAt + 2}</button>` : ''}
+                <button id="wfinish" type="button" class="${btn('ml-auto bg-indigo-600 hover:bg-indigo-700 text-white')}">Finish and get my marks</button>
             </div>
             <div id="confirm" class="hidden ${card} space-y-2"></div>`;
         const ta = $('wtext');
@@ -362,7 +361,8 @@ Reply with JSON only:
  "strengths": ["up to 3 short points in English"],
  "corrections": [{"wrong": "the exact words copied from the student's text", "right": "the corrected French", "why": "one short explanation in simple English", "type": "grammar|spelling|agreement|conjugation|vocabulary|punctuation|style"}],
  "checklist": [true/false for each checklist item, in order],
- "corrected": "the whole text corrected, keeping the student's ideas and level"}
+ "corrected": "the whole text corrected, keeping the student's ideas and level",
+${ResultCard.JSON_PARTS}}
 Only list real mistakes, at most 12, in the order they appear. "wrong" must be copied exactly from the text, as short as possible (a few words).` },
             { role: 'user', content: `Task: ${task.fr}\nChecklist: ${JSON.stringify(task.include)}\nTarget length: ${task.words[0]}-${task.words[1]} words.\n\nStudent's text:\n${text}` }
         ], { json: true, temperature: 0.2, feature: 'writing-check' });
@@ -376,7 +376,7 @@ Only list real mistakes, at most 12, in the order they appear. "wrong" must be c
         const box = $(`wr-${i}`), n = NCLC.from20(fb.score);
         box.className = `${card} space-y-2 text-sm`;
         box.innerHTML = `${head}
-            <p class="text-base"><b class="text-slate-900">${fb.score}/20</b> <span class="text-xs font-bold ${NCLC.tone(n)} px-2 py-0.5 rounded-full">≈ ${NCLC.label(n)}</span>${fb.level ? ` <span class="text-slate-500">· about ${escapeHtml(fb.level)}</span>` : ''}</p>
+            <p class="text-xl"><b>${fb.score}/20</b> <span class="nx-tag nx-t-writing">${NCLC.label(n)}</span>${fb.level ? ` <span class="text-slate-500">· about ${escapeHtml(fb.level)}</span>` : ''}</p>
             <p class="text-slate-700">${escapeHtml(fb.summary || '')}</p>
             <a href="writing.html?task=${encodeURIComponent(t.id)}" class="inline-flex items-center min-h-[40px] font-semibold text-indigo-700 hover:underline">See your text corrected →</a>`;
         return fb.score;
@@ -384,13 +384,13 @@ Only list real mistakes, at most 12, in the order they appear. "wrong" must be c
     async function finishWriting(timeUp) {
         stopClock(); running = false;
         wx.left = 0; store.set(W_KEY, wx);
-        app.innerHTML = `<div><h1 class="text-2xl font-black text-slate-900">✍️ Your marks</h1>${timeUp ? '<p class="text-sm text-rose-700 font-semibold mt-1">Time is up: your texts were handed in.</p>' : ''}</div>
+        app.innerHTML = `<div><h1 class="text-3xl">Your marks</h1>${timeUp ? '<p class="text-sm text-rose-700 font-semibold mt-1">Time is up: your texts were handed in.</p>' : ''}</div>
             <div id="wres" class="space-y-3">${wTasks.map((t, i) => `<section id="wr-${i}" class="${card} text-sm text-indigo-600 animate-pulse">Marking task ${i + 1}…</section>`).join('')}</div>
             <div id="wsum"></div>`;
         const results = store.get('writing_results', {});
         const scores = await Promise.all(wTasks.map(async (t, i) => {
             const text = String(wx.texts[i] || '').trim(), box = $(`wr-${i}`);
-            const head = `<div class="flex flex-wrap items-baseline gap-2"><span class="text-xs font-bold uppercase tracking-wide text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">Task ${i + 1}</span><b lang="fr" class="text-slate-900">${escapeHtml(t.title)}</b><span class="text-slate-500">${countWords(text)} words</span></div>`;
+            const head = `<div class="flex flex-wrap items-baseline gap-2"><span class="nx-tag nx-t-writing">Task ${i + 1}</span><b lang="fr" class="text-slate-900">${escapeHtml(t.title)}</b><span class="text-slate-500">${countWords(text)} words</span></div>`;
             const prev = results[t.id];
             if (prev && prev.timed && prev.text === text && prev.feedback) return showMark(i, t, head, prev.feedback);   // already marked (a retry)
             if (countWords(text) < 5) { box.className = `${card} space-y-1 text-sm`; box.innerHTML = `${head}<p class="text-rose-700">Nothing written: 0/20.</p>`; return 0; }
@@ -412,12 +412,11 @@ Only list real mistakes, at most 12, in the order they appear. "wrong" must be c
         if (ok.length === 3) {
             // TCF writing gives one mark /20 for the whole paper: here, the average of the three tasks
             const avg = Math.round(ok.reduce((a, b) => a + b, 0) / 3), n = NCLC.from20(avg);
-            $('wsum').innerHTML = `<section class="${card} flex flex-wrap items-center gap-4">
-                <div class="w-16 h-16 rounded-2xl ${NCLC.tone(n)} flex flex-col items-center justify-center"><span class="text-xs font-bold">≈ NCLC</span><span class="text-2xl font-black leading-none">${n >= 10 ? '10+' : n >= 4 ? n : '<4'}</span></div>
-                <div class="min-w-0 flex-1 space-y-1"><p class="text-lg font-black text-slate-900">About ${avg}/20 for the paper</p>
-                <p class="text-sm text-slate-700">${avg >= 10 ? 'At or above the NCLC 7 line (10/20).' : `NCLC 7 starts at <b>10/20</b>.`}</p>
-                <p class="text-xs text-slate-500">The real exam gives one mark for the three tasks together; here it is the average of the AI's three marks.</p></div></section>
-                <div class="flex flex-wrap gap-2 pt-1"><a href="exam.html" class="${btn('bg-indigo-600 hover:bg-indigo-700 text-white')}">See your four skills</a></div>`;
+            const need = NCLC.need('writing', goal);
+            $('wsum').innerHTML = `<section class="nx-score nx-t-writing"><div class="nx-score-n"><span>For the paper</span><b>${avg}<small> / 20</small></b><span class="font-semibold">${NCLC.about(n)}</span></div>
+                <div class="min-w-0"><h2>${avg >= need ? `At or above your goal, NCLC ${goal}.` : `NCLC ${goal} starts at ${need}/20.`}</h2>
+                <p class="mt-2">The real exam gives one mark for the three tasks together; here it is the average of the AI's three marks.</p></div></section>
+                <div class="flex flex-wrap gap-2 pt-1"><a href="progress.html" class="${btn('bg-indigo-600 hover:bg-indigo-700 text-white')}">See your four skills</a></div>`;
             store.set(W_KEY, null);
         } else {
             $('wsum').innerHTML = `<button id="wretry" type="button" class="${btn('bg-indigo-600 hover:bg-indigo-700 text-white')}">Try the marking again</button>`;

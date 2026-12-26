@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My progress - Apprendre le Français</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b5d46">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Français">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/look.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.104.0"></script>
+    <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
+    <script src="config.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/tcf.js"></script>
+    <script src="js/nclc.js"></script>
+    <script src="js/lessons-index.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/word-bank.js"></script>
+    <script src="js/by-ear-kit.js"></script>
+</head>
+<body class="nx-app nx-is-progress h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
+
+    <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
+
+    <main id="scroller" class="flex-1 overflow-y-auto">
+        <div class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+            <!-- Your four skills as NCLC levels (js/nclc.js) -->
+            <section class="nx-band nx-pband" aria-labelledby="nclc-title"><div class="min-w-0"><h1 id="nclc-title">My progress</h1><div id="levels" class="nx-lvs"></div></div><div id="first" class="nx-first"></div></section>
+            <p id="nclc-note" class="text-slate-600"></p>
+            <div class="nx-duo">
+                <section class="nx-card space-y-3"><h2 class="text-2xl">Your last answers</h2><div id="last"><p class="text-slate-500 animate-pulse">Loading…</p></div></section>
+                <!-- Words, lessons, exam questions, by level (js/progress.js) -->
+                <section id="progress" class="nx-card space-y-4"></section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const $ = (id) => document.getElementById(id);
+        const S = NCLC.summary(), goal = Number(LocalStore.get('nclc_goal', 9)) || 9, cols = [4, 5, 6, 7, 8, 9, 10];
+        const COLOR = { speaking: '#f4876e', writing: '#f5b82e', listening: '#7db4f5', reading: '#7fddb0' };
+        const SK = [['speaking', 'Speaking', 'speaking.html?mode=questions'], ['writing', 'Writing', 'exam-test.html?part=writing'],
+            ['listening', 'Listening', 'exam-test.html?part=listening'], ['reading', 'Reading', 'exam-test.html?part=reading']];
+        (function drawNclc() {
+            $('levels').innerHTML = `<div class="nx-lv nx-soft" aria-hidden="true"><span>NCLC</span>${cols.map(n => `<span${n === goal ? ' class="nx-goal"' : ''}>${n}</span>`).join('')}</div>` + SK.map(([k, name, href]) => {
+                const n = S[k] ? S[k].nclc : 0;
+                return `<div class="nx-lv"><b>${name}</b>${n < 4 ? `<a class="nx-none" href="${href}">${S[k] ? 'Below NCLC 4: practise' : 'No result yet: start'}</a>`
+                    : `<span class="sr-only">${escapeHtml(NCLC.label(n))}, ${escapeHtml(S[k].detail)}</span>` + cols.map(c => `<i aria-hidden="true"${c <= n ? ` style="background:${COLOR[k]}"` : ''}>${c === n ? c : ''}</i>`).join('')}</div>`;
+            }).join('');
+            const have = SK.filter(([k]) => S[k]), none = SK.find(([k]) => !S[k]);
+            const low = have.length ? have.reduce((a, b) => S[b[0]].nclc < S[a[0]].nclc ? b : a) : null;
+            const box = (title, text, href, label) => `<h2 class="text-xl">${title}</h2><p>${text}</p><a href="${href}" class="nx-btn nx-yellow">${label}</a>`;
+            const gap = low ? goal - S[low[0]].nclc : 0;
+            $('first').innerHTML = !low ? box('See your level', 'Take a timed test, or answer an exam question in each skill.', 'exam.html', 'Choose a test')
+                : gap > 0 ? box(`Work on ${low[1]} first`, `${have.length > 1 ? 'It is your lowest level, ' : 'You are '}${gap} below your goal. You need NCLC ${goal} in all four parts.`, low[2], `Practise ${low[1].toLowerCase()}`)
+                : none ? box(`Try ${none[1]}`, `You have no result in this part yet. You need NCLC ${goal} in all four parts.`, none[2], `Start ${none[1].toLowerCase()}`)
+                : box('All four at your goal', `Every part is at NCLC ${goal} or above. Keep it up until the test day.`, 'exam.html', 'Take a mock exam');
+            $('nclc-note').innerHTML = `${have.map(([k, name]) => `<b>${name}</b>: ${escapeHtml(S[k].detail)}`).join('. ')}${have.length ? '. ' : ''}Writing and speaking use your last three exam-style answers; listening and reading your last timed test. These are estimates, not official results. <a href="settings.html" class="underline font-semibold">Change your goal</a>`;
+        })();
+        // Everything you answered lately, newest first
+        (async () => {
+            const names = {};
+            await Promise.all(['writing', 'speaking'].map(async p => { try { (await (await fetch(`content/tcf/${p}-list.json`)).json()).q.forEach(q => { names[q.id] = q.fr; }); } catch (e) { /* offline: no titles */ } }));
+            (LocalStore.get('writing_own', []) || []).concat(LocalStore.get('speak_tasks', []) || []).forEach(t => { if (t && t.id) names[t.id] = t.title || t.fr; });
+            const rows = [];
+            [['speak_results', 'speaking', 'Speaking', (r, id) => r.exam && id.startsWith('tcf-')], ['writing_results', 'writing', 'Writing', (r, id) => id.startsWith('tcf-')]].forEach(([key, k, name, exam]) =>
+                Object.entries(LocalStore.get(key, {})).forEach(([id, r]) => { if (r && Number.isFinite(r.score)) { const m = /-[SW](\d)\./.exec(id); rows.push({ k, at: r.at || 0, title: names[id] || `${name} question`, what: name + (m ? `, Tâche ${m[1]}` : ''), score: `${r.score} / 20`, n: exam(r, id) ? NCLC.from20(r.score) : null, href: `${k}.html?task=${encodeURIComponent(id)}` }); } }));
+            NCLC.tests().forEach(t => rows.push({ k: t.part, at: t.at, title: `${t.part === 'reading' ? 'Reading' : 'Listening'} test ${Number(String(t.set).split('-')[1]) || 1}`, what: 'Timed test', score: `${t.score} / 699`, n: t.nclc, href: `exam-test.html?part=${t.part}&set=${t.set}` }));
+            rows.sort((a, b) => b.at - a.at);
+            let shown = 6;
+            const draw = () => { $('last').innerHTML = !rows.length ? '<p class="text-slate-600">Nothing yet. Your corrected answers and timed tests appear here.</p>'
+                : rows.slice(0, shown).map(x => `<a href="${x.href}" class="nx-line-row"><span class="nx-ic nx-t-${x.k}"><img src="icons/art/${x.k}.svg" alt="" width="32" height="32"></span><span class="min-w-0"><b>${escapeHtml(x.title)}</b><small>${x.what}${x.at ? ', ' + new Date(x.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : ''}</small></span>
+                    <span class="whitespace-nowrap">${x.score}</span>${x.n === null ? '<span></span>' : `<span class="nx-tag nx-t-${x.k}">${NCLC.label(x.n)}</span>`}</a>`).join('') + (rows.length > shown ? `<button type="button" id="more" class="nx-btn nx-line w-full mt-4">Show more (${rows.length - shown})</button>` : '');
+                if ($('more')) $('more').onclick = () => { shown += 20; draw(); }; };
+            draw();
+        })();
+        // Your progress: drawn now, then again with your level once the profile has loaded
+        (async () => {
+            const el = $('progress');
+            Progress.render(el, (Account.local() || {}).level || 'A1');
+            try { const { profile } = await Account.profile(); if (profile && profile.level) Progress.render(el, profile.level); } catch (e) {}
+        })();
+    </script>
+</body>
+</html>

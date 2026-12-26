@@ -15,7 +15,6 @@
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const SAY = '<svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
     const COLOR = { speaking: '#f4876e', writing: '#f5b82e' };
-    const NEED = { 7: 10, 8: 12, 9: 14, 10: 16 };   // the TCF score (/20) where each NCLC level starts
     const PARTS = [['task', 'Task'], ['vocabulary', 'Vocabulary'], ['grammar', 'Grammar'], ['organisation', 'Organisation']];
     const JSON_PARTS = ` "parts": {"task": 0-5, "vocabulary": 0-5, "grammar": 0-5, "organisation": 0-5} (whole numbers, consistent with the score),
  "work_on": [{"title": "short name in simple English, e.g. Use si with the imparfait", "tip": "one short sentence in simple English: why it helps", "before": "a few of the learner's own words, or empty if it is missing", "after": "the same idea in better French"}] (the 3 changes that would raise the score most)`;
@@ -48,11 +47,11 @@
             ${fb.next_time ? `<h2 class="text-xl ${good.length ? 'mt-4' : ''}">Next time</h2><p class="mt-1">${esc(fb.next_time)}</p>` : ''}</section>` : '';
         box.innerHTML = `
             <section class="nx-score nx-t-${o.skill}" aria-label="Your feedback">
-                <div class="nx-score-n"><span>Your score</span><b>${score}<small> / 20</small></b>${o.tcf ? `<span class="font-semibold">About ${NCLC.label(now)}</span>` : ''}</div>
+                <div class="nx-score-n"><span>Your score</span><b>${score}<small> / 20</small></b>${o.tcf ? `<span class="font-semibold">${NCLC.about(now)}</span>` : ''}</div>
                 <div class="min-w-0">
                     <h2>${esc(fb.summary || 'Your feedback')}</h2>
                     ${o.tcf ? `<div class="nx-scale" aria-hidden="true">${[4, 5, 6, 7, 8, 9, 10].map(n => `<span class="${n === goal ? 'nx-goal' : ''}${n === now ? ' nx-now' : ''}"><i${n <= now ? ` style="background:${C}"` : ''}></i>${n}</span>`).join('')}</div>
-                    <p class="mt-2">The green box is your goal. You need ${NEED[goal] || 14}/20 for ${NCLC.label(goal)}.</p>` : ''}
+                    <p class="mt-2">The green box is your goal. You need ${NCLC.need('writing', goal) || 14}/20 for ${NCLC.label(goal)}.</p>` : ''}
                     ${fb.level ? `<p class="mt-2">Your French here is at about <b>${esc(fb.level)}</b> level.</p>` : ''}
                 </div>
             </section>

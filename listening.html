@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Listening - Apprendre le Français</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b5d46">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,18 +21,19 @@
     <script src="js/texts.js"></script>
     <script src="js/library.js"></script>
     <script src="js/themes.js"></script>
+    <script src="js/nclc.js"></script>
     <script src="js/theme-guess.js"></script>
     <script src="js/text-list.js"></script>
     <style>
         .w { cursor: pointer; border-radius: 4px; transition: background-color .12s; }
-        .w:hover { background: #e0e7ff; }
-        .w.on { background: #c7d2fe; color: #1e1b4b; }
+        .w:hover { background: #e6f2ec; }
+        .w.on { background: #ffe7a8; }
         .sent { cursor: default; }
-        .sent.playing { background: #fef3c7; border-radius: 4px; }
+        .sent.playing { background: #fff0cc; border-radius: 4px; }
         #text-body p + p { margin-top: 1rem; }
     </style>
 </head>
-<body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
+<body class="nx-app nx-is-listening h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
     <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
 
@@ -41,25 +42,26 @@
 
             <!-- ===== ALL TEXTS ===== -->
             <div id="list-view" class="space-y-5">
-                <div>
-                    <h1 class="text-2xl font-black text-slate-900">Listening</h1>
-                    <p class="text-sm text-slate-500 mt-1">Listen sentence by sentence, answer the questions, then check the transcript or write what you hear in Dictation.</p>
-                </div>
+                <section class="nx-hero nx-t-listening">
+                    <h1>Listening</h1>
+                    <p>Listen sentence by sentence, answer the questions, then check the transcript or write what you hear.</p>
+                    <div id="facts" class="nx-facts"></div>
+                    <img src="icons/art/listening.svg" alt="">
+                </section>
                 <!-- Levels, ✨ New · 🔀 Random · 📝 Paste, Theme, one list (js/text-list.js) -->
-                <div id="q-controls"></div>
+                <div id="q-controls"><p class="text-slate-500 animate-pulse">Loading the recordings…</p></div>
                 <p id="list-error" class="hidden text-sm text-rose-700"></p>
-                <div id="q-list"><p class="text-sm text-slate-400 animate-pulse">Loading the recordings…</p></div>
 
                 <!-- Your own text: a panel over the page (from the bottom on phones) -->
                 <div id="sheet" class="hidden fixed inset-0 z-[60] flex items-end sm:items-start justify-center sm:pt-20 bg-slate-900/40" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
                     <div class="w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-2xl p-5 space-y-3 max-h-[90vh] overflow-y-auto shadow-xl">
                         <div id="sheet-post" class="space-y-3">
-                            <h2 id="sheet-title" class="text-lg font-black text-slate-900">📋 Your own text</h2>
+                            <h2 id="sheet-title" class="text-lg font-black text-slate-900">Your own text</h2>
                             <p class="text-sm text-slate-500">Paste any French text and listen to it read aloud. It stays on this device.</p>
                             <textarea id="paste-text" rows="6" maxlength="6000" lang="fr" placeholder="Paste a French text here…" class="w-full text-base p-3 bg-white border border-slate-200 rounded-xl resize-y focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
                             <div class="flex flex-wrap gap-2">
-                                <button id="paste-btn" type="button" class="min-h-[48px] px-5 bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-bold rounded-xl">Listen to my text</button>
-                                <button type="button" data-sheet-close class="min-h-[48px] px-4 bg-white border border-slate-200 font-semibold rounded-xl">Cancel</button>
+                                <button id="paste-btn" type="button" class="nx-btn nx-yellow disabled:opacity-50">Listen to my text</button>
+                                <button type="button" data-sheet-close class="nx-btn nx-line">Cancel</button>
                             </div>
                             <p id="paste-error" class="hidden text-sm text-rose-700"></p>
                         </div>
@@ -69,23 +71,22 @@
 
             <!-- ===== ONE RECORDING ===== -->
             <div id="text-view" class="hidden space-y-4">
-                <div id="x-controls" class="tl-wide"></div>
-                <div class="tl-split">
-                <aside id="x-list" class="tl-side space-y-3" data-scroll-ok aria-label="Recordings"></aside>
+                <button id="back" type="button" class="nx-back">← All recordings</button>
+                <section class="nx-hero nx-hero-s nx-t-listening">
+                    <span id="crumb" class="font-semibold"></span>
+                    <h1 id="text-title" lang="fr"></h1>
+                    <img src="icons/art/listening.svg" alt="">
+                </section>
+                <div class="nx-duo">
                 <div class="space-y-4 min-w-0">
-                <button id="back" type="button" class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All recordings</button>
-                <div>
-                    <span id="crumb" class="text-xs font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600"></span>
-                    <h1 id="text-title" class="text-2xl lg:text-3xl font-black text-slate-900 leading-tight mt-2"></h1>
-                </div>
 
                 <!-- Player -->
-                <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+                <section class="nx-card space-y-3">
                     <div class="flex items-center gap-2 sm:gap-3">
-                        <button id="p-prev" type="button" class="w-11 h-11 shrink-0 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 inline-flex items-center justify-center" aria-label="Previous sentence"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="3" height="14" rx="1"/><path d="M20 5.5v13a1 1 0 0 1-1.55.83L9 13a1.2 1.2 0 0 1 0-2l9.45-6.33A1 1 0 0 1 20 5.5z"/></svg></button>
-                        <button id="p-play" type="button" class="w-14 h-14 shrink-0 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow inline-flex items-center justify-center" aria-label="Play"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button>
-                        <button id="p-next" type="button" class="w-11 h-11 shrink-0 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 inline-flex items-center justify-center" aria-label="Next sentence"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="17" y="5" width="3" height="14" rx="1"/><path d="M4 5.5v13a1 1 0 0 0 1.55.83L15 13a1.2 1.2 0 0 0 0-2L5.55 4.67A1 1 0 0 0 4 5.5z"/></svg></button>
-                        <button id="p-again" type="button" class="min-h-[44px] px-3 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold" aria-label="Repeat this sentence">↻ <span class="hidden sm:inline">Repeat</span></button>
+                        <button id="p-prev" type="button" class="w-11 h-11 shrink-0 nx-sq inline-flex items-center justify-center" aria-label="Previous sentence"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="3" height="14" rx="1"/><path d="M20 5.5v13a1 1 0 0 1-1.55.83L9 13a1.2 1.2 0 0 1 0-2l9.45-6.33A1 1 0 0 1 20 5.5z"/></svg></button>
+                        <button id="p-play" type="button" class="w-16 h-16 shrink-0 nx-play inline-flex items-center justify-center" aria-label="Play"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button>
+                        <button id="p-next" type="button" class="w-11 h-11 shrink-0 nx-sq inline-flex items-center justify-center" aria-label="Next sentence"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="17" y="5" width="3" height="14" rx="1"/><path d="M4 5.5v13a1 1 0 0 0 1.55.83L15 13a1.2 1.2 0 0 0 0-2L5.55 4.67A1 1 0 0 0 4 5.5z"/></svg></button>
+                        <button id="p-again" type="button" class="min-h-[44px] px-3 shrink-0 nx-sq font-semibold" aria-label="Repeat this sentence"><span class="sm:hidden">↻</span><span class="hidden sm:inline">Repeat</span></button>
                         <div class="min-w-0 flex-1 text-right">
                             <div id="p-pos" class="text-sm font-bold text-slate-900 leading-tight min-[380px]:whitespace-nowrap"></div>
                             <div id="p-state" class="text-xs text-slate-500"></div>
@@ -96,9 +97,9 @@
                     <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                         <div class="flex items-center gap-1" role="group" aria-label="Speed">
                             <span class="text-slate-500 mr-1">Speed</span>
-                            <button type="button" data-rate="0.7" class="px-2.5 py-1 rounded-lg font-semibold">0.7×</button>
-                            <button type="button" data-rate="0.85" class="px-2.5 py-1 rounded-lg font-semibold">0.85×</button>
-                            <button type="button" data-rate="1" class="px-2.5 py-1 rounded-lg font-semibold">1×</button>
+                            <button type="button" data-rate="0.7" class="nx-chip">0.7×</button>
+                            <button type="button" data-rate="0.85" class="nx-chip">0.85×</button>
+                            <button type="button" data-rate="1" class="nx-chip">1×</button>
                         </div>
                         <label class="inline-flex items-center gap-2 text-slate-700 cursor-pointer select-none">
                             <input id="p-pause" type="checkbox" class="w-4 h-4 accent-indigo-600"> Stop after each sentence
@@ -106,62 +107,63 @@
                     </div>
                 </section>
 
-                <div id="tabs" class="flex w-max max-w-full gap-1 p-1 bg-slate-200/70 rounded-xl overflow-x-auto" role="tablist">
-                    <button type="button" role="tab" data-tab="questions" class="shrink-0 px-4 py-1.5 rounded-lg text-sm font-bold">Questions</button>
-                    <button type="button" role="tab" data-tab="dictation" class="shrink-0 px-4 py-1.5 rounded-lg text-sm font-bold">Dictation</button>
-                    <button type="button" role="tab" data-tab="transcript" class="shrink-0 px-4 py-1.5 rounded-lg text-sm font-bold">Transcript</button>
+                <div id="tabs" class="nx-seg" role="tablist">
+                    <button type="button" role="tab" data-tab="questions">Questions</button>
+                    <button type="button" role="tab" data-tab="dictation">Dictation</button>
+                    <button type="button" role="tab" data-tab="transcript">Transcript</button>
                 </div>
 
                 <!-- Questions -->
-                <section id="tab-questions" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 max-w-3xl">
+                <section id="tab-questions" class="nx-card space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <p class="text-sm text-slate-500">Listen first, then answer. The transcript opens when you have answered.</p>
                         <span id="q-score" class="shrink-0 text-sm font-bold text-slate-500"></span>
                     </div>
                     <div id="questions" class="space-y-4"></div>
-                    <button id="btn-retry" type="button" class="hidden min-h-[40px] px-3 text-sm font-semibold text-slate-600 hover:text-indigo-700">↺ Try again</button>
+                    <button id="btn-retry" type="button" class="hidden nx-btn nx-line">Try again</button>
                 </section>
 
                 <!-- Dictation -->
-                <section id="tab-dictation" class="hidden bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 max-w-3xl">
+                <section id="tab-dictation" class="hidden nx-card space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <p class="text-sm text-slate-500">Listen to one sentence and write exactly what you hear.</p>
                         <span id="d-score" class="shrink-0 text-sm font-bold text-slate-500"></span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button id="d-play" type="button" class="min-h-[44px] px-4 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">🔊 Play sentence <span id="d-num"></span></button>
-                        <button id="d-slow" type="button" class="min-h-[44px] px-3 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">🐢 Slowly</button>
+                        <button id="d-play" type="button" class="nx-btn nx-yellow"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Play sentence <span id="d-num"></span></button>
+                        <button id="d-slow" type="button" class="nx-btn nx-line">Slowly</button>
                     </div>
                     <div class="border border-slate-200 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500">
                         <textarea id="d-input" rows="2" lang="fr" spellcheck="false" autocomplete="off" placeholder="Type the sentence in French…" class="block w-full p-3 text-base leading-relaxed resize-y focus:outline-none"></textarea>
-                        <div id="d-accents" class="flex flex-wrap gap-1 px-2 py-1.5 border-t border-slate-100 bg-slate-50" aria-label="French letters"></div>
+                        <div id="d-accents" class="nx-acc p-2 border-t border-slate-100" aria-label="French letters"></div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button id="d-check" type="button" class="min-h-[44px] px-4 text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl">Check</button>
-                        <button id="d-next" type="button" class="hidden min-h-[44px] px-4 text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl">Next sentence →</button>
-                        <button id="d-show" type="button" class="min-h-[44px] px-2 text-sm font-semibold text-slate-500 hover:text-slate-800">Show the answer</button>
+                        <button id="d-check" type="button" class="nx-btn nx-solid">Check</button>
+                        <button id="d-next" type="button" class="hidden nx-btn nx-solid">Next sentence</button>
+                        <button id="d-show" type="button" class="nx-btn nx-line">Show the answer</button>
                     </div>
                     <div id="d-result" class="hidden space-y-2"></div>
                 </section>
 
                 <!-- Transcript -->
-                <section id="tab-transcript" class="hidden space-y-3 max-w-3xl">
-                    <div id="t-locked" class="bg-white border border-slate-200 rounded-2xl p-5 text-center space-y-3">
+                <section id="tab-transcript" class="hidden space-y-3">
+                    <div id="t-locked" class="nx-card text-center space-y-3">
                         <p class="text-slate-600">Try the questions first: reading the transcript makes them too easy.</p>
-                        <button id="t-unlock" type="button" class="min-h-[44px] px-4 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">Show it anyway</button>
+                        <button id="t-unlock" type="button" class="nx-btn nx-line">Show it anyway</button>
                     </div>
                     <div id="t-open" class="hidden space-y-3">
                         <div class="flex flex-wrap items-center gap-2">
-                            <button id="btn-en" type="button" class="min-h-[40px] px-3 text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:border-indigo-300 rounded-xl">Show English</button>
+                            <button id="btn-en" type="button" class="nx-btn nx-line">Show English</button>
                             <span class="text-xs text-slate-400">Tap a word for its meaning. The sentence being read is highlighted.</span>
                         </div>
-                        <article id="text-body" lang="fr" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 text-lg leading-8 text-slate-900"></article>
+                        <article id="text-body" lang="fr" class="nx-card text-lg leading-8"></article>
                         <section id="en-box" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-7 text-base leading-7 text-slate-600 whitespace-pre-line"></section>
                     </div>
                 </section>
                 <p id="text-note" class="hidden text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 max-w-3xl"></p>
-                <section id="attempts" class="hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-2 max-w-3xl"></section>
+                <section id="attempts" class="hidden nx-card space-y-2"></section>
                 </div>
+                <aside id="x-list" class="space-y-4" aria-label="Recordings"></aside>
                 </div>
             </div>
         </div>
@@ -173,10 +175,6 @@
         ['sheet', 'new-sheet'].forEach(id => { const el = document.getElementById(id); if (el) document.body.appendChild(el); });
         const store = LIB.store;
         const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-        const LEVEL_STYLE = {
-            A1: ['text-emerald-700', 'bg-emerald-50'], A2: ['text-teal-700', 'bg-teal-50'], B1: ['text-sky-700', 'bg-sky-50'],
-            B2: ['text-indigo-700', 'bg-indigo-50'], C1: ['text-purple-700', 'bg-purple-50'], C2: ['text-rose-700', 'bg-rose-50']
-        };
         const FORMATS = ['Dialogue', 'Phone call', 'Voicemail', 'Announcement', 'Radio report', 'Interview', 'Story'];
         const ACCENTS = ['é', 'è', 'ê', 'à', 'â', 'ç', 'ù', 'û', 'î', 'ï', 'ô', 'œ', 'ë', 'É', 'À'];
         const PAGE = 'listening';
@@ -208,7 +206,7 @@
         // ---------- The list (js/text-list.js): one level's recordings, topic cards and your own, each with a theme ----------
         const thOf = (t, extra) => LIB.themeOfText(t.id) || ThemeGuess.guess([t.subject, t.topic, t.about, t.title, extra].filter(Boolean).join(' | '));
         const length = (t) => { const secs = Math.round((String(t.fr).match(/[\p{L}]+/gu) || []).length / 2.2); return `${LIB.allSentences(t.fr).length} sentences · ≈ ${secs >= 60 ? Math.round(secs / 60) + ' min' : secs + ' s'}`; };
-        const textItem = (t, src, extra) => ({ id: t.id, src, kind: t.kind === 'Your text' ? 'Pasted' : t.kind, title: '🎧 ' + t.title, th: thOf(t, extra),
+        const textItem = (t, src, extra) => ({ id: t.id, src, kind: t.kind === 'Your text' ? 'Pasted' : t.kind, title: t.title, th: thOf(t, extra),
             line: '', meta: length(t), done: result(t.id) || null });
         function listItems(lv) {
             const out = [], seen = new Set();
@@ -217,14 +215,17 @@
             topicsFor(lv).forEach(tp => {
                 const t = topicText(tp), about = [tp.title, tp.category].join(' | ');
                 if (t) add(textItem(t, mineIds.has(t.id) ? 'mine' : 'ready', about));
-                else add({ id: 'topic:' + tp.id, topic: tp.id, src: 'idea', title: '🎧 ' + tp.title, th: ThemeGuess.guess(about), line: '', meta: 'The AI writes this recording the first time you open it.' });
+                else add({ id: 'topic:' + tp.id, topic: tp.id, src: 'idea', title: tp.title, th: ThemeGuess.guess(about), line: '', meta: 'The AI writes this recording the first time you open it.' });
             });
             textsFor(lv).forEach(t => add(textItem(t, mineIds.has(t.id) ? 'mine' : 'ready')));
             [...LIB.made(PAGE)].filter(t => t.level === lv).forEach(t => add(textItem(t, 'mine')));
             return out.sort((a, b) => (a.src === 'mine' ? 0 : 1) - (b.src === 'mine' ? 0 : 1));
         }
+        const showFacts = () => { const lv = NCLC.summary()[PAGE], goal = Number(LocalStore.get('nclc_goal', 9)) || 9, n = Object.keys(LIB.results()).filter(k => k.startsWith(PAGE + ':')).length;
+            $('facts').innerHTML = (lv ? `<span><b>${NCLC.label(lv.nclc)}</b> now</span>` : '') + `<span><b>NCLC ${goal}</b> goal</span>` + (n ? `<span><b>${n}</b> ${n === 1 ? 'recording' : 'recordings'} done</span>` : ''); };
         const TL = TextList.mount({
-            page: PAGE, noun: 'recordings', verb: 'done', testHref: 'exam-test.html?part=listening', testLabel: '⏱️ TCF listening test · 39 questions',
+            title: 'Recordings', showAll: () => showList(true),
+            page: PAGE, noun: 'recordings', verb: 'done', testHref: 'exam-test.html?part=listening', testLabel: '39 questions, 35 minutes. Each recording plays once.',
             about: { A1: 'Short everyday recordings: shops, messages, simple dialogues.', A2: 'Everyday situations: phone calls, announcements, short talks.', B1: 'Conversations and reports about work, studies and daily life.',
                 B2: 'Reports, interviews and debates on society topics, like the TCF B2 questions.', C1: 'Long talks and debates: follow the argument.', C2: 'Fast, complex speech: lectures, humour, rhetoric.' },
             level: currentLevel, setLevel: (lv) => { store.set('listening_level', lv); $('list-error').classList.add('hidden'); if (!libTexts[lv]) loadLevel(lv); },
@@ -238,14 +239,14 @@
             },
             paste: () => openSheet()
         });
-        function renderList() { if (text) TL.side(text.id); else TL.render(); }
+        function renderList() { if (text) TL.side(text.id); else { showFacts(); TL.render(); } }
         // « Your attempts »: every time you finished the questions of this recording
         function renderAttempts() {
             const list = text ? LIB.attempts(PAGE, text.id) : [];
             $('attempts').classList.toggle('hidden', !list.length);
             if (!list.length) return;
             const when = (t) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
-            $('attempts').innerHTML = `<h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Your attempts (${list.length})</h2>
+            $('attempts').innerHTML = `<h2 class="text-lg">Your attempts (${list.length})</h2>
                 <div class="flex flex-wrap gap-1.5">${list.slice(0, 12).map(a => `<span class="text-sm font-semibold px-2.5 py-1 rounded-lg border ${a.score === a.total ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-700'}">${when(a.at)} · ${a.score}/${a.total}</span>`).join('')}</div>`;
         }
 
@@ -302,8 +303,7 @@
             $('list-view').classList.add('hidden');
             $('text-view').classList.remove('hidden');
             const th = window.themeById && themeById(thOf(t));
-            $('crumb').textContent = [t.level, t.kind === 'Your text' ? 'Your text' : t.kind, th ? `${th.e} ${th.name}` : t.subject].filter(Boolean).join(' · ');
-            $('crumb').className = `text-xs font-bold px-2 py-1 rounded-full ${LEVEL_STYLE[t.level] ? LEVEL_STYLE[t.level].join(' ') : 'bg-slate-100 text-slate-600'}`;
+            $('crumb').textContent = [t.level, t.kind === 'Your text' ? 'Your text' : t.kind, th ? th.name : t.subject].filter(Boolean).join(' · ');
             $('text-title').textContent = t.title;
             $('text-body').innerHTML = LIB.renderText(t.fr).html;
             $('en-box').textContent = t.en || '';
@@ -322,14 +322,13 @@
             if (push) history.pushState({}, '', 'listening.html');
             $('text-view').classList.add('hidden');
             $('list-view').classList.remove('hidden');
-            TL.render();
+            showFacts(); TL.render();
         }
         function setTab(name) {
             tab = name;
             document.querySelectorAll('#tabs [data-tab]').forEach(b => {
                 const on = b.dataset.tab === name;
                 b.setAttribute('aria-selected', on);
-                b.className = `shrink-0 px-4 py-1.5 rounded-lg text-sm font-bold transition ${on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`;
             });
             ['questions', 'dictation', 'transcript'].forEach(n => $('tab-' + n).classList.toggle('hidden', n !== name));
             renderTranscript();
@@ -341,8 +340,8 @@
             $('p-state').textContent = playing ? 'Playing…' : cur >= sents.length - 1 && cur > 0 ? '' : 'Tap play to listen';
             $('p-play').innerHTML = playing ? MEDIA_ICON.pause(24) : MEDIA_ICON.play(24);
             $('p-play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
-            $('p-bar').innerHTML = sents.map((_, i) => `<button type="button" data-seek="${i}" aria-label="Sentence ${i + 1}" class="group flex-1 h-8 flex items-center"><span class="block w-full h-2.5 rounded-full transition ${i < cur ? 'bg-indigo-300' : i === cur ? 'bg-indigo-600' : 'bg-slate-200 group-hover:bg-slate-300'}"></span></button>`).join('');
-            document.querySelectorAll('[data-rate]').forEach(b => b.className = `px-2.5 py-1 rounded-lg font-semibold ${Number(b.dataset.rate) === rate ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`);
+            $('p-bar').innerHTML = sents.map((_, i) => `<button type="button" data-seek="${i}" aria-label="Sentence ${i + 1}" class="group flex-1 h-8 flex items-center"><span class="block w-full h-2.5 nx-seg-i ${i < cur ? 'on' : i === cur ? 'now' : ''}"></span></button>`).join('');
+            document.querySelectorAll('[data-rate]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === rate)));
             document.querySelectorAll('#text-body .sent').forEach((s, i) => s.classList.toggle('playing', playing && i === cur));
         }
         let playToken = 0;
@@ -373,17 +372,17 @@
                 const opts = LIB.shuffled(q, text.id + i);
                 const chosen = answers[i];
                 return `<div class="space-y-2">
-                    <p class="font-semibold text-slate-900">${i + 1}. ${escapeHtml(q.q)}</p>
+                    <p class="text-lg font-bold">${i + 1}. ${escapeHtml(q.q)}</p>
                     <div class="space-y-1.5">${opts.map((o, j) => {
-                        let cls = 'bg-white border-slate-200 hover:border-indigo-400 text-slate-800';
-                        if (chosen !== undefined) cls = o.right ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : j === chosen ? 'bg-rose-50 border-rose-400 text-rose-900' : 'bg-white border-slate-200 text-slate-400';
-                        return `<button type="button" data-q="${i}" data-o="${j}" ${chosen !== undefined ? 'disabled' : ''} class="w-full text-left min-h-[44px] px-3 py-2 text-sm border rounded-xl transition ${cls}">${escapeHtml(o.text)}</button>`;
+                        let cls = '';
+                        if (chosen !== undefined) cls = o.right ? 'nx-right' : j === chosen ? 'nx-wrong' : 'nx-off';
+                        return `<button type="button" data-q="${i}" data-o="${j}" ${chosen !== undefined ? 'disabled' : ''} class="nx-opt ${cls}">${escapeHtml(o.text)}</button>`;
                     }).join('')}</div>
-                    ${chosen !== undefined ? `<p class="text-sm ${opts[chosen].right ? 'text-emerald-800' : 'text-rose-800'}"><b>${opts[chosen].right ? 'Right.' : 'Not quite.'}</b> ${escapeHtml(q.why || '')}</p>` : ''}
+                    ${chosen !== undefined ? `<p class="${opts[chosen].right ? 'text-emerald-800' : 'text-rose-800'}"><b>${opts[chosen].right ? 'Right.' : 'Not quite.'}</b> ${escapeHtml(q.why || '')}</p>` : ''}
                 </div>`;
             }).join('') + (done === qs.length ? `<div class="rounded-xl p-3 flex flex-wrap items-center justify-center gap-3 font-bold ${right === qs.length ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-50 text-slate-700'}">
-                    <span>${right === qs.length ? '🎉 All right!' : `You got ${right} out of ${qs.length}.`}</span>
-                    <button type="button" data-tab="transcript" class="min-h-[40px] px-3 text-sm font-bold text-indigo-700 bg-white border border-indigo-200 rounded-lg">Read the transcript →</button></div>` : '');
+                    <span>${right === qs.length ? 'All right!' : `You got ${right} out of ${qs.length}.`}</span>
+                    <button type="button" data-tab="transcript" class="nx-btn nx-line">Read the transcript</button></div>` : '');
             if (done === qs.length) { unlocked = true; if (!text._saved) { text._saved = true; LIB.saveResult(text.id, PAGE, right, qs.length); renderAttempts(); TL.side(text.id); } }
         }
 
@@ -442,14 +441,14 @@
             const word = (x) => x.st === 'wrong' ? `<span class="px-1 rounded ${STY.wrong}" data-st="wrong"><s class="text-slate-400">${escapeHtml(x.typed)}</s> ${escapeHtml(x.w)}</span>`
                 : `<span class="px-1 rounded ${STY[x.st]}" data-st="${x.st}" ${x.st === 'accent' ? `title="You wrote: ${escapeHtml(x.typed)}"` : ''}>${escapeHtml(x.w)}</span>`;
             const pct = Math.round(score * 100);
-            $('d-result').innerHTML = (reveal ? '' : `<p class="font-bold ${pct === 100 ? 'text-emerald-700' : pct >= 70 ? 'text-slate-800' : 'text-rose-700'}">${pct === 100 ? '🎉 Perfect!' : pct + '% right'}</p>
+            $('d-result').innerHTML = (reveal ? '' : `<p class="font-bold ${pct === 100 ? 'text-emerald-700' : pct >= 70 ? 'text-slate-800' : 'text-rose-700'}">${pct === 100 ? 'Perfect!' : pct + '% right'}</p>
                 <p class="text-base leading-8">${out.map(word).join(' ')}</p>
                 <p class="text-xs text-slate-500"><span class="px-1 rounded bg-emerald-50 text-emerald-800">right</span> <span class="px-1 rounded bg-amber-100 text-amber-800">accent</span> <span class="px-1 rounded bg-rose-50 text-rose-700">missed or misspelt</span> <span class="text-slate-400 line-through">extra</span></p>`)
                 + `<p class="text-sm text-slate-600 bg-slate-50 rounded-lg p-3"><span class="font-semibold text-slate-800">The sentence:</span> <span lang="fr">${escapeHtml(target)}</span></p>`;
             $('d-result').classList.remove('hidden');
             $('d-check').classList.add('hidden');
             $('d-next').classList.toggle('hidden', false);
-            $('d-next').textContent = dict.i < sents.length - 1 ? 'Next sentence →' : 'Start again ↺';
+            $('d-next').textContent = dict.i < sents.length - 1 ? 'Next sentence' : 'Start again';
             const vals = Object.values(dict.results);
             $('d-score').textContent = `${Math.round(vals.reduce((a, b) => a + b, 0) / vals.length * 100)}% right`;
             if (vals.length === sents.length) LIB.saveResult(text.id, 'dictation', Math.round(vals.reduce((a, b) => a + b, 0)), sents.length);
@@ -527,7 +526,7 @@
             const hidden = $('en-box').classList.toggle('hidden');
             $('btn-en').textContent = hidden ? 'Show English' : 'Hide English';
         });
-        $('d-accents').innerHTML = ACCENTS.map(c => `<button type="button" data-insert="${c}" class="min-w-[34px] min-h-[34px] px-1.5 bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 text-sm font-semibold rounded-lg">${c}</button>`).join('');
+        $('d-accents').innerHTML = ACCENTS.map(c => `<button type="button" data-insert="${c}">${c}</button>`).join('');
         window.addEventListener('popstate', () => {
             const id = new URLSearchParams(location.search).get('text');
             if (id) openText(id, false); else showList(false);

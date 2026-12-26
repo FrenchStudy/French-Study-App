@@ -172,6 +172,18 @@ const Account = {
     isOnboarded(profile) { return !!(profile && profile.level); }
 };
 
+// The day of your exam (Settings): '2027-03-14', or '' when none. Kept with the time you chose it, so the newest choice wins on every device.
+const ExamDate = {
+    get() { const v = LocalStore.get('exam_date', null); return v && /^\d{4}-\d{2}-\d{2}$/.test(v.date || '') ? v.date : ''; },
+    set(date) { LocalStore.set('exam_date', { date: date || '', at: Date.now() }); },
+    // Days left: 0 on the day, below 0 once it has passed, null when there is no date
+    days() {
+        const d = this.get(); if (!d) return null;
+        const [y, m, day] = d.split('-').map(Number), now = new Date();
+        return Math.round((Date.UTC(y, m - 1, day) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    }
+};
+
 // Days you practised, for the streak on the Today screen (kept on this device for now)
 const Activity = {
     key: 'fs_activity',
@@ -204,18 +216,18 @@ const NAV_GROUPS = [
         ['speaking.html', 'Speaking', 'Record an answer and get it corrected', 'speaking'], ['writing.html', 'Writing', 'Messages, articles and opinions', 'writing'],
         ['listening.html', 'Listening', 'Audio with questions and transcripts', 'listening'], ['reading.html', 'Reading', 'Texts: tap a word to translate it', 'reading']]],
     ['Learn', [
-        ['vocab.html', 'Vocabulary', 'Topics from A1 to C2', 'vocabulary'], ['lesson.html', 'Grammar', 'Lessons from A1 to C2', 'grammar'],
+        ['vocab.html', 'Vocabulary', 'Topics from A1 to C2', 'vocabulary'], ['stories.html', 'Histoires en images', '96 picture stories', 'stories'],
+        ['lesson.html', 'Grammar', 'Lessons from A1 to C2', 'grammar'],
         ['conjugations.html', 'Conjugations', '2,062 verbs in every tense', 'conjugations']]]
 ];
-const NAV_LINKS = [['exam.html', 'Mock exams'], ['exam.html#progress', 'My progress'], ['translator.html', 'Translate']];
+const NAV_LINKS = [['exam.html', 'Mock exams'], ['progress.html', 'My progress'], ['translator.html', 'Translate']];
 const escapeHeader = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 function renderAppHeader() {
     const header = document.getElementById('app-header');
     if (!header) return;
     const page = location.pathname.split('/').pop() || 'index.html';
     const inExam = page === 'exam.html' || page === 'exam-test.html';
-    const isOn = (href) => href === 'exam.html' ? inExam && location.hash !== '#progress'
-        : href === 'exam.html#progress' ? page === 'exam.html' && location.hash === '#progress' : href === page;
+    const isOn = (href) => href === 'exam.html' ? inExam : href === page;
     const cur = (href) => isOn(href) ? ' aria-current="page"' : '';
     const item = ([href, label, note, art]) => `<a href="${href}" class="nx-item"${cur(href)}><span class="nx-ic nx-t-${art}"><img src="icons/art/${art}.svg" alt="" width="36" height="36"></span><span><b>${label}</b><small>${note}</small></span></a>`;
     const chevron = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10.500 12.500 6" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -233,7 +245,7 @@ function renderAppHeader() {
             </nav>
             <div class="nx-drop nx-acct" data-account>
                 <button type="button" class="nx-me" aria-expanded="false" aria-controls="nx-pop-me" aria-label="Your account">${letter ? escapeHeader(letter) : person}</button>
-                <div id="nx-pop-me" class="nx-pop nx-right" hidden>${row('welcome.html', 'Change level or goal')}${row('admin.html', 'Admin')}<button id="logoutBtn" type="button" class="nx-row">Log out</button></div>
+                <div id="nx-pop-me" class="nx-pop nx-right" hidden>${row('settings.html', 'Settings')}${row('admin.html', 'Admin')}<button id="logoutBtn" type="button" class="nx-row">Log out</button></div>
             </div>
             <button id="nav-menu-btn" type="button" class="nx-burger" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>Menu</button>
         </div>
@@ -241,19 +253,18 @@ function renderAppHeader() {
             ${row('index.html', 'Home')}
             ${NAV_GROUPS.map(([name, items]) => `<h2>${name}</h2>${items.map(item).join('')}`).join('')}
             <hr>${NAV_LINKS.map(([href, label]) => row(href, label)).join('')}
-            <div data-account><hr>${row('welcome.html', 'Change level or goal')}${row('admin.html', 'Admin')}<button type="button" class="nx-row" data-logout>Log out</button></div>
+            <div data-account><hr>${row('settings.html', 'Settings')}${row('admin.html', 'Admin')}<button type="button" class="nx-row" data-logout>Log out</button></div>
         </nav>`;
     // One open list at a time; a click outside, Escape or the same button closes it
     const buttons = [...header.querySelectorAll('button[aria-controls]')];
     const panel = (btn) => header.querySelector('#' + btn.getAttribute('aria-controls'));
-    const setOpen = (btn, open) => { panel(btn).hidden = !open; btn.setAttribute('aria-expanded', open); };
+    const setOpen = (btn, open) => { if (!panel(btn)) return;   // the account list is gone for visitors
+        panel(btn).hidden = !open; btn.setAttribute('aria-expanded', open); };
     const closeAll = (but) => buttons.forEach(b => { if (b !== but) setOpen(b, false); });
     buttons.forEach(b => b.addEventListener('click', () => { closeAll(b); setOpen(b, panel(b).hidden); }));
     document.addEventListener('click', (e) => { if (!e.target.closest('#app-header button[aria-controls], .nx-pop, .nx-sheet')) closeAll(); });
     header.addEventListener('click', (e) => { if (e.target.closest('.nx-pop a, .nx-sheet a')) closeAll(); });
-    document.addEventListener('keydown', (e) => { const b = e.key === 'Escape' && buttons.find(x => !panel(x).hidden); if (b) { setOpen(b, false); b.focus(); } });
-    // My progress and Mock exams are the same page: mark the right one when the address changes
-    window.addEventListener('hashchange', () => header.querySelectorAll('a[href^="exam.html"]').forEach(a => isOn(a.getAttribute('href')) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    document.addEventListener('keydown', (e) => { const b = e.key === 'Escape' && buttons.find(x => panel(x) && !panel(x).hidden); if (b) { setOpen(b, false); b.focus(); } });
     // Keyboard users: a "Skip to content" link, shown when it gets focus
     const main = document.querySelector('main');
     if (main && !document.getElementById('skip-link')) {
@@ -325,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
 const SITE = {
     brand: 'Apprendre le Français',
     email: '',                          // e.g. hello@your-domain.com (optional)
-    updated: 'October 21, 2026'         // change when the Terms or Privacy policy change
+    updated: 'December 26, 2026'         // change when the Terms or Privacy policy change
 };
 const contactHref = (topic) => SITE.email ? 'mailto:' + SITE.email : 'contact.html' + (topic ? '?topic=' + topic : '');
 const SiteInfo = {
@@ -339,7 +350,7 @@ const SiteInfo = {
     // Terms · Privacy · Contact at the end of every page
     footer() {
         if (document.getElementById('site-footer')) return;
-        const host = document.getElementById('scroller') || document.querySelector('main') || document.body;
+        const host = document.querySelector('.nx-login-form') || document.getElementById('scroller') || document.querySelector('main') || document.body;
         const f = document.createElement('footer');
         f.id = 'site-footer';
         f.className = 'max-w-6xl mx-auto w-full px-4 py-6 text-xs text-slate-500 flex flex-wrap items-center justify-center gap-x-4 gap-y-2';
@@ -452,7 +463,10 @@ const ProgressSync = (function () {
         lib_results: latest,
         lib_mine: byId(40),
         lib_attempts: byId(500),
-        lib_th: perKey((x) => x)
+        lib_th: perKey((x) => x),
+        nclc_goal: (a) => a,
+        story_stats: (a, b) => ((a && a.done) || 0) >= ((b && b.done) || 0) ? a : b,
+        exam_date: (a, b) => ((a && a.at) || 0) >= ((b && b.at) || 0) ? a : b
     };
     const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
     const nativeSet = Storage.prototype.setItem;
@@ -546,8 +560,8 @@ const APP_VERSION = (document.querySelector('meta[name="app-version"]') || {}).c
             shown = true;
             const bar = document.createElement('div');
             bar.setAttribute('role', 'status');
-            bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;gap:12px;align-items:center;background:#0f172a;color:#fff;padding:10px 12px 10px 16px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 16px/1.3 inherit;max-width:calc(100vw - 32px)';
-            bar.innerHTML = '<span>The app has been updated.</span><button type="button" style="min-height:40px;padding:0 14px;border-radius:10px;border:0;background:#6366f1;color:#fff;font:inherit;font-weight:800;cursor:pointer">Reload</button>';
+            bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;gap:12px;align-items:center;background:#14251f;color:#fff;padding:10px 12px 10px 16px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 16px/1.3 inherit;max-width:calc(100vw - 32px)';
+            bar.innerHTML = '<span>The app has been updated.</span><button type="button" style="min-height:40px;padding:0 14px;border-radius:10px;border:0;background:#f5b82e;color:#14251f;font:inherit;font-weight:800;cursor:pointer">Reload</button>';
             bar.querySelector('button').addEventListener('click', () => location.reload());
             document.body.appendChild(bar);
         } catch (e) {}

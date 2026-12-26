@@ -186,7 +186,7 @@ function exploreSigns(body, ctx) {
         const box = body.querySelector('#cl-sign');
         // the buttons and the other words of the sign come first, then the road: no scrolling to drive again
         box.innerHTML = `<div class="cl-sgrid"><div class="cl-sinfo"><div class="cl-shead">${signSvg(k, 'cl-big')}<div><div class="cl-kick">Sign ${si + 1} of ${ORDER.length} · ${esc(G.role)}</div><h3>${esc(G.name)} <small>${esc(G.en)}</small></h3><p>${esc(G.what)}</p></div></div>
-            <div class="st-row cl-ctrl"><button type="button" class="st-btn pri" id="cl-drive">▶ Drive again</button><button type="button" class="st-btn" id="cl-say">🔊 The sentence</button><span class="cl-nav"><button type="button" class="st-btn" id="cl-prev" aria-label="Previous sign">← ${esc(SIGNS[ORDER[(si + 8) % 9]].name)}</button><button type="button" class="st-btn" id="cl-next">Next: ${esc(SIGNS[ORDER[(si + 1) % 9]].name)} →</button></span></div>
+            <div class="st-row cl-ctrl"><button type="button" class="st-btn pri" id="cl-drive">▶ Drive again</button><button type="button" class="st-btn" id="cl-say"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> The sentence</button><span class="cl-nav"><button type="button" class="st-btn" id="cl-prev" aria-label="Previous sign">← ${esc(SIGNS[ORDER[(si + 8) % 9]].name)}</button><button type="button" class="st-btn" id="cl-next">Next: ${esc(SIGNS[ORDER[(si + 1) % 9]].name)} →</button></span></div>
             <div class="cl-same"><b>Same sign:</b> ${G.words.map(w => `<button type="button" class="cl-wd" data-w="${esc(w)}" style="--c:${G.c}">${esc(w)}</button>`).join('')}<div class="cl-wdet" id="cl-wdet"></div></div></div>
             <svg class="cl-road" viewBox="0 0 720 300" role="img" aria-label="${esc(S.fr.join(''))}"><defs><filter id="clsh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".18"/></filter></defs>${S.svg()}${S.cars.map(c => CAR(c.id)).join('')}</svg>
             <div class="cl-stext"><div class="cl-sent">${esc(S.fr[0])}<span class="cl-c" style="background:${G.c}">${esc(S.fr[1])}</span>${esc(S.fr[2])}</div><div class="cl-en">${esc(S.en)}</div></div></div>`;
@@ -282,7 +282,7 @@ function exploreComics(body, ctx) {
         box.innerHTML = `<div class="cl-strip"><div class="cl-panel" id="cl-p1"></div><div class="cl-join" aria-hidden="true">→</div><div class="cl-panel" id="cl-p2"></div></div>
             <div class="cl-pick">${S.ends.map((e, i) => { const k = signOfWord(e.w); return `<button type="button" data-i="${i}" style="--c:${SIGNS[k].c}" aria-pressed="false">${signSvg(k)}${esc(e.w)}</button>`; }).join('')}</div>
             <div class="cl-sent" id="cl-cs"></div>
-            <div class="st-row"><button type="button" class="st-btn" id="cl-csay">🔊 Listen</button><button type="button" class="st-btn" id="cl-cen">Show the English</button>${ci < COMICS.length - 1 ? `<button type="button" class="st-btn pri" id="cl-cnext">Next story →</button>` : ''}</div>
+            <div class="st-row"><button type="button" class="st-btn" id="cl-csay"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button><button type="button" class="st-btn" id="cl-cen">Show the English</button>${ci < COMICS.length - 1 ? `<button type="button" class="st-btn pri" id="cl-cnext">Next story →</button>` : ''}</div>
             <div class="cl-en" id="cl-cent" hidden></div>`;
         const show = (i) => {
             cur = i; const e = S.ends[i], k = signOfWord(e.w);
@@ -466,11 +466,11 @@ const CSS = `
 .cl-signbar{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
 .cl-signbar button{border:2px solid transparent;background:#fff;border-radius:12px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit}
 .cl-signbar button svg{width:40px;height:40px}.cl-signbar button span{font-size:var(--fs-xs);font-weight:700;color:#475569}
-.cl-signbar button[aria-selected="true"]{border-color:#4f46e5;background:#eef2ff}
+.cl-signbar button[aria-selected="true"]{border-color:#0b5d46;background:#e6f2ec}
 @media(max-width:640px){.cl-signbar{grid-template-columns:repeat(5,1fr)}.cl-signbar button svg{width:34px;height:34px}}
 .cl-shead{display:flex;gap:12px;align-items:center;margin-top:6px}.cl-shead .cl-big{flex:none;width:60px;height:60px}
 .cl-shead h3{margin:2px 0;font-size:var(--fs-xl)}.cl-shead h3 small{font-size:var(--fs-sm);color:#64748b;font-weight:600}.cl-shead p{margin:2px 0 0;font-size:var(--fs-base);color:#334155;line-height:1.45}
-.cl-kick{font-size:var(--fs-xs);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4f46e5}
+.cl-kick{font-size:var(--fs-xs);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#0b5d46}
 .cl-road{width:100%;height:auto;max-height:max(240px,calc(100vh - 420px));display:block;margin-top:6px}.cl-ctrl{margin-top:10px}.cl-sgrid{display:grid;gap:8px}
 @media(min-width:1024px){.cl-sgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:'info road' 'text road';column-gap:20px;align-items:start}.cl-sinfo{grid-area:info}.cl-sgrid .cl-road{grid-area:road;align-self:center}.cl-stext{grid-area:text}.cl-sgrid .cl-nav{display:none}}.cl-nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}.cl-road text{font-family:inherit}@media(max-width:640px){.cl-road .cl-t{font-size:28px}}
 .cl-sg{transform-box:fill-box;transform-origin:center}.cl-pop{animation:clpop .5s ease-out}
@@ -507,7 +507,7 @@ const CSS = `
 .cl-looks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .cl-looks button{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:8px;cursor:pointer;font:inherit;text-align:center}
 .cl-looks button img{width:40px;height:40px}.cl-looks button b{font-size:var(--fs-base)}.cl-looks button small{font-size:var(--fs-xs);color:#64748b;line-height:1.2}
-.cl-looks button[aria-selected="true"]{border-color:#4f46e5;background:#eef2ff}
+.cl-looks button[aria-selected="true"]{border-color:#0b5d46;background:#e6f2ec}
 .cl-stage{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;border-radius:18px;padding:16px;margin-top:10px;position:relative;min-height:230px}
 .cl-who{position:relative;width:130px;height:220px;margin-top:14px}
 .cl-who .head{position:absolute;left:5px;top:20px;width:120px;height:120px;z-index:2}
@@ -516,10 +516,10 @@ const CSS = `
 .cl-prop{position:absolute;right:14px;bottom:10px;width:56px;height:56px;opacity:.9}
 .cl-bubble{background:#fff;border:3px solid #0f172a;border-radius:18px;padding:12px 14px;position:relative;font-size:var(--fs-lg);line-height:1.5;font-weight:600}
 .cl-bubble::before{content:'';position:absolute;left:-14px;top:40px;border:12px solid transparent;border-right-color:#0f172a;border-left:0}
-.cl-bubble small{display:block;font-size:var(--fs-sm);color:#64748b;font-weight:400}.cl-where{font-size:var(--fs-xs);font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#4f46e5}
+.cl-bubble small{display:block;font-size:var(--fs-sm);color:#64748b;font-weight:400}.cl-where{font-size:var(--fs-xs);font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#0b5d46}
 .cl-ladder{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .cl-lw{display:flex;align-items:center;gap:6px;font:inherit;font-weight:800;font-size:var(--fs-base);border:2px solid #e2e8f0;background:#fff;border-radius:12px;padding:4px 12px 4px 4px;min-height:44px;cursor:pointer}
-.cl-lw img{width:30px;height:30px}.cl-lw.on{border-color:#4f46e5;background:#eef2ff}.cl-arr{color:#94a3b8;font-weight:900}
+.cl-lw img{width:30px;height:30px}.cl-lw.on{border-color:#0b5d46;background:#e6f2ec}.cl-arr{color:#94a3b8;font-weight:900}
 @media(max-width:620px){.cl-strip{grid-template-columns:1fr}.cl-join{transform:rotate(90deg);font-size:var(--fs-xl)}.cl-panel{min-height:190px}.cl-panel .face{width:96px;height:96px}
  .cl-stage{grid-template-columns:1fr;justify-items:center}.cl-bubble::before{display:none}.cl-sent{font-size:var(--fs-lg)}.cl-looks button small{display:none}}
 .cl-doors{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
