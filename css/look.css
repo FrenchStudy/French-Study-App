@@ -191,8 +191,8 @@
 .nx-split { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .625rem 1rem; }
 .nx-acts { display: flex; flex-wrap: wrap; gap: .5rem; }
 .nx-th { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; min-height: 46px; padding: .375rem .75rem; border-radius: 12px; text-align: left; line-height: 1.3; cursor: pointer; }
-.nx-th:hover { background: #eef4f1; } .nx-th[aria-pressed="true"] { background: #ffe4dc; color: #8e2b19; font-weight: 700; }
-.nx-th small { display: block; font-size: .875rem; font-weight: 400; color: var(--nx-mute); } .nx-th[aria-pressed="true"] small { color: #8e2b19; }
+.nx-th:hover { background: #eef4f1; } .nx-th[aria-pressed="true"] { background: var(--nx-tint, #ffe4dc); color: var(--nx-tint-ink, #8e2b19); font-weight: 700; }
+.nx-th small { display: block; font-size: .875rem; font-weight: 400; color: var(--nx-mute); } .nx-th[aria-pressed="true"] small { color: var(--nx-tint-ink, #8e2b19); }
 .nx-q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem 1rem; align-items: center; min-height: 64px; padding: .75rem 1.125rem; border-top: 1px solid var(--nx-line); }
 .nx-q:hover { background: #f4f9f6; } .nx-q:hover .nx-q-t { text-decoration: underline; text-underline-offset: 4px; }
 .nx-q.nx-up { background: #eaf4ef; }
@@ -239,3 +239,7 @@
 @media (max-width: 639px) { .nx-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .nx-tab { grid-column: span 2; padding: .625rem .75rem; } .nx-tab:nth-child(n+4) { grid-column: span 3; } }
 .nx-btn.hidden { display: none; } .nx-tab i { font-style: normal; white-space: nowrap; }
 @media (max-width: 639px) { .xq-nav { gap: .375rem; } .xq-nav > button { padding: 0 .625rem; white-space: nowrap; } .xq-nav > #exam-back { padding: 0; } }
+.nx-is-writing { --nx-tint: #fff0cc; --nx-tint-ink: #6b4800; }
+.nx-tabs.nx-tabs-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .nx-tabs-3 .nx-tab { grid-column: auto; }
+.nx-app .w-6.rounded-full, .nx-app .w-5.rounded-full { border-radius: 8px; }
+.nx-good.hidden { display: none; }
