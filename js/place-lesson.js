@@ -59,8 +59,8 @@ const CSS = `
 .pl-sec h3{margin:0;font-size:var(--fs-lg);font-weight:900;color:#0f172a}.pl-sec h3 small{display:block;font-size:var(--fs-sm);font-weight:600;color:#64748b;margin-top:2px}
 .pl-words{display:flex;flex-wrap:wrap;gap:6px}
 .pl-w{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:6px 12px;min-height:44px;font:inherit;font-size:var(--fs-base);font-weight:800;color:#0f172a;cursor:pointer}
-.pl-w[aria-pressed="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
-.pl-room{position:relative;width:100%;aspect-ratio:5/2;border-radius:16px;overflow:hidden;background:linear-gradient(#eef2ff 0 78%,#e7d8c6 78%)}
+.pl-w[aria-pressed="true"]{background:#0b5d46;border-color:#0b5d46;color:#fff}
+.pl-room{position:relative;width:100%;aspect-ratio:5/2;border-radius:16px;overflow:hidden;background:linear-gradient(#e6f2ec 0 78%,#e7d8c6 78%)}
 .pl-room img,.pl-room svg,.pl-cat{position:absolute;display:block}
 .pl-table{left:20%;top:30%;width:34%;height:52%;z-index:2}
 .pl-sofa{left:62%;bottom:18%;width:26%;z-index:2}
@@ -68,7 +68,7 @@ const CSS = `
 .pl-cat{width:10%;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),width .7s;transform:translate(-0%,0)}
 .pl-out{border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;padding:10px 12px;font-size:var(--fs-xl);font-weight:800;color:#0f172a;min-height:52px}
 .pl-out small{display:block;font-size:var(--fs-sm);font-weight:400;color:#64748b;margin-top:2px}
-.pl-c{background:#4f46e5;color:#fff;border-radius:6px;padding:0 6px}
+.pl-c{background:#0b5d46;color:#fff;border-radius:6px;padding:0 6px}
 .pl-join{display:inline-block;margin-left:8px;font-size:var(--fs-sm);font-weight:800;color:#0891b2;background:#ecfeff;border:1px solid #a5f3fc;border-radius:999px;padding:2px 10px;vertical-align:middle}
 .pl-fridge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}@media(max-width:700px){.pl-fridge{grid-template-columns:1fr}}
 .pl-frig{border:4px solid #cbd5e1;border-radius:18px;background:#f8fafc;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;min-height:180px;align-content:start}

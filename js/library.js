@@ -375,8 +375,8 @@ Reply with JSON only: {"title": "a short French title", "kind": "the type of tex
             <div class="min-w-0"><div class="text-xl font-black text-slate-900 break-words">${title}</div>${sub ? `<div class="text-sm text-slate-500">${sub}</div>` : ''}</div>
             <button type="button" data-pop="close" class="shrink-0 w-9 h-9 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close">✕</button></div>`;
         const buttons = (extra) => `<div class="flex flex-wrap gap-2">
-            <button type="button" data-pop="say-word" class="min-h-[40px] px-3 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg">🔊 Word</button>
-            <button type="button" data-pop="say-sent" class="min-h-[40px] px-3 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg">🔊 Sentence</button>${extra || ''}</div>`;
+            <button type="button" data-pop="say-word" class="min-h-[40px] px-3 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Word</button>
+            <button type="button" data-pop="say-sent" class="min-h-[40px] px-3 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Sentence</button>${extra || ''}</div>`;
         pop.innerHTML = head(esc(raw), 'Looking it up…');
         const show = (r) => {
             popWord = r;

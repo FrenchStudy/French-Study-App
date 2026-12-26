@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conjugations - Apprendre le Français</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b5d46">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,67 +23,68 @@
     <script src="js/by-ear-kit.js"></script>
     <script src="js/themes.js"></script>
 </head>
-<body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
+<body class="nx-app nx-is-conj h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
     <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
 
     <style>
         .cj-acts { display: inline-flex; gap: 6px; align-items: center; }
-        .cj-rev { min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #475569; font-size: 12px; font-weight: 700; cursor: pointer; }
-        .cj-rev:hover { border-color: #6366f1; color: #4338ca; } .cj-rev:disabled { cursor: default; color: #059669; border-color: #a7f3d0; }
+        .cj-rev { min-height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid #bccbc4; background: #fff; color: #4c5f57; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .cj-rev:hover { border-color: #1f8a5b; color: #084a37; } .cj-rev:disabled { cursor: default; color: #059669; border-color: #a7f3d0; }
         .cj-list .be-top { grid-template-columns: 28px 40px minmax(140px,200px) 140px minmax(0,1fr) auto; }
         @media (max-width: 767px) { .cj-list .be-top { grid-template-columns: 28px minmax(0,1fr) auto; } .cj-list .be-top > .cj-acts { grid-column: 3; grid-row: 1; } }
         /* Verbs bar, filters and the notes (own styles: no Tailwind build needed) */
         .cj-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-        .cj-search{flex:1 1 260px;min-width:0;min-height:44px;font-size:16px;padding:0 14px;background:#fff;border:1px solid #cbd5e1;border-radius:12px}
-        .cj-search:focus{outline:none;box-shadow:0 0 0 2px #6366f1}
-        .cj-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#334155;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-        .cj-btn:hover{border-color:#a5b4fc}
-        .cj-btn.pri{background:#4f46e5;border-color:#4f46e5;color:#fff}
-        .cj-btn.pri:hover{background:#4338ca}
-        .cj-btn[aria-expanded="true"]{background:#eef2ff;border-color:#818cf8;color:#3730a3}
-        .cj-badge{font-size:12px;background:#4f46e5;color:#fff;border-radius:999px;padding:0 7px;line-height:20px}
+        .cj-search{flex:1 1 260px;min-width:0;min-height:44px;font-size:16px;padding:0 14px;background:#fff;border:1px solid #bccbc4;border-radius:12px}
+        .cj-search:focus{outline:none;box-shadow:0 0 0 2px #1f8a5b}
+        .cj-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #dce5e0;background:#fff;color:#33443d;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+        .cj-btn:hover{border-color:#7fb9a3}
+        .cj-btn.pri{background:#f5b82e;border-color:#f5b82e;color:#14251f}
+        .cj-btn.pri:hover{background:#ffc94d}
+        .cj-btn[aria-expanded="true"]{background:#e6f2ec;border-color:#3f9c76;color:#0b5d46}
+        .cj-badge{font-size:12px;background:#0b5d46;color:#fff;border-radius:999px;padding:0 7px;line-height:20px}
         .cj-panel[hidden]{display:none}
-        .cj-panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
-        .cj-opts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:#334155;border-top:1px solid #f1f5f9;padding-top:12px}
+        .cj-panel{background:#fff;border:1px solid #dce5e0;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+        .cj-opts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:#33443d;border-top:1px solid #f1f5f9;padding-top:12px}
         .cj-opts label{display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
-        .cj-opts input{width:16px;height:16px;accent-color:#4f46e5}
-        .cj-opts select{min-height:36px;font-size:14px;border:1px solid #e2e8f0;border-radius:10px;padding:0 8px;background:#fff}
-        .cj-count{font-size:14px;color:#64748b}
-        .cj-count b{color:#0f172a}
-        .cj-count button{border:0;background:none;color:#4338ca;font-weight:700;font-size:14px;cursor:pointer;padding:0 4px}
-        .cj-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0f172a;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:12px;z-index:70}
+        .cj-opts input{width:16px;height:16px;accent-color:#0b5d46}
+        .cj-opts select{min-height:36px;font-size:14px;border:1px solid #dce5e0;border-radius:10px;padding:0 8px;background:#fff}
+        .cj-count{font-size:14px;color:#4c5f57}
+        .cj-count b{color:#14251f}
+        .cj-count button{border:0;background:none;color:#084a37;font-weight:700;font-size:14px;cursor:pointer;padding:0 4px}
+        .cj-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#14251f;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:12px;z-index:70}
         .cj-note{font-size:14px;color:#78350f;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:8px 12px;margin-bottom:10px}
         .cj-dtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-        .cj-dtools label{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid #e2e8f0;border-radius:12px;font-size:14px;font-weight:600;color:#334155;background:#fff;cursor:pointer}
-        .cj-dtools input{width:16px;height:16px;accent-color:#4f46e5}
-        .tn{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.6;color:#334155}
-        .tn h2{font-size:18px;font-weight:900;color:#0f172a;margin:0 0 4px}
-        .tn h3{font-size:16px;font-weight:800;color:#4338ca;margin:16px 0 4px}
+        .cj-dtools label{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid #dce5e0;border-radius:12px;font-size:14px;font-weight:600;color:#33443d;background:#fff;cursor:pointer}
+        .cj-dtools input{width:16px;height:16px;accent-color:#0b5d46}
+        .tn{background:#fff;border:1px solid #dce5e0;border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.6;color:#33443d}
+        .tn h2{font-size:18px;font-weight:900;color:#14251f;margin:0 0 4px}
+        .tn h3{font-size:16px;font-weight:800;color:#084a37;margin:16px 0 4px}
         .tn ul{margin:2px 0;padding-left:20px;list-style:disc}
         .tn ul ul{list-style:circle}
         .tn li{margin:3px 0}
-        .tn .k{font-weight:700;color:#0f172a}
-        .tn .g{color:#64748b;font-style:italic}
+        .tn .k{font-weight:700;color:#14251f}
+        .tn .g{color:#4c5f57;font-style:italic}
         .tn .x{font-style:italic;color:#047857}
-        .tn .box{border:1px solid #e2e8f0;border-left:4px solid #f43f5e;border-radius:10px;background:#fff7f8;padding:8px 14px;margin:8px 0}
-        .cj-theme{min-height:44px;max-width:100%;padding:0 12px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#0f172a;font-size:16px;font-weight:700;cursor:pointer}
-        .cj-theme.on{background:#eef2ff;border-color:#818cf8;color:#3730a3}
-        .be-tag.th{background:#f1f5f9;color:#334155}
+        .tn .box{border:1px solid #dce5e0;border-left:4px solid #f43f5e;border-radius:10px;background:#fff7f8;padding:8px 14px;margin:8px 0}
+        .cj-theme{min-height:44px;max-width:100%;padding:0 12px;border-radius:12px;border:1px solid #dce5e0;background:#fff;color:#14251f;font-size:16px;font-weight:700;cursor:pointer}
+        .cj-theme.on{background:#e6f2ec;border-color:#3f9c76;color:#0b5d46}
+        .be-tag.th{background:#f1f5f9;color:#33443d}
         @media (max-width: 767px){ .cj-search{flex-basis:100%} .cj-theme{flex:1 1 100%} }
     </style>
 
     <main id="scroller" class="flex-1 overflow-y-auto">
         <div class="max-w-6xl mx-auto px-4 py-5 space-y-4">
-            <div>
-                <h1 class="text-2xl font-black text-slate-900">Conjugations</h1>
-                <p class="text-sm text-slate-500 mt-1">2,062 verbs in every tense, each with a picture and a memory hook; the pattern every tense follows, with notes; and practice. The verb tense lessons are in <a href="lesson.html" class="text-indigo-700 font-semibold hover:underline">Grammar</a>.</p>
-            </div>
+            <section class="nx-hero nx-t-conjugations">
+                <h1>Conjugations</h1>
+                <p>2,062 verbs in every tense, each with a picture and a memory hook. Look up a verb, listen to it, then practise. The tense lessons are in <a href="lesson.html" class="font-semibold underline">Grammar</a>.</p>
+                <img src="icons/art/conjugations.svg" alt="">
+            </section>
 
-            <nav class="flex gap-1 sm:gap-6 text-sm font-semibold overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0_#e2e8f0]" role="tablist" aria-label="Conjugations">
-                <button data-tab="tables" role="tab" class="tab-btn shrink-0 min-h-[44px] px-2 sm:px-0 border-b-2">Verbs</button>
-                <button data-tab="patterns" role="tab" class="tab-btn shrink-0 min-h-[44px] px-2 sm:px-0 border-b-2">Patterns &amp; notes</button>
-                <button data-tab="practice" role="tab" class="tab-btn shrink-0 min-h-[44px] px-2 sm:px-0 border-b-2">Practice</button>
+            <nav class="nx-seg" role="tablist" aria-label="Conjugations">
+                <button data-tab="tables" role="tab" class="tab-btn">Verbs</button>
+                <button data-tab="patterns" role="tab" class="tab-btn">Patterns and notes</button>
+                <button data-tab="practice" role="tab" class="tab-btn">Practice</button>
             </nav>
 
             <!-- ===== VERBS: the 2,062 verbs (content/by-ear/verbs.json); open one for every tense (js/tense-table.js) ===== -->
@@ -189,7 +190,7 @@
                             <option value="all">All 2,062 verbs</option>
                         </select>
                     </label>
-                    <button id="pr-new" type="button" class="min-h-[44px] px-4 bg-white border border-slate-200 hover:border-indigo-300 font-semibold rounded-xl">🔀 Another verb</button>
+                    <button id="pr-new" type="button" class="min-h-[44px] px-4 bg-white border border-slate-200 hover:border-indigo-300 font-semibold rounded-xl">Another verb</button>
                     <span id="pr-streak" class="sm:ml-auto text-sm text-slate-500"></span>
                 </div>
 
@@ -200,7 +201,7 @@
                             <h2 id="pr-verb" class="text-2xl font-black text-slate-900 break-words"></h2>
                             <p id="pr-gloss" class="text-sm text-slate-500"></p>
                         </div>
-                        <button id="pr-say" type="button" class="shrink-0 min-h-[40px] px-3 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl" aria-label="Listen to the verb">🔊</button>
+                        <button id="pr-say" type="button" class="shrink-0 min-h-[40px] px-3 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl" aria-label="Listen to the verb"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
                     </div>
                     <div id="pr-rows" class="space-y-2"></div>
                     <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -535,7 +536,7 @@
                 input.classList.toggle('border-amber-300', res === 'accent');
                 fix.classList.toggle('hidden', res === 'right');
                 fix.innerHTML = res === 'accent' ? `<span class="text-amber-700">Almost: check the accent →</span> <b class="text-slate-900">${escapeHtml(r.cf)}</b>`
-                    : `<b class="text-emerald-700">${escapeHtml(r.cf)}</b> <button type="button" data-say="${escapeHtml(r.say)}" class="ml-1 text-indigo-600" aria-label="Listen">🔊</button>`;
+                    : `<b class="text-emerald-700">${escapeHtml(r.cf)}</b> <button type="button" data-say="${escapeHtml(r.say)}" class="ml-1 text-indigo-600" aria-label="Listen"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>`;
                 if (show) input.value = r.cf.replace(/\(e\)|\(s\)/g, '');
             });
             if (!show && !pr.checked) {
@@ -569,8 +570,6 @@
         function setTab(name, push) {
             document.querySelectorAll('.tab-btn').forEach(b => {
                 const on = b.dataset.tab === name;
-                b.classList.toggle('border-indigo-600', on); b.classList.toggle('text-indigo-700', on);
-                b.classList.toggle('border-transparent', !on); b.classList.toggle('text-slate-500', !on); b.classList.toggle('hover:text-slate-800', !on);
                 b.setAttribute('aria-selected', on);
             });
             ['tables', 'patterns', 'practice'].forEach(t => $('tab-' + t).classList.toggle('hidden', name !== t));

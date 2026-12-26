@@ -26,22 +26,22 @@ const esc = ByEar.esc, norm = ByEar.norm;
 const WL_CSS = `
 .wl-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .wl-search{flex:1 1 240px;min-width:0;min-height:44px;font-size:16px;padding:0 14px;background:#fff;border:1px solid #cbd5e1;border-radius:12px}
-.wl-search:focus{outline:none;box-shadow:0 0 0 2px #6366f1}
+.wl-search:focus{outline:none;box-shadow:0 0 0 2px #1f8a5b}
 .wl-sel{min-height:44px;max-width:100%;font-size:14px;padding:0 10px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;color:#334155}
 .wl-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#334155;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.wl-btn:hover{border-color:#a5b4fc}
-.wl-btn.pri{background:#4f46e5;border-color:#4f46e5;color:#fff}
-.wl-btn[aria-expanded="true"]{background:#eef2ff;border-color:#818cf8;color:#3730a3}
-.wl-badge{font-size:12px;background:#4f46e5;color:#fff;border-radius:999px;padding:0 7px;line-height:20px}
+.wl-btn:hover{border-color:#7fb9a3}
+.wl-btn.pri{background:#0b5d46;border-color:#0b5d46;color:#fff}
+.wl-btn[aria-expanded="true"]{background:#e6f2ec;border-color:#3f9c76;color:#0b5d46}
+.wl-badge{font-size:12px;background:#0b5d46;color:#fff;border-radius:999px;padding:0 7px;line-height:20px}
 .wl-panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .wl-panel[hidden]{display:none}
 .wl-opts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:#334155;border-top:1px solid #f1f5f9;padding-top:12px}
 .wl-opts label{display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
-.wl-opts input{width:16px;height:16px;accent-color:#4f46e5}
+.wl-opts input{width:16px;height:16px;accent-color:#0b5d46}
 .wl-opts select{min-height:36px;font-size:14px;border:1px solid #e2e8f0;border-radius:10px;padding:0 8px;background:#fff}
 .wl-count{font-size:14px;color:#64748b;margin:10px 0}
 .wl-count b{color:#0f172a}
-.wl-count button{border:0;background:none;color:#4338ca;font-weight:700;font-size:14px;cursor:pointer;padding:0 4px}
+.wl-count button{border:0;background:none;color:#084a37;font-weight:700;font-size:14px;cursor:pointer;padding:0 4px}
 .wl-hooks{display:flex;flex-direction:column;gap:2px}
 .wl-detail{font-size:14px;color:#334155;line-height:1.6;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px}
 .wl-detail b{color:#0f172a}
@@ -50,7 +50,7 @@ const WL_CSS = `
 .wl-list .be-top{grid-template-columns:28px 40px minmax(140px,200px) 140px minmax(0,1fr) auto}
 @media (max-width: 767px){.wl-list .be-top{grid-template-columns:28px minmax(0,1fr) auto}.wl-list .be-top > .wl-acts{grid-column:3;grid-row:1}}
 .wl-rev{min-height:36px;padding:0 10px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#475569;font-size:12px;font-weight:700;cursor:pointer}
-.wl-rev:hover{border-color:#6366f1;color:#4338ca}.wl-rev:disabled{cursor:default;color:#059669;border-color:#a7f3d0}
+.wl-rev:hover{border-color:#1f8a5b;color:#084a37}.wl-rev:disabled{cursor:default;color:#059669;border-color:#a7f3d0}
 .wl-compact .wl-search{display:none}
 .wl-compact .wl-btn{padding:0 11px}
 .wl-compact .wl-list .be-top{grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px}

@@ -38,8 +38,8 @@ const CSS = `
 .al-pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}@media(max-width:640px){.al-pairs{grid-template-columns:repeat(2,1fr)}}
 .al-pair{border:2px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px;min-height:48px;font:inherit;font-size:var(--fs-base);font-weight:800;color:#0f172a;cursor:pointer}
 .al-pair small{display:block;font-size:var(--fs-xs);font-weight:600;color:#64748b}
-.al-pair[aria-pressed="true"]{border-color:#4f46e5;background:#eef2ff}
-.al-stage{position:relative;height:120px;border-radius:16px;background:linear-gradient(#f8fafc,#eef2ff);overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px}
+.al-pair[aria-pressed="true"]{border-color:#0b5d46;background:#e6f2ec}
+.al-stage{position:relative;height:120px;border-radius:16px;background:linear-gradient(#f8fafc,#e6f2ec);overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px}
 .al-tile{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:56px;padding:0 14px;border-radius:12px;background:#fff;border:2px solid #cbd5e1;font-size:var(--fs-2xl);font-weight:900;color:#0f172a;transition:transform .6s cubic-bezier(.5,0,.3,1.4),opacity .4s,background .3s,color .3s,border-color .3s}
 .al-tile.noun{font-weight:700;color:#334155;border-style:dashed}
 .al-tile.res{position:absolute;opacity:0;transform:scale(.4);color:#fff;border:0}
@@ -52,16 +52,16 @@ const CSS = `
 .al-c{color:#fff;border-radius:6px;padding:0 5px}
 .al-tabs{display:flex;flex-wrap:wrap;gap:6px}
 .al-tab{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px 14px;min-height:44px;font:inherit;font-size:var(--fs-base);font-weight:800;color:#0f172a;cursor:pointer}
-.al-tab[aria-selected="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.al-tab[aria-selected="true"]{background:#0b5d46;border-color:#0b5d46;color:#fff}
 .al-card{border:1px solid #e2e8f0;border-radius:14px;padding:14px;display:grid;gap:10px;background:#fff}
 .al-q{font-size:var(--fs-xl);font-weight:900;color:#0f172a;line-height:1.35}
-.al-q .gap{display:inline-block;min-width:70px;border-bottom:3px solid #4f46e5;text-align:center;color:#4338ca}
+.al-q .gap{display:inline-block;min-width:70px;border-bottom:3px solid #0b5d46;text-align:center;color:#084a37}
 .al-small{font-size:var(--fs-sm);color:#64748b;margin:0}
 .al-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:520px){.al-opts{grid-template-columns:repeat(2,1fr)}}
 .al-opt,.al-w,.al-btn{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px 14px;min-height:48px;font:inherit;font-size:var(--fs-lg);font-weight:800;color:#0f172a;cursor:pointer}
 .al-opt.no,.al-w.no{background:#fff1f2;border-color:#e11d48;color:#9f1239}.al-opt.ok,.al-w.ok{background:#ecfdf5;border-color:#059669;color:#065f46}
 .al-opt:disabled{cursor:default}
-.al-btn{font-size:var(--fs-base)}.al-btn.pri{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.al-btn{font-size:var(--fs-base)}.al-btn.pri{background:#0b5d46;border-color:#0b5d46;color:#fff}
 .al-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .al-line{min-height:58px;border:2px dashed #cbd5e1;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .al-line:empty::before{content:'Tap the tiles in order';color:#94a3b8;font-size:var(--fs-sm);padding:0 8px}

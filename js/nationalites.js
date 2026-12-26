@@ -110,7 +110,7 @@ window.Nationalites = (function () {
             const q = round[qi];
             ex.innerHTML = `<div class="nat-row"><span>Question ${qi + 1} of ${round.length} · Score ${score}</span><span class="nat-meter"><span style="width:${qi / round.length * 100}%"></span></span></div>
                 <div class="nat-q">${q.html}</div>
-                ${q.listen ? `<button type="button" class="nat-btn ghost" data-nat-say="${esc(q.listen)}">🔊 Play again</button>` : ''}
+                ${q.listen ? `<button type="button" class="nat-btn ghost" data-nat-say="${esc(q.listen)}"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Play again</button>` : ''}
                 <div class="nat-opts">${q.opts.map(o => `<button type="button" class="nat-opt" data-nat-opt="${esc(o)}">${o}</button>`).join('')}</div>
                 <div class="nat-fb" id="nat-qfb"></div>
                 <button type="button" class="nat-btn" id="nat-qnext" hidden>Next</button>`;
@@ -330,7 +330,7 @@ window.Nationalites = (function () {
             if (viewFor(n) !== view) setView(viewFor(n));
             card.innerHTML = `<div class="mp-eyebrow">Find it</div><div class="mp-big">Où est ${esc(full(r))} ?</div>
                 <div class="mp-en">${esc(r[3])}</div>
-                <div class="mp-row"><button type="button" class="mp-btn" data-say="${esc(full(r))}">🔊 Listen</button><button type="button" class="mp-btn" data-a="skip">Skip</button></div>
+                <div class="mp-row"><button type="button" class="mp-btn" data-say="${esc(full(r))}"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button><button type="button" class="mp-btn" data-a="skip">Skip</button></div>
                 <p class="mp-fb" id="wm-fb"></p><p class="mp-muted">Score ${quiz.score} · ${quiz.k + 1} of ${quiz.list.length}</p>`;
             card.querySelector('[data-a="skip"]').addEventListener('click', () => { quiz.k++; ask(); });
             say('Où est ' + full(r) + ' ?');

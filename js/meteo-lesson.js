@@ -61,11 +61,11 @@ window.MeteoLesson = (function () {
     const ordinalEn = (d) => d + (d % 10 === 1 && d !== 11 ? 'st' : d % 10 === 2 && d !== 12 ? 'nd' : d % 10 === 3 && d !== 13 ? 'rd' : 'th');
 
     const CSS = `
-.ml{--ml-day:#4f46e5;--ml-num:#d97706;--ml-mon:#059669;font-family:inherit;color:#1e293b}
+.ml{--ml-day:#0b5d46;--ml-num:#d97706;--ml-mon:#059669;font-family:inherit;color:#1e293b}
 .ml *{box-sizing:border-box}
 .ml h3{font-size:var(--fs-base);font-weight:700;color:#1e1b4b;margin:0 0 4px}
 .ml .ml-sub{font-size:var(--fs-sm);color:#64748b;margin:0 0 12px}
-.ml .ml-step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:99px;background:#4f46e5;color:#fff;font-size:var(--fs-sm);font-weight:700;margin-right:6px}
+.ml .ml-step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:99px;background:#0b5d46;color:#fff;font-size:var(--fs-sm);font-weight:700;margin-right:6px}
 .ml .ml-box{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:16px}
 .ml .ml-grid{display:grid;gap:16px;grid-template-columns:1fr}
 @media(min-width:900px){.ml .ml-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.ml .ml-side{position:sticky;top:12px;align-self:start}}
@@ -76,7 +76,7 @@ window.MeteoLesson = (function () {
 .ml .ml-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .ml .ml-cal .ml-wd{font-size:var(--fs-xs);font-weight:700;color:#94a3b8;text-align:center;padding:4px 0;text-transform:uppercase}
 .ml .ml-cal button{height:40px;border-radius:10px;border:1px solid transparent;background:#f8fafc;font-size:var(--fs-base);color:#334155}
-.ml .ml-cal button.ml-today{border-color:#a5b4fc}
+.ml .ml-cal button.ml-today{border-color:#7fb9a3}
 .ml .ml-cal button.ml-on{background:var(--ml-num);color:#fff;font-weight:700}
 .ml .ml-cal button.ml-we{color:#94a3b8}
 .ml .ml-cal button.ml-on.ml-we{color:#fff}
@@ -91,14 +91,14 @@ window.MeteoLesson = (function () {
 .ml .ml-tile img{width:56px;height:56px;object-fit:contain}
 .ml .ml-tile .ml-fr{font-size:var(--fs-sm);font-weight:700;color:#1e293b;line-height:1.2}
 .ml .ml-tile .ml-en{font-size:var(--fs-xs);color:#64748b;line-height:1.2}
-.ml .ml-tile.ml-on{box-shadow:0 0 0 3px #c7d2fe;border-color:#4f46e5}
+.ml .ml-tile.ml-on{box-shadow:0 0 0 3px #bfe0d2;border-color:#0b5d46}
 .ml .ml-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--fs-xs);color:#475569;margin:0 0 10px}
 .ml .ml-key span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c);vertical-align:-1px}
 .ml .ml-temp{display:flex;align-items:center;gap:12px}
 .ml .ml-temp input{flex:1;accent-color:#e11d48;height:36px}
 .ml .ml-deg{min-width:74px;text-align:center;font-size:var(--fs-xl);font-weight:800;border-radius:12px;padding:6px 8px;color:#fff}
 .ml .ml-scale{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:#94a3b8;margin:2px 4px 0}
-.ml .ml-card{border-radius:20px;padding:18px;color:#1e293b;background:linear-gradient(160deg,#e0f2fe,#eef2ff);border:1px solid #c7d2fe}
+.ml .ml-card{border-radius:20px;padding:18px;color:#1e293b;background:linear-gradient(160deg,#e0f2fe,#e6f2ec);border:1px solid #bfe0d2}
 .ml .ml-card .ml-pics{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
 .ml .ml-card .ml-pics img{width:88px;height:88px;object-fit:contain}
 .ml .ml-card .ml-pics img.ml-small{width:52px;height:52px;opacity:.9}
@@ -106,7 +106,7 @@ window.MeteoLesson = (function () {
 .ml .ml-say{font-size:var(--fs-lg);line-height:1.55;font-weight:600}
 .ml .ml-say .ml-w{color:#e11d48} .ml .ml-say .ml-t{color:#0369a1} .ml .ml-say .ml-s{color:#0f766e}
 .ml .ml-card .ml-trans{font-size:var(--fs-sm);color:#64748b;margin-top:8px}
-.ml .ml-listen{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:12px;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:700;font-size:var(--fs-base);min-height:48px}
+.ml .ml-listen{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:12px;border:0;border-radius:14px;background:#0b5d46;color:#fff;font-weight:700;font-size:var(--fs-base);min-height:48px}
 .ml .ml-seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
 .ml .ml-seasons button{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:6px 2px;font-size:var(--fs-xs);color:#334155;display:flex;flex-direction:column;align-items:center;gap:2px}
 .ml .ml-seasons button img{width:34px;height:34px}
@@ -123,13 +123,13 @@ window.MeteoLesson = (function () {
 .ml .ml-opt.ml-ok{border-color:#059669;background:#ecfdf5}
 .ml .ml-opt.ml-bad{border-color:#e11d48;background:#fff1f2}
 .ml .ml-qtop{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-sm);color:#64748b}
-.ml .ml-hear{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;background:#eef2ff;color:#4338ca;font-weight:700;font-size:var(--fs-base);min-height:56px}
+.ml .ml-hear{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;background:#e6f2ec;color:#084a37;font-weight:700;font-size:var(--fs-base);min-height:56px}
 .ml .ml-fb{font-size:var(--fs-sm);min-height:20px;color:#475569}
-.ml .ml-next{border:0;border-radius:12px;background:#4f46e5;color:#fff;font-weight:700;padding:10px 18px;min-height:44px}
+.ml .ml-next{border:0;border-radius:12px;background:#0b5d46;color:#fff;font-weight:700;padding:10px 18px;min-height:44px}
 .ml .ml-mini{position:sticky;bottom:8px;z-index:5;display:flex;align-items:center;gap:10px;background:#1e1b4b;color:#fff;border-radius:16px;padding:8px 8px 8px 12px;box-shadow:0 6px 20px rgba(30,27,75,.3);margin-bottom:16px}
 .ml .ml-mini img{width:36px;height:36px}
 .ml .ml-mini span{flex:1;font-size:var(--fs-sm);font-weight:600;line-height:1.3}
-.ml .ml-mini button{border:0;border-radius:12px;background:#4f46e5;color:#fff;font-weight:700;min-height:44px;padding:0 14px}
+.ml .ml-mini button{border:0;border-radius:12px;background:#0b5d46;color:#fff;font-weight:700;min-height:44px;padding:0 14px}
 @media(min-width:900px){.ml .ml-mini{display:none}}
 .ml .ml-guide{display:grid;gap:10px}
 @media(min-width:720px){.ml .ml-guide{grid-template-columns:repeat(2,1fr)}}
@@ -161,7 +161,7 @@ window.MeteoLesson = (function () {
                             <button type="button" class="ml-arrow" data-ml="next" aria-label="Next month">›</button>
                         </div>
                         <div class="ml-cal"></div>
-                        <div class="ml-row"><button type="button" class="ml-pill" data-ml="today">📅 Aujourd'hui</button><button type="button" class="ml-pill" data-ml="say-date">🔊 Hear the date</button></div>
+                        <div class="ml-row"><button type="button" class="ml-pill" data-ml="today">📅 Aujourd'hui</button><button type="button" class="ml-pill" data-ml="say-date"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Hear the date</button></div>
                         <div class="ml-date"></div>
                         <div class="ml-tip">
                             <b>Le + number + month</b>, with the weekday in front if you like: <span class="ml-d">lundi</span> <span class="ml-n">2</span> <span class="ml-m">novembre</span>.<br>
@@ -190,7 +190,7 @@ window.MeteoLesson = (function () {
                         <div class="ml-scale"><span>−10 °C</span><span>0</span><span>10</span><span>20</span><span>30</span><span>40 °C</span></div>
                         <div class="ml-tip ml-temp-say"></div>
                     </div>
-                    <div class="ml-mini" aria-hidden="true"><img alt=""><span></span><button type="button" data-ml="listen" tabindex="-1">🔊 Hear</button></div>
+                    <div class="ml-mini" aria-hidden="true"><img alt=""><span></span><button type="button" data-ml="listen" tabindex="-1"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Hear</button></div>
                 </div>
                 <div class="ml-side">
                     <div class="ml-card" role="region" aria-label="Your forecast">
@@ -198,7 +198,7 @@ window.MeteoLesson = (function () {
                         <div class="ml-big"></div>
                         <div class="ml-say"></div>
                         <div class="ml-trans"></div>
-                        <button type="button" class="ml-listen" data-ml="listen">🔊 Listen to the forecast</button>
+                        <button type="button" class="ml-listen" data-ml="listen"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen to the forecast</button>
                     </div>
                     <div class="ml-box" style="margin-top:16px">
                         <h3>Les saisons</h3>
@@ -312,7 +312,7 @@ window.MeteoLesson = (function () {
         return Q.map(([q, en, as]) => `
             <div class="ml-gq">
                 <p class="ml-gh">${q}</p><p class="ml-ge">${en}</p>
-                ${as.map(([fr, e]) => `<button type="button" data-g="${fr.replace(/"/g, '&quot;')}">🔊 ${fr}<small>${e}</small></button>`).join('')}
+                ${as.map(([fr, e]) => `<button type="button" data-g="${fr.replace(/"/g, '&quot;')}"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> ${fr}<small>${e}</small></button>`).join('')}
             </div>`).join('');
     }
 
@@ -345,7 +345,7 @@ window.MeteoLesson = (function () {
                     <div class="ml-opts">${q.opts.map(o => `<button type="button" class="ml-opt" data-a="${o.key}">${cap(o.fr)}.</button>`).join('')}</div>
                     <div class="ml-fb"></div>`;
             } else {
-                el.innerHTML = `${top}<button type="button" class="ml-hear" data-q="hear">🔊 Listen, then tap the picture</button>
+                el.innerHTML = `${top}<button type="button" class="ml-hear" data-q="hear"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen, then tap the picture</button>
                     <div class="ml-opts ml-pics4">${q.opts.map(o => `<button type="button" class="ml-opt" data-a="${o.key}" aria-label="Picture ${o.en}"><img src="${o.img}" alt=""></button>`).join('')}</div>
                     <div class="ml-fb"></div>`;
                 say(cap(q.w.fr) + '.');

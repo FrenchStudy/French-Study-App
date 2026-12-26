@@ -17,24 +17,24 @@ const CSS = `
 .st .st-grp{font-weight:800}.st .st-grp[aria-pressed="true"]{background:#0f172a;border-color:#0f172a;color:#fff}
 .st-tab[hidden]{display:none}
 .st-btn{font-weight:700;font-size:var(--fs-base);border:1px solid #e2e8f0;background:#fff;color:#0f172a;border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
-.st-btn.pri{background:#4f46e5;border-color:#4f46e5;color:#fff}
-.st-btn[aria-pressed="true"]{background:#eef2ff;border-color:#6366f1;color:#3730a3}
-.st-tab[aria-selected="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
-.st-btn:focus-visible,.st-chip:focus-visible,.st-opt:focus-visible,.st-stop:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.st-btn.pri{background:#0b5d46;border-color:#0b5d46;color:#fff}
+.st-btn[aria-pressed="true"]{background:#e6f2ec;border-color:#1f8a5b;color:#0b5d46}
+.st-tab[aria-selected="true"]{background:#0b5d46;border-color:#0b5d46;color:#fff}
+.st-btn:focus-visible,.st-chip:focus-visible,.st-opt:focus-visible,.st-stop:focus-visible{outline:3px solid #1f8a5b;outline-offset:2px}
 .st-snd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #e2e8f0;background:#fff;border-radius:12px;cursor:pointer;font-size:var(--fs-lg);position:relative}
-.st-snd input{position:absolute;opacity:0;width:1px;height:1px}.st-snd .off{display:none}.st-snd:has(input:not(:checked)) .on{display:none}.st-snd:has(input:not(:checked)) .off{display:inline}.st-snd:has(input:focus-visible){outline:3px solid #6366f1;outline-offset:2px}
+.st-snd input{position:absolute;opacity:0;width:1px;height:1px}.st-snd .off{display:none}.st-snd:has(input:not(:checked)) .on{display:none}.st-snd:has(input:not(:checked)) .off{display:inline}.st-snd:has(input:focus-visible){outline:3px solid #1f8a5b;outline-offset:2px}
 /* one toolbar: the parts, the tabs of the open part, then Explore / Check yourself and the sound */
 .st-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.st-bar .st-grp,.st-bar .st-tab{font-size:var(--fs-sm);padding:6px 12px;min-height:40px}
 .st-tabs{display:flex;flex-wrap:wrap;gap:6px}.st-sep{color:#94a3b8;font-weight:900;font-size:var(--fs-lg)}
 .st-seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc}.st-seg .st-btn{border-color:transparent;background:transparent;min-height:40px}
-.st-seg.dark .st-grp[aria-pressed="true"]{background:#0f172a;color:#fff}.st-seg .st-btn[data-m][aria-pressed="true"]{background:#fff;border-color:#6366f1;color:#3730a3}
+.st-seg.dark .st-grp[aria-pressed="true"]{background:#0f172a;color:#fff}.st-seg .st-btn[data-m][aria-pressed="true"]{background:#fff;border-color:#1f8a5b;color:#0b5d46}
 .st-end{margin-left:auto;display:flex;gap:8px;align-items:center}
 @media(max-width:640px){.st-end{margin-left:0;width:100%;justify-content:space-between}.st-sep{display:none}.st-bar{gap:6px}.st-bar .st-btn{font-size:var(--fs-sm);padding:6px 10px;min-height:40px}.st-seg.dark{width:100%;flex-wrap:nowrap}.st-seg.dark .st-btn{flex:1;padding:6px 4px}.st-snd{width:40px;height:40px}}
 .st-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;display:grid;gap:10px}
 .st-hint{font-size:var(--fs-sm);color:#64748b;margin:0}
 .st-chips{display:flex;flex-wrap:wrap;gap:6px}
 .st-chip{border:1px solid #e2e8f0;background:#f8fafc;border-radius:999px;padding:6px 12px;min-height:38px;font-size:var(--fs-sm);color:#334155;cursor:pointer}
-.st-chip[aria-pressed="true"]{background:#eef2ff;border-color:#6366f1;color:#3730a3;font-weight:800}
+.st-chip[aria-pressed="true"]{background:#e6f2ec;border-color:#1f8a5b;color:#0b5d46;font-weight:800}
 .st-track{position:relative;margin:48px 12px 46px}
 .st input[type=range]{width:100%;height:30px;margin:0;cursor:pointer}
 .st-stop{position:absolute;transform:translateX(-50%);background:none;border:0;cursor:pointer;font-size:var(--fs-sm);color:#64748b;white-space:nowrap;padding:4px}
@@ -83,7 +83,7 @@ const CSS = `
 .cl-lad{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.cl-lad .st-det{flex-basis:100%}
 .cl-arr{color:#94a3b8;font-weight:900}
 .cl-rung{display:inline-flex;flex-direction:column;align-items:flex-start;border-radius:10px;border-left:5px solid var(--t);line-height:1.15}.cl-rest[hidden]{display:none}.cl-rung small{font-size:var(--fs-xs);font-weight:700;color:var(--t)}
-.cl-more{border:0;background:none;color:#4f46e5;font-weight:800;font-size:var(--fs-sm);padding:6px 0;cursor:pointer}
+.cl-more{border:0;background:none;color:#0b5d46;font-weight:800;font-size:var(--fs-sm);padding:6px 0;cursor:pointer}
 .cl-rules{margin:0;padding:10px 12px 10px 28px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;font-size:var(--fs-sm);color:#334155;display:grid;gap:4px}
 .cl-now{display:grid;gap:6px;justify-items:center;text-align:center;padding:8px}
 .cl-word{font-size:var(--fs-3xl);font-weight:900;color:#0f172a;border:2px dashed #cbd5e1;background:#fff;border-radius:16px;padding:10px 22px;cursor:pointer}
@@ -93,7 +93,7 @@ const CSS = `
 .cl-got{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.cl-got span{font-size:var(--fs-xs);font-weight:700;background:#f1f5f9;border-radius:6px;padding:2px 6px;color:#334155}
 .cl-text{font-size:var(--fs-lg);line-height:1.9;color:#0f172a;padding:12px 14px;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
 .cl-hole{display:inline-block;min-width:44px;text-align:center;border-bottom:2px solid #cbd5e1;color:#94a3b8;font-size:var(--fs-sm);font-weight:800;margin:0 2px}
-.cl-hole.now{border-color:#4f46e5;color:#4f46e5;background:#eef2ff;border-radius:6px 6px 0 0}
+.cl-hole.now{border-color:#0b5d46;color:#0b5d46;background:#e6f2ec;border-radius:6px 6px 0 0}
 .cl-fill{font-weight:800;color:#047857;background:#ecfdf5;border-radius:6px;padding:0 2px}
 .st-say{margin-top:12px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;display:grid;gap:8px}.st-say .en{font-size:var(--fs-base);font-weight:700;color:#0f172a}.st-say .fr{font-size:var(--fs-base);color:#047857;font-weight:700}
 .st-role h4{margin:0;font-size:var(--fs-sm);font-weight:900}.st-role small{font-size:var(--fs-xs);opacity:.9;margin-top:-4px}
@@ -105,18 +105,18 @@ const CSS = `
 .st-gap.no{border-bottom-color:#e11d48;color:#e11d48}
 .st-seq{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px 0 0}
 .st-seq-line{position:absolute;left:10%;right:10%;top:38px;height:6px;border-radius:3px;background:#e2e8f0}
-.st-seq-fill{height:100%;border-radius:3px;background:#4f46e5;transition:width .4s}
+.st-seq-fill{height:100%;border-radius:3px;background:#0b5d46;transition:width .4s}
 .st-node{position:relative;display:grid;justify-items:center;gap:4px;background:none;border:0;cursor:pointer;padding:0;font:inherit}
 .st-node .n{width:76px;height:76px;border-radius:50%;background:#fff;border:3px solid #cbd5e1;display:grid;place-items:center;transition:border-color .2s,transform .2s}
 .st-node .n img{width:52px;height:52px;object-fit:contain}
 .st-node .k{font-size:var(--fs-base);font-weight:900;color:#334155}.st-node .e{font-size:var(--fs-xs);color:#64748b}
 .st-node .num{position:absolute;top:-4px;left:calc(50% + 22px);width:24px;height:24px;border-radius:50%;background:#94a3b8;color:#fff;font-size:var(--fs-sm);font-weight:900;display:grid;place-items:center}
-.st-node.on .n{border-color:#4f46e5;transform:scale(1.08)}.st-node.on .k{color:#4f46e5}.st-node.on .num{background:#4f46e5}
-.st-node.done .n{border-color:#a5b4fc}
-.st-mid{text-align:center;font-size:var(--fs-sm);color:#4f46e5;font-weight:700;margin-top:-2px}
+.st-node.on .n{border-color:#0b5d46;transform:scale(1.08)}.st-node.on .k{color:#0b5d46}.st-node.on .num{background:#0b5d46}
+.st-node.done .n{border-color:#7fb9a3}
+.st-mid{text-align:center;font-size:var(--fs-sm);color:#0b5d46;font-weight:700;margin-top:-2px}
 .st-story{display:grid;gap:6px}
 .st-line{display:flex;gap:10px;align-items:center;font-size:var(--fs-base);color:#0f172a;cursor:pointer;opacity:.25;transition:opacity .3s}
-.st-line.shown{opacity:1}.st-line b{color:#4f46e5}.st-line small{display:block;font-size:var(--fs-sm);color:#64748b}
+.st-line.shown{opacity:1}.st-line b{color:#0b5d46}.st-line small{display:block;font-size:var(--fs-sm);color:#64748b}
 .st-line img{width:34px;height:34px;object-fit:contain;flex:none}
 @media (max-width:560px){.st-node .n{width:54px;height:54px}.st-node .n img{width:36px;height:36px}.st-seq-line{top:27px}.st-node .k{font-size:var(--fs-sm)}.st-node .e{display:none}.st-node .num{left:calc(50% + 14px);width:20px;height:20px;font-size:var(--fs-xs)}.st-sent{font-size:var(--fs-lg)}}
 .st-det{background:#fff;border-radius:10px;padding:10px 12px;display:grid;gap:6px;color:#0f172a;box-shadow:0 2px 8px rgba(0,0,0,.12);animation:st-pop .18s ease-out}
@@ -141,7 +141,7 @@ function mount(T, root, { say, grade, words }) {
         ${GROUPS.length ? `<div class="st-seg dark" role="group" aria-label="Parts">${GROUPS.map((g, i) => `<button type="button" class="st-btn st-grp" data-g="${i}" aria-pressed="${i === 0}">${esc(g)}</button>`).join('')}</div><span class="st-sep" aria-hidden="true">›</span>` : ''}
         <div class="st-tabs" role="tablist" aria-label="Scales">${T.tabs.map((t, i) => `<button type="button" role="tab" class="st-btn st-tab" data-t="${i}" aria-selected="${i === 0}"${GROUPS.length && t.group !== GROUPS[0] ? ' hidden' : ''}>${esc(t.title)}</button>`).join('')}</div>
         <div class="st-end"><div class="st-seg" role="group" aria-label="Mode"><button type="button" class="st-btn" data-m="explore" aria-pressed="true" title="Explore">👀 Explore</button><button type="button" class="st-btn" data-m="check" aria-pressed="false" title="Check yourself" aria-label="Check yourself">✏️ Check</button></div>
-        <label class="st-snd" title="Sound on or off"><input type="checkbox" id="st-snd" checked aria-label="Sound on"><span class="on" aria-hidden="true">🔊</span><span class="off" aria-hidden="true">🔇</span></label></div>
+        <label class="st-snd" title="Sound on or off"><input type="checkbox" id="st-snd" checked aria-label="Sound on"><span class="on" aria-hidden="true"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span><span class="off" aria-hidden="true">🔇</span></label></div>
       </div>
       <div class="st-card" id="st-body" aria-live="polite"></div></div>`;
     const $ = (s) => root.querySelector(s), body = $('#st-body'), snd = $('#st-snd');
@@ -197,7 +197,7 @@ function mount(T, root, { say, grade, words }) {
     function explorePairs(t) {
         body.innerHTML = `<p class="st-hint">${esc(t.hint)}</p><div class="st-chips" id="st-pairs"></div>
           <div class="st-poles"><button type="button" class="st-pole" data-end="0"></button><span class="st-mid"></span><button type="button" class="st-pole" data-end="100"></button></div>
-          <div class="st-track" style="margin:8px 12px 10px"><input type="range" min="0" max="100" value="0" aria-label="Slide between the two words" style="accent-color:#4f46e5"></div>
+          <div class="st-track" style="margin:8px 12px 10px"><input type="range" min="0" max="100" value="0" aria-label="Slide between the two words" style="accent-color:#0b5d46"></div>
           <div class="st-out"></div>`;
         const sl = body.querySelector('input'), out = body.querySelector('.st-out'), poles = body.querySelectorAll('.st-pole'), mid = body.querySelector('.st-mid');
         let P = null, side = null;
@@ -254,7 +254,7 @@ function mount(T, root, { say, grade, words }) {
         d.innerHTML = `<div><span class="w" style="color:${color}">${esc(w.fr)}</span> <span class="en">${esc(en)}</span></div>`
             + (w.ex ? `<div class="ex" data-say="${esc(w.ex[0])}">${markWord(w.ex[0], w.fr)}<div>${esc(w.ex[1])}</div></div>` : '')
             + (w.note ? `<div class="st-note">${esc(w.note)}</div>` : '')
-            + `<div class="st-row"><button type="button" class="st-btn" data-sw>🔊 ${esc(w.fr)}</button>${w.ex ? '<button type="button" class="st-btn" data-ss>🔊 Sentence</button>' : ''}</div>`;
+            + `<div class="st-row"><button type="button" class="st-btn" data-sw><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> ${esc(w.fr)}</button>${w.ex ? '<button type="button" class="st-btn" data-ss><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Sentence</button>' : ''}</div>`;
         chip.insertAdjacentElement('afterend', d);
         d.querySelector('[data-sw]').addEventListener('click', () => speak(w.fr));
         d.querySelector('[data-ss]')?.addEventListener('click', () => speak(w.ex[0]));
@@ -274,14 +274,14 @@ function mount(T, root, { say, grade, words }) {
     function exploreRegister(t) {
         body.innerHTML = `<p class="st-hint">${esc(t.hint)}</p><div class="st-chips" id="st-sets"></div><div id="st-sl"></div><div class="st-out"></div>`;
         const out = body.querySelector('.st-out'), host = body.querySelector('#st-sl');
-        const colors = ['#d97706', '#059669', '#4f46e5'];
+        const colors = ['#d97706', '#059669', '#0b5d46'];
         const pick = (i, auto) => {
             const S = t.sets[i];
             body.querySelectorAll('#st-sets .st-chip').forEach((c, j) => c.setAttribute('aria-pressed', j === i));
             const avail = S.w.map((w, k) => w ? { k, p: k * 50, lab: t.levels[k] } : null).filter(Boolean);
             const keyLevel = S.w.findIndex(w => w && plain(w[0]).includes(plain(S.key.split(' / ')[0])));
             const startI = Math.max(0, avail.findIndex(a => a.k === keyLevel));
-            const s = slider(avail, '#4f46e5', (j, a) => {
+            const s = slider(avail, '#0b5d46', (j, a) => {
                 const k = avail[j].k, w = S.w[k], all = w[0] + '. ' + w[1];
                 out.innerHTML = box(w[0], `${t.levels[k]} (${LEVEL_EN[t.levels[k]]}) · ${S.en}`, [w[1], w[2]], k === keyLevel ? S.note : null, colors[k]); wire(out, all); if (a) later(all);
             }, startI);
@@ -298,7 +298,7 @@ function mount(T, root, { say, grade, words }) {
         const pick = (i, auto) => {
             const x = t.items[i], all = x.fr + '. ' + x.ex[0];
             body.querySelectorAll('#st-cards .st-chip').forEach((c, j) => c.setAttribute('aria-pressed', j === i));
-            out.innerHTML = `<span class="st-big" style="color:#4f46e5">${esc(x.fr)}</span>`
+            out.innerHTML = `<span class="st-big" style="color:#0b5d46">${esc(x.fr)}</span>`
                 + (x.trap ? `<div class="st-trap"><span>${esc(t.label1)}</span> <s>${esc(x.trap)}</s></div>` : '')
                 + `<div class="st-means"><span>${esc(t.label2)}</span> <b>${esc(x.means)}</b></div>`
                 + `<div class="st-ex" data-say="${esc(x.ex[0])}">${esc(x.ex[0])}<div>${esc(x.ex[1])}</div></div>` + (x.note ? `<div class="st-note">${esc(x.note)}</div>` : '');
@@ -392,7 +392,7 @@ function mount(T, root, { say, grade, words }) {
             <div class="st-row"><button type="button" class="st-btn pri" id="st-play">▶ Play the story</button><button type="button" class="st-btn" id="st-reset">Start again</button></div>
             <div class="st-out st-story" id="st-story"></div>${t.note ? `<div class="st-note">${esc(t.note)}</div>` : ''}
             ${t.more ? `<div class="st-small" style="font-weight:800;color:#334155;margin-top:12px">In a list or an essay</div><div class="st-chips" id="st-more">${t.more.map((w, i) => `<button type="button" class="st-chip" data-m="${i}" aria-expanded="false">${esc(w.fr)}</button>`).join('')}</div>` : ''}`;
-        body.querySelectorAll('#st-more .st-chip').forEach(c => c.addEventListener('click', () => { const w = t.more[Number(c.dataset.m)]; openDetail(c, w, '#4f46e5', w.en); }));
+        body.querySelectorAll('#st-more .st-chip').forEach(c => c.addEventListener('click', () => { const w = t.more[Number(c.dataset.m)]; openDetail(c, w, '#0b5d46', w.en); }));
         const draw = () => {
             const S = t.stories[si];
             body.querySelectorAll('#st-stories .st-chip').forEach((c, i) => c.setAttribute('aria-pressed', i === si));
@@ -565,7 +565,7 @@ function mount(T, root, { say, grade, words }) {
                 const opts = body.querySelector('#cl-opts');
                 if (got.length >= gaps.length) {
                     opts.innerHTML = '';
-                    body.querySelector('#cl-tend').innerHTML = `<div class="st-row"><button type="button" class="st-btn pri" id="cl-listen">🔊 Listen to the whole text</button><button type="button" class="st-btn" id="cl-en">Show the English</button>${ti < C.texts.length - 1 ? '<button type="button" class="st-btn" id="cl-nexttext">Next text →</button>' : ''}</div><p class="st-small" id="cl-entext" hidden>${esc(X.en)}</p>`;
+                    body.querySelector('#cl-tend').innerHTML = `<div class="st-row"><button type="button" class="st-btn pri" id="cl-listen"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen to the whole text</button><button type="button" class="st-btn" id="cl-en">Show the English</button>${ti < C.texts.length - 1 ? '<button type="button" class="st-btn" id="cl-nexttext">Next text →</button>' : ''}</div><p class="st-small" id="cl-entext" hidden>${esc(X.en)}</p>`;
                     body.querySelector('#cl-listen').addEventListener('click', () => speak(plainText()));
                     body.querySelector('#cl-en').addEventListener('click', () => { const e = body.querySelector('#cl-entext'); e.hidden = !e.hidden; });
                     body.querySelector('#cl-nexttext')?.addEventListener('click', () => { ti++; run(); });

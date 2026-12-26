@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grammar - Apprendre le Français</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b5d46">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,18 +22,20 @@
     <script src="js/lessons-index.js"></script>
     <script src="js/grammar-pages.js"></script>
     <script src="js/lesson-kit.js"></script>
-    <style>.en-end { color: #4f46e5; } .lk-body b { color: #0f172a; }</style>
+    <style>.en-end { color: #0b5d46; } .lk-body b { color: #0f172a; }</style>
 </head>
-<body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
+<body class="nx-app nx-is-grammar h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
     <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
 
     <main id="scroller" class="flex-1 overflow-y-auto">
         <div class="max-w-6xl mx-auto px-4 py-5 space-y-4">
-            <div id="page-head">
-                <h1 class="text-2xl font-black text-slate-900">Grammar</h1>
-                <p class="text-sm text-slate-500 mt-1">One course from A1 to C2, with the verb tenses included. Verb tables are in <a href="conjugations.html" class="text-indigo-700 font-semibold hover:underline">Conjugations</a>.</p>
-            </div>
+            <section id="page-head" class="nx-hero nx-t-grammar">
+                <h1>Grammar</h1>
+                <p>One course from A1 to C2, with the verb tenses included. Verb tables are in <a href="conjugations.html" class="font-semibold underline">Conjugations</a>.</p>
+                <div id="facts" class="nx-facts"></div>
+                <img src="icons/art/grammar.svg" alt="">
+            </section>
 
             <!-- ===== LESSONS ===== -->
             <div id="grammar"></div>
@@ -49,8 +51,14 @@
             pagePath: 'lesson.html',
             param: 'g',
             searchPlaceholder: 'Search, e.g. subjonctif',
-            onViewChange: (open) => document.getElementById('page-head').classList.toggle('hidden', open)
+            onViewChange: (open) => { document.getElementById('page-head').classList.toggle('hidden', open); if (!open) facts(); }
         });
+        function facts() {
+            const done = LocalStore.get('lessons_done', {}), all = LESSON_INDEX.course.flatMap(([, items]) => items);
+            const n = all.filter(([id]) => done[typeof id === 'string' ? 'c:' + id.slice(1) : 'g:' + id]).length, lv = (Account.local() || {}).level;
+            document.getElementById('facts').innerHTML = `<span><b>${n} of ${all.length}</b> lessons done</span>` + (lv ? `<span><b>${lv}</b> now</span>` : '');
+        }
+        facts();
 
         // ---------- Routing: ?g=33, ?g=v6; older links still work (verb tables moved to Conjugations) ----------
         const OLD_TITLES = {

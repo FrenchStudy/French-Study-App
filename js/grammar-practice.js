@@ -14,19 +14,19 @@ const CSS = `
 .gp{display:grid;gap:10px}
 .gp-tabs{display:flex;flex-wrap:wrap;gap:6px}
 .gp-tab{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px 14px;min-height:44px;font:inherit;font-size:var(--fs-base);font-weight:800;color:#0f172a;cursor:pointer}
-.gp-tab[aria-selected="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.gp-tab[aria-selected="true"]{background:#0b5d46;border-color:#0b5d46;color:#fff}
 .gp-tab .n{font-weight:600;opacity:.75;margin-left:4px;font-size:var(--fs-sm)}
 .gp-card{border:1px solid #e2e8f0;border-radius:14px;padding:14px;display:grid;gap:10px;background:#fff}
 .gp-top{display:flex;justify-content:space-between;font-size:var(--fs-sm);font-weight:700;color:#475569}
 .gp-q{font-size:var(--fs-xl);font-weight:900;color:#0f172a;line-height:1.35}
-.gp-q .gap{display:inline-block;min-width:64px;border-bottom:3px solid #4f46e5;text-align:center;color:#4338ca}
+.gp-q .gap{display:inline-block;min-width:64px;border-bottom:3px solid #0b5d46;text-align:center;color:#084a37}
 .gp-en{font-size:var(--fs-sm);color:#64748b;margin:0}
 .gp-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:520px){.gp-opts{grid-template-columns:repeat(2,1fr)}}
 .gp-b{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px 14px;min-height:48px;font:inherit;font-size:var(--fs-lg);font-weight:800;color:#0f172a;cursor:pointer}
 .gp-b.no{background:#fff1f2;border-color:#e11d48;color:#9f1239}.gp-b.ok{background:#ecfdf5;border-color:#059669;color:#065f46}
 .gp-b:disabled{cursor:default}.gp-b.used{visibility:hidden}
 .gp-act{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px 14px;min-height:44px;font:inherit;font-size:var(--fs-base);font-weight:800;color:#0f172a;cursor:pointer}
-.gp-act.pri{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.gp-act.pri{background:#0b5d46;border-color:#0b5d46;color:#fff}
 .gp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .gp-line{min-height:58px;border:2px dashed #cbd5e1;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .gp-line:empty::before{content:'Tap the tiles in order';color:#94a3b8;font-size:var(--fs-sm);padding:0 8px}

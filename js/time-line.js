@@ -54,27 +54,27 @@ const CSS = `
 .tl-hint{font-size:var(--fs-sm);color:#64748b;margin-top:2px}
 .tl-top{display:flex;justify-content:flex-end;font-size:var(--fs-sm);color:#475569}
 .tl-top label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
-.tl-top input{width:18px;height:18px;accent-color:#4f46e5}
+.tl-top input{width:18px;height:18px;accent-color:#0b5d46}
 .tl-track{position:relative;margin:48px 12px 46px}
 .tl-track.when{margin-bottom:76px}
 .tl input[type=range]{width:100%;height:30px;margin:0;cursor:pointer}
-.tl-f input[type=range]{accent-color:#059669}.tl-w input[type=range]{accent-color:#4f46e5}.tl-t input[type=range]{accent-color:#d97706}
+.tl-f input[type=range]{accent-color:#059669}.tl-w input[type=range]{accent-color:#0b5d46}.tl-t input[type=range]{accent-color:#d97706}
 .tl-stop{position:absolute;transform:translateX(-50%);background:none;border:0;cursor:pointer;font-size:var(--fs-sm);color:#64748b;white-space:nowrap;padding:4px;transition:color .2s}
 .tl-stop.first{transform:none}.tl-stop.last{transform:translateX(-100%)}
 .tl-stop.up{bottom:30px}.tl-stop.down{top:30px}.tl-stop.low{top:58px;font-size:var(--fs-xs);font-style:italic}
 .tl-tick{position:absolute;width:2px;background:#cbd5e1;transform:translateX(-1px);pointer-events:none;transition:background .2s}
 .tl-tick.up{bottom:11px;height:22px}.tl-tick.down{top:11px;height:22px}.tl-tick.low{top:11px;height:50px}
-.tl-tick.on{background:currentColor;width:3px}.tl-f .tl-tick.on{color:#059669}.tl-w .tl-tick.on{color:#4f46e5}
-.tl-stop.on{font-weight:800}.tl-f .tl-stop.on{color:#047857}.tl-w .tl-stop.on{color:#4338ca}
-.tl-stop:focus-visible,.tl-row:focus-visible{outline:3px solid #6366f1;outline-offset:2px;border-radius:8px}
-.tl-now{position:absolute;left:50%;top:2px;height:26px;width:3px;margin-left:-1.5px;background:#4f46e5;border-radius:2px;pointer-events:none;opacity:.45}
+.tl-tick.on{background:currentColor;width:3px}.tl-f .tl-tick.on{color:#059669}.tl-w .tl-tick.on{color:#0b5d46}
+.tl-stop.on{font-weight:800}.tl-f .tl-stop.on{color:#047857}.tl-w .tl-stop.on{color:#084a37}
+.tl-stop:focus-visible,.tl-row:focus-visible{outline:3px solid #1f8a5b;outline-offset:2px;border-radius:8px}
+.tl-now{position:absolute;left:50%;top:2px;height:26px;width:3px;margin-left:-1.5px;background:#0b5d46;border-radius:2px;pointer-events:none;opacity:.45}
 .tl-ends{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:#64748b;margin:-38px 12px 30px}
 .tl-out{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;min-height:72px;background:#f8fafc}
 .tl-big{font-size:var(--fs-2xl);font-weight:900;cursor:pointer}
-.tl-f .tl-big{color:#047857}.tl-w .tl-big{color:#4338ca}.tl-t .tl-big{color:#b45309}.tl-l .tl-big{color:#047857}
+.tl-f .tl-big{color:#047857}.tl-w .tl-big{color:#084a37}.tl-t .tl-big{color:#b45309}.tl-l .tl-big{color:#047857}
 .tl-en{font-size:var(--fs-sm);color:#475569}
 .tl-ex{margin-top:8px;font-size:var(--fs-base);color:#0f172a;cursor:pointer}.tl-ex div{font-size:var(--fs-sm);color:#64748b}
-.tl-tip{margin-top:10px;font-size:var(--fs-sm);line-height:1.5;background:#eef2ff;border-radius:10px;padding:8px 10px;color:#1e293b}
+.tl-tip{margin-top:10px;font-size:var(--fs-sm);line-height:1.5;background:#e6f2ec;border-radius:10px;padding:8px 10px;color:#1e293b}
 .tl-dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .tl-dot{width:16px;height:16px;border-radius:4px;border:1px solid #cbd5e1;transition:background .3s,border-color .3s}
 .tl-dot.on{background:#059669;border-color:#059669}
@@ -87,7 +87,7 @@ const CSS = `
 .tl-bar{position:absolute;top:2px;height:12px;border-radius:6px;background:#059669;opacity:.4;transform-origin:left center;transition:opacity .3s}
 .tl-row.on .tl-bar{opacity:1}
 .tl-arr{position:absolute;top:7px;height:0;border-top:2px dashed #059669}
-.tl-nowl{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed #4f46e5;pointer-events:none}
+.tl-nowl{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed #0b5d46;pointer-events:none}
 .tl-grow{animation:tlgrow .9s ease-out}
 @keyframes tlgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .tl-day{position:relative;height:32px;margin:10px 12px 4px}
@@ -97,8 +97,8 @@ const CSS = `
 .tl-chip{border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:6px 12px;min-height:36px;font-size:var(--fs-sm);color:#334155;cursor:pointer}
 .tl-chip.low{font-style:italic}
 .tl-f .tl-chip.on{background:#ecfdf5;border-color:#059669;color:#047857;font-weight:800}
-.tl-w .tl-chip.on{background:#eef2ff;border-color:#6366f1;color:#3730a3;font-weight:800}
-.tl-chip:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.tl-w .tl-chip.on{background:#e6f2ec;border-color:#1f8a5b;color:#0b5d46;font-weight:800}
+.tl-chip:focus-visible{outline:3px solid #1f8a5b;outline-offset:2px}
 @media (max-width:600px){
  .tl-track,.tl-track.when{margin:16px 4px 10px}
  .tl-stop{display:none}

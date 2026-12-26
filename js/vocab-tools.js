@@ -21,22 +21,22 @@ const CSS = `
 .vt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:860px){.vt-grid{grid-template-columns:minmax(0,1fr)}}
 .vt-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;display:grid;gap:10px}
-.vt-label{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4f46e5}
+.vt-label{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0b5d46}
 @media(min-width:768px){.vt-big{font-size:var(--fs-3xl)!important}}
 .vt-big{font-size:var(--fs-2xl);font-weight:900;line-height:1.15;color:#0f172a;overflow-wrap:anywhere}
 .vt-mid{font-size:var(--fs-lg);font-weight:700;color:#334155}
 .vt-small{font-size:var(--fs-sm);color:#64748b}
 .vt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .vt-btn{font-weight:700;font-size:var(--fs-base);border:1px solid #e2e8f0;background:#fff;color:#0f172a;border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
-.vt-btn.pri{background:#4f46e5;border-color:#4f46e5;color:#fff}
-.vt-btn[aria-pressed="true"]{background:#eef2ff;border-color:#6366f1;color:#3730a3}
-.vt-btn:focus-visible,.vt-day:focus-visible,.vt-sw:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
-.vt-input{font-size:var(--fs-3xl);font-weight:800;width:100%;min-width:0;max-width:16rem;padding:8px 12px;border:2px solid #c7d2fe;border-radius:12px;font-variant-numeric:tabular-nums}
+.vt-btn.pri{background:#0b5d46;border-color:#0b5d46;color:#fff}
+.vt-btn[aria-pressed="true"]{background:#e6f2ec;border-color:#1f8a5b;color:#0b5d46}
+.vt-btn:focus-visible,.vt-day:focus-visible,.vt-sw:focus-visible{outline:3px solid #1f8a5b;outline-offset:2px}
+.vt-input{font-size:var(--fs-3xl);font-weight:800;width:100%;min-width:0;max-width:16rem;padding:8px 12px;border:2px solid #bfe0d2;border-radius:12px;font-variant-numeric:tabular-nums}
 .vt-text{font-size:var(--fs-base);width:100%;padding:10px 12px;border:1px solid #e2e8f0;border-radius:12px}
 .vt-chips{display:flex;flex-wrap:wrap;gap:8px}
 .vt-chip{border-radius:12px;padding:8px 12px;background:#f1f5f9;display:grid;gap:2px}
 .vt-chip b{font-size:var(--fs-base);color:#0f172a}.vt-chip span{font-size:var(--fs-xs);color:#475569;font-variant-numeric:tabular-nums}
-.vt-chip.c0{background:#eef2ff}.vt-chip.c1{background:#ecfdf5}.vt-chip.c2{background:#fff7ed}.vt-chip.c3{background:#fdf2f8}
+.vt-chip.c0{background:#e6f2ec}.vt-chip.c1{background:#ecfdf5}.vt-chip.c2{background:#fff7ed}.vt-chip.c3{background:#fdf2f8}
 .vt-note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;font-size:var(--fs-base);color:#1e293b}
 .vt-fb{font-weight:800}.vt-fb.ok{color:#047857}.vt-fb.no{color:#be123c}
 .vt-opt{text-align:left;font-size:var(--fs-base);font-weight:600;border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
@@ -44,14 +44,14 @@ const CSS = `
 .vt-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .vt-dow{text-align:center;font-size:var(--fs-xs);font-weight:800;color:#64748b;text-transform:lowercase;padding:4px 0}
 .vt-day{min-height:48px;border:1px solid #e2e8f0;background:#fff;border-radius:10px;font-weight:700;font-size:var(--fs-base);cursor:pointer;font-variant-numeric:tabular-nums}
-.vt-day.we{background:#f8fafc;color:#64748b}.vt-day.today{border:2px solid #4f46e5}
-.vt-day.on{background:#4f46e5;color:#fff;border-color:#4f46e5}.vt-day.right{background:#059669;color:#fff}.vt-day.wrong{background:#e11d48;color:#fff}
+.vt-day.we{background:#f8fafc;color:#64748b}.vt-day.today{border:2px solid #0b5d46}
+.vt-day.on{background:#0b5d46;color:#fff;border-color:#0b5d46}.vt-day.right{background:#059669;color:#fff}.vt-day.wrong{background:#e11d48;color:#fff}
 .vt-day.blank{visibility:hidden}
 .vt-sws{display:flex;flex-wrap:wrap;gap:8px}
 .vt-sw{width:48px;height:48px;border-radius:999px;border:3px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer}
-.vt-sw[aria-pressed="true"]{box-shadow:0 0 0 3px #4f46e5}
+.vt-sw[aria-pressed="true"]{box-shadow:0 0 0 3px #0b5d46}
 .vt-thing{font-size:var(--fs-3xl);min-width:56px;min-height:56px;border:1px solid #e2e8f0;background:#fff;border-radius:12px;cursor:pointer}
-.vt-thing[aria-pressed="true"]{border:2px solid #4f46e5;background:#eef2ff}
+.vt-thing[aria-pressed="true"]{border:2px solid #0b5d46;background:#e6f2ec}
 .vt-show{display:flex;align-items:center;gap:16px}
 .vt-blob{width:120px;height:120px;border-radius:24px;display:flex;align-items:center;justify-content:center;padding:8px;background:#f8fafc;border:1px solid #e2e8f0;flex:none}
 .vt-thing svg{width:36px;height:36px;display:block;margin:auto}
@@ -146,7 +146,7 @@ function mountNumbers(root, { say }) {
           </div>
           <div class="vt-card" aria-live="polite">
             <div class="vt-label">En français</div><div class="vt-big" id="vt-words"></div>
-            <div class="vt-row"><button type="button" class="vt-btn" id="vt-say">🔊 Listen</button></div>
+            <div class="vt-row"><button type="button" class="vt-btn" id="vt-say"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button></div>
             <div class="vt-chips" id="vt-chips"></div><div id="vt-notes" class="vt"></div>
           </div></div>`;
         const inp = main.querySelector('#vt-n');
@@ -180,7 +180,7 @@ function mountNumbers(root, { say }) {
         main.innerHTML = `<div class="vt-card" aria-live="polite">
             <div class="vt-row" role="group" aria-label="Numbers from">${[[20, '0–20'], [100, '0–100'], [1000, '100–999'], [1e6, '1 000+']].map(([v, l]) => `<button type="button" class="vt-btn" data-r="${v}" aria-pressed="${range === v}">${l}</button>`).join('')}</div>
             <div class="vt-label">${prompt} · ${quiz.n}</div>
-            ${mode === 'listen' ? '<div class="vt-row"><button type="button" class="vt-btn pri" id="vt-play">🔊 Play again</button></div>'
+            ${mode === 'listen' ? '<div class="vt-row"><button type="button" class="vt-btn pri" id="vt-play"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Play again</button></div>'
               : `<div class="vt-big">${esc(mode === 'read' ? fr : t.toLocaleString('fr-FR'))}</div>`}
             <input class="${mode === 'write' ? 'vt-text' : 'vt-input'}" id="vt-ans" ${mode === 'write' ? 'type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="en lettres…"' : 'type="number" inputmode="numeric"'} aria-label="Your answer">
             <div class="vt-row"><button type="button" class="vt-btn pri" id="vt-check">Check</button><button type="button" class="vt-btn" id="vt-show">Show me</button></div>
@@ -264,21 +264,21 @@ const CAL_CSS = `
 .vc5-day,.vc5-mon{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;font:inherit;text-align:center}
 .vc5-day img,.vc5-mon img{width:44px;height:44px}
 .vc5-day b,.vc5-mon b{font-size:var(--fs-base);color:#0f172a}.vc5-day small,.vc5-mon small{font-size:var(--fs-xs);color:#64748b;line-height:1.2}
-.vc5-day.we{background:#f8fafc}.vc5-day.on,.vc5-mon.on{border-color:#4f46e5;background:#eef2ff}
+.vc5-day.we{background:#f8fafc}.vc5-day.on,.vc5-mon.on{border-color:#0b5d46;background:#e6f2ec}
 .vc5-mons{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 @media(max-width:640px){.vc5-mons{grid-template-columns:repeat(3,1fr)}}
 .vc5-mon{border-top:6px solid var(--c)}
 .vc5-out{border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;padding:10px 12px;font-size:var(--fs-lg);font-weight:700;color:#0f172a;min-height:48px}
 .vc5-out small{display:block;font-size:var(--fs-sm);font-weight:400;color:#64748b}
 .vc5-rules{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-.vc5-rules li{border-left:5px solid #4f46e5;background:#f8fafc;border-radius:8px;padding:6px 10px;font-size:var(--fs-sm);color:#334155}
+.vc5-rules li{border-left:5px solid #0b5d46;background:#f8fafc;border-radius:8px;padding:6px 10px;font-size:var(--fs-sm);color:#334155}
 .vc5-key{display:flex;flex-wrap:wrap;gap:10px;font-size:var(--fs-xs);font-weight:700;color:#334155}.vc5-key span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
 .vc5-line{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .vc5-line.three{grid-template-columns:repeat(3,1fr)}
 @media(max-width:640px){.vc5-line{grid-template-columns:repeat(2,1fr)}.vc5-line .now,.vc5-line .tw-wrap:has(>.now){grid-column:1 / -1;order:-1}.vc5-line.three{grid-template-columns:1fr}}
 .vc5-rel{border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:8px;cursor:pointer;font:inherit;text-align:center;display:flex;flex-direction:column;gap:2px}
 .vc5-rel b{font-size:var(--fs-base);color:#0f172a}.vc5-rel span{font-size:var(--fs-sm);color:#475569}.vc5-rel small{font-size:var(--fs-xs);color:#64748b}
-.vc5-rel.now{border-color:#4f46e5;background:#eef2ff}.vc5-rel.past{background:#fafaf9}
+.vc5-rel.now{border-color:#0b5d46;background:#e6f2ec}.vc5-rel.past{background:#fafaf9}
 .tw-wrap{display:flex;flex-direction:column;gap:4px;min-width:0}.tw-wrap>button{flex:1}
 .vc5-more{display:grid;gap:10px;border-top:1px solid #e2e8f0;padding-top:12px}.vc5-more h4{margin:0;font-size:var(--fs-lg);font-weight:900;color:#0f172a}.vc5-more h4 small{display:block;font-size:var(--fs-sm);font-weight:600;color:#64748b;margin-top:2px}
 .vc5-arrow{display:flex;justify-content:space-between;font-size:var(--fs-xs);font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em}
@@ -379,7 +379,7 @@ function mountCalendar(root, { say }) {
     Q('#vc5-years').innerHTML = YEARS.map(([n, fr, en]) => `<button type="button" class="vc5-rel${n === 0 ? ' now' : n < 0 ? ' past' : ''}" data-rel="y${n}" data-word="${esc(fr)}"><b>${fr}</b><span>${today.getFullYear() + n}</span><small>${en}</small></button>`).join('');
     QA('.vc5-rel').forEach(b => b.addEventListener('click', () => {
         const k = b.dataset.rel, t = k[0], n = Number(k.slice(1));
-        QA('.vc5-rel').forEach(x => x.style.outline = x === b ? '3px solid #a5b4fc' : '');
+        QA('.vc5-rel').forEach(x => x.style.outline = x === b ? '3px solid #7fb9a3' : '');
         let fr, verb, what;
         if (t === 'd') { [, fr, , verb] = DAYS5.find(x => x[0] === n); what = dateFr(addDays(n)).replace(/^le /, ''); }
         if (t === 'w') { [, fr, , verb] = WEEKS.find(x => x[0] === n); what = range(n); }
@@ -421,7 +421,7 @@ function mountCalendar(root, { say }) {
         side.innerHTML = `<div class="vt-label">${esc(rel)}${relEn[rel] ? ' · ' + relEn[rel] : ''}</div>
             <div class="vt-big">${esc(dateDigits(sel))}</div>
             <div class="vt-mid">${esc(said)}</div>
-            <div class="vt-row"><button type="button" class="vt-btn" id="vt-say">🔊 Listen</button></div>
+            <div class="vt-row"><button type="button" class="vt-btn" id="vt-say"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button></div>
             <div class="vt-note">Say <b>le</b> + day + number + month: <i>le ${esc(DAYS[dow(sel)])} ${sel.getDate() === 1 ? 'premier' : sel.getDate()} ${esc(MONTHS[sel.getMonth()])}</i>. Only the 1st is different: <b>le premier</b> mai.</div>
             <div class="vt-small">Quelle est la date ? → On est ${esc(dateFr(sel))}.</div>`;
         side.querySelector('#vt-say').addEventListener('click', () => say(said));
@@ -447,7 +447,7 @@ function mountCalendar(root, { say }) {
         draw();
         const listen = mode === 'listen';
         side.innerHTML = `<div class="vt-label">${listen ? 'Listen and tap the date' : 'Tap this date'} · ${quiz.n}</div>
-            ${listen ? '<div class="vt-row"><button type="button" class="vt-btn pri" id="vt-play">🔊 Play again</button></div>' : `<div class="vt-big">${esc(dateFr(quiz.target))}</div>`}
+            ${listen ? '<div class="vt-row"><button type="button" class="vt-btn pri" id="vt-play"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Play again</button></div>' : `<div class="vt-big">${esc(dateFr(quiz.target))}</div>`}
             <p class="vt-fb" id="vt-fb"></p><p class="vt-small">Score ${quiz.score} / ${quiz.n - 1}</p>`;
         if (listen) { say(dateFr(quiz.target)); side.querySelector('#vt-play').addEventListener('click', () => say(dateFr(quiz.target))); }
     }
@@ -543,7 +543,7 @@ function mountColours(root, { say }) {
         const out = main.querySelector('#vt-out');
         out.innerHTML = `<div class="vt-show"><div class="vt-blob">${thingSvg(t.fr, shadeHex(c.hex, shade))}</div>
             <div><div class="vt-big">${esc(phrase)}</div><div class="vt-mid">${esc(t.en)}, ${esc((shade === 'clair' ? 'light ' : shade === 'foncé' ? 'dark ' : '') + c.en)}</div></div></div>
-            <div class="vt-row"><button type="button" class="vt-btn" id="vt-say">🔊 Listen</button></div>
+            <div class="vt-row"><button type="button" class="vt-btn" id="vt-say"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button></div>
             <div class="vt-note">${why(c, t, shade)}</div>`;
         out.querySelector('#vt-say').addEventListener('click', speakOut);
     }

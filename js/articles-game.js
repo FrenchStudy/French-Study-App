@@ -119,21 +119,21 @@ const CSS = `
 .ag-play{display:grid;gap:12px;min-width:0}
 .ag-modes{display:flex;flex-wrap:wrap;gap:6px}
 .ag-mode{border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:6px 12px;min-height:40px;font:inherit;font-size:var(--fs-sm);font-weight:800;color:#0f172a;cursor:pointer}
-.ag-mode[aria-pressed="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.ag-mode[aria-pressed="true"]{background:#0b5d46;border-color:#0b5d46;color:#fff}
 .ag-bar{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--fs-sm);color:#64748b}.ag-bar b{color:#0f172a}
 .ag-card{border:1px solid #e2e8f0;border-radius:14px;padding:14px;display:grid;gap:12px;background:#fff}
-.ag-tag{justify-self:start;font-size:var(--fs-xs);font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#4338ca;background:#eef2ff;padding:2px 8px;border-radius:6px}
+.ag-tag{justify-self:start;font-size:var(--fs-xs);font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#084a37;background:#e6f2ec;padding:2px 8px;border-radius:6px}
 .ag-q{font-size:var(--fs-xl);font-weight:800;color:#0f172a;line-height:1.4;margin:0}
-.ag-gap{display:inline-block;min-width:3em;border-bottom:3px solid #4f46e5;text-align:center;color:#4338ca;padding:0 4px}
+.ag-gap{display:inline-block;min-width:3em;border-bottom:3px solid #0b5d46;text-align:center;color:#084a37;padding:0 4px}
 .ag-gap.ok{color:#047857;border-color:#059669}.ag-gap.no{color:#be123c;border-color:#e11d48}
 .ag-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .ag-b{border:1px solid #e2e8f0;background:#fff;border-radius:12px;min-height:48px;font:inherit;font-size:var(--fs-lg);font-weight:800;color:#0f172a;cursor:pointer}
-.ag-b:hover:not(:disabled){border-color:#a5b4fc}.ag-b.ok{background:#ecfdf5;border-color:#059669;color:#065f46}.ag-b.no{background:#fff1f2;border-color:#e11d48;color:#9f1239}
+.ag-b:hover:not(:disabled){border-color:#7fb9a3}.ag-b.ok{background:#ecfdf5;border-color:#059669;color:#065f46}.ag-b.no{background:#fff1f2;border-color:#e11d48;color:#9f1239}
 .ag-fb{border-radius:10px;padding:10px 12px;display:grid;gap:4px;font-size:var(--fs-base)}
 .ag-fb.ok{background:#ecfdf5;color:#065f46}.ag-fb.no{background:#fff1f2;color:#9f1239}.ag-fb .en{color:#64748b;font-size:var(--fs-sm)}
 .ag-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ag-act{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px 14px;min-height:44px;font:inherit;font-size:var(--fs-base);font-weight:800;color:#0f172a;cursor:pointer}
-.ag-act.pri{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.ag-act.pri{background:#0b5d46;border-color:#0b5d46;color:#fff}
 .ag-rules{border:1px solid #e2e8f0;border-radius:14px;padding:12px;background:#fff;display:grid;gap:8px;min-width:0;overflow-x:auto}
 .ag-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--fs-sm);line-height:1.25;min-width:300px}
 .ag-t th,.ag-t td{text-align:left;padding:3px 6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
@@ -145,7 +145,7 @@ const CSS = `
 .ag-st{background:#ec4899;color:#fff;border-radius:5px;padding:0 5px}
 .ag-sm{margin:0;font-size:var(--fs-xs);color:#64748b}
 .ag-notes{margin:0;padding-left:1.1em;list-style:disc;display:grid;gap:4px;font-size:var(--fs-sm);color:#334155}
-.ag-hl{background:#eef2ff;box-shadow:inset 0 0 0 2px #4f46e5;border-radius:6px}
+.ag-hl{background:#e6f2ec;box-shadow:inset 0 0 0 2px #0b5d46;border-radius:6px}
 .ag-rev{display:grid;gap:6px}.ag-rev div{border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;font-size:var(--fs-sm);color:#334155}
 `;
 
@@ -185,7 +185,7 @@ function mount(root, { say } = {}) {
         $('.ag-q').innerHTML = sentence(q, q.a, ok ? 'ok' : 'no');
         lit(q.rule);
         $('.ag-after').innerHTML = `<div class="ag-fb ${ok ? 'ok' : 'no'}"><b>${ok ? pick(['Bravo !', 'Exactement !', 'Parfait !']) : `Not quite: it's « ${esc(q.a)} ».`}</b><span>${q.why}</span><span class="en">${esc(q.en)}</span></div>
-            <div class="ag-row" style="margin-top:10px"><button type="button" class="ag-act pri" data-next>${i === round.length - 1 ? 'See my score' : 'Next →'}</button><button type="button" class="ag-act" data-say>🔊 Hear it</button></div>`;
+            <div class="ag-row" style="margin-top:10px"><button type="button" class="ag-act pri" data-next>${i === round.length - 1 ? 'See my score' : 'Next →'}</button><button type="button" class="ag-act" data-say><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Hear it</button></div>`;
         $('[data-next]').addEventListener('click', () => { i++; ask(); });
         $('[data-say]').addEventListener('click', () => say && say(full(q)));
         $('[data-next]').focus({ preventScroll: true });

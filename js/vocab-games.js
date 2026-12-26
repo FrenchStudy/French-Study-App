@@ -10,32 +10,32 @@ const STYLE = `
 .vg-col{display:flex;flex-direction:column;gap:8px;min-width:0}
 .vg-tile{min-height:52px;padding:8px 12px;border:1px solid #e2e8f0;background:#fff;border-radius:12px;font-size:var(--fs-base);text-align:left;
   overflow-wrap:anywhere;cursor:pointer;transition:background .15s,border-color .15s,opacity .3s}
-.vg-tile:hover{border-color:#818cf8}
-.vg-tile.sel{background:#eef2ff;border-color:#6366f1;box-shadow:0 0 0 2px #c7d2fe}
+.vg-tile:hover{border-color:#3f9c76}
+.vg-tile.sel{background:#e6f2ec;border-color:#1f8a5b;box-shadow:0 0 0 2px #bfe0d2}
 .vg-tile.ok{background:#ecfdf5;border-color:#10b981;opacity:.45;cursor:default}
 .vg-tile.bad{background:#fff1f2;border-color:#f43f5e;animation:vg-shake .3s}
 @keyframes vg-shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.vg-gap{display:inline-block;min-width:4.5em;border-bottom:3px solid #6366f1;color:#4338ca;font-weight:800;text-align:center}
+.vg-gap{display:inline-block;min-width:4.5em;border-bottom:3px solid #1f8a5b;color:#084a37;font-weight:800;text-align:center}
 .vg-gap.ok{border-color:#10b981;color:#047857}.vg-gap.bad{border-color:#f43f5e;color:#be123c}
 .vg-line{min-height:60px;padding:8px;border:2px dashed #cbd5e1;border-radius:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .vg-chips{display:flex;flex-wrap:wrap;gap:6px}
 .vg-chip{min-height:44px;padding:6px 12px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-size:var(--fs-base);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .vg-chip.lift{opacity:.3}
-.vg-ghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-60%) rotate(-2deg);box-shadow:0 8px 20px rgba(15,23,42,.25);background:#eef2ff;border-color:#6366f1;cursor:grabbing}
-.vg-line.drop{border-color:#6366f1;background:rgba(238,242,255,.6)}
-.vg-chip:hover{border-color:#6366f1}
+.vg-ghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-60%) rotate(-2deg);box-shadow:0 8px 20px rgba(15,23,42,.25);background:#e6f2ec;border-color:#1f8a5b;cursor:grabbing}
+.vg-line.drop{border-color:#1f8a5b;background:rgba(238,242,255,.6)}
+.vg-chip:hover{border-color:#1f8a5b}
 .vg-chip.used{visibility:hidden}
-.vg-line .vg-chip{background:#eef2ff;border-color:#a5b4fc}
-.vg-line .vg-chip.at{border-color:#4f46e5;box-shadow:0 0 0 2px #c7d2fe}
-.vg-caret{width:3px;align-self:stretch;min-height:36px;background:#4f46e5;border-radius:2px;animation:vg-blink 1s steps(1) infinite}
+.vg-line .vg-chip{background:#e6f2ec;border-color:#7fb9a3}
+.vg-line .vg-chip.at{border-color:#0b5d46;box-shadow:0 0 0 2px #bfe0d2}
+.vg-caret{width:3px;align-self:stretch;min-height:36px;background:#0b5d46;border-radius:2px;animation:vg-blink 1s steps(1) infinite}
 @keyframes vg-blink{50%{opacity:.2}}
 .vg-big{min-height:64px;font-size:var(--fs-lg);font-weight:800;border-radius:14px;cursor:pointer;border:2px solid transparent}
 .vg-m{background:#e0f2fe;color:#075985;border-color:#7dd3fc}.vg-m:hover{background:#bae6fd}
 .vg-f{background:#ffe4e6;color:#9f1239;border-color:#fda4af}.vg-f:hover{background:#fecdd3}
-.vg-mic{min-height:64px;padding:0 24px;font-size:var(--fs-lg);font-weight:800;border-radius:16px;background:#4f46e5;color:#fff;cursor:pointer;border:0}
+.vg-mic{min-height:64px;padding:0 24px;font-size:var(--fs-lg);font-weight:800;border-radius:16px;background:#0b5d46;color:#fff;cursor:pointer;border:0}
 .vg-mic.on{background:#e11d48;animation:vg-pulse 1s infinite}
 @keyframes vg-pulse{50%{box-shadow:0 0 0 8px rgba(225,29,72,.2)}}
-.vg-tile:focus-visible,.vg-chip:focus-visible,.vg-big:focus-visible,.vg-mic:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+.vg-tile:focus-visible,.vg-chip:focus-visible,.vg-big:focus-visible,.vg-mic:focus-visible{outline:3px solid #7fb9a3;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.vg-tile.bad,.vg-mic.on,.vg-caret{animation:none}}
 `;
 let cssDone = false;
@@ -390,7 +390,7 @@ function say(box, ctx) {
             ctx.speak(frOf(w), 0.9);
             box.querySelector('[data-vg-skip]')?.remove(); mic.remove();
             box.querySelector('[data-vg-fb]').innerHTML = feedback(ok, `${ok ? 'Correct!' : 'The word is:'} <b class="${ctx.genderClass(w)}">${esc(frOf(w))}</b>
-                <button type="button" data-vg-hear class="ml-2 text-sm font-semibold text-indigo-700 hover:underline">🔊 Hear it again</button>`) + nextBtn();
+                <button type="button" data-vg-hear class="ml-2 text-sm font-semibold text-indigo-700 hover:underline"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Hear it again</button>`) + nextBtn();
             box.querySelector('[data-vg-hear]').addEventListener('click', () => ctx.speak(frOf(w), 0.8));
             box.querySelector('[data-vg-next]').addEventListener('click', () => { i += 1; show(); });
             box.querySelector('[data-vg-next]').focus();

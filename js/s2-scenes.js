@@ -457,7 +457,7 @@ w:[
             + t.w.map((w, i) => w[5] == null ? '' : `<button type="button" class="s2s-pin" data-i="${i}" style="left:${w[5] / 8}%;top:${w[6] / 4.8}%" aria-label="${num[i]}. ${esc(w[0])}">${num[i]}</button>`).join('')
             + `</div><div class="s2s-word" aria-live="polite"><span style="color:#64748b">Tap a number on the picture to see the word and hear it.</span></div>`
             + `<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center">All ${t.w.length} words of this scene</summary><ul class="s2s-list">`
-            + t.w.map((w, i) => `<li><button type="button" data-i="${i}"><span>🔊</span><b class="${gcls(w[2])}">${esc(w[0])}</b><small>${esc(w[1])}</small></button></li>`).join('')
+            + t.w.map((w, i) => `<li><button type="button" data-i="${i}"><span><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span><b class="${gcls(w[2])}">${esc(w[0])}</b><small>${esc(w[1])}</small></button></li>`).join('')
             + `</ul></details></div>`;
         const show = (i) => {
             const w = t.w[i];

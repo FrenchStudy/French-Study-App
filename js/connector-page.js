@@ -14,7 +14,7 @@ const GROUPS = [
         ["c'est-à-dire", 'autrement dit', "en d'autres termes", 'en fait', 'en réalité', 'en effet', 'effectivement', 'notamment', 'en particulier', 'entre autres', "c'est le cas de", "c'est ainsi que"]],
     ['↔️', 'Contrast', 'cependant', 'however', ['Il pleut. Cependant, nous sortons.', "It's raining. However, we go out."], '#1d4ed8',
         ['mais', 'pourtant', 'toutefois', 'néanmoins', 'en revanche', 'au contraire', "à l'inverse", 'contrairement à', 'tandis que', 'alors que', 'au lieu de', 'or', "d'un autre côté"]],
-    ['🤝', 'Yes, but…', 'même si', 'even if', ["Même si c'est cher, j'y vais.", "Even if it's expensive, I'm going."], '#4338ca',
+    ['🤝', 'Yes, but…', 'même si', 'even if', ["Même si c'est cher, j'y vais.", "Even if it's expensive, I'm going."], '#084a37',
         ['bien que', 'quoique', 'certes', 'malgré', 'en dépit de']],
     ['🔀', 'Choose', 'ou', 'or', ['Tu veux du thé ou du café ?', 'Do you want tea or coffee?'], '#7c3aed',
         ['soit… soit', "l'un ou l'autre", "d'un côté… de l'autre"]],
@@ -91,7 +91,7 @@ const CSS = `
 .cp-lead{font-size:var(--fs-base);color:#334155;line-height:1.5;margin:0}
 .cp-grid{display:grid;gap:10px}
 .cp-card{width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;font:inherit;color:#0f172a}
-.cp-card:hover{border-color:#a5b4fc}
+.cp-card:hover{border-color:#7fb9a3}
 .cp-card[aria-expanded="true"]{border:2px solid var(--c);padding:11px 13px}
 .cp-head{display:flex;align-items:center;gap:12px}
 .cp-dot{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 14%,#fff)}
