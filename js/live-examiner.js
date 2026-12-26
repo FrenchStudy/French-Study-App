@@ -47,8 +47,8 @@
     function html() {
         return `
         <div id="lv-switch" class="lv-switch" role="tablist" aria-label="How to practise">
-            <button type="button" role="tab" data-lv-mode="solo">🎙️ Solo</button>
-            <button type="button" role="tab" data-lv-mode="live">🧑‍💼 With examiner · live</button>
+            <button type="button" role="tab" data-lv-mode="solo">Solo</button>
+            <button type="button" role="tab" data-lv-mode="live">With a live examiner</button>
         </div>
         <section id="lv" class="lv hidden">
             <div class="lv-call" id="lv-call">
@@ -62,16 +62,16 @@
             <div class="lv-time"><b id="lv-timer">0:00</b><span class="lv-bar"><i id="lv-bar"></i></span><span id="lv-count" class="lv-count"></span></div>
             <div id="lv-log" class="lv-log" aria-live="polite"></div>
             <div class="lv-ctrl">
-                <button type="button" id="lv-mic" class="lv-mic" aria-label="Start">🎙️</button>
+                <button type="button" id="lv-mic" class="lv-mic" aria-label="Start"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
                 <div class="lv-ctrl-text"><b id="lv-mic-label">Start the role-play</b><span id="lv-hint">She greets you, then you ask your questions. Just talk: when you pause, she answers.</span></div>
                 <button type="button" id="lv-send" class="lv-btn hidden">I'm done ➤</button>
             </div>
             <form id="lv-type" class="lv-type hidden"><input id="lv-input" type="text" lang="fr" autocomplete="off" placeholder="…or type your question" aria-label="Type your question"><button type="submit" class="lv-btn">Send</button></form>
             <p id="lv-err" class="lv-err hidden"></p>
             <div class="lv-actions">
-                <button type="button" id="lv-finish" class="lv-btn lv-primary" disabled>✨ Finish &amp; get feedback</button>
+                <button type="button" id="lv-finish" class="lv-btn lv-primary" disabled>Finish &amp; get feedback</button>
                 <button type="button" id="lv-restart" class="lv-btn">↺ Start again</button>
-                <button type="button" id="lv-typebtn" class="lv-link">⌨️ Type instead</button>
+                <button type="button" id="lv-typebtn" class="lv-link">Type instead</button>
             </div>
         </section>`;
     }
@@ -86,14 +86,14 @@
         if (!mic) return;
         mic.classList.toggle('on', p === 'listening');
         const L = {
-            ready: ['🎙️', 'Start the role-play', 'She greets you, then you ask your questions. Just talk: when you pause, she answers.'],
+            ready: ['<svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>', 'Start the role-play', 'She greets you, then you ask your questions. Just talk: when you pause, she answers.'],
             listening: ['⏸', 'Listening… just talk', 'Pause when you have finished your question. Tap to pause.'],
             thinking: ['⏳', 'She is thinking…', ''],
             speaking: ['✋', 'Tap to interrupt', 'Then ask your next question.'],
-            paused: ['🎙️', 'Paused: tap to go on', 'The timer is stopped.'],
+            paused: ['<svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>', 'Paused: tap to go on', 'The timer is stopped.'],
             done: ['↺', 'Role-play finished', 'Get your feedback, or start again.']
-        }[p] || ['🎙️', '', ''];
-        mic.textContent = L[0]; label.textContent = L[1]; hint.textContent = L[2];
+        }[p] || ['<svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>', '', ''];
+        mic.innerHTML = L[0]; label.textContent = L[1]; hint.textContent = L[2];
         mic.disabled = p === 'thinking';
         $('lv-send').classList.toggle('hidden', p !== 'listening');
         $('lv-finish').disabled = !(turns.filter(x => x.who === 'me').length >= 2) || p === 'thinking';
@@ -106,7 +106,7 @@
         $('lv-log').innerHTML = turns.map((x, i) => x.who === 'me'
             ? `<div class="lv-msg me" lang="fr">${esc(x.text)}</div>`
             : `<div class="lv-msg ex"><span lang="fr">${esc(x.text)}</span>
-                <span class="lv-tools"><button type="button" data-lv-say="${i}" aria-label="Hear it again">🔊</button>${x.en ? `<button type="button" data-lv-en="${i}">EN</button>` : ''}</span>
+                <span class="lv-tools"><button type="button" data-lv-say="${i}" aria-label="Hear it again"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>${x.en ? `<button type="button" data-lv-en="${i}">EN</button>` : ''}</span>
                 ${x.en ? `<span class="lv-en hidden" data-lv-en-text="${i}">${esc(x.en)}</span>` : ''}</div>`).join('') +
             (phase === 'listening' && (buf || interim) ? `<div class="lv-msg me live" lang="fr">${esc((buf + ' ' + interim).trim())}…</div>` : '') +
             (phase === 'thinking' ? '<div class="lv-msg ex typing"><i></i><i></i><i></i></div>' : '');
