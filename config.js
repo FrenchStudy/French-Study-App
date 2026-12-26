@@ -214,7 +214,8 @@ const Activity = {
 const NAV_GROUPS = [
     ['Practise', [
         ['speaking.html', 'Speaking', 'Record an answer and get it corrected', 'speaking'], ['writing.html', 'Writing', 'Messages, articles and opinions', 'writing'],
-        ['listening.html', 'Listening', 'Audio with questions and transcripts', 'listening'], ['reading.html', 'Reading', 'Texts: tap a word to translate it', 'reading']]],
+        ['listening.html', 'Listening', 'Audio with questions and transcripts', 'listening'], ['reading.html', 'Reading', 'Texts: tap a word to translate it', 'reading'],
+        ['mistakes.html', 'My mistakes', 'Practise your own corrections', 'mistakes']]],
     ['Learn', [
         ['vocab.html', 'Vocabulary', 'Topics from A1 to C2', 'vocabulary'], ['stories.html', 'Histoires en images', '96 picture stories', 'stories'],
         ['lesson.html', 'Grammar', 'Lessons from A1 to C2', 'grammar'],
@@ -465,6 +466,7 @@ const ProgressSync = (function () {
         lib_attempts: byId(500),
         lib_th: perKey((x) => x),
         nclc_goal: (a) => a,
+        mistake_box: latest,
         story_stats: (a, b) => ((a && a.done) || 0) >= ((b && b.done) || 0) ? a : b,
         exam_date: (a, b) => ((a && a.at) || 0) >= ((b && b.at) || 0) ? a : b
     };

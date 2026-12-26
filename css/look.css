@@ -32,7 +32,7 @@
 .nx-ic { flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
 .nx-ic img { width: 36px; height: 36px; object-fit: contain; }
 .nx-t-speaking { background: #ffe4dc; } .nx-t-writing { background: #fff0cc; } .nx-t-listening { background: #dee9ff; } .nx-t-reading { background: #d3eedf; }
-.nx-t-stories { background: #dee9ff; } .nx-t-vocabulary { background: #ffe9e3; } .nx-t-grammar { background: #e0f4e9; } .nx-t-conjugations { background: #fff1cf; } .nx-t-exam { background: #e3edff; }
+.nx-t-stories { background: #dee9ff; } .nx-t-mistakes { background: #efe4f8; } .nx-t-vocabulary { background: #ffe9e3; } .nx-t-grammar { background: #e0f4e9; } .nx-t-conjugations { background: #fff1cf; } .nx-t-exam { background: #e3edff; }
 .nx-me { flex: none; width: 44px; height: 44px; border: 0; border-radius: 14px; background: #ffe4dc; color: #a33220; font: 700 1.125rem/1 var(--nx-text); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .nx-row { display: flex; align-items: center; width: 100%; min-height: 48px; padding: 0 .75rem; border: 0; border-radius: 12px; background: none; font: 600 1rem/1.2 var(--nx-text); color: var(--nx-ink); text-align: left; cursor: pointer; }
 .nx-row:hover, .nx-row[aria-current] { background: #eef4f1; }
@@ -341,3 +341,8 @@
     .nx-lhead { padding: 1.75rem 2.25rem; border-radius: 28px; } .nx-seg.nx-wrap { grid-auto-flow: column; grid-template-columns: none; }
 }
 @media (min-width: 768px) { .nx-app .lk-search { width: 18rem; flex: none; } }
+/* My mistakes */
+.nx-rule .nx-q { background: none; cursor: pointer; } .nx-rule .nx-q:hover { background: #f4f9f6; } .nx-rule-in { padding: 0 1.125rem 1.125rem; } .nx-rule-in ul { display: grid; gap: 1.125rem; margin-top: 1rem; } .nx-rule-in mark, .nx-mine-s mark { background: #ffe7a8; color: inherit; border-radius: 6px; padding: 0 .25rem; } .nx-rule-in .nx-ba { margin-top: 0; }
+.nx-mine-s { font-size: 1.25rem; line-height: 1.6; font-weight: 600; overflow-wrap: anywhere; } .nx-answer { font: 700 1.5rem/1.3 var(--nx-title); color: var(--nx-green); margin-top: .75rem; overflow-wrap: anywhere; }
+.nx-slim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+@media (min-width: 1024px) { .nx-rule-in ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

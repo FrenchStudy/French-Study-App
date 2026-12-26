@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My mistakes - Apprendre le Français</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b5d46">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Français">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/look.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.104.0"></script>
+    <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
+    <script src="config.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/mistakes.js"></script>
+</head>
+<body class="nx-app nx-is-mistakes h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
+
+    <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
+
+    <main id="scroller" class="flex-1 overflow-y-auto">
+        <div class="max-w-6xl mx-auto px-4 py-5">
+            <!-- ===== ALL MY MISTAKES ===== -->
+            <div id="list-view" class="space-y-5">
+                <section class="nx-hero nx-t-mistakes">
+                    <h1>My mistakes</h1>
+                    <p>Every correction from your speaking and writing, in one place. Practise them until you stop making them.</p>
+                    <div id="facts" class="nx-facts"><span>Loading…</span></div>
+                    <img src="icons/art/mistakes.svg" alt="">
+                </section>
+                <div id="today"></div>
+                <div id="rules"></div>
+            </div>
+            <!-- ===== PRACTICE: one mistake at a time ===== -->
+            <div id="play-view" class="hidden space-y-4 max-w-3xl mx-auto"></div>
+        </div>
+    </main>
+
+    <script>
+        const $ = (id) => document.getElementById(id);
+        const M = Mistakes, SAY = '<svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
+        let all = [], skill = 'all', open = null, queue = [], at = 0, right = 0, tried = false;
+        const list = () => skill === 'all' ? all : all.filter(m => m.skill === skill);
+        const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+
+        // ---------- The list, one row for each rule ----------
+        function draw() {
+            const L = list(), due = M.due(L), G = M.groups(L), fixed = L.filter(M.fixed).length;
+            $('facts').innerHTML = all.length ? `<span><b>${L.length}</b> ${L.length === 1 ? 'mistake' : 'mistakes'}</span><span><b>${due.length}</b> to practise today</span><span><b>${fixed}</b> fixed</span>` : '<span>Nothing here yet</span>';
+            if (!all.length) {
+                $('today').innerHTML = `<section class="nx-card space-y-3"><h2 class="text-xl">Your corrections will appear here</h2><p>Answer a speaking question or write a text, then get your feedback. Each mistake is added by itself.</p>
+                    <div class="flex flex-wrap gap-2"><a href="speaking.html?mode=questions" class="nx-btn nx-yellow">Speak</a><a href="writing.html" class="nx-btn nx-line">Write</a></div></section>`;
+                $('rules').innerHTML = ''; return;
+            }
+            const top = G[0];
+            $('today').innerHTML = due.length ? `<section class="nx-card nx-split nx-cont"><div class="min-w-0"><p class="font-semibold" style="color:var(--nx-green)">Today</p><h2 class="text-xl">Practise ${n(Math.min(10, due.length), 'mistake', 'mistakes')}</h2>
+                    <p class="text-slate-600">${top ? `You repeat this most: <b lang="fr">${escapeHtml(M.RULES[top.rule][0])}</b>, ${n(top.times, 'time', 'times')}.` : ''}</p></div><button type="button" class="nx-btn nx-yellow" data-play="">Start</button></section>`
+                : `<section class="nx-good nx-split"><div class="min-w-0"><h2 class="text-xl">Done for today. Bravo !</h2><p>Your mistakes come back in 1, 3, 7 and 21 days, so you remember.</p></div><a href="speaking.html?mode=questions" class="nx-btn nx-line">Answer a new question</a></section>`;
+            $('rules').innerHTML = `<section class="nx-card nx-list"><div class="nx-list-top nx-split"><h2>What you repeat most</h2><div class="nx-chips" role="group" aria-label="Show">${[['all', 'All'], ['speaking', 'Speaking'], ['writing', 'Writing']].map(([k, label]) =>
+                `<button type="button" class="nx-chip" data-skill="${k}" aria-pressed="${k === skill}">${label}</button>`).join('')}</div></div>
+                ${G.length ? G.map(g => { const R = M.RULES[g.rule], on = open === g.rule; return `<div class="nx-rule"><button type="button" class="nx-q w-full text-left" data-open="${g.rule}" aria-expanded="${on}">
+                    <span class="min-w-0"><span class="nx-q-t">${escapeHtml(R[0])}</span><span class="block text-slate-600">${escapeHtml(R[2])}</span>
+                        <span class="nx-meter mt-2" style="max-width:18rem"><span style="width:${Math.round(g.fixed / g.items.length * 100)}%;background:var(--nx-green)"></span></span><small>${g.fixed} of ${g.items.length} fixed</small></span>
+                    <span class="nx-q-r"><b class="text-2xl">${g.times}</b><i>${g.times === 1 ? 'time' : 'times'}</i></span></button>
+                    ${on ? `<div class="nx-rule-in"><div class="flex flex-wrap gap-2"><button type="button" class="nx-btn nx-solid" style="min-height:48px" data-play="${g.rule}">Practise these</button>${R[1] !== '' ? `<a href="lesson.html?g=${R[1]}" class="nx-btn nx-line">Open the lesson</a>` : ''}</div>
+                        <ul>${g.items.map(m => `<li><div class="nx-ba" lang="fr"><p>${mark(m)}</p><p>${escapeHtml(m.right)}</p></div><p class="mt-1">${escapeHtml(m.why)}</p><p class="text-sm text-slate-600">${m.skill === 'speaking' ? 'Speaking' : 'Writing'}, ${new Date(m.last).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}${m.times > 1 ? `, ${m.times} times` : ''}. <a href="${m.href}" class="underline">See the answer</a></p></li>`).join('')}</ul></div>` : ''}</div>`; }).join('')
+                    : `<p class="p-4 border-t border-slate-200 text-slate-600">No mistakes in ${skill}. Try another filter.</p>`}</section>`;
+        }
+        // Your sentence, with the wrong part marked
+        function mark(m) {
+            const s = m.sentence, i = s ? s.indexOf(m.wrong) : -1;
+            return i < 0 ? `<mark>${escapeHtml(m.wrong)}</mark>` : `${escapeHtml(s.slice(0, i))}<mark>${escapeHtml(m.wrong)}</mark>${escapeHtml(s.slice(i + m.wrong.length))}`;
+        }
+
+        // ---------- Practice ----------
+        function play(rule) {
+            const L = rule ? list().filter(m => m.rule === rule) : list(), d = M.due(L);
+            queue = (d.length ? d : L).slice(0, 10); at = 0; right = 0;
+            if (!queue.length) return;
+            $('list-view').classList.add('hidden'); $('play-view').classList.remove('hidden');
+            card();
+        }
+        function stop() { $('play-view').classList.add('hidden'); $('list-view').classList.remove('hidden'); draw(); $('scroller').scrollTop = 0; }
+        function card() {
+            $('scroller').scrollTop = 0; tried = false;
+            if (at >= queue.length) {
+                $('play-view').innerHTML = `<section class="nx-good text-center space-y-3" style="padding:2rem 1.25rem"><h1 class="text-3xl">${right} of ${queue.length} right</h1><p>${right === queue.length ? 'Bravo ! They come back another day, so you remember.' : 'The ones you missed come back today.'}</p>
+                    <div class="flex flex-wrap justify-center gap-2"><button type="button" class="nx-btn nx-yellow" data-again>${M.due(list()).length ? 'Practise more' : 'Back to my mistakes'}</button>${M.due(list()).length ? '<button type="button" class="nx-btn nx-line" data-stop>Stop here</button>' : ''}</div></section>`;
+                M.load().catch(() => {}); return;
+            }
+            const m = queue[at], R = M.RULES[m.rule];
+            $('play-view').innerHTML = `<div class="nx-split"><button type="button" class="nx-back" data-stop>← My mistakes</button><span class="text-slate-600">${at + 1} of ${queue.length}</span></div>
+                <section class="nx-card space-y-4"><p class="font-semibold text-slate-600">${m.sentence ? 'You said' : 'You wrote'}: correct the yellow part.</p>
+                    <p class="nx-mine-s" lang="fr">${mark(m)}</p>
+                    <form id="try" class="space-y-3"><label for="ans" class="font-semibold">Only the yellow part, corrected</label>
+                        <input id="ans" class="nx-input" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size:1.25rem;min-height:56px">
+                        <div class="nx-acc" aria-label="French letters">${['é', 'è', 'ê', 'à', 'â', 'ç', 'ù', 'û', 'î', 'ô', 'œ', '’'].map(c => `<button type="button" data-insert="${c}">${c}</button>`).join('')}</div>
+                        <div class="flex flex-wrap gap-2"><button type="submit" class="nx-btn nx-yellow">Check</button><button type="button" class="nx-btn nx-line" data-hint>Give me a hint</button><button type="button" class="nx-btn nx-line" data-show>Show the answer</button></div></form>
+                    <div id="res" aria-live="polite"></div></section>`;
+            if (m.skill === 'writing') $('play-view').querySelector('.nx-card p').textContent = 'You wrote: correct the yellow part.';
+            if (matchMedia('(min-width:1024px)').matches) $('ans').focus();
+            $('try').onsubmit = (e) => { e.preventDefault(); check(); };
+        }
+        function check(shown) {
+            if (tried) return;
+            const m = queue[at], typed = $('ans').value.trim();
+            if (!typed && !shown) { $('ans').focus(); return; }
+            const how = shown ? 'no' : M.compare(typed, m.right), ok = how !== 'no';
+            tried = true; if (ok) right++;
+            M.answer(m.key, ok);
+            result(m, how, typed, shown);
+        }
+        function result(m, how, typed, shown) {
+            $('try').classList.add('hidden');
+            const full = m.sentence && m.sentence.includes(m.wrong) ? m.sentence.replace(m.wrong, m.right) : m.right, R = M.RULES[m.rule];
+            $('res').innerHTML = `<div class="${how === 'no' ? 'nx-bad' : 'nx-ok'}">${how === 'ok' ? 'Right!' : how === 'accent' ? 'Right, but check the accents.' : shown ? 'Here is the answer. It comes back today.' : 'Not the same. Compare the two.'}</div>
+                ${typed && how !== 'ok' ? `<p class="mt-2 text-slate-600">Your answer: <span lang="fr">${escapeHtml(typed)}</span></p>` : ''}
+                <p class="nx-answer" lang="fr">${escapeHtml(m.right)}</p><p>${escapeHtml(m.why)}</p>
+                ${full !== m.right ? `<p class="text-lg mt-2" lang="fr">${escapeHtml(full)}</p>` : ''}
+                <div class="flex flex-wrap gap-2 mt-4"><button type="button" class="nx-btn nx-yellow" data-next>${at + 1 < queue.length ? 'Next' : 'See my result'}</button><button type="button" class="nx-btn nx-line" data-say="${escapeHtml(full)}">${SAY} Listen</button>${R[1] !== '' ? `<a href="lesson.html?g=${R[1]}" class="nx-btn nx-line">Open the lesson</a>` : ''}</div>
+                <div class="flex flex-wrap mt-2" style="column-gap:1.5rem">${how === 'no' && !shown ? '<button type="button" class="nx-back" data-mine>My answer is right too</button>' : ''}<button type="button" class="nx-back" data-hide>This correction is wrong: remove it</button></div>`;
+            $('res').querySelector('[data-next]').focus({ preventScroll: true });
+        }
+        document.addEventListener('mousedown', (e) => { if (e.target.closest('[data-insert]')) e.preventDefault(); });
+        document.addEventListener('click', (e) => {
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+            if (d.play !== undefined) play(d.play);
+            else if (d.skill) { skill = d.skill; draw(); }
+            else if (d.open) { open = open === d.open ? null : d.open; draw(); const x = document.querySelector(`[data-open="${d.open}"]`); if (x) x.focus({ preventScroll: true }); }
+            else if (d.stop !== undefined) stop();
+            else if (d.again !== undefined) { if (M.due(list()).length) play(''); else stop(); }
+            else if (d.insert) { const el = $('ans'), a = el.selectionStart, z = el.selectionEnd; el.value = el.value.slice(0, a) + d.insert + el.value.slice(z); el.focus(); el.selectionStart = el.selectionEnd = a + 1; }
+            else if (d.hint !== undefined) $('res').innerHTML = `<p class="nx-good">${escapeHtml(M.RULES[queue[at].rule][2])}</p>`;
+            else if (d.show !== undefined) check(true);
+            else if (d.next !== undefined) { at++; card(); }
+            else if (d.say) speakFrench(d.say);
+            else if (d.mine !== undefined) { right++; M.answer(queue[at].key, true); at++; card(); }
+            else if (d.hide !== undefined) { const m = queue[at]; M.hide(m.key); all = all.filter(x => x.key !== m.key); queue.splice(at, 1); card(); }
+        });
+        // This device's answers first, then the account's
+        all = M.local(); if (all.length) draw();
+        M.load().then(L => { all = L; if ($('play-view').classList.contains('hidden')) { draw(); const r = new URLSearchParams(location.search).get('rule'); if (r && M.RULES[r]) { open = r; draw(); } } });
+    </script>
+</body>
+</html>

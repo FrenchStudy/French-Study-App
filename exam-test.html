@@ -20,6 +20,7 @@
     <script src="js/tcf.js"></script>
     <script src="js/nclc.js"></script>
     <script src="js/result-card.js"></script>
+    <script src="js/mistakes.js"></script>
 </head>
 <body class="nx-app nx-is-exam h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
@@ -363,7 +364,7 @@ Reply with JSON only:
  "checklist": [true/false for each checklist item, in order],
  "corrected": "the whole text corrected, keeping the student's ideas and level",
 ${ResultCard.JSON_PARTS}}
-Only list real mistakes, at most 12, in the order they appear. "wrong" must be copied exactly from the text, as short as possible (a few words).` },
+Only list real mistakes, at most 12, in the order they appear. "wrong" must be copied exactly from the text, as short as possible (a few words).${Mistakes.PROMPT}` },
             { role: 'user', content: `Task: ${task.fr}\nChecklist: ${JSON.stringify(task.include)}\nTarget length: ${task.words[0]}-${task.words[1]} words.\n\nStudent's text:\n${text}` }
         ], { json: true, temperature: 0.2, feature: 'writing-check' });
         const score = Math.max(0, Math.min(20, Math.round(Number(fb.score))));

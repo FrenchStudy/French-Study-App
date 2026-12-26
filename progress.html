@@ -79,6 +79,7 @@
                     <span class="whitespace-nowrap">${x.score}</span>${x.n === null ? '<span></span>' : `<span class="nx-tag nx-t-${x.k}">${NCLC.label(x.n)}</span>`}</a>`).join('') + (rows.length > shown ? `<button type="button" id="more" class="nx-btn nx-line w-full mt-4">Show more (${rows.length - shown})</button>` : '');
                 if ($('more')) $('more').onclick = () => { shown += 20; draw(); }; };
             draw();
+            $('last').insertAdjacentHTML('afterend', '<a href="mistakes.html" class="nx-btn nx-line">See all my mistakes</a>');
         })();
         // Your progress: drawn now, then again with your level once the profile has loaded
         (async () => {
