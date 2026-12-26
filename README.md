@@ -6,7 +6,7 @@ A browser-based French learning suite backed by Supabase (schema `French-schema`
 
 | Page | Purpose |
 |---|---|
-| `index.html` | Home: greeting and progress, the 8 sections, and a Continue row (next flashcards, grammar, conjugation and goal) |
+| `index.html` | Home: your NCLC goal and four levels (`js/nclc.js`; the goal is kept on the device as `nclc_goal`, 9 by default), one Continue button, the four skills, the courses with your next step, mock exams and a quick translator. Look: `css/look.css`, pictures in `icons/art/` |
 | `login.html` | Sign in, create account, forgot password, Google |
 | `welcome.html` | First-time setup: goal, level or a 14-question placement test (A1–C2) |
 | `reset.html` | Choose a new password from the reset email |
@@ -47,7 +47,7 @@ shared themes. Tâche 2 past-exam questions have a 🖼️ Scene (`js/s2-scenes.
 `config.js` holds the Supabase schema and placeholders for the URL and anon key, creates the shared client
 (`window.mySupabase`), and exposes AI settings through `CONFIG`. It also provides `Account`
 (the signed-in student's profile), `Activity` (days practised, for the streak), draws the shared
-page header into `<header id="app-header">`, and hides Admin links from everyone except admins. Every page that
+page header (Home, Practise, Learn, Mock exams, My progress, Translate, and the account menu; styles in `css/look.css`) into `<header id="app-header">`, and hides Admin links from everyone except admins. Every page that
 talks to Supabase loads it right after the Supabase SDK.
 
 ## Publishing
