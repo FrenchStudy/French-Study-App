@@ -30,6 +30,7 @@ function render(el, level) {
         <div><h2 id="prog-h" class="text-2xl">What you have learned</h2>
             <p class="text-slate-600">${[streak ? `${streak}-day streak` : '', todayN ? `${todayN} done today` : ''].filter(Boolean).join(', ')}</p></div>
         <div>${row('vocab.html', 'vocabulary', topicsDone, topicsTotal, 'Vocabulary topics', '#e8573f')}
+            ${row('stories.html', 'stories', (LocalStore.get('story_stats', null) || {}).done || 0, 96, 'Stories where you know every word', '#2f6fe0')}
             ${row('lesson.html', 'grammar', lessonsDone, lessonsTotal, 'Grammar lessons', '#1f8a5b')}
             ${row('exam.html', 'exam', examN, 1440, 'Exam questions', '#2f6fe0')}</div>
         <p><b>${known.toLocaleString('en')}</b> ${known === 1 ? 'word' : 'words'} known. ${due ? `<a href="vocab.html?topic=review&step=practise" class="font-semibold underline">${due} ${due === 1 ? 'word' : 'words'} to review now</a>` : 'Nothing to review.'}</p>

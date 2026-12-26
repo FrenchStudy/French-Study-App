@@ -89,9 +89,9 @@
                 <h2 id="h-learn" class="nx-h2">Keep learning</h2>
                 <div class="nx-four">
                 <div class="nx-card nx-learn"><a href="vocab.html"><span class="nx-ic nx-t-vocabulary"><img src="icons/art/vocabulary.svg" alt="" width="38" height="38"></span><span><span class="nx-h3">Vocabulary</span><small>Topics from A1 to C2<span data-admin-only>, plus the 5,000 most common words</span></small></span></a><span id="le-vocab"></span></div>
+                <div class="nx-card nx-learn"><a href="stories.html"><span class="nx-ic nx-t-stories"><img src="icons/art/stories.svg" alt="" width="38" height="38"></span><span><span class="nx-h3">Histoires en images</span><small>96 picture stories to learn 1,379 words</small></span></a><a href="stories.html" class="nx-next" id="le-stories"><span>Léa in Montréal</span>Open the stories</a></div>
                 <div class="nx-card nx-learn"><a href="lesson.html"><span class="nx-ic nx-t-grammar"><img src="icons/art/grammar.svg" alt="" width="38" height="38"></span><span><span class="nx-h3">Grammar</span><small>Lessons from A1 to C2, verb tenses included</small></span></a><span id="le-grammar"></span></div>
                 <div class="nx-card nx-learn"><a href="conjugations.html"><span class="nx-ic nx-t-conjugations"><img src="icons/art/conjugations.svg" alt="" width="38" height="38"></span><span><span class="nx-h3">Conjugations</span><small>2,062 verbs in every tense, with memory hooks and a Play list</small></span></a><a href="conjugations.html" class="nx-next">Look up a verb</a></div>
-                <div class="nx-card nx-learn"><a href="exam.html"><span class="nx-ic nx-t-exam"><img src="icons/art/exam.svg" alt="" width="38" height="38"></span><span><span class="nx-h3">Exam guide</span><small>24 themes, and how each part of the exam works</small></span></a><a href="exam.html" class="nx-next">Open the guide</a></div>
                 </div>
             </section>
 
@@ -240,6 +240,8 @@
             $('le-grammar').outerHTML = meter(lessons, all.length, '#1f8a5b', `${lessons} of ${all.length} lessons done`)
                 + (g ? next(`lesson.html?g=${g.id}`, `Next lesson, ${g.level}`, g.title) : next('lesson.html', 'Bravo !', 'Every lesson done'));
 
+            const st = LocalStore.get('story_stats', null);
+            if (st && st.done) $('le-stories').firstElementChild.textContent = `${st.done} of ${st.total} stories known`;
             if (!guest) showAiQuota();
             $('loading').classList.add('hidden');
             $('today').classList.remove('hidden');

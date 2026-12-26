@@ -21,6 +21,10 @@ A browser-based French learning suite backed by Supabase (schema `French-schema`
 | `contact.html` | Contact form (no email address shown): messages go to the `contact_messages` table, admins read them on the Admin page; needs `supabase/contact/01_contact.sql` |
 | `exam.html` (Mon lexique TCF) | The Exam guide's second tab (`exam.html?tab=lexique`) now points to Vocab, where the 1,066 exam words live inside their topics |
 | `exam-test.html` | Timed TCF Canada parts: `?part=reading` (39 questions, 60 min) and `?part=listening` (39 questions, 35 min, each recording heard once), scored with the usual TCF points per level (3 for A1 … 33 for C2, total 699) and shown as an estimated NCLC level; `?part=writing` (the 3 writing tasks with one 60-minute timer, marked by the AI /20 ≈ NCLC). Tests: `content/tcf/tests/` (first option = right answer, shown shuffled) |
+| `exam.html` | Mock exams: the four parts with a timed test each (`exam-test.html`), your last tests, how a full mock exam works, each TCF task on its own, the 24 themes, TCF or TEF. `exam.html#progress` goes to `progress.html` |
+| `progress.html` | My progress: the four NCLC levels against your goal, what to work on first, your last answers and tests, and what you have learned (`js/progress.js`) |
+| `settings.html` | Settings: name, email, password, exam date (`ExamDate` in `config.js`; Home counts the days), NCLC goal, level and why you learn |
+| `stories.html` | Histoires en images: 96 picture stories (1,379 words, five tenses, two games) and a list of 491 A1-A2 words. Data `content/stories/stories.json`, one picture sheet per story in `media/stories/`. Ticks go through `js/word-bank.js`; the number of stories fully known is `story_stats` |
 | `translator.html` | Translator French ⇄ English with grammar notes, a tutor chat and Save to Vocab; one visit counts as one AI use |
 | `admin.html` | Admins only: AI status and a dashboard (students, activity, AI use); needs `supabase/admin/01_dashboard.sql` |
 

@@ -216,7 +216,8 @@ const NAV_GROUPS = [
         ['speaking.html', 'Speaking', 'Record an answer and get it corrected', 'speaking'], ['writing.html', 'Writing', 'Messages, articles and opinions', 'writing'],
         ['listening.html', 'Listening', 'Audio with questions and transcripts', 'listening'], ['reading.html', 'Reading', 'Texts: tap a word to translate it', 'reading']]],
     ['Learn', [
-        ['vocab.html', 'Vocabulary', 'Topics from A1 to C2', 'vocabulary'], ['lesson.html', 'Grammar', 'Lessons from A1 to C2', 'grammar'],
+        ['vocab.html', 'Vocabulary', 'Topics from A1 to C2', 'vocabulary'], ['stories.html', 'Histoires en images', '96 picture stories', 'stories'],
+        ['lesson.html', 'Grammar', 'Lessons from A1 to C2', 'grammar'],
         ['conjugations.html', 'Conjugations', '2,062 verbs in every tense', 'conjugations']]]
 ];
 const NAV_LINKS = [['exam.html', 'Mock exams'], ['progress.html', 'My progress'], ['translator.html', 'Translate']];
@@ -257,12 +258,13 @@ function renderAppHeader() {
     // One open list at a time; a click outside, Escape or the same button closes it
     const buttons = [...header.querySelectorAll('button[aria-controls]')];
     const panel = (btn) => header.querySelector('#' + btn.getAttribute('aria-controls'));
-    const setOpen = (btn, open) => { panel(btn).hidden = !open; btn.setAttribute('aria-expanded', open); };
+    const setOpen = (btn, open) => { if (!panel(btn)) return;   // the account list is gone for visitors
+        panel(btn).hidden = !open; btn.setAttribute('aria-expanded', open); };
     const closeAll = (but) => buttons.forEach(b => { if (b !== but) setOpen(b, false); });
     buttons.forEach(b => b.addEventListener('click', () => { closeAll(b); setOpen(b, panel(b).hidden); }));
     document.addEventListener('click', (e) => { if (!e.target.closest('#app-header button[aria-controls], .nx-pop, .nx-sheet')) closeAll(); });
     header.addEventListener('click', (e) => { if (e.target.closest('.nx-pop a, .nx-sheet a')) closeAll(); });
-    document.addEventListener('keydown', (e) => { const b = e.key === 'Escape' && buttons.find(x => !panel(x).hidden); if (b) { setOpen(b, false); b.focus(); } });
+    document.addEventListener('keydown', (e) => { const b = e.key === 'Escape' && buttons.find(x => panel(x) && !panel(x).hidden); if (b) { setOpen(b, false); b.focus(); } });
     // Keyboard users: a "Skip to content" link, shown when it gets focus
     const main = document.querySelector('main');
     if (main && !document.getElementById('skip-link')) {
@@ -334,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
 const SITE = {
     brand: 'Apprendre le Français',
     email: '',                          // e.g. hello@your-domain.com (optional)
-    updated: 'October 21, 2026'         // change when the Terms or Privacy policy change
+    updated: 'December 26, 2026'         // change when the Terms or Privacy policy change
 };
 const contactHref = (topic) => SITE.email ? 'mailto:' + SITE.email : 'contact.html' + (topic ? '?topic=' + topic : '');
 const SiteInfo = {
@@ -463,6 +465,7 @@ const ProgressSync = (function () {
         lib_attempts: byId(500),
         lib_th: perKey((x) => x),
         nclc_goal: (a) => a,
+        story_stats: (a, b) => ((a && a.done) || 0) >= ((b && b.done) || 0) ? a : b,
         exam_date: (a, b) => ((a && a.at) || 0) >= ((b && b.at) || 0) ? a : b
     };
     const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
