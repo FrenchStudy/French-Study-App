@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Speaking - Apprendre le Français</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b5d46">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,58 +40,36 @@
         @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(244,63,94,.45); } 100% { box-shadow: 0 0 0 14px rgba(244,63,94,0); } }
         .mic-on { animation: pulse-ring 1.2s infinite; }
         /* Questions page (renderQuestions) */
-        .sq-bar, .sq-row { display: flex; flex-direction: column; gap: 12px; }
-        .sq-tasks, .sq-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-        .sq-task { min-height: 76px; padding: 10px 6px; border-radius: 14px; border: 2px solid #e2e8f0; background: #fff; color: #334155; text-align: center; }
-        .sq-task:hover { border-color: #a5b4fc; }
-        .sq-task[aria-selected="true"] { background: #4f46e5; border-color: #4f46e5; color: #fff; }
-        .sq-task b { display: block; font-size: 1rem; font-weight: 800; }
-        .sq-task span { display: block; font-size: .875rem; font-weight: 600; }
-        .sq-task small { display: block; font-size: .75rem; font-weight: 600; opacity: .85; padding-top: 2px; }
-        .sq-act { min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; color: #0f172a; font-weight: 700; }
-        .sq-act:hover { border-color: #a5b4fc; }
-        .sq-act.sq-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; font-weight: 800; }
-        .sq-act.sq-primary:hover { background: #4338ca; }
         .sq-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-        .sq-chip { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: .875rem; font-weight: 700; }
-        .sq-chip[aria-pressed="true"] { background: #0f172a; border-color: #0f172a; color: #fff; }
+        .sq-chip { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #bccbc4; background: #fff; color: #33443d; font-size: .875rem; font-weight: 700; }
+        .sq-chip[aria-pressed="true"] { background: var(--nx-green); border-color: var(--nx-green); color: #fff; }
         .sq-chip span { font-weight: 600; opacity: .8; }
         .sq-levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-        .sq-level { min-height: 44px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; color: #334155; font-weight: 800; }
-        .sq-level[aria-pressed="true"] { border: 2px solid #4f46e5; background: #eef2ff; color: #3730a3; }
+        .sq-level { min-height: 44px; border-radius: 12px; border: 1px solid #dce5e0; background: #fff; color: #33443d; font-weight: 800; }
+        .sq-level[aria-pressed="true"] { border: 2px solid var(--nx-green); background: #e6f2ec; color: var(--nx-green); }
         .sq-prog { display: flex; align-items: center; gap: 10px; }
-        .sq-prog > div { flex: 1; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-        .sq-prog > div > div { height: 100%; background: #10b981; border-radius: 99px; }
-        .sq-card[aria-current="true"] { border: 2px solid #4f46e5; background: #eef2ff; }
-        .sq-wide, .sq-side { display: none; }
+        .sq-prog > div { flex: 1; height: 8px; background: #e3eae6; border-radius: 4px; overflow: hidden; }
+        .sq-prog > div > div { height: 100%; background: var(--nx-green); border-radius: 4px; }
+        .nx-task { border-radius: 22px; padding: 1.25rem; }
+        .xq-main { display: flex; flex-direction: column; gap: 1rem; } .xq-main > * { margin: 0 !important; }
+        @media (max-width: 1023px) { .xq-grid { display: flex; flex-direction: column; gap: 1rem; } .xq-grid > * { margin: 0 !important; } .xq-help { order: 2; } }
+        .xq-mic { width: 72px; height: 72px; border-radius: 20px; background: var(--nx-yellow); color: var(--nx-ink); display: flex; align-items: center; justify-content: center; font-size: 1.875rem; }
+        .xq-mic.mic-on { background: #c4321c; color: #fff; }
         .xq-grid { display: flex; flex-direction: column; gap: 16px; }
         .xq-help { max-height: 65vh; overflow-y: auto; }
         .xq-help [data-help] { display: none; }
         .xq-help [data-help].on { display: block; }
         @media (min-width: 1024px) {
-            .sq-bar { flex-direction: row; align-items: center; justify-content: space-between; }
-            .sq-tasks, .sq-acts { display: flex; }
-            .sq-task { min-height: 56px; padding: 6px 16px; text-align: left; }
-            .sq-task span { display: inline; }
-            .sq-task b { display: inline; }
-            .sq-task b::after { content: " · "; }
-            .sq-row { flex-direction: row; flex-wrap: wrap; align-items: center; }
-            .sq-row .sq-prog { margin-left: auto; min-width: 220px; }
-            .sq-row select { width: 260px; }
-            .sq-row .sq-chips { flex-wrap: nowrap; }
-            .sq-row .sq-chip { white-space: nowrap; }
-            .sq-wide { display: block; }
-            .sq-split { display: grid; grid-template-columns: 26rem minmax(0, 1fr); gap: 24px; align-items: start; }
-            .xq-grid { display: grid; grid-template-columns: 24rem minmax(0, 1fr); grid-template-areas: "help head" "help main"; gap: 16px 24px; align-items: start; }
+            .nx-task { padding: 1.75rem 2.25rem; border-radius: 28px; }
+            .xq-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "head head" "main help"; gap: 20px; align-items: start; }
             .xq-head { grid-area: head; } .xq-main { grid-area: main; }
             .xq-help { grid-area: help; position: sticky; top: 0; max-height: calc(100vh - 6rem); overflow-y: auto; }
-            .sq-side { display: block; position: sticky; top: 0; max-height: calc(100vh - 10rem); overflow-y: auto; padding-right: 4px; }
         }
         /* Tâche 2 with a live examiner (js/live-examiner.js) */
-        .lv-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #e2e8f0; border-radius: 14px; }
-        .lv-switch button { min-height: 44px; border-radius: 11px; font-weight: 700; font-size: .9rem; color: #475569; }
-        .lv-switch button[aria-selected="true"] { background: #fff; color: #312e81; box-shadow: 0 1px 2px rgba(15,23,42,.12); }
-        .lv { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+        .lv-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #dce5e0; border-radius: 14px; }
+        .lv-switch button { min-height: 44px; border-radius: 11px; font-weight: 700; font-size: .9rem; color: #4c5f57; }
+        .lv-switch button[aria-selected="true"] { background: #fff; color: var(--nx-green); box-shadow: 0 1px 2px rgba(15,23,42,.12); }
+        .lv { background: #fff; border: 1px solid #dce5e0; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
         .lv-frame { position: relative; aspect-ratio: 400 / 320; max-width: 560px; margin: 0 auto; border-radius: 20px; overflow: hidden; outline: 4px solid transparent; outline-offset: -4px; transition: outline-color .3s; }
         .lv-stage { position: absolute; inset: 0; }
         .lv-call.speaking .lv-frame { outline-color: #818cf8; } .lv-call.listening .lv-frame { outline-color: #34d399; } .lv-call.thinking .lv-frame { outline-color: #fbbf24; }
@@ -100,46 +78,46 @@
         .lv-st { left: 12px; top: 10px; } .lv-who { left: 12px; bottom: 10px; max-width: calc(100% - 24px); }
         .lv-st i { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
         .lv-call.speaking .lv-st i { background: #818cf8; } .lv-call.listening .lv-st i { background: #34d399; } .lv-call.thinking .lv-st i { background: #fbbf24; }
-        .lv-sub { margin: 8px 4px 0; min-height: 1.5em; font-size: 1.05rem; text-align: center; color: #0f172a; }
-        .lv-cast { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; font-size: .8rem; color: #64748b; }
+        .lv-sub { margin: 8px 4px 0; min-height: 1.5em; font-size: 1.05rem; text-align: center; color: #14251f; }
+        .lv-cast { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; font-size: .8rem; color: #4c5f57; }
         .lv-cast button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid transparent; padding: 0; overflow: hidden; }
         .lv-cast button svg { width: 100%; height: 100%; display: block; }
-        .lv-cast button[aria-pressed="true"] { border-color: #4f46e5; }
-        .lv-time { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: #475569; flex-wrap: wrap; }
-        .lv-time b { font-size: 1.1rem; color: #0f172a; font-variant-numeric: tabular-nums; }
+        .lv-cast button[aria-pressed="true"] { border-color: var(--nx-green); }
+        .lv-time { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: #4c5f57; flex-wrap: wrap; }
+        .lv-time b { font-size: 1.1rem; color: #14251f; font-variant-numeric: tabular-nums; }
         .lv-bar { flex: 1 1 120px; height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
         .lv-bar i { display: block; height: 100%; width: 0; background: #10b981; border-radius: 999px; transition: width .5s; }
         .lv-bar i.near { background: #f59e0b; } .lv-bar i.over { background: #f43f5e; }
         .lv-log { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding: 2px; }
         .lv-log:empty { display: none; }
         .lv-msg { max-width: 85%; padding: 8px 12px; border-radius: 16px; font-size: .95rem; line-height: 1.45; }
-        .lv-msg.me { align-self: flex-end; background: #4f46e5; color: #fff; border-bottom-right-radius: 4px; }
-        .lv-msg.me.live { background: #fff; color: #475569; border: 2px dashed #a5b4fc; font-style: italic; }
+        .lv-msg.me { align-self: flex-end; background: var(--nx-green); color: #fff; border-bottom-right-radius: 4px; }
+        .lv-msg.me.live { background: #fff; color: #4c5f57; border: 2px dashed #7fb9a3; font-style: italic; }
         .lv-msg.ex { align-self: flex-start; background: #f1f5f9; border-bottom-left-radius: 4px; }
         .lv-tools { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
-        .lv-tools button { font-size: .75rem; font-weight: 700; color: #4338ca; padding: 2px 6px; border-radius: 8px; background: #e0e7ff; }
-        .lv-en { display: block; margin-top: 4px; font-size: .85rem; color: #64748b; } .lv-en.hidden { display: none; }
+        .lv-tools button { font-size: .75rem; font-weight: 700; color: var(--nx-green); padding: 2px 6px; border-radius: 8px; background: #d3e8de; }
+        .lv-en { display: block; margin-top: 4px; font-size: .85rem; color: #4c5f57; } .lv-en.hidden { display: none; }
         .lv-msg.typing { display: inline-flex; gap: 4px; padding: 12px 14px; }
         .lv-msg.typing i { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; animation: lv-dot 1.2s infinite ease-in-out; }
         .lv-msg.typing i:nth-child(2) { animation-delay: .2s; } .lv-msg.typing i:nth-child(3) { animation-delay: .4s; }
         @keyframes lv-dot { 50% { transform: translateY(-4px); opacity: .5; } }
         .lv-ctrl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .lv-mic { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #f43f5e; color: #fff; font-size: 1.5rem; }
-        .lv-mic.on { animation: pulse-ring 1.2s infinite; }
+        .lv-mic { flex: none; width: 72px; height: 72px; border-radius: 20px; background: var(--nx-yellow); color: var(--nx-ink); font-size: 1.5rem; }
+        .lv-mic.on { background: #c4321c; color: #fff; animation: pulse-ring 1.2s infinite; }
         .lv-mic:disabled { opacity: .5; }
-        .lv-ctrl-text { flex: 1 1 200px; display: flex; flex-direction: column; font-size: .875rem; color: #475569; }
-        .lv-ctrl-text b { font-size: 1rem; color: #0f172a; }
-        .lv-btn { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; font-weight: 700; color: #334155; }
-        .lv-btn:hover { border-color: #a5b4fc; }
-        .lv-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+        .lv-ctrl-text { flex: 1 1 200px; display: flex; flex-direction: column; font-size: .875rem; color: #4c5f57; }
+        .lv-ctrl-text b { font-size: 1rem; color: #14251f; }
+        .lv-btn { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #dce5e0; background: #fff; font-weight: 700; color: #33443d; }
+        .lv-btn:hover { border-color: #7fb9a3; }
+        .lv-primary { background: var(--nx-green); border-color: var(--nx-green); color: #fff; }
         .lv-primary:disabled { opacity: .5; }
-        .lv-link { min-height: 44px; padding: 0 6px; font-size: .875rem; font-weight: 600; color: #64748b; margin-left: auto; }
-        .lv-type { display: flex; gap: 8px; } .lv-type input { flex: 1; min-width: 0; font-size: 16px; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 999px; }
+        .lv-link { min-height: 44px; padding: 0 6px; font-size: .875rem; font-weight: 600; color: #4c5f57; margin-left: auto; }
+        .lv-type { display: flex; gap: 8px; } .lv-type input { flex: 1; min-width: 0; font-size: 16px; padding: 10px 14px; border: 1px solid #dce5e0; border-radius: 999px; }
         .lv-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
         .lv-err { margin: 0; font-size: .875rem; color: #9f1239; background: #fff1f2; border-radius: 12px; padding: 8px 12px; }
     </style>
 </head>
-<body class="h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
+<body class="nx-app h-full bg-slate-100 flex flex-col overflow-hidden font-sans text-slate-800">
 
     <header id="app-header" class="bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0" style="min-height:65px"></header>
 
@@ -148,20 +126,24 @@
 
             <!-- ===== CHOOSE ===== -->
             <div id="home-view" class="space-y-4">
-                <div>
-                    <h1 class="text-2xl font-black text-slate-900">Speaking</h1>
-                    <p class="text-sm text-slate-500 mt-1">Talk with an AI character, repeat after native audio, or answer speaking questions and get them corrected.</p>
+                <section class="nx-hero nx-t-speaking">
+                    <h1>Speaking</h1>
+                    <p>Talk with an AI character, repeat after native audio, or answer speaking questions and get them corrected.</p>
+                    <div id="sp-facts" class="nx-facts"></div>
+                    <img src="icons/art/speaking.svg" alt="">
+                </section>
+                <div class="nx-tabs" role="tablist" aria-label="Speaking">
+                    <button type="button" data-mode="exam" data-tab-task="S1" role="tab" class="mode-tab nx-tab"><b>Tâche 1</b><span>Interview, <i>1–2 min</i></span></button>
+                    <button type="button" data-mode="exam" data-tab-task="S2" role="tab" class="mode-tab nx-tab"><b>Tâche 2</b><span>Role-play, <i>3–5.5 min</i></span></button>
+                    <button type="button" data-mode="exam" data-tab-task="S3" role="tab" class="mode-tab nx-tab"><b>Tâche 3</b><span>Opinion, <i>2–4.5 min</i></span></button>
+                    <button type="button" data-mode="conversation" role="tab" class="mode-tab nx-tab"><b>Conversation</b><span>Talk with a character</span></button>
+                    <button type="button" data-mode="shadowing" role="tab" class="mode-tab nx-tab"><b>Shadowing</b><span>Repeat after the voice</span></button>
                 </div>
-                <nav class="flex flex-wrap gap-x-1 sm:gap-x-6 text-sm font-semibold shadow-[inset_0_-1px_0_#e2e8f0]" role="tablist" aria-label="Speaking">
-                    <button data-mode="conversation" role="tab" class="mode-tab shrink-0 min-h-[44px] px-2 sm:px-0 border-b-2">💬 Conversation</button>
-                    <button data-mode="shadowing" role="tab" class="mode-tab shrink-0 min-h-[44px] px-2 sm:px-0 border-b-2">🔁 Shadowing</button>
-                    <button data-mode="exam" role="tab" class="mode-tab shrink-0 min-h-[44px] px-2 sm:px-0 border-b-2">🎯 Questions</button>
-                </nav>
                 <p id="mic-note" class="hidden text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">Your browser can't turn speech into text, so you can type instead of speaking. For the full experience, use Chrome or Edge.</p>
 
                 <!-- Conversation -->
                 <section id="mode-conversation" class="space-y-3">
-                    <!-- ✨ AI creates a new conversation for you · and the Library of scenes (js/ai-maker.js) -->
+                    <!-- AI creates a new conversation for you · and the Library of scenes (js/ai-maker.js) -->
                     <section id="conv-maker" aria-label="AI creates a new conversation for you"></section>
                     <div id="scene-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </section>
@@ -176,15 +158,21 @@
                      The mode is still called "exam" in the code. Controls and cards: renderQuestions() below. -->
                 <section id="mode-exam" class="hidden space-y-4">
                     <div id="q-controls"></div>
-                    <!-- Tâche 2 and 3: pick an exam theme, then its picture / words / answer plan (the former standalone pages) -->
-                    <section id="q-theme" class="hidden"></section>
-                    <div id="q-list" class="space-y-3"><p class="text-sm text-slate-400 animate-pulse">Loading the questions…</p></div>
+                    <div id="q-side" class="nx-side">
+                        <aside class="nx-card" aria-label="Themes"><h2>Themes</h2><div id="q-themes"></div></aside>
+                        <section class="nx-card nx-list" aria-label="Questions">
+                            <div class="nx-list-top"><div id="q-head"></div>
+                                <!-- Tâche 2 and 3, a theme chosen: its questions / picture / answer plan / words -->
+                                <div id="q-theme" class="hidden"></div></div>
+                            <div id="q-list"><p class="text-sm text-slate-400 animate-pulse p-4">Loading the questions…</p></div>
+                        </section>
+                    </div>
 
                     <!-- Your own question: a panel over the page (from the bottom on phones) -->
                     <div id="sheet" class="hidden fixed inset-0 z-[60] flex items-end sm:items-start justify-center sm:pt-20 bg-slate-900/40" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
                         <div class="w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-2xl p-5 space-y-3 max-h-[90vh] overflow-y-auto shadow-xl">
                             <div id="sheet-post" class="space-y-3">
-                                <h2 id="sheet-title" class="text-lg font-black text-slate-900">📝 Your own question</h2>
+                                <h2 id="sheet-title" class="text-lg font-black text-slate-900">Your own question</h2>
                                 <p class="text-sm text-slate-500">Paste a speaking question from a book, an exam or your teacher, in French or English.</p>
                                 <textarea id="post-text" rows="5" maxlength="1200" placeholder="e.g. Parlez de votre ville et de ce que vous aimez y faire." class="w-full text-base p-3 bg-white border border-slate-200 rounded-xl resize-y focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
                                 <div class="flex flex-wrap gap-2">
@@ -196,12 +184,12 @@
                         </div>
                     </div>
 
-                    <!-- ✨ New question: the AI writes one for the chosen task (a panel over the page, from the bottom on phones) -->
+                    <!-- New question: the AI writes one for the chosen task (a panel over the page, from the bottom on phones) -->
                     <div id="new-sheet" class="hidden fixed inset-0 z-[60] flex items-end sm:items-start justify-center sm:pt-20 bg-slate-900/40" role="dialog" aria-modal="true" aria-labelledby="new-title">
                         <div class="w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-xl">
                             <div class="flex items-start justify-between gap-3">
                                 <div class="space-y-1">
-                                    <h2 id="new-title" class="text-lg font-black text-slate-900">✨ New question</h2>
+                                    <h2 id="new-title" class="text-lg font-black text-slate-900">New question</h2>
                                     <p id="new-sub" class="text-sm text-slate-500"></p>
                                 </div>
                                 <button type="button" data-new-close class="shrink-0 w-11 h-11 rounded-xl text-slate-500 hover:bg-slate-100 text-xl" aria-label="Close">✕</button>
@@ -218,17 +206,17 @@
                                 <p class="text-sm text-slate-500">B2 is the NCLC 7 target. Your choice is remembered.</p>
                             </div>
                             <p id="new-error" class="hidden text-sm text-rose-700"></p>
-                            <button id="new-go" type="button" class="w-full min-h-[52px] px-5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-lg font-black rounded-xl">✨ Write my question</button>
+                            <button id="new-go" type="button" class="w-full min-h-[52px] px-5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-lg font-black rounded-xl">Write my question</button>
                         </div>
                     </div>
                 </section>
             </div>
 
             <!-- ===== CONVERSATION ===== -->
-            <div id="scene-view" class="hidden space-y-4 max-w-3xl">
+            <div id="scene-view" class="hidden space-y-4 max-w-3xl mx-auto">
                 <div class="flex items-center justify-between gap-2">
                     <button type="button" data-back class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All scenes</button>
-                    <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer"><input id="auto-speak" type="checkbox" class="w-4 h-4 accent-indigo-600"> 🔊 Read replies aloud</label>
+                    <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer"><input id="auto-speak" type="checkbox" class="w-4 h-4 accent-indigo-600"> <svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Read replies aloud</label>
                 </div>
                 <div class="bg-white border border-slate-200 rounded-2xl p-4 flex gap-3">
                     <span id="scene-emoji" class="shrink-0 w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-2xl"></span>
@@ -240,15 +228,15 @@
                 </div>
                 <div id="messages" class="space-y-3" aria-live="polite"></div>
                 <div id="scene-error" class="hidden text-sm text-rose-700 bg-rose-50 rounded-xl p-3"></div>
-                <div id="input-area" class="sticky bottom-0 bg-slate-100 pt-1 pb-3 space-y-2">
+                <div id="input-area" class="sticky bottom-0 nx-ground pt-1 pb-3 space-y-2">
                     <div id="suggestions" class="hidden bg-white border border-indigo-100 rounded-2xl p-3 space-y-1.5"></div>
                     <form id="msg-form" class="flex items-center gap-2">
-                        <button id="msg-mic" type="button" class="shrink-0 w-12 h-12 rounded-full bg-white border border-slate-200 hover:border-indigo-300 text-xl" aria-label="Speak">🎙️</button>
+                        <button id="msg-mic" type="button" class="shrink-0 w-12 h-12 rounded-full bg-white border border-slate-200 hover:border-indigo-300 text-xl" aria-label="Speak"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
                         <input id="msg-input" type="text" lang="fr" autocomplete="off" placeholder="Speak or type in French…" class="flex-1 min-w-0 text-base px-4 py-3 bg-white border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         <button id="msg-send" type="submit" class="shrink-0 w-12 h-12 rounded-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xl font-black" aria-label="Send">➤</button>
                     </form>
                     <div class="flex flex-wrap gap-2">
-                        <button id="btn-hints" type="button" class="min-h-[40px] px-3 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl">💡 What can I say?</button>
+                        <button id="btn-hints" type="button" class="min-h-[40px] px-3 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl">What can I say?</button>
                         <button id="btn-finish" type="button" class="min-h-[40px] px-3 text-sm font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 disabled:opacity-50 rounded-xl">✓ Finish and get feedback</button>
                     </div>
                 </div>
@@ -256,7 +244,7 @@
             </div>
 
             <!-- ===== SHADOWING ===== -->
-            <div id="shadow-view" class="hidden space-y-4 max-w-3xl">
+            <div id="shadow-view" class="hidden space-y-4 max-w-3xl mx-auto">
                 <div class="flex items-center justify-between gap-2">
                     <button type="button" data-back class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All tracks</button>
                     <span id="shadow-count" class="text-sm font-semibold text-slate-500"></span>
@@ -271,9 +259,9 @@
                     <p id="shadow-en" class="text-base text-slate-500"></p>
                     <p id="shadow-note" class="text-sm text-indigo-700"></p>
                     <div class="flex flex-wrap justify-center gap-2 pt-1">
-                        <button id="sh-listen" type="button" class="min-h-[48px] px-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl">🔊 Listen</button>
-                        <button id="sh-slow" type="button" class="min-h-[48px] px-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl">🐢 Slowly</button>
-                        <button id="sh-say" type="button" class="min-h-[48px] px-5 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl">🎙️ Say it</button>
+                        <button id="sh-listen" type="button" class="min-h-[48px] px-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button>
+                        <button id="sh-slow" type="button" class="min-h-[48px] px-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl">Slowly</button>
+                        <button id="sh-say" type="button" class="min-h-[48px] px-5 nx-say font-bold rounded-xl"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Say it</button>
                     </div>
                     <div id="shadow-result" class="min-h-[2rem]"></div>
                 </section>
@@ -285,36 +273,29 @@
 
             <!-- ===== EXAM TASK =====
                  Laptop: help on the left (tabs: structure / words / scene / phrases), the question and your answer on the right.
-                 Phone: the question, then the help tabs, then your answer. The question list is on the Questions page. -->
+                 Phone: the question, then your answer, then the help tabs. The question list is on the Questions page. -->
             <div id="exam-view" class="hidden space-y-3">
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="xq-nav flex flex-wrap items-center gap-2">
                     <button type="button" data-back id="exam-back" class="min-h-[44px] px-1 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All questions</button>
                     <span class="flex-1"></span>
                     <span id="exam-pos" class="text-sm text-slate-500"></span>
-                    <button id="exam-prev" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40">‹ Previous</button>
-                    <button id="exam-next" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40">Next ›</button>
-                    <button id="exam-another" type="button" class="hidden min-h-[40px] px-3 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 text-sm font-semibold rounded-xl">🔀 New task</button>
+                    <button id="exam-prev" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40">Previous</button>
+                    <button id="exam-next" type="button" class="min-h-[40px] px-3 text-sm font-semibold bg-white border border-slate-200 hover:border-indigo-300 rounded-xl disabled:opacity-40">Next</button>
+                    <button id="exam-another" type="button" class="hidden min-h-[40px] px-3 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 text-sm font-semibold rounded-xl">New task</button>
                 </div>
                 <div class="xq-grid">
-                    <div class="xq-head space-y-3 min-w-0">
-                        <div>
-                            <span id="exam-crumb" class="text-xs font-bold px-2 py-1 rounded-full bg-indigo-50 text-indigo-700"></span>
-                            <h1 id="exam-title" class="text-xl lg:text-2xl font-black text-slate-900 leading-tight mt-2"></h1>
+                    <div class="xq-head min-w-0 nx-task nx-t-speaking">
+                        <span id="exam-crumb" class="text-sm font-semibold"></span>
+                        <h1 id="exam-title" class="text-2xl lg:text-3xl leading-tight mt-2"></h1>
+                        <p id="exam-fr" lang="fr" class="text-lg leading-relaxed whitespace-pre-line mt-2"></p>
+                        <p id="exam-en" class="hidden text-base leading-relaxed mt-2"></p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <button id="exam-say" type="button" class="nx-btn nx-line" aria-label="Listen to the task"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Listen</button>
+                            <button id="exam-en-btn" type="button" class="nx-btn nx-line">English</button>
                         </div>
-                        <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Your task</h2>
-                                <div class="flex gap-1.5">
-                                    <button id="exam-say" type="button" class="min-h-[36px] px-2.5 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg" aria-label="Listen to the task">🔊</button>
-                                    <button id="exam-en-btn" type="button" class="min-h-[36px] px-2.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg">English</button>
-                                </div>
-                            </div>
-                            <p id="exam-fr" lang="fr" class="text-base text-slate-900 leading-relaxed whitespace-pre-line"></p>
-                            <p id="exam-en" class="hidden text-sm text-slate-500 leading-relaxed border-t border-slate-100 pt-2"></p>
-                        </section>
                     </div>
                     <!-- Help: one tab at a time -->
-                    <aside id="exam-help" class="xq-help bg-white border border-slate-200 rounded-2xl p-3 space-y-3" data-scroll-ok aria-label="Help">
+                    <aside id="exam-help" class="xq-help nx-card space-y-3" data-scroll-ok aria-label="Help">
                         <div id="help-tabs" class="sq-chips" role="tablist"></div>
                         <div data-help="plan" class="space-y-2"></div>
                         <div data-help="words"></div>
@@ -333,14 +314,14 @@
                     <div class="xq-main space-y-4 min-w-0">
                         <div id="exam-prep" class="hidden flex flex-wrap items-center gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
                             <span id="exam-prep-text" class="flex-1 min-w-0 text-sm text-amber-900">In the exam you get <b>2 minutes</b> to prepare this role-play before you speak.</span>
-                            <button id="exam-prep-btn" type="button" class="min-h-[40px] px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold">⏱️ Start preparing</button>
+                            <button id="exam-prep-btn" type="button" class="min-h-[40px] px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold">Start preparing</button>
                         </div>
                         <div id="lv-host" class="hidden space-y-3"></div>
-                        <section id="exam-solo" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+                        <section id="exam-solo" class="nx-card space-y-3">
                             <div class="flex items-center gap-4">
-                                <button id="exam-mic" type="button" class="shrink-0 w-16 h-16 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-2xl" aria-label="Start speaking">🎙️</button>
+                                <button id="exam-mic" type="button" class="xq-mic shrink-0" aria-label="Start speaking"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
                                 <div class="min-w-0 flex-1">
-                                    <div id="exam-mic-label" class="font-bold text-slate-900">Tap to start speaking</div>
+                                    <div id="exam-mic-label" class="text-lg font-bold text-slate-900">Tap to start speaking</div>
                                     <div class="text-sm text-slate-500"><b id="exam-timer" class="text-slate-900">0:00</b> <span id="exam-target"></span></div>
                                     <div class="mt-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div id="exam-bar" class="h-full bg-indigo-400 rounded-full transition-all" style="width:0%"></div></div>
                                 </div>
@@ -349,20 +330,22 @@
                             <p id="exam-interim" class="text-sm text-slate-400 italic min-h-[1.25rem]"></p>
                         </section>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button id="exam-check" type="button" class="min-h-[48px] px-5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold rounded-xl">✨ Get feedback</button>
-                            <button id="exam-sample" type="button" class="min-h-[48px] px-4 bg-white border border-slate-200 hover:border-indigo-300 disabled:opacity-50 text-slate-800 font-semibold rounded-xl">✨ Sample answer</button>
+                            <button id="exam-check" type="button" class="nx-btn nx-yellow disabled:opacity-50">Get feedback</button>
+                            <button id="exam-sample" type="button" class="nx-btn nx-line disabled:opacity-50">Sample answer</button>
                             <button id="exam-clear" type="button" class="ml-auto min-h-[44px] px-2 text-sm font-semibold text-slate-500 hover:text-rose-600">Clear</button>
                         </div>
                         <section id="exam-sample-box" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2"></section>
-                        <section id="exam-feedback" class="hidden space-y-3"></section>
-                        <section id="exam-attempts" class="hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-2"></section>
                     </div>
                 </div>
+                <section id="exam-feedback" class="hidden space-y-5 pt-2"></section>
+                <section id="exam-attempts" class="hidden nx-card space-y-2"></section>
             </div>
         </div>
     </main>
 
     <script>
+        const ICON = { say: '<svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>',
+            mic: '<svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' };
         const db = window.mySupabase;
         const $ = (id) => document.getElementById(id);
         // The panels (📝 Paste, ✨ New) live at the page's end, so they also open while a question is open (its list is hidden)
@@ -417,24 +400,26 @@
             $('scroller').scrollTop = 0;
         }
         let mode = store.get('speak_mode', 'conversation');
+        const markTabs = () => document.querySelectorAll('.mode-tab').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === mode && (mode !== 'exam' || b.dataset.tabTask === SQ.task)));
+        // How you are doing, on the coloured top
+        function showFacts() {
+            const lv = NCLC.summary().speaking, goal = Number(LocalStore.get('nclc_goal', 9)) || 9, n = practisedIds().size;
+            $('sp-facts').innerHTML = (lv ? `<span><b>${NCLC.label(lv.nclc)}</b> now</span>` : '') + `<span><b>NCLC ${goal}</b> goal</span>` + (n ? `<span><b>${n}</b> question${n === 1 ? '' : 's'} practised</span>` : '');
+        }
         function setMode(m, push) {
             if (m === 'prep' || m === 'questions') m = 'exam';   // older links say prep; the tab is "Questions"
             mode = ['conversation', 'shadowing', 'exam'].includes(m) ? m : 'conversation';
             store.set('speak_mode', mode);
-            document.querySelectorAll('.mode-tab').forEach(b => {
-                const on = b.dataset.mode === mode;
-                b.classList.toggle('border-indigo-600', on); b.classList.toggle('text-indigo-700', on);
-                b.classList.toggle('border-transparent', !on); b.classList.toggle('text-slate-500', !on); b.classList.toggle('hover:text-slate-800', !on);
-                b.setAttribute('aria-selected', on);
-            });
+            markTabs();
             ['conversation', 'shadowing', 'exam'].forEach(x => $('mode-' + x).classList.toggle('hidden', x !== mode));
             if (mode === 'conversation') { renderScenes(); convMaker.render(); }
             if (mode === 'shadowing') renderTracks();
             if (mode === 'exam') renderQuestions();
-            if (push) history.pushState({}, '', 'speaking.html?mode=' + (mode === 'exam' ? 'questions' : mode));
+            if (push) history.pushState({}, '', 'speaking.html?mode=' + (mode === 'exam' ? 'questions&t=' + SQ.task : mode));
         }
         function showHome(push) {
             showView('home-view');
+            showFacts();
             document.title = 'Speaking - Apprendre le Français';
             setMode(mode, push);
         }
@@ -491,9 +476,9 @@ Return a JSON object:
         // The AI plays the other person in a situation it invents from your topic, your lessons or your own words.
         const CONV_FORMATS = ['Everyday chat', 'At a shop or a service', 'Solve a problem', 'Make plans', 'Interview'];
         const convMaker = AIMaker.mount($('conv-maker'), {
-            key: 'speaking_conv', noun: 'conversation', verb: 'start', busyText: '✨ Starting your conversation…',
-            title: '✨ AI creates a new conversation for you', sub: 'Every conversation is new: the AI plays the other person. Speak or type; your mistakes are corrected as you go.',
-            formats: CONV_FORMATS, freeNoun: 'conversations', topicsHint: 'Pick a topic, or describe your own situation:', ownPlaceholder: '✏️ …or your own situation, e.g. returning a broken phone to a shop',
+            key: 'speaking_conv', noun: 'conversation', verb: 'start', busyText: 'Starting your conversation…',
+            title: 'AI creates a new conversation for you', sub: 'Every conversation is new: the AI plays the other person. Speak or type; your mistakes are corrected as you go.',
+            formats: CONV_FORMATS, freeNoun: 'conversations', topicsHint: 'Pick a topic, or describe your own situation:', ownPlaceholder: '…or your own situation, e.g. returning a broken phone to a shop',
             library: $('scene-grid'),
             async write({ subject, focus, level, formatName }) {
                 const f = focus || {}, own = !f.label && !f.words;   // your own words: the situation as you wrote it
@@ -538,8 +523,8 @@ Return a JSON object:
                 <div class="flex flex-col items-end gap-1">
                     <div class="max-w-[85%] bg-indigo-600 text-white rounded-2xl rounded-br-md px-4 py-2.5 text-base">${escapeHtml(m.text)}</div>
                     ${m.fix ? `<div class="max-w-[85%] bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-sm">
-                        <span class="font-bold text-amber-900">✏️ Better:</span> <span lang="fr" class="font-semibold text-emerald-800">${escapeHtml(m.fix.better)}</span>
-                        <button type="button" data-say="${escapeHtml(m.fix.better)}" class="ml-1 text-indigo-600" aria-label="Listen">🔊</button>
+                        <span class="font-bold text-amber-900">Better:</span> <span lang="fr" class="font-semibold text-emerald-800">${escapeHtml(m.fix.better)}</span>
+                        <button type="button" data-say="${escapeHtml(m.fix.better)}" class="ml-1 text-indigo-600" aria-label="Listen">${ICON.say}</button>
                         ${m.fix.why ? `<span class="block text-slate-600">${escapeHtml(m.fix.why)}</span>` : ''}
                     </div>` : ''}
                 </div>` : `
@@ -549,7 +534,7 @@ Return a JSON object:
                         <p lang="fr" class="text-base text-slate-900">${escapeHtml(m.text)}</p>
                         <p data-en="${i}" class="hidden text-sm text-slate-500">${escapeHtml(m.english || '')}</p>
                         <div class="flex gap-3 text-sm">
-                            <button type="button" data-say-msg="${i}" class="text-indigo-600 font-semibold">🔊 Listen</button>
+                            <button type="button" data-say-msg="${i}" class="text-indigo-600 font-semibold">${ICON.say} Listen</button>
                             ${m.english ? `<button type="button" data-show-en="${i}" class="text-slate-500 font-semibold">English</button>` : ''}
                         </div>
                     </div>
@@ -613,11 +598,11 @@ Return a JSON object:
             if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
             const fromScene = (scene.phrases || []).map(p => ({ fr: p[0], en: p[1] }));
             const list = [...lastHints.map(h => ({ fr: h, en: '' })), ...fromScene].slice(0, 7);
-            box.innerHTML = list.length ? `<div class="text-xs font-bold uppercase tracking-wide text-indigo-700">Tap to use · 🔊 to hear</div>` + list.map(p => `
+            box.innerHTML = list.length ? `<div class="text-xs font-bold uppercase tracking-wide text-indigo-700">Tap to use · ${ICON.say} to hear</div>` + list.map(p => `
                 <div class="flex items-center gap-2">
                     <button type="button" data-use="${escapeHtml(p.fr)}" class="flex-1 text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-100">
                         <span class="block text-sm font-semibold text-slate-900">${escapeHtml(p.fr)}</span>${p.en ? `<span class="block text-xs text-slate-500">${escapeHtml(p.en)}</span>` : ''}</button>
-                    <button type="button" data-say="${escapeHtml(p.fr)}" class="shrink-0 w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700" aria-label="Listen">🔊</button>
+                    <button type="button" data-say="${escapeHtml(p.fr)}" class="shrink-0 w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700" aria-label="Listen">${ICON.say}</button>
                 </div>`).join('') : '<p class="text-sm text-slate-500">Say what you would say in real life, even in simple words.</p>';
             box.classList.remove('hidden');
         }
@@ -665,15 +650,15 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
                     <div><div class="text-sm font-bold uppercase tracking-wide text-slate-500 mb-1">Corrections</div>
                         ${corr.length ? corr.map(c => `<div class="border-t border-slate-100 py-2">
                             <div class="text-base"><span class="fix-del text-rose-700">${escapeHtml(c.you_said)}</span> → <span class="font-semibold text-emerald-700">${escapeHtml(c.better)}</span>
-                            <button type="button" data-say="${escapeHtml(c.better)}" class="ml-1 text-indigo-600 text-sm" aria-label="Listen">🔊</button></div>
+                            <button type="button" data-say="${escapeHtml(c.better)}" class="ml-1 text-indigo-600 text-sm" aria-label="Listen">${ICON.say}</button></div>
                             <div class="text-sm text-slate-600">${escapeHtml(c.why)}</div></div>`).join('') : '<p class="text-base text-slate-600">No mistakes to fix this time. Bravo !</p>'}
                     </div>
                     ${words.length ? `<div><div class="text-sm font-bold uppercase tracking-wide text-slate-500 mb-1">New words</div>
                         <div class="flex flex-wrap gap-2">${words.map(w => `<button type="button" data-say="${escapeHtml(w.fr)}" class="text-left bg-indigo-50 hover:bg-indigo-100 rounded-xl px-3 py-2">
-                            <span class="block text-sm font-semibold text-indigo-900">🔊 ${escapeHtml(w.fr)}</span><span class="block text-xs text-indigo-700">${escapeHtml(w.en)}</span></button>`).join('')}</div></div>` : ''}
+                            <span class="block text-sm font-semibold text-indigo-900">${ICON.say} ${escapeHtml(w.fr)}</span><span class="block text-xs text-indigo-700">${escapeHtml(w.en)}</span></button>`).join('')}</div></div>` : ''}
                     <div class="flex flex-wrap gap-2 pt-1">
                         <button type="button" id="btn-again" class="min-h-[44px] px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl">Try this scene again</button>
-                        ${scene.id ? '<button type="button" id="btn-rehearse" class="min-h-[44px] px-4 bg-white border border-slate-200 hover:border-indigo-300 font-bold rounded-xl">🔁 Rehearse the lines</button>' : ''}
+                        ${scene.id ? '<button type="button" id="btn-rehearse" class="min-h-[44px] px-4 bg-white border border-slate-200 hover:border-indigo-300 font-bold rounded-xl">Rehearse the lines</button>' : ''}
                     </div>
                 </section>`;
             $('btn-again').onclick = () => startScene(scene, false);
@@ -722,7 +707,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
                 ...['être', 'avoir', 'parler'].map(v => verbChant(v, 'impf'))] : [] },
             { id: 'scenes', emoji: '🎭', level: 'A1–B2', name: 'Lines from the conversations', hint: 'Rehearse what you can say in each conversation scene.',
                 items: SCENES.flatMap(s => s.phrases.map(p => ({ fr: p[0], en: p[1], note: `${s.emoji} ${s.scene}`, scene: s.id }))) },
-            { id: 'grammar', emoji: '📚', level: 'A1–C2', name: 'Grammar in sentences', hint: 'Example sentences from every grammar topic, A1 to C2.',
+            { id: 'grammar', emoji: '', level: 'A1–C2', name: 'Grammar in sentences', hint: 'Example sentences from every grammar topic, A1 to C2.',
                 items: CS && CS.grammar ? Object.keys(CS.grammar).flatMap(k => (CS.grammar[k].ex || []).map(e => ({ fr: e[0], en: e[1], note: `${CS.grammar[k].level} · ${CS.grammar[k].title}` }))) : [] }
         ].filter(t => t.items.length);
         let shadowPos = store.get('speak_shadow', {});    // track id -> { i, best }
@@ -793,7 +778,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             const started = listen({
                 continuous: false,
                 onText: (fin, interim) => { if (fin) heard += ' ' + fin; $('shadow-result').innerHTML = `<p class="text-base text-slate-400 italic">${escapeHtml((heard + ' ' + interim).trim() || 'Listening…')}</p>`; },
-                onEnd: () => { btn.classList.remove('mic-on'); btn.textContent = '🎙️ Say it'; if (heard.trim()) showHeard(heard.trim()); else $('shadow-result').innerHTML = '<p class="text-sm text-slate-500">Nothing heard. Tap Say it and speak after the beep of your browser.</p>'; }
+                onEnd: () => { btn.classList.remove('mic-on'); btn.innerHTML = `${ICON.mic} Say it`; if (heard.trim()) showHeard(heard.trim()); else $('shadow-result').innerHTML = '<p class="text-sm text-slate-500">Nothing heard. Tap Say it and speak after the beep of your browser.</p>'; }
             });
             if (started) { btn.classList.add('mic-on'); btn.innerHTML = `${MEDIA_ICON.stop(14)} Stop`; $('shadow-result').innerHTML = '<p class="text-base text-slate-400 italic">Listening…</p>'; }
         }
@@ -866,79 +851,86 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             const xt = examThemes(), byX = {};
             if (xt) task.forEach(q => { const k = examKey(q); if (k) byX[k] = (byX[k] || 0) + 1; });
             const themeOptions = xt
-                ? xt.map(t => `<option value="x:${t.k}" ${'x:' + t.k === String(SQ.theme) ? 'selected' : ''}>${t.e} ${escapeHtml(t.name)} (${byX[t.k] || 0})</option>`).join('')
-                : themes.map(id => { const th = themeOf(id); return th ? `<option value="${id}" ${String(id) === String(SQ.theme) ? 'selected' : ''}>${id}. ${th.e} ${escapeHtml(th.name)} (${byTheme[id] || 0})</option>` : ''; }).join('');
+                ? xt.map(t => `<option value="x:${t.k}" ${'x:' + t.k === String(SQ.theme) ? 'selected' : ''}>${escapeHtml(t.name)} (${byX[t.k] || 0})</option>`).join('')
+                : themes.map(id => { const th = themeOf(id); return th ? `<option value="${id}" ${String(id) === String(SQ.theme) ? 'selected' : ''}>${escapeHtml(th.name)} (${byTheme[id] || 0})</option>` : ''; }).join('');
             const n = (s) => topic.filter(q => s === 'all' || q.s === s).length;
             const list = filtered(), did = list.filter(q => done.has(q.id)).length;
             const pct = list.length ? Math.max(did ? 2 : 0, Math.round(did / list.length * 100)) : 0;
-            return `<div class="space-y-3">
-                <div class="sq-bar">
-                    <div class="sq-tasks" role="tablist" aria-label="Task">${Object.entries(TASKS).map(([k, T]) => `<button type="button" role="tab" class="sq-task" data-sq-task="${k}" aria-selected="${k === SQ.task}"><b>${T.name}</b><span>${T.kind}</span><small>${T.time}</small></button>`).join('')}</div>
-                    <div class="sq-acts">
-                        <button type="button" class="sq-act sq-primary" data-sq-act="new">✨ New<span class="hidden sm:inline"> question</span></button>
-                        <button type="button" class="sq-act" data-sq-act="random">🔀 Random</button>
-                        <button type="button" class="sq-act" data-sq-act="paste">📝 Paste</button>
-                    </div>
-                </div>
-                <p class="text-sm text-slate-600">${escapeHtml(TASKS[SQ.task].about)}</p>
-                <div class="sq-row">
-                    <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2"><span class="text-xs font-bold uppercase tracking-wide text-slate-500">Theme</span>
-                        <select data-sq-topic aria-label="Theme" class="min-h-[44px] w-full sm:w-auto px-3 text-base bg-white border border-slate-200 rounded-xl">
-                            <option value="all">All themes</option>
-                            ${themeOptions}
-                        </select></label>
-                    <div class="sq-chips" role="group" aria-label="Show">${[['all', 'All'], ['exam', '📋 Past exam'], ...(isAdmin() ? [['pack', '📖 Practice']] : []), ['mine', '✨ Mine']].map(([k, label]) =>
+            const models = (k) => curModels() ? Object.keys(curModels()).filter(m => (((window.EXAM_THEME_OF || {})[SQ.task]) || {})[m] === k).length : 0;
+            const rows = xt ? xt.map(t => ['x:' + t.k, t.name, byX[t.k] || 0, models(t.k)]) : themes.map(id => [String(id), (themeOf(id) || {}).name, byTheme[id] || 0, 0]).filter(x => x[1]);
+            const btn = ([v, name, count, m]) => `<button type="button" class="nx-th" data-sq-th="${escapeHtml(v)}" aria-pressed="${String(SQ.theme) === v}"><span>${escapeHtml(name)}${m ? `<small>${m} sample answer${m === 1 ? '' : 's'}</small>` : ''}</span><span>${count}</span></button>`;
+            return {
+                about: `<p>${escapeHtml(TASKS[SQ.task].about)}</p>
+                    <label class="lg:hidden block mt-3 font-semibold">Theme
+                        <select data-sq-topic class="block w-full min-h-[48px] mt-1 px-3 text-base font-normal bg-white border border-slate-200 rounded-xl"><option value="all">All themes (${task.length})</option>${themeOptions}</select></label>`,
+                themes: btn(['all', 'All themes', task.length, 0]) + rows.map(btn).join(''),
+                head: `<div class="space-y-3">
+                    <div class="nx-split"><h2>Questions</h2>
+                        <div class="nx-acts">
+                            <button type="button" class="nx-btn nx-line" data-sq-act="random">Random</button>
+                            <button type="button" class="nx-btn nx-line" data-sq-act="paste">My own question</button>
+                            <button type="button" class="nx-btn nx-line" data-sq-act="new">New question</button>
+                        </div></div>
+                    <div class="nx-split"><div class="sq-chips" role="group" aria-label="Show">${[['all', 'All'], ['exam', 'Past exam'], ...(isAdmin() ? [['pack', 'Practice']] : []), ['mine', 'Mine']].map(([k, label]) =>
                         `<button type="button" class="sq-chip" data-sq-src="${k}" aria-pressed="${k === SQ.src}">${label} <span>${n(k)}</span></button>`).join('')}</div>
-                    <div class="sq-prog"><div><div style="width:${pct}%"></div></div><span class="text-sm font-semibold text-slate-600 whitespace-nowrap">${did} of ${list.length} practised</span></div>
-                </div>
-            </div>`;
+                        <div class="sq-prog" style="flex:1 1 200px;max-width:320px"><div><div style="width:${pct}%"></div></div><span class="text-sm font-semibold whitespace-nowrap">${did} of ${list.length} practised</span></div></div>
+                </div>`
+            };
         }
-        function cardHtml(q, current) {
+        // One question, one row: its text, where it comes from, and your score
+        function cardHtml(q, next) {
             const r = examResults[q.id], th = themeOf(q.th);
-            const badge = q.s === 'exam' ? `<span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">📋 Past exam #${q.n}</span>`
-                : q.s === 'pack' ? `<span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">📖 ${th ? th.e + ' ' + escapeHtml(th.name) : 'Practice'}</span>`
-                : `<span class="text-xs font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full">${q.posted ? '📝 Pasted' : '✨ Made for you'}${q.level ? ' · ' + escapeHtml(q.level) : ''}</span>`;
-            return `<a href="speaking.html?task=${encodeURIComponent(q.id)}" data-sq-open="${escapeHtml(q.id)}" ${current ? 'aria-current="true"' : ''} class="sq-card group flex flex-col gap-1.5 bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md transition rounded-2xl p-4">
-                <span class="flex items-center justify-between gap-2"><span class="flex flex-wrap gap-1">${badge}${hasModel(q) ? '<span class="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">📖 Sample answer</span>' : ''}</span>${r ? statusHtml(q.id) : ''}</span>
-                <span ${q.s === 'mine' ? '' : 'lang="fr"'} class="font-bold text-slate-900 leading-snug group-hover:text-indigo-700">${escapeHtml(q.fr)}</span>
-                ${q.l ? `<span lang="fr" class="text-sm text-slate-600 leading-snug line-clamp-2">${escapeHtml(q.l)}</span>` : ''}
+            const from = q.s === 'exam' ? `Past exam #${q.n}` : q.s === 'pack' ? `Practice${th ? ', ' + th.name : ''}` : `${q.posted ? 'Your own question' : 'Made for you'}${q.level ? ', ' + q.level : ''}`;
+            return `<a href="speaking.html?task=${encodeURIComponent(q.id)}" data-sq-open="${escapeHtml(q.id)}" class="nx-q${next ? ' nx-up' : ''}">
+                <span class="min-w-0"><span ${q.s === 'mine' ? '' : 'lang="fr"'} class="nx-q-t">${escapeHtml(q.fr)}</span>
+                ${q.l ? `<span lang="fr" class="nx-q-l">${escapeHtml(q.l)}</span>` : ''}
+                <small>${escapeHtml(from)}${hasModel(q) ? ' · <b>Sample answer</b>' : ''}</small></span>
+                <span class="nx-q-r">${r ? `${r.score}/20 <span style="color:var(--nx-green)">✓</span>${r.exam ? `<i>${NCLC.label(NCLC.from20(r.score))}</i>` : ''}` : next ? '<span class="nx-start">Start</span>' : '<i>To do</i>'}</span>
             </a>`;
         }
-        function listHtml(currentId) {
-            const list = orderedList();
-            if (!list.length) return `<p class="text-sm text-slate-500 bg-white border border-slate-200 rounded-2xl p-4">${SQ.src === 'mine' ? 'Questions you make with ✨ New or 📝 Paste appear here.' : 'No questions here yet. Try another theme, or ✨ New.'}</p>`;
-            return list.slice(0, listShown).map(q => cardHtml(q, q.id === currentId)).join('')
-                + (list.length > listShown ? `<button type="button" data-sq-more class="w-full min-h-[48px] bg-white border border-slate-200 hover:border-indigo-300 rounded-xl font-semibold">Show more (${list.length - listShown} left)</button>` : '');
+        function listHtml() {
+            const list = orderedList(), done = practisedIds(), first = list.find(q => !done.has(q.id));
+            if (!list.length) return `<p class="text-slate-500 p-4 border-t border-slate-200">${SQ.src === 'mine' ? 'Questions you make with “New question” or “My own question” appear here.' : 'No questions here yet. Try another theme, or tap New question.'}</p>`;
+            return list.slice(0, listShown).map(q => cardHtml(q, q === first)).join('')
+                + (list.length > listShown ? `<button type="button" data-sq-more class="w-full min-h-[56px] border-t border-slate-200 font-semibold hover:bg-indigo-50">Show more (${list.length - listShown} left)</button>` : '');
         }
         async function renderQuestions() {
             try { await loadBankList(); } catch (e) { $('q-list').innerHTML = errorBox(e.message); return; }
-            $('q-controls').innerHTML = controlsHtml();
+            await loadModels(); markTabs();
+            const ui = controlsHtml();
+            $('q-controls').innerHTML = ui.about; $('q-themes').innerHTML = ui.themes; $('q-head').innerHTML = ui.head;
             const showList = await renderThemePanel();
+            $('q-side').classList.toggle('nx-full', !showList); $('q-head').classList.toggle('hidden', !showList);
             $('q-list').classList.toggle('hidden', !showList);
-            $('q-list').innerHTML = showList ? listHtml(null) : '';
+            $('q-list').innerHTML = showList ? listHtml() : '';
             if (!$('exam-view').classList.contains('hidden')) renderSide();
         }
         // The list in the order shown (Tâche 3: 📖 sample answers first)
         function orderedList() {
             const list = filtered();
-            return curModels() ? list.filter(q => hasModel(q)).concat(list.filter(q => !hasModel(q))) : list;   // 📖 sample answers first
+            return curModels() ? list.filter(q => hasModel(q)).concat(list.filter(q => !hasModel(q))) : list;   // sample answers first
         }
         // On an open question: its place in the chosen list, with ‹ Previous / Next ›
         let examNav = { prev: null, next: null };
         async function renderSide() {
             try { await loadBankList(); } catch (e) { return; }
             await loadModels();
-            const list = orderedList(), i = exam ? list.findIndex(q => q.id === exam.id) : -1;
+            // Opened by a link or from Home: the list is the one of this question's task
+            const own = exam && taskOf(exam);
+            if (TASKS[own] && own !== SQ.task) { SQ.task = own; SQ.theme = 'all'; }
+            let list = orderedList(), i = exam ? list.findIndex(q => q.id === exam.id) : -1;
+            if (exam && i < 0 && SQ.theme !== 'all') { SQ.theme = 'all'; list = orderedList(); i = list.findIndex(q => q.id === exam.id); }   // not in the chosen theme
             examNav = { prev: i > 0 ? list[i - 1].id : null, next: i >= 0 && i < list.length - 1 ? list[i + 1].id : null };
             $('exam-pos').textContent = i >= 0 ? `${i + 1} of ${list.length}` : '';
             $('exam-prev').disabled = !examNav.prev; $('exam-next').disabled = !examNav.next;
             $('exam-prev').classList.toggle('hidden', i < 0); $('exam-next').classList.toggle('hidden', i < 0);
+            if ($('exam-after')) $('exam-after').classList.toggle('hidden', !examNav.next);
         }
         // ---------- Tâche 2 / 3: tabs instead of one long page ----------
-        // No theme chosen: [🗂️ Themes | 🎯 All questions]. A theme chosen: [🎯 Questions | 🖼️ Scene] (Tâche 2) or
+        // No theme chosen: every question of the task. A theme chosen: [🎯 Questions | 🖼️ Scene] (Tâche 2) or
         // [🎯 Questions | 🧱 Structure | 🔤 Words] (Tâche 3); only the chosen tab shows. Scene: js/s2-scenes.js;
         // structure and words: js/s3-guide.js and the theme's sample answers (content/tcf/s3-models.json).
-        let s3Models = null, s2Models = null, qView = null, wordsList = null;   // wordsList: the 🔤 Words tab's list; qView: 'themes' | 'q' | 'scene' | 'plan' | 'words' (null = the default)
+        let s3Models = null, s2Models = null, qView = null, wordsList = null;   // wordsList: the Words tab's list; qView: 'themes' | 'q' | 'scene' | 'plan' | 'words' (null = the default)
         // Written sample answers: Tâche 2 content/tcf/s2-models.json (js/s2-models.js), Tâche 3 content/tcf/s3-models.json
         async function loadModels() {
             if (!s3Models && window.S3Guide) s3Models = await S3Guide.models();
@@ -947,44 +939,32 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
         const modelsFor = (t) => t === 'S2' ? s2Models : t === 'S3' ? s3Models : null;
         const curModels = () => modelsFor(SQ.task);
         const hasModel = (q) => !!(q.s === 'exam' && modelsFor(q.t) && modelsFor(q.t)[q.n]);
-        const sayBtn = (t) => `<button type="button" data-say="${escapeHtml(t)}" class="shrink-0 w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm" aria-label="Listen">🔊</button>`;
+        const sayBtn = (t) => `<button type="button" data-say="${escapeHtml(t)}" class="shrink-0 w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm" aria-label="Listen">${ICON.say}</button>`;
         const tabBar = (tabs, on) => `<div class="sq-chips" role="tablist">${tabs.map(([k, label]) => `<button type="button" role="tab" class="sq-chip" data-sq-view="${k}" aria-pressed="${k === on}" aria-selected="${k === on}">${label}</button>`).join('')}</div>`;
         // Draws the tabs; returns true when the question list should show
         async function renderThemePanel() {
             const box = $('q-theme'), xt = examThemes();
             if (!xt || SQ.src === 'mine' || SQ.src === 'pack') { box.classList.add('hidden'); box.innerHTML = ''; return true; }
             await loadModels();
-            const of = (window.EXAM_THEME_OF || {})[SQ.task] || {};
-            const exams = inTask().filter(q => q.s === 'exam');
-            const count = (k) => exams.filter(q => examKey(q) === k).length;
-            const models = (k) => curModels() ? Object.keys(curModels()).filter(n => of[n] === k).length : 0;
+            // No theme chosen: the plain list of questions (the themes are beside it, or in the menu on a phone)
+            if (!String(SQ.theme).startsWith('x:')) { box.classList.add('hidden'); box.innerHTML = ''; return true; }
             box.classList.remove('hidden');
-            if (!String(SQ.theme).startsWith('x:')) {
-                const view = qView === 'q' ? 'q' : 'themes';
-                box.innerHTML = `<div class="space-y-3">${tabBar([['themes', '🗂️ Themes'], ['q', `🎯 All questions (${filtered().length})`]], view)}
-                    ${view !== 'themes' ? '' : `<p class="text-sm text-slate-600">${SQ.task === 'S2' ? 'Pick a theme: its questions, and a picture with the words you need for the role-play.' : 'Pick a theme: its questions, an answer plan with advanced grammar, and its words.'}</p>
-                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-2">${xt.map(t => `<button type="button" data-sq-xtheme="${t.k}" class="text-left bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md rounded-2xl p-3">
-                        <span class="block text-2xl">${t.e}</span><b class="block text-slate-900 leading-snug">${escapeHtml(t.name)}</b>
-                        <span class="block text-xs text-slate-500">${count(t.k)} questions${models(t.k) ? ` · 📖 ${models(t.k)} sample answers` : ''}</span></button>`).join('')}</div>`}</div>`;
-                return view === 'q';
-            }
             const k = String(SQ.theme).slice(2), t = xt.find(x => x.k === k) || { e: '', name: k };
-            const tabs = SQ.task === 'S2' ? [['q', `🎯 Questions (${filtered().length})`], ['scene', '🖼️ Scene & words'], ['words', '🔤 Words']]
-                : [['q', `🎯 Questions (${filtered().length})`], ['plan', '🧱 Answer structure'], ['words', '🔤 Words']];
+            const tabs = SQ.task === 'S2' ? [['q', `Questions (${filtered().length})`], ['scene', 'Scene & words'], ['words', 'Words']]
+                : [['q', `Questions (${filtered().length})`], ['plan', 'Answer structure'], ['words', 'Words']];
             const view = tabs.some(x => x[0] === qView) ? qView : 'q';
             let body = '';
-            if (view === 'q') body = `<p class="text-sm text-slate-600">${SQ.task === 'S2' ? 'Open a question, prepare 2 minutes, then speak. Questions with 📖 have a sample role-play; they come first. The 🖼️ tab has the words.' : 'Open a question, speak (🎙️), then ✨ Get feedback. Questions with 📖 have a sample answer with its grammar explained; they come first.'}</p>`;
+            if (view === 'q') body = `<p class="text-slate-600">${SQ.task === 'S2' ? 'Open a question, prepare 2 minutes, then speak. The ones with a sample role-play come first. The Scene tab has the words.' : 'Open a question, speak, then get feedback. The ones with a sample answer come first; each has its grammar explained.'}</p>`;
             else if (view === 'scene') body = `<p class="text-sm text-slate-600">Tap a number: you see the word, hear it and get a question you can ask with it.</p><div id="q-scene"></div>`;
             else if (view === 'plan') body = `<p class="text-sm text-slate-600">6 steps, 3 ways to say each. The red line names the grammar; use a different way each time to show variety. The grey box is an example for this theme.</p><div class="space-y-2">${window.S3Guide ? S3Guide.structureHtml(k) : ''}</div>`;
             else {
                 const words = themeWords(k);
-                body = words.length ? `<p class="text-sm text-slate-600">${words.length} words from this theme's sample answers, the most used first. Tap ☆ to keep a word, ✓ when you know it; 🃏 Practise makes flashcards of the words shown.</p><div id="q-words"></div>`
+                body = words.length ? `<p class="text-sm text-slate-600">${words.length} words from this theme's sample answers, the most used first. Tap ☆ to keep a word, ✓ when you know it; Practise makes flashcards of the words shown.</p><div id="q-words"></div>`
                     : '<p class="text-sm text-slate-500">No sample answers in this theme yet, so no word list.</p>';
             }
             if (wordsList) { wordsList.stop(); wordsList = null; }
-            box.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
-                <div class="flex items-center justify-between gap-2"><h2 class="text-xl font-black text-slate-900">${t.e} ${escapeHtml(t.name)}</h2>
-                <button type="button" data-sq-xtheme="" class="min-h-[44px] px-3 text-sm font-semibold text-slate-600 hover:text-indigo-600">← All themes</button></div>
+            box.innerHTML = `<div class="space-y-3 ${view === 'q' ? 'border-t border-slate-200 pt-4' : ''}">
+                <div class="nx-split"><h2>${escapeHtml(t.name)}</h2><button type="button" data-sq-xtheme="" class="nx-btn nx-line">All themes</button></div>
                 ${tabBar(tabs, view)}${body}</div>`;
             if (view === 'scene' && window.S2Scenes && S2Scenes.has(k)) S2Scenes.render($('q-scene'), k, (w) => speakFrench(w));
             if (view === 'words' && $('q-words')) mountThemeWords($('q-words'), k, t);
@@ -1025,13 +1005,13 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
             const th = SQ.theme !== 'all' ? themeOf(SQ.theme) : null, L = recentLessons();
             if (newSt.about === 'topic' && !th) newSt.about = 'any';
             if (newSt.about === 'lessons' && !L.vocab && !L.grammar) newSt.about = th ? 'topic' : 'any';
-            $('new-title').textContent = `✨ New ${TASKS[SQ.task].name} question`;
+            $('new-title').textContent = `New ${TASKS[SQ.task].name} question`;
             $('new-sub').textContent = `The AI writes a new ${TASKS[SQ.task].kind.toLowerCase()} question. It is saved to your list, so you can come back to it.`;
             const chip = (k, label, on) => `<button type="button" class="sq-chip" data-new-about="${k}" aria-pressed="${on}">${label}</button>`;
             const own = $('new-own').value.trim();
             $('new-about').innerHTML = (th ? chip('topic', `${th.e} ${escapeHtml(th.name)}`, !own && newSt.about === 'topic') : '')
-                + chip('any', '🎲 Any theme', !own && newSt.about === 'any')
-                + ((L.vocab || L.grammar) ? chip('lessons', '📚 My lessons', !own && newSt.about === 'lessons') : '');
+                + chip('any', 'Any theme', !own && newSt.about === 'any')
+                + ((L.vocab || L.grammar) ? chip('lessons', 'My lessons', !own && newSt.about === 'lessons') : '');
             $('new-about-note').textContent = own ? 'Your own subject.' : newSt.about === 'lessons'
                 ? `Uses words from ${[L.vocab && L.vocab.title, L.grammar && L.grammar.title].filter(Boolean).join(' and ')}.`
                 : newSt.about === 'topic' ? 'The theme chosen in the list. The AI picks a precise situation inside it.' : 'A theme picked at random; the AI picks a precise situation inside it.';
@@ -1049,7 +1029,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
                 focus = { words: L.vocab ? L.vocab.words || [] : [], grammar: L.grammar ? `${L.grammar.title}${L.grammar.rule ? ' (' + L.grammar.rule + ')' : ''}` : '' };
             } else {
                 let pick = newSt.about === 'topic' ? Number(SQ.theme) : 0;
-                if (!pick) {   // 🎲 Any topic: one of the themes this task has questions in
+                if (!pick) {   // Any topic: one of the themes this task has questions in
                     const ids = [...new Set(inTask().map(q => q.th).filter(Boolean))];
                     pick = ids[Math.floor(Math.random() * ids.length)] || 26;
                 }
@@ -1057,7 +1037,7 @@ Give at most 4 corrections, only for real mistakes (an empty list if there are n
                 focus = { note: 'Choose the exact topic yourself, inside this area: something specific and interesting, not the obvious one.' };
             }
             const btn = $('new-go'), label = btn.textContent;
-            btn.disabled = true; btn.textContent = '✨ The AI is writing your question…'; $('new-error').classList.add('hidden');
+            btn.disabled = true; btn.textContent = 'The AI is writing your question…'; $('new-error').classList.add('hidden');
             try {
                 const t = await generateTask(subject, TASK_KIND[SQ.task], newSt.level, focus, { task: SQ.task, th });
                 closeNewSheet(); openExam(t.id, true);
@@ -1272,12 +1252,16 @@ Reply with JSON only:
             const tkey = t.task || (t.tcf && t.tcf.prompt.slice(0, 2)) || KIND_TASK[t.kind];
             const xk = t.examNo ? (((window.EXAM_THEME_OF || {})[tkey] || {})[t.examNo] || '') : '';
             const xth = xk ? (((window.EXAM_THEMES || {})[tkey]) || []).find(x => x.k === xk) : null;
-            const where = [tk ? `${tk.name} · ${tk.kind}` : t.kindLabel, xth ? `${xth.e} ${xth.name}` : thm ? `${thm.e} ${thm.name}` : t.subject].filter(Boolean).join(' · ');
-            $('exam-crumb').textContent = t.tcf ? `${t.examNo ? `📋 Past exam #${t.examNo}` : '📖 Practice'} · ${where}` : `${t.source === 'posted' ? '📝 Pasted' : '✨ Made for you'} · ${t.level} · ${where}`;
+            const where = [tk ? `${tk.name} · ${tk.kind}` : t.kindLabel, xth ? xth.name : thm ? thm.name : t.subject].filter(Boolean).join(' · ');
+            $('exam-crumb').textContent = t.tcf ? `${t.examNo ? `Past exam #${t.examNo}` : 'Practice'} · ${where}` : `${t.source === 'posted' ? 'Pasted' : 'Made for you'} · ${t.level} · ${where}`;
             $('exam-back').textContent = '← All questions';
-            $('exam-sample').textContent = t.tcf && !t.examNo ? '📖 Sample answer' : '✨ Sample answer';
+            $('exam-sample').textContent = 'Sample answer';
             $('exam-title').textContent = t.title;
-            $('exam-fr').textContent = t.fr;
+            // The title already has the question: below it, only what the title doesn't say
+            const rest = t.fr.trim().startsWith(t.title.trim()) ? t.fr.trim().slice(t.title.trim().length).trim() : t.fr.trim();
+            $('exam-fr').textContent = rest;
+            $('exam-title').lang = t.tcf ? 'fr' : '';
+            $('exam-fr').classList.toggle('hidden', !rest);
             $('exam-en').textContent = t.en;
             $('exam-en').classList.add('hidden');
             $('exam-en-btn').classList.toggle('hidden', !t.en);
@@ -1286,7 +1270,7 @@ Reply with JSON only:
             $('exam-include').innerHTML = t.include.map(x => `<li class="flex gap-2"><span class="text-indigo-500">•</span><span>${escapeHtml(x)}</span></li>`).join('');
             $('exam-bank-box').classList.toggle('hidden', !t.bank.length);
             $('exam-bank').innerHTML = t.bank.map(([fr, en]) => `<button type="button" data-say="${escapeHtml(fr)}" class="w-full text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-100">
-                <span class="block text-sm font-semibold text-slate-900">🔊 ${escapeHtml(fr)}</span><span class="block text-xs text-slate-500">${escapeHtml(en)}</span></button>`).join('');
+                <span class="block text-sm font-semibold text-slate-900">${ICON.say} ${escapeHtml(fr)}</span><span class="block text-xs text-slate-500">${escapeHtml(en)}</span></button>`).join('');
             $('exam-another').classList.toggle('hidden', t.source === 'posted' || !!t.tcf);
             renderGuide(t);
             const r = examResults[t.id];
@@ -1330,26 +1314,26 @@ Reply with JSON only:
             const tk = taskOf(t), box = (k) => document.querySelector(`#exam-help [data-help="${k}"]`);
             const key = t.examNo ? (((window.EXAM_THEME_OF || {})[tk] || {})[t.examNo] || '') : '';
             ['plan', 'words', 'scene'].forEach(k => { box(k).innerHTML = ''; delete box(k).dataset.key; });
-            const phrases = t.include.length || t.bank.length ? [['phrases', '💬 Phrases']] : [];
+            const phrases = t.include.length || t.bank.length ? [['phrases', 'Phrases']] : [];
             if (tk === 'S2' && key && window.S2Scenes && S2Scenes.has(key)) {
                 box('scene').dataset.key = key;
-                setHelpTabs([['scene', '🖼️ Scene & words'], ...phrases]);
+                setHelpTabs([['scene', 'Scene & words'], ...phrases]);
                 if (window.S2Models) S2Models.models().then(M => {
                     const m = M[t.examNo];
                     if (exam !== t || !m) return;
                     box('words').innerHTML = S2Models.wordsHtml(m);
-                    setHelpTabs([['scene', '🖼️ Scene & words'], ['words', '🔤 Words'], ...phrases]);
-                    $('exam-sample').textContent = '📖 Sample answer';
+                    setHelpTabs([['scene', 'Scene & words'], ['words', 'Words'], ...phrases]);
+                    $('exam-sample').textContent = 'Sample answer';
                 });
             } else if (tk === 'S3' && t.examNo && window.S3Guide) {
                 box('plan').innerHTML = `<p class="text-sm text-slate-600">6 steps, 3 ways to say each. The red line names the grammar.</p>${S3Guide.structureHtml(key)}`;
-                setHelpTabs([['plan', '🧱 Structure'], ...phrases]);
+                setHelpTabs([['plan', 'Structure'], ...phrases]);
                 S3Guide.models().then(M => {
                     const m = M[t.examNo];
                     if (exam !== t || !m) return;
                     box('words').innerHTML = S3Guide.wordsHtml(m);
-                    setHelpTabs([['plan', '🧱 Structure'], ['words', '🔤 Words'], ...phrases]);
-                    $('exam-sample').textContent = '📖 Sample answer';
+                    setHelpTabs([['plan', 'Structure'], ['words', 'Words'], ...phrases]);
+                    $('exam-sample').textContent = 'Sample answer';
                 });
             } else setHelpTabs(phrases);
             $('exam-help').classList.toggle('hidden', !$('help-tabs').children.length);
@@ -1361,7 +1345,7 @@ Reply with JSON only:
             clearInterval(prepTimer); prepTimer = null; prepLeft = PREP;
             $('exam-prep').classList.toggle('hidden', !show);
             $('exam-prep-text').innerHTML = 'In the exam you get <b>2 minutes</b> to prepare this role-play before you speak. Plan your questions, but don\'t write full sentences.';
-            $('exam-prep-btn').textContent = '⏱️ Start preparing';
+            $('exam-prep-btn').textContent = 'Start preparing';
             $('exam-prep-btn').classList.remove('hidden');
         }
         function startPrep() {
@@ -1388,7 +1372,7 @@ Reply with JSON only:
         }
         function setMicUi(on) {
             $('exam-mic').classList.toggle('mic-on', on);
-            $('exam-mic').innerHTML = on ? MEDIA_ICON.stop(20) : '🎙️';
+            $('exam-mic').innerHTML = on ? MEDIA_ICON.stop(26) : ICON.mic;
             $('exam-mic-label').textContent = on ? 'Listening… tap to stop' : (seconds ? 'Tap to continue speaking' : 'Tap to start speaking');
         }
         function toggleExamMic() {
@@ -1425,7 +1409,9 @@ Reply with JSON only:
  "strengths": ["up to 3 short points in English"],
  "corrections": [{"wrong": "the exact words copied from the text", "right": "the corrected French", "why": "one short explanation in simple English", "type": "grammar|agreement|conjugation|vocabulary|style"}],
  "better": "the whole answer said the way a strong ${exam.tcf ? 'B2' : exam.level} speaker would say it, keeping the learner's ideas",
- "next_time": "one tip in English to sound more natural next time"}
+ "next_time": "one tip in English to sound more natural next time",
+ "parts": {"task": 0-5, "vocabulary": 0-5, "grammar": 0-5, "organisation": 0-5} (whole numbers, consistent with the score),
+ "work_on": [{"title": "short name in simple English, e.g. Use si with the imparfait", "tip": "one short sentence in simple English: why it helps", "before": "a few of the learner's own words, or empty if it is missing", "after": "the same idea in better French"}] (the 3 changes that would raise the score most)}
 Only list real mistakes, at most 10, in order. "wrong" must be copied exactly from the text, as short as possible.${taskOf(exam) === 'S2' && window.LiveExam ? `
 Tu or vous: ${{ tu: 'the examiner plays a friend or someone close, so the candidate should say "tu" to them.', vous: 'the examiner plays someone the candidate should say "vous" to.', either: 'the examiner plays a colleague, so "tu" and "vous" are both fine.' }[LiveExam.register(exam)]} The candidate must not mix "tu" and "vous" for the same person. If they used the wrong form or mixed them, list each case in "corrections" with type "style" and say it in "summary".` : ''}${liveDialogue ? `
 This was a live role-play: the examiner's lines are there only for context. Mark only the candidate's lines. Also judge the interaction: a greeting, enough varied questions (8 to 10, with different question forms), reacting to the answers, and a polite closing. "better" is only the candidate's side, one line per turn.` : ''}` },
@@ -1445,54 +1431,72 @@ This was a live role-play: the examiner's lines are there only for context. Mark
                 $('exam-feedback').scrollIntoView({ behavior: 'smooth', block: 'start' });
             } catch (err) {
                 $('exam-feedback').innerHTML = errorBox(err.message);
-            } finally { btn.disabled = false; btn.textContent = '✨ Get feedback'; }
+            } finally { btn.disabled = false; btn.textContent = 'Get feedback'; }
         }
+        // What you said, with each mistake as a yellow button (its correction shows beside it)
         function markedText(text, corrections) {
             let html = '', pos = 0;
-            corrections.forEach((c, i) => {
-                const wrong = String(c.wrong || ''), at = wrong ? text.indexOf(wrong, pos) : -1;
+            const spots = corrections.map((c, i) => ({ i, wrong: String(c.wrong || ''), at: c.wrong ? text.indexOf(String(c.wrong)) : -1 })).filter(x => x.at >= 0).sort((a, b) => a.at - b.at);
+            spots.forEach(({ i, wrong, at }) => {
+                if (at < pos) at = text.indexOf(wrong, pos);
                 if (at < 0) return;
-                html += escapeHtml(text.slice(pos, at)) + `<span><span class="fix-del text-rose-700">${escapeHtml(wrong)}</span> <span class="font-semibold text-emerald-700 bg-emerald-50 rounded px-0.5">${escapeHtml(c.right || '')}</span><sup class="text-xs font-bold text-slate-400 ml-0.5">${i + 1}</sup></span>`;
+                html += escapeHtml(text.slice(pos, at)) + `<button type="button" class="nx-mark" data-fix="${i}" aria-pressed="false">${escapeHtml(wrong)}</button>`;
                 pos = at + wrong.length;
             });
             return html + escapeHtml(text.slice(pos));
         }
+        const PARTS = [['task', 'Task'], ['vocabulary', 'Vocabulary'], ['grammar', 'Grammar'], ['organisation', 'Organisation']];
         function renderExamFeedback(fb, text) {
-            const score = fb.score;
-            const tone = score >= 15 ? ['text-emerald-700', 'bg-emerald-50', 'border-emerald-200'] : score >= 10 ? ['text-amber-700', 'bg-amber-50', 'border-amber-200'] : ['text-rose-700', 'bg-rose-50', 'border-rose-200'];
+            const score = fb.score, tcf = !!exam.tcf, now = NCLC.from20(score), goal = Number(LocalStore.get('nclc_goal', 9)) || 9;
+            const need = { 7: 10, 8: 12, 9: 14, 10: 16 }[goal] || 14, C = '#f4876e';
             const corr = Array.isArray(fb.corrections) ? fb.corrections.slice(0, 10) : [];
+            const spot = (c) => { const i = text.indexOf(String(c.wrong || ' ')); return i < 0 ? 1e9 : i; };
+            corr.sort((x, y) => spot(x) - spot(y));   // in the order you said them
+            const parts = fb.parts && typeof fb.parts === 'object' ? PARTS.map(([k, n]) => [n, Math.round(Number(fb.parts[k]))]).filter(([, v]) => v >= 0 && v <= 5) : [];
+            const work = (Array.isArray(fb.work_on) ? fb.work_on : []).filter(w => w && w.title).slice(0, 3);
             $('exam-feedback').innerHTML = `
-                <div class="bg-white border ${tone[2]} rounded-2xl p-4 flex items-start gap-4">
-                    <div class="shrink-0 w-16 h-16 rounded-2xl ${tone[1]} ${tone[0]} flex flex-col items-center justify-center"><span class="text-2xl font-black leading-none">${score}</span><span class="text-xs font-bold">/ 20</span></div>
-                    <div class="min-w-0 space-y-1">
-                        <h2 class="font-black text-slate-900">Your feedback</h2>
-                        ${exam.tcf ? `<p class="text-sm font-semibold text-slate-900">${score}/20 ≈ <b>${NCLC.label(NCLC.from20(score))}</b> <span class="font-normal text-slate-500">(TCF Canada: NCLC 7 starts at 10/20)</span></p>` : ''}
-                        <p class="text-sm text-slate-700">${escapeHtml(fb.summary || '')}</p>
-                        ${(fb.strengths || []).length ? `<ul class="text-sm text-emerald-800 space-y-0.5">${fb.strengths.map(s => `<li>✓ ${escapeHtml(s)}</li>`).join('')}</ul>` : ''}
-                        ${fb.next_time ? `<p class="text-sm text-indigo-800">💡 ${escapeHtml(fb.next_time)}</p>` : ''}
+                <section class="nx-score nx-t-speaking" aria-label="Your feedback">
+                    <div class="nx-score-n"><span>Your score</span><b>${score}<small> / 20</small></b>${tcf ? `<span class="font-semibold">About ${NCLC.label(now)}</span>` : ''}</div>
+                    <div class="min-w-0">
+                        <h2>${escapeHtml(fb.summary || 'Your feedback')}</h2>
+                        ${tcf ? `<div class="nx-scale" aria-hidden="true">${[4, 5, 6, 7, 8, 9, 10].map(n => `<span class="${n === goal ? 'nx-goal' : ''}${n === now ? ' nx-now' : ''}"><i${n <= now ? ` style="background:${C}"` : ''}></i>${n}</span>`).join('')}</div>
+                        <p class="mt-2">The green box is your goal. You need ${need}/20 for ${NCLC.label(goal)}.</p>` : ''}
                     </div>
-                </div>
-                <section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                    <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">What you said, corrected</h2>
-                    <div class="text-base leading-8 text-slate-900 whitespace-pre-wrap">${markedText(text, corr)}</div>
                 </section>
-                ${exam.tcf ? '<p class="text-sm text-slate-500">This mark comes from the words the microphone heard. Pronunciation, fluency and hesitations are a big part of the real speaking mark, and the AI cannot hear them: get a tutor or a language partner to listen to you every week or two.</p>' : ''}
-                ${corr.length ? `<section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                    <h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">${corr.length} correction${corr.length === 1 ? '' : 's'}</h2>
-                    <ol class="divide-y divide-slate-100">${corr.map((c, i) => `<li class="py-2.5 flex gap-3">
-                        <span class="shrink-0 w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">${i + 1}</span>
-                        <span class="min-w-0"><span class="block text-base"><span class="fix-del text-rose-700">${escapeHtml(c.wrong || '')}</span> → <span class="font-semibold text-emerald-700">${escapeHtml(c.right || '')}</span>
-                        <button type="button" data-say="${escapeHtml(c.right || '')}" class="ml-1 text-indigo-600 text-sm" aria-label="Listen">🔊</button></span>
-                        <span class="block text-sm text-slate-600">${escapeHtml(c.why || '')}</span></span></li>`).join('')}</ol>
-                </section>` : '<p class="text-sm text-emerald-700 font-semibold">No mistakes found. Bravo !</p>'}
-                ${fb.better ? `<section class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                    <div class="flex items-center justify-between gap-2"><h2 class="text-sm font-bold uppercase tracking-wide text-slate-500">Say it like this</h2>
-                    <button type="button" data-say="${escapeHtml(fb.better)}" class="min-h-[36px] px-2.5 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg">🔊 Listen</button></div>
-                    <p lang="fr" class="text-base text-slate-900 leading-relaxed">${escapeHtml(fb.better)}</p>
-                </section>` : ''}
-                <button type="button" id="exam-retry" class="min-h-[44px] px-4 bg-white border border-slate-200 hover:border-indigo-300 font-semibold rounded-xl">🎙️ Try again</button>`;
+                ${parts.length ? `<section class="nx-card nx-parts" aria-label="Marks">${parts.map(([n, v]) => `<div><span><b>${n}</b>${v}/5</span><p aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i <= v ? ` style="background:${C}"` : ''}></i>`).join('')}</p></div>`).join('')}</section>` : ''}
+                <section class="space-y-3">
+                    <div><h2 class="text-2xl">What you said</h2>${corr.length ? '<p class="text-slate-600">Tap a yellow part to see the correction.</p>' : ''}</div>
+                    <div class="nx-fixes"><div class="nx-card nx-said" lang="fr">${markedText(text, corr)}</div>
+                    ${corr.length ? '<div id="fix-panel" class="nx-card nx-fix" aria-live="polite"></div>' : '<div class="nx-good font-semibold">No mistakes found. Bravo !</div>'}</div>
+                </section>
+                ${work.length ? `<section class="space-y-3"><h2 class="text-2xl">${work.length === 1 ? 'One thing' : work.length === 2 ? 'Two things' : 'Three things'} to work on</h2>
+                    <div class="nx-three">${work.map(w => `<div class="nx-card"><h3 class="text-xl">${escapeHtml(w.title)}</h3><p class="text-slate-600">${escapeHtml(w.tip || '')}</p>
+                        ${w.after ? `<div class="nx-ba" lang="fr">${w.before ? `<p>${escapeHtml(w.before)}</p>` : ''}<p>${escapeHtml(w.after)}</p></div>` : ''}</div>`).join('')}</div></section>` : ''}
+                <div class="nx-fixes">
+                    ${fb.better ? `<section class="nx-card space-y-2">
+                        <div class="nx-split"><h2 class="text-xl">Your ideas, in stronger French</h2><button type="button" data-say="${escapeHtml(fb.better)}" class="nx-btn nx-line">${ICON.say} Listen</button></div>
+                        <p lang="fr" class="text-lg leading-relaxed whitespace-pre-line">${escapeHtml(fb.better)}</p></section>` : ''}
+                    ${(fb.strengths || []).length || fb.next_time ? `<section class="nx-good">${(fb.strengths || []).length ? `<h2 class="text-xl">You did this well</h2><ul>${fb.strengths.map(x => `<li><span>${escapeHtml(x)}</span></li>`).join('')}</ul>` : ''}
+                        ${fb.next_time ? `<h2 class="text-xl ${(fb.strengths || []).length ? 'mt-4' : ''}">Next time</h2><p class="mt-1">${escapeHtml(fb.next_time)}</p>` : ''}</section>` : ''}
+                </div>
+                ${tcf ? '<p class="text-sm text-slate-500">This mark comes from the words the microphone heard. Pronunciation, fluency and hesitations are a big part of the real speaking mark, and the AI cannot hear them: get a tutor or a language partner to listen to you every week or two.</p>' : ''}
+                <div class="flex flex-wrap gap-2"><button type="button" id="exam-retry" class="nx-btn nx-yellow">Try again</button><button type="button" id="exam-after" class="nx-btn nx-line">Next question</button></div>`;
             $('exam-feedback').classList.remove('hidden');
+            const showFix = (i, tapped) => {
+                i = (i + corr.length) % corr.length;
+                const c = corr[i], p = $('fix-panel');
+                p.innerHTML = `<p class="text-slate-600">Correction ${i + 1} of ${corr.length}${c.type ? ', ' + escapeHtml(c.type) : ''}</p><s lang="fr">${escapeHtml(c.wrong || '')}</s><strong lang="fr">${escapeHtml(c.right || '')}</strong>
+                    <p class="mt-2">${escapeHtml(c.why || '')}</p>
+                    <div class="flex flex-wrap gap-2 mt-4">${corr.length > 1 ? `<button type="button" class="nx-btn nx-line" data-fix="${i - 1}">Previous</button><button type="button" class="nx-btn nx-solid" style="min-height:48px" data-fix="${i + 1}">Next</button>` : ''}
+                    <button type="button" class="nx-btn nx-line" data-say="${escapeHtml(c.right || '')}">${ICON.say} Listen</button></div>`;
+                document.querySelectorAll('#exam-feedback .nx-mark').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.fix) === i)));
+                if (tapped) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            };
+            if (corr.length) { showFix(0); $('exam-feedback').onclick = (e) => { const b = e.target.closest('[data-fix]'); if (b) showFix(Number(b.dataset.fix), b.classList.contains('nx-mark')); }; }
+            else $('exam-feedback').onclick = null;
             $('exam-retry').onclick = () => { $('exam-text').value = ''; seconds = 0; updateTimer(); setMicUi(false); $('scroller').scrollTop = 0; };
+            $('exam-after').classList.toggle('hidden', !examNav.next);
+            $('exam-after').onclick = () => { if (examNav.next) openAnyTask(examNav.next, true); };
         }
         async function showExamSample(fresh) {
             const box = $('exam-sample-box');
@@ -1501,8 +1505,8 @@ This was a live role-play: the examiner's lines are there only for context. Mark
             if (exam.tcf && exam.examNo && taskOf(exam) === 'S2' && window.S2Models) {   // a written model role-play (content/tcf/s2-models.json)
                 const m = (await S2Models.models())[exam.examNo];
                 if (m) {
-                    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">📖 Sample role-play (B2)</h2>
-                        <button type="button" id="sample-say" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">🔊 Listen</button></div>${S2Models.modelHtml(m)}`;
+                    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">Sample role-play (B2)</h2>
+                        <button type="button" id="sample-say" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">${ICON.say} Listen</button></div>${S2Models.modelHtml(m)}`;
                     $('sample-say').onclick = () => speakFrench(S2Models.text(m));
                     return;
                 }
@@ -1510,8 +1514,8 @@ This was a live role-play: the examiner's lines are there only for context. Mark
             if (exam.tcf && exam.examNo && taskOf(exam) === 'S3' && window.S3Guide) {   // a written model answer (content/tcf/s3-models.json)
                 const m = (await S3Guide.models())[exam.examNo];
                 if (m) {
-                    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">📖 Sample answer (B2–C1)</h2>
-                        <button type="button" id="sample-say" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">🔊 Listen</button></div>${S3Guide.modelHtml(m)}`;
+                    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">Sample answer (B2–C1)</h2>
+                        <button type="button" id="sample-say" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">${ICON.say} Listen</button></div>${S3Guide.modelHtml(m)}`;
                     $('sample-say').onclick = () => speakFrench(m.a.join(' '));
                     if (!box.dataset.notes) { S3Guide.wireNotes(box); box.dataset.notes = '1'; }
                     return;
@@ -1533,7 +1537,7 @@ This was a live role-play: the examiner's lines are there only for context. Mark
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">Sample answer (B2–C1)</h2>
                         <span class="flex gap-1.5">
-                            <button type="button" id="sample-say" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">🔊 Listen</button>
+                            <button type="button" id="sample-say" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">${ICON.say} Listen</button>
                             ${(p.answer_en || []).length ? '<button type="button" id="sample-en-btn" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">English</button>' : ''}
                         </span>
                     </div>
@@ -1572,9 +1576,9 @@ This was a live role-play: the examiner's lines are there only for context. Mark
             }
             box.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">✨ Sample answer${exam.tcf ? ' (AI, B2–C1)' : ''}</h2>
+                    <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">Sample answer${exam.tcf ? ' (AI, B2–C1)' : ''}</h2>
                     <div class="flex gap-1.5">
-                        <button type="button" id="sample-say" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">🔊 Listen</button>
+                        <button type="button" id="sample-say" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">${ICON.say} Listen</button>
                         ${s.en ? '<button type="button" id="sample-en" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">English</button>' : ''}
                         <button type="button" id="sample-new" class="min-h-[36px] px-2.5 text-sm font-semibold text-amber-900 bg-white border border-amber-200 rounded-lg">Another one</button>
                     </div>
@@ -1595,7 +1599,11 @@ This was a live role-play: the examiner's lines are there only for context. Mark
         }
 
         // ---------- Wiring ----------
-        document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode, true)));
+        document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => {
+            const t = b.dataset.tabTask;
+            if (t && t !== SQ.task) { SQ.task = t; SQ.theme = 'all'; qView = null; listShown = 60; saveSQ(); }
+            setMode(b.dataset.mode, true);
+        }));
         document.addEventListener('click', (e) => {
             const say = e.target.closest('[data-say]');
             if (say) { speakFrench(say.dataset.say); return; }
@@ -1621,7 +1629,7 @@ This was a live role-play: the examiner's lines are there only for context. Mark
             if (tk2) { if (SQ.task !== tk2.dataset.sqTask) { SQ.task = tk2.dataset.sqTask; SQ.theme = 'all'; qView = null; } refreshLists(); return; }
             const sr = e.target.closest('[data-sq-src]');
             if (sr) { SQ.src = sr.dataset.sqSrc; refreshLists(); return; }
-            if (e.target.closest('[data-sq-more]')) { listShown += 60; $('q-list').innerHTML = listHtml(null); return; }
+            if (e.target.closest('[data-sq-more]')) { listShown += 60; $('q-list').innerHTML = listHtml(); return; }
             if (e.target.closest('#exam-prev') && examNav.prev) { openAnyTask(examNav.prev, true); return; }
             if (e.target.closest('#exam-next') && examNav.next) { openAnyTask(examNav.next, true); return; }
             const ht = e.target.closest('[data-help-tab]');
@@ -1646,7 +1654,7 @@ This was a live role-play: the examiner's lines are there only for context. Mark
             const started = listen({
                 continuous: false,
                 onText: (fin, interim) => { if (fin) said += ' ' + fin; $('msg-input').value = (base + ' ' + said + ' ' + interim).replace(/\s+/g, ' ').trim(); },
-                onEnd: () => { $('msg-mic').classList.remove('mic-on', 'bg-rose-500', 'text-white'); $('msg-mic').textContent = '🎙️'; $('msg-input').focus(); }
+                onEnd: () => { $('msg-mic').classList.remove('mic-on', 'bg-rose-500', 'text-white'); $('msg-mic').innerHTML = ICON.mic; $('msg-input').focus(); }
             });
             if (started) { $('msg-mic').classList.add('mic-on', 'bg-rose-500', 'text-white'); $('msg-mic').innerHTML = MEDIA_ICON.stop(18); }
         });
@@ -1661,7 +1669,8 @@ This was a live role-play: the examiner's lines are there only for context. Mark
         $('sh-next').addEventListener('click', () => { if (idx < track.items.length - 1) { idx++; renderPhrase(); } });
         // Exam task
         document.addEventListener('change', (e) => { if (e.target.matches('[data-sq-topic]')) { SQ.theme = e.target.value; qView = null; refreshLists(); } });
-        document.addEventListener('click', (e) => { const b = e.target.closest('[data-sq-xtheme]'); if (!b) return; SQ.theme = b.dataset.sqXtheme ? 'x:' + b.dataset.sqXtheme : 'all'; qView = null; refreshLists(); $('q-theme').scrollIntoView({ block: 'start' }); });
+        document.addEventListener('click', (e) => { const b = e.target.closest('[data-sq-xtheme]'); if (!b) return; SQ.theme = b.dataset.sqXtheme ? 'x:' + b.dataset.sqXtheme : 'all'; qView = null; refreshLists(); $('q-controls').scrollIntoView({ block: 'start' }); });
+        document.addEventListener('click', (e) => { const b = e.target.closest('[data-sq-th]'); if (!b) return; SQ.theme = b.dataset.sqTh; qView = null; refreshLists(); });
         document.addEventListener('click', (e) => { const b = e.target.closest('[data-sq-view]'); if (!b) return; qView = b.dataset.sqView; renderQuestions(); });
         $('new-own').addEventListener('input', drawNewSheet);
         $('new-go').addEventListener('click', writeNewQuestion);
@@ -1719,7 +1728,7 @@ This was a live role-play: the examiner's lines are there only for context. Mark
                 return;
             }
             if (p.get('mode')) mode = p.get('mode');
-            if (TASKS[p.get('t')]) { SQ.task = p.get('t'); saveSQ(); }
+            if (TASKS[p.get('t')] && p.get('t') !== SQ.task) { SQ.task = p.get('t'); SQ.theme = 'all'; qView = null; saveSQ(); }
             showHome(false);
         }
         window.addEventListener('popstate', route);

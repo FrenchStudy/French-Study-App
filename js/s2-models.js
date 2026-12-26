@@ -4,7 +4,7 @@
 // Each question names its form (est-ce que, inversion, conditionnel…) so the variety is visible.
 (function () {
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const say = (t, label) => `<button type="button" data-say="${esc(t)}" class="shrink-0 w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm" aria-label="${esc(label || 'Listen')}">🔊</button>`;
+    const say = (t, label) => `<button type="button" data-say="${esc(t)}" class="shrink-0 w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm" aria-label="${esc(label || 'Listen')}"><svg class="nx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>`;
     const line = (t, label, extra) => `<div class="bg-white border border-amber-200 rounded-xl p-3 flex gap-2 items-start">${say(t)}<div class="min-w-0"><b class="block text-xs font-bold text-rose-700">${esc(label)}</b><p lang="fr" class="text-base text-slate-900 leading-relaxed">${esc(t)}</p>${extra || ''}</div></div>`;
     function modelHtml(m) {
         return `<p class="text-sm text-amber-900">You ask the questions. The red label names the question form: mix them to show variety. React briefly after each answer.</p>

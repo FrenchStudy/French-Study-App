@@ -197,7 +197,7 @@ const Activity = {
     }
 };
 
-// One header for every page: <header id="app-header"></header>. Styles: css/look.css (lk-…), pictures: icons/art
+// One header for every page: <header id="app-header"></header>. Styles: css/look.css (nx-…), pictures: icons/art
 // Practise and Learn open a list of pages; on a phone or tablet, one Menu button shows everything.
 const NAV_GROUPS = [
     ['Practise', [
@@ -217,31 +217,31 @@ function renderAppHeader() {
     const isOn = (href) => href === 'exam.html' ? inExam && location.hash !== '#progress'
         : href === 'exam.html#progress' ? page === 'exam.html' && location.hash === '#progress' : href === page;
     const cur = (href) => isOn(href) ? ' aria-current="page"' : '';
-    const item = ([href, label, note, art]) => `<a href="${href}" class="lk-item"${cur(href)}><span class="lk-ic lk-t-${art}"><img src="icons/art/${art}.svg" alt="" width="36" height="36"></span><span><b>${label}</b><small>${note}</small></span></a>`;
+    const item = ([href, label, note, art]) => `<a href="${href}" class="nx-item"${cur(href)}><span class="nx-ic nx-t-${art}"><img src="icons/art/${art}.svg" alt="" width="36" height="36"></span><span><b>${label}</b><small>${note}</small></span></a>`;
     const chevron = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10.500 12.500 6" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const letter = ((Account.local().display_name || '').trim()[0] || '').toUpperCase();
     const person = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21a8.500 8.500 0 0 1 17 0z"/></svg>';
-    const row = (href, label) => `<a href="${href}" class="lk-row"${cur(href)}>${label}</a>`;
-    header.className = 'lk-bar bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0';
+    const row = (href, label) => `<a href="${href}" class="nx-row"${cur(href)}>${label}</a>`;
+    header.className = 'nx-bar bg-white border-b border-slate-200 sticky top-0 z-50 shrink-0';
     header.innerHTML = `
-        <div class="lk-bar-in">
-            <a href="index.html" class="lk-brand"><img src="icons/art/logo.svg" alt="" width="36" height="36">Apprendre le Français</a>
-            <nav class="lk-nav" aria-label="Main">
-                <a href="index.html" class="lk-link"${cur('index.html')}>Home</a>
-                ${NAV_GROUPS.map(([name, items], i) => `<div class="lk-drop"><button type="button" class="lk-link${items.some(([h]) => isOn(h)) ? ' lk-on' : ''}" aria-expanded="false" aria-controls="lk-pop-${i}">${name}${chevron}</button><div id="lk-pop-${i}" class="lk-pop lk-wide" hidden>${items.map(item).join('')}</div></div>`).join('')}
-                ${NAV_LINKS.map(([href, label]) => `<a href="${href}" class="lk-link"${cur(href)}>${label}</a>`).join('')}
+        <div class="nx-bar-in">
+            <a href="index.html" class="nx-brand"><img src="icons/art/logo.svg" alt="" width="36" height="36">Apprendre le Français</a>
+            <nav class="nx-nav" aria-label="Main">
+                <a href="index.html" class="nx-link"${cur('index.html')}>Home</a>
+                ${NAV_GROUPS.map(([name, items], i) => `<div class="nx-drop"><button type="button" class="nx-link${items.some(([h]) => isOn(h)) ? ' nx-on' : ''}" aria-expanded="false" aria-controls="nx-pop-${i}">${name}${chevron}</button><div id="nx-pop-${i}" class="nx-pop nx-wide" hidden>${items.map(item).join('')}</div></div>`).join('')}
+                ${NAV_LINKS.map(([href, label]) => `<a href="${href}" class="nx-link"${cur(href)}>${label}</a>`).join('')}
             </nav>
-            <div class="lk-drop lk-acct" data-account>
-                <button type="button" class="lk-me" aria-expanded="false" aria-controls="lk-pop-me" aria-label="Your account">${letter ? escapeHeader(letter) : person}</button>
-                <div id="lk-pop-me" class="lk-pop lk-right" hidden>${row('welcome.html', 'Change level or goal')}${row('admin.html', 'Admin')}<button id="logoutBtn" type="button" class="lk-row">Log out</button></div>
+            <div class="nx-drop nx-acct" data-account>
+                <button type="button" class="nx-me" aria-expanded="false" aria-controls="nx-pop-me" aria-label="Your account">${letter ? escapeHeader(letter) : person}</button>
+                <div id="nx-pop-me" class="nx-pop nx-right" hidden>${row('welcome.html', 'Change level or goal')}${row('admin.html', 'Admin')}<button id="logoutBtn" type="button" class="nx-row">Log out</button></div>
             </div>
-            <button id="nav-menu-btn" type="button" class="lk-burger" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>Menu</button>
+            <button id="nav-menu-btn" type="button" class="nx-burger" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>Menu</button>
         </div>
-        <nav id="nav-menu" class="lk-sheet" aria-label="Menu" data-scroll-ok hidden>
+        <nav id="nav-menu" class="nx-sheet" aria-label="Menu" data-scroll-ok hidden>
             ${row('index.html', 'Home')}
             ${NAV_GROUPS.map(([name, items]) => `<h2>${name}</h2>${items.map(item).join('')}`).join('')}
             <hr>${NAV_LINKS.map(([href, label]) => row(href, label)).join('')}
-            <div data-account><hr>${row('welcome.html', 'Change level or goal')}${row('admin.html', 'Admin')}<button type="button" class="lk-row" data-logout>Log out</button></div>
+            <div data-account><hr>${row('welcome.html', 'Change level or goal')}${row('admin.html', 'Admin')}<button type="button" class="nx-row" data-logout>Log out</button></div>
         </nav>`;
     // One open list at a time; a click outside, Escape or the same button closes it
     const buttons = [...header.querySelectorAll('button[aria-controls]')];
@@ -249,8 +249,8 @@ function renderAppHeader() {
     const setOpen = (btn, open) => { panel(btn).hidden = !open; btn.setAttribute('aria-expanded', open); };
     const closeAll = (but) => buttons.forEach(b => { if (b !== but) setOpen(b, false); });
     buttons.forEach(b => b.addEventListener('click', () => { closeAll(b); setOpen(b, panel(b).hidden); }));
-    document.addEventListener('click', (e) => { if (!e.target.closest('#app-header button[aria-controls], .lk-pop, .lk-sheet')) closeAll(); });
-    header.addEventListener('click', (e) => { if (e.target.closest('.lk-pop a, .lk-sheet a')) closeAll(); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('#app-header button[aria-controls], .nx-pop, .nx-sheet')) closeAll(); });
+    header.addEventListener('click', (e) => { if (e.target.closest('.nx-pop a, .nx-sheet a')) closeAll(); });
     document.addEventListener('keydown', (e) => { const b = e.key === 'Escape' && buttons.find(x => !panel(x).hidden); if (b) { setOpen(b, false); b.focus(); } });
     // My progress and Mock exams are the same page: mark the right one when the address changes
     window.addEventListener('hashchange', () => header.querySelectorAll('a[href^="exam.html"]').forEach(a => isOn(a.getAttribute('href')) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
@@ -385,10 +385,10 @@ const GuestBanner = {
         if (await Account.session()) return;
         document.querySelectorAll('#app-header [data-account]').forEach((box, i) => {   // the bar, then the phone menu
             const a = document.createElement('a');
-            a.href = 'login.html'; a.textContent = 'Sign in'; a.className = 'lk-signin';
+            a.href = 'login.html'; a.textContent = 'Sign in'; a.className = 'nx-signin';
             if (i === 1) a.style.cssText = 'display:flex;justify-content:center;margin:12px 12px 0;min-height:48px';
             box.replaceWith(a);
-            if (i === 0) a.classList.add('lk-acct');
+            if (i === 0) a.classList.add('nx-acct');
         });
         if (['terms.html', 'privacy.html', 'contact.html'].includes(page)) return;   // legal and contact pages: Sign in button, no banner
         let hidden = false;
@@ -398,10 +398,10 @@ const GuestBanner = {
         const bar = document.createElement('div');
         bar.id = 'guest-banner';
         bar.setAttribute('role', 'status');
-        bar.className = 'lk-guest shrink-0 text-sm';
+        bar.className = 'nx-guest shrink-0 text-sm';
         bar.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center gap-x-3 gap-y-1">
             <span class="flex-1 min-w-[14rem]">You're trying the app as a guest. Lessons, flashcards and verb tables are free. <b>Sign in to save your progress</b> and to get 5 free AI uses.</span>
-            <a href="login.html?mode=signup" class="lk-signin">Create a free account</a>
+            <a href="login.html?mode=signup" class="nx-signin">Create a free account</a>
             <a href="login.html" class="inline-flex items-center min-h-[40px] px-1 font-semibold underline">Sign in</a>
             <button type="button" class="w-10 h-10 rounded-lg" aria-label="Hide this message">✕</button></div>`;
         bar.querySelector('button').addEventListener('click', () => { bar.remove(); try { sessionStorage.setItem('fs_guest_banner', 'hidden'); } catch (e) {} });
